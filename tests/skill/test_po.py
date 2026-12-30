@@ -1,6 +1,6 @@
 import pytest
 
-from mktext.findings import Level
+from mktext.findings import BilingualError, Level
 from mktext.po import PoEntry, parse_po, translation_from_po
 from mktext.translation import TextPair
 
@@ -37,11 +37,14 @@ from mktext.translation import TextPair
             id="fuzzy-belongs-to-the-next-entry",
         ),
         pytest.param(r'msgid "a\tb\n\"c\" \\n"' + '\nmsgstr ""', [PoEntry('a\tb\n"c" \\n')], id="escapes"),
+        pytest.param(
+            'msgid "Hi"\nmsgstr "Здраво!\r\\n"', [PoEntry("Hi", msgstr="Здраво!\r\n")], id="cr-in-a-text"
+        ),
         pytest.param('#~ msgid "Old"\n#~ msgstr "Старо"', [], id="obsolete-entry"),
     ],
 )
 def test_parse_po(text: str, expected: list[PoEntry]) -> None:
-    assert list(parse_po(text)) == expected
+    assert parse_po(text) == expected
 
 
 def test_po_plural_forms() -> None:
@@ -74,3 +77,29 @@ def test_po_counts_fuzzy_and_empty_texts() -> None:
 def test_po_header(header: str, findings: int) -> None:
     translation = translation_from_po(f'msgid ""\nmsgstr "{header}\\n"\n')
     assert [located.finding.level for located in translation.findings] == [Level.WARNING] * findings
+
+
+@pytest.mark.parametrize(
+    ("text", "line"),
+    [
+        pytest.param('msgid "Add\nmsgstr "Додај"', 1, id="quote-not-closed"),
+        pytest.param('msgid "Add"\nmsgstr "Додај\\"', 2, id="last-quote-escaped"),
+        pytest.param('msgid "Add"\n\nnot a po', 3, id="other-text"),
+    ],
+)
+def test_broken_line(text: str, line: int) -> None:
+    with pytest.raises(BilingualError, match=f"line {line} is not correct") as raised:
+        parse_po(text)
+    assert raised.value.message.macedonian.startswith(f"Ред {line} не е исправен")
+
+
+@pytest.mark.parametrize(
+    ("header", "language"),
+    [
+        pytest.param("Language: mk_MK\\nX: y", "mk_MK", id="given"),
+        pytest.param("Language: \\nLanguage-Team: Macedonian", "", id="empty"),
+        pytest.param("X: y", "", id="not-given"),
+    ],
+)
+def test_language_of_the_file(header: str, language: str) -> None:
+    assert translation_from_po(f'msgid ""\nmsgstr "{header}"\n').language == language

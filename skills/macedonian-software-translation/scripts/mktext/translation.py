@@ -5,7 +5,8 @@ from __future__ import annotations
 from collections.abc import Iterable
 from dataclasses import dataclass
 
-from mktext.findings import Finding, error
+from mktext import catalog
+from mktext.findings import Finding, Message
 
 
 @dataclass(frozen=True)
@@ -32,6 +33,8 @@ class Translation:
     pairs: list[TextPair]
     findings: list[LocatedFinding]
     untranslated: int
+    language: str = ""
+    """The code of the language that the file gives, such as mk or mk_MK; empty if it gives none."""
 
 
 def count_empty(pairs: Iterable[TextPair]) -> int:
@@ -39,5 +42,5 @@ def count_empty(pairs: Iterable[TextPair]) -> int:
 
 
 def unknown_key(key: str) -> LocatedFinding:
-    message = error("this key is not in the English file", "Овој клуч го нема во англиската датотека")
-    return LocatedFinding(key, message)
+    message = Message("this key is not in the English file", "Овој клуч го нема во англиската датотека")
+    return LocatedFinding(key, catalog.UNKNOWN_KEY.finding(message))

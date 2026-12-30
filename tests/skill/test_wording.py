@@ -37,3 +37,47 @@ def test_check_wording(text: str, found: str, level: Level | None) -> None:
         finding.level for finding in check_wording(text) if finding.message.english.startswith(f"„{found}“: ")
     ]
     assert levels == ([level] if level else [])
+
+
+@pytest.mark.parametrize(
+    ("text", "suggestion"),
+    [
+        pytest.param("Додади албум", "Додај", id="imperative"),
+        pytest.param("Може и да создадите албум", "", id="not-an-imperative"),
+        pytest.param("Кликнете и создадите албум", "создајте", id="imperative-plural"),
+        pytest.param("ДОДАДИ", "ДОДАЈ", id="all-in-capitals"),
+        pytest.param("Можете да ја превземете", "преземете", id="download-in-another-form"),
+        pytest.param("Превземањата", "Преземањата", id="download-with-an-article"),
+        pytest.param("Се подржува", "поддржува", id="support-verb"),
+        pytest.param("Без подршката", "поддршката", id="support-with-an-article"),
+        pytest.param("Подржка", "Поддршка", id="support-with-two-mistakes"),
+        pytest.param("Подршува", "", id="support-in-an-unknown-form"),
+        pytest.param("Подржувa", "", id="support-with-a-latin-letter"),
+        pytest.param("Неможете да влезете", "Не можете", id="cannot"),
+        pytest.param("Прикачувањето неуспеа", "не успеа", id="failed"),
+        pytest.param("Сеуште се вчитува", "Сѐ уште", id="still-as-one-word"),
+        pytest.param("Сеуште побрзо", "", id="even-faster"),
+        pytest.param("Се уште се вчитува", "Сѐ уште", id="still-without-accent"),
+        pytest.param("Земете го во предвид", "предвид", id="into-account"),
+        pytest.param("Да ли сте сигурни?", "Дали", id="whether"),
+        pytest.param("Избриши све", "", id="serbian-with-two-translations"),
+        pytest.param("Подешавања", "Поставки", id="serbian"),
+        pytest.param("Ново подешавање", "", id="serbian-with-another-gender"),
+        pytest.param("Било која датотека", "Која било", id="any"),
+        pytest.param("Ќе било кој", "", id="part-of-a-verb"),
+        pytest.param("За 5 денови", "дена", id="days"),
+        pytest.param("За 11 часови", "часа", id="eleven-hours"),
+        pytest.param("За 21 денови", "", id="singular-after-21"),
+        pytest.param("Внеси го PIN-от", "PIN-кодот", id="article"),
+        pytest.param("URL-то е погрешно", "", id="article-with-another-gender"),
+        pytest.param("Внеси PIN кодот", "PIN-кодот", id="hyphen"),
+        pytest.param("Ве молиме почекајте", "", id="please"),
+        pytest.param("Се вчитува...", "…", id="three-dots"),
+        pytest.param("Се вчитува....", "", id="four-dots"),
+        pytest.param("Имиџ — албум", "–", id="long-dash"),
+        pytest.param("Имиџ—албум", "", id="long-dash-without-spaces"),
+        pytest.param("Избран(а)", "", id="two-forms"),
+    ],
+)
+def test_suggestion(text: str, suggestion: str) -> None:
+    assert [finding.suggestion for finding in check_wording(text)] == [suggestion]

@@ -165,15 +165,15 @@ def test_codes(code: str, text: str) -> None:
     ("source", "target", "message"),
     [
         pytest.param('Hi <x id="1"/> <x id="2"/>', 'Здраво <x id="1"/>', "<x-2>", id="x"),
-        pytest.param('<g id="1">Go</g>', "Оди", "</g-1>, <g-1>", id="g"),
-        pytest.param('<sc id="1"/>Go<ec startRef="1"/>', '<sc id="1"/>Оди', "</pc-1>, <pc-1>", id="ec"),
+        pytest.param('<g id="1">Go</g>', "Оди", "<g-1>, </g-1>", id="g"),
+        pytest.param('<sc id="1"/>Go<ec startRef="1"/>', '<sc id="1"/>Оди', "<pc-1>, </pc-1>", id="ec"),
         pytest.param('Hi <ph id="1">%s</ph>', "Здраво", "<ph-1>", id="ph"),
     ],
 )
 def test_missing_code_is_found(source: str, target: str, message: str) -> None:
     (pair,) = parse_xliff(xliff_1(unit(source, target)))
     messages = [finding.message.english for finding in check(pair.english, pair.macedonian)]
-    assert messages == [f"the tags differ: {message}"]
+    assert messages == [f"missing tags: {message}"]
 
 
 def test_unit_with_several_segments_is_one_text() -> None:
@@ -221,3 +221,17 @@ def test_form_one_is_compared_with_the_text_that_has_the_number(one: str, other:
 def test_other_xml() -> None:
     with pytest.raises(BilingualError, match="there is no <xliff> element"):
         parse_xliff(b"<resources/>")
+
+
+@pytest.mark.parametrize(
+    ("source", "language"),
+    [
+        pytest.param(xliff_1(unit("Add", "Додај")), "", id="not-given"),
+        pytest.param(
+            b'<xliff version="1.2"><file target-language="de"><body/></file></xliff>', "de", id="1.2"
+        ),
+        pytest.param(xliff_2(""), "mk", id="2.0"),
+    ],
+)
+def test_language_of_the_file(source: bytes, language: str) -> None:
+    assert translation_from_xliff(source).language == language

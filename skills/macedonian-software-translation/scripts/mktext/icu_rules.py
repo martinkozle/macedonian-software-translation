@@ -4,7 +4,8 @@ from __future__ import annotations
 
 from collections.abc import Iterator
 
-from mktext.findings import Finding, error, warning
+from mktext import catalog
+from mktext.findings import Finding, Message
 from mktext.icu import Argument, IcuMessage, Number, Selection, SelectionKind, walk
 from mktext.plurals import ORDINAL_FORMS, PLURAL_FORMS
 
@@ -15,7 +16,8 @@ def check_icu(english: IcuMessage, macedonian: IcuMessage) -> Iterator[Finding]:
     for selection in _selections(macedonian):
         if "other" not in selection.branches:
             start = f"{{{selection.name}, {selection.kind.value}}}"
-            yield error(f'{start} has no "other" branch', f"{start} нема гранка „other“")
+            message = Message(f'{start} has no "other" branch', f"{start} нема гранка „other“")
+            yield catalog.NO_FORM_OTHER.finding(message, missing="other")
         if selection.kind is SelectionKind.SELECT:
             yield from _check_select(selection, english_selections)
         else:
@@ -35,10 +37,13 @@ def _argument_names(message: IcuMessage) -> set[str]:
 def _check_arguments(english: IcuMessage, macedonian: IcuMessage) -> Iterator[Finding]:
     english_names, macedonian_names = _argument_names(english), _argument_names(macedonian)
     for name in sorted(english_names - macedonian_names):
-        yield error(f"{{{name}}} is missing", f"Недостасува {{{name}}}")
+        argument = f"{{{name}}}"
+        message = Message(f"{argument} is missing", f"Недостасува {argument}")
+        yield catalog.MISSING_PLACEHOLDER.finding(message, missing=argument)
     for name in sorted(macedonian_names - english_names):
         argument = f"{{{name}}}"
-        yield error(f"{argument} is not in the English", f"Во англискиот текст нема {argument}", argument)
+        message = Message(f"{argument} is not in the English", f"Во англискиот текст нема {argument}")
+        yield catalog.EXTRA_PLACEHOLDER.finding(message, argument)
 
 
 def _check_select(selection: Selection, english_selections: list[Selection]) -> Iterator[Finding]:
@@ -52,11 +57,11 @@ def _check_select(selection: Selection, english_selections: list[Selection]) -> 
         return
     start = f"{{{selection.name}, select}}"
     for branch in sorted(set(selection.branches) - english_branches[selection.name] - {"other"}):
-        yield error(
+        message = Message(
             f'{start} has a branch "{branch}" that the English does not have',
             f"{start} има гранка „{branch}“ што ја нема во англискиот текст",
-            branch,
         )
+        yield catalog.UNKNOWN_BRANCH.finding(message, branch)
 
 
 def _check_forms(selection: Selection) -> Iterator[Finding]:
@@ -64,11 +69,11 @@ def _check_forms(selection: Selection) -> Iterator[Finding]:
     names = ", ".join(sorted(forms))
     for branch in selection.branches:
         if branch not in forms and not branch.startswith("="):
-            yield error(
+            message = Message(
                 f'"{branch}" does not exist in Macedonian; use {names} or =N',
                 f"„{branch}“ не постои во македонскиот; може {names} или =N",
-                branch,
             )
+            yield catalog.UNKNOWN_FORM.finding(message, branch)
 
 
 def _check_one(plural: Selection, english_selections: list[Selection]) -> Iterator[Finding]:
@@ -80,17 +85,18 @@ def _check_one(plural: Selection, english_selections: list[Selection]) -> Iterat
             english.kind is SelectionKind.PLURAL and english.name == name and "one" in english.branches
             for english in english_selections
         ):
-            yield warning(
+            message = Message(
                 f'{{{name}, plural}} has no "one" branch, which 1, 21, 31 and 101 need',
                 f"{{{name}, plural}} нема гранка „one“, а таа е потребна за 1, 21, 31 и 101",
             )
+            yield catalog.NO_FORM_ONE.finding(message, missing="one")
     elif _shows_number(other, name) and not _shows_number(one, name):
-        yield error(
+        message = Message(
             f'"one" of {{{name}}} also covers 21, 31 and 101: '
             "write # there, and put a text without a number in =1",
             f"„one“ за {{{name}}} важи и за 21, 31 и 101: таму треба #, а текстот без број оди во =1",
-            "one",
         )
+        yield catalog.ONE_WITHOUT_NUMBER.finding(message, "one")
 
 
 def _shows_number(branch: IcuMessage, name: str) -> bool:

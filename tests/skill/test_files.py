@@ -102,3 +102,27 @@ def test_read_english(tmp_path: Path, name: str, text: str, expected: list[str])
     path = tmp_path / name
     path.write_text(text, encoding="utf-8")
     assert files.read_english(path) == expected
+
+
+def test_files_of_different_translations(tmp_path: Path) -> None:
+    english, macedonian = tmp_path / "en.json", tmp_path / "mk.json"
+    english.write_text('{"a": "Add"}', encoding="utf-8")
+    macedonian.write_text('{"b": "Додај"}', encoding="utf-8")
+    with pytest.raises(BilingualError, match="no key in common"):
+        files.read_translation([english, macedonian])
+
+
+@pytest.mark.parametrize(
+    ("name", "text"),
+    [
+        pytest.param("mk.po", 'msgid ""\nmsgstr "Language: mk"', id="po-with-a-header-only"),
+        pytest.param("mk.po", "", id="empty-po"),
+        pytest.param("mk.tsv", "\n", id="empty-tsv"),
+        pytest.param("mk.xlf", '<xliff version="1.2"/>', id="xliff-without-units"),
+    ],
+)
+def test_file_without_texts(tmp_path: Path, name: str, text: str) -> None:
+    path = tmp_path / name
+    path.write_text(text, encoding="utf-8")
+    with pytest.raises(BilingualError, match="has no texts"):
+        files.read_translation([path])

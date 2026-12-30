@@ -8,6 +8,7 @@ from pathlib import Path
 
 from mktext import glossary
 from mktext.files import read_translation
+from mktext.language import require_macedonian
 from mktext.rules import check
 from mktext.translation import LocatedFinding, TextPair, count_empty
 
@@ -23,6 +24,7 @@ class Review:
 def review_files(paths: Sequence[Path]) -> Review:
     """Check the files of one translation. Raises ValueError or OSError if they cannot be read."""
     translation = read_translation(paths)
+    require_macedonian(translation.pairs, translation.language)
     review = review_pairs(translation.pairs)
     return Review(review.checked, translation.untranslated, translation.findings + review.findings)
 

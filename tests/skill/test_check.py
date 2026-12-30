@@ -146,7 +146,7 @@ def test_xliff_file(command: Command) -> None:
     )
     assert command.run("mk.xlf") == Output(
         exit_code=1,
-        findings="error: hi: the tags differ: <x-1>\n",
+        findings="error: hi: missing tags: <x-1>\n",
         summary="1 texts checked, 1 errors, 0 warnings, 0 words to look at, 1 without a translation\n",
     )
 

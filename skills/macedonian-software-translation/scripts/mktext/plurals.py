@@ -2,7 +2,8 @@
 
 from __future__ import annotations
 
-from mktext.findings import Finding, error
+from mktext import catalog
+from mktext.findings import Finding, Message
 from mktext.placeholders import placeholders
 
 PLURAL_FORMS = frozenset({"one", "other"})
@@ -10,9 +11,10 @@ ORDINAL_FORMS = frozenset({"one", "two", "many", "other"})
 
 
 def wrong_form() -> Finding:
-    return error(
-        "Macedonian has only the forms one and other",
-        "Во македонскиот има само две форми: one и other",
+    return catalog.UNKNOWN_FORM.finding(
+        Message(
+            "Macedonian has only the forms one and other", "Во македонскиот има само две форми: one и other"
+        )
     )
 
 

@@ -2,7 +2,8 @@ from __future__ import annotations
 
 import pytest
 
-from mktext.findings import Finding, Level, error
+from mktext import catalog
+from mktext.findings import Finding, Level, Message
 from mktext.glossary import Term
 from mktext.rules import check
 
@@ -55,6 +56,15 @@ DAYS = "{n, plural, one {# day} other {# days}}"
         ),
         pytest.param("Log on to the server", "Најавете се на серверот", id="preposition-on"),
         pytest.param("Enable remote access", "Овозможи пристап од далечина", id="term-inside-a-longer-term"),
+        pytest.param("May", "мај", id="month"),
+        pytest.param("Mon", "пон", id="abbreviated-day"),
+        pytest.param("English (US)", "англиски (САД)", id="language"),
+        pytest.param("F j, Y", "д.м.г", id="format-of-a-date"),
+        pytest.param("https://wordpress.org/support/", "https://wordpress.org/support/", id="address"),
+        pytest.param("(&hellip;)", "(&hellip;)", id="html-entity"),
+        pytest.param("%1$s &lsaquo; WordPress", "%1$s &lsaquo; WordPress", id="name-and-placeholder"),
+        pytest.param("pdf", "pdf", id="file-type"),
+        pytest.param("macOS", "macOS", id="name-with-a-small-letter"),
         pytest.param(
             "It''s {n, plural, one {#} other {#}}",
             "Тоа е {n, plural, one {#} other {#}}",
@@ -81,8 +91,8 @@ def test_good_translation(english: str, macedonian: str, terms: tuple[Term, ...]
         pytest.param("Delete", "Избриши {name}", "{name} is not in the English", id="extra-placeholder"),
         pytest.param("Hi %s", "Здраво %d", "%s is missing", id="other-placeholder-type"),
         pytest.param("%s of %d", "%d од %s", "number them, as in %2$s", id="swapped-placeholders"),
-        pytest.param("Hello <0>you</0>", "Здраво", "the tags differ: </0>, <0>", id="missing-tags"),
-        pytest.param("<b>Go</b>", "Оди", "the tags differ: </b>, <b>", id="missing-html"),
+        pytest.param("Hello <0>you</0>", "Здраво", "missing tags: <0>, </0>", id="missing-tags"),
+        pytest.param("<b>Go</b>", "Оди", "missing tags: <b>, </b>", id="missing-html"),
         pytest.param("In a file", "Во o датотека", 'the word "o" is a Latin letter', id="latin-vowel"),
         pytest.param("Name: ", "Име:", "the spaces at the start or the end differ", id="outer-space"),
         pytest.param(
@@ -101,6 +111,8 @@ def test_good_translation(english: str, macedonian: str, terms: tuple[Term, ...]
             DAYS, "{n, plural, one {# ден} other {# дена}", "the ICU message is broken", id="broken-icu"
         ),
         pytest.param(DAYS, "{n, plural, one {# ден}}", 'has no "other" branch', id="no-other-branch"),
+        pytest.param("Go", "<b>Оди</b>", "extra tags: <b>, </b>", id="extra-html"),
+        pytest.param("<b>Go</b>", "<i>Оди", "missing tags: <b>, </b>; extra tags: <i>", id="other-html"),
         pytest.param(DAYS, "{x, plural, one {#} other {#}}", "{n} is missing", id="other-argument"),
         pytest.param(
             "{a, select, x {X} other {Y}}",
@@ -127,6 +139,10 @@ def test_error(english: str, macedonian: str, message: str, terms: tuple[Term, .
         pytest.param("Saved", "Зачувано!", "an exclamation mark that", id="exclamation-mark"),
         pytest.param("Open", "отвори", "starts with a capital letter", id="capital"),
         pytest.param("Save changes", "Save changes", "the text is still English", id="untranslated"),
+        pytest.param("%s ago", "%s ago", "the text is still English", id="untranslated-with-a-placeholder"),
+        pytest.param(
+            "Monday morning", "понеделник наутро", "starts with a capital letter", id="day-in-a-phrase"
+        ),
         pytest.param("Open the folder", "Отвори folder", "English words left: folder", id="english-word"),
         pytest.param(DAYS, "{n, plural, other {# дена}}", 'has no "one" branch', id="no-one-branch"),
     ],
@@ -156,8 +172,10 @@ def test_rejected_word_that_is_right_for_another_term() -> None:
 
 
 def test_the_same_finding_is_reported_once() -> None:
-    findings = check("Read a, b and c", "Читај o и o и o")
-    assert findings == [error('the word "o" is a Latin letter', "Зборот „o“ е латинична буква", "o")]
+    message = Message('the word "o" is a Latin letter', "Зборот „o“ е латинична буква")
+    assert check("Read a, b and c", "Читај o и o и o") == [
+        Finding(Level.ERROR, message, catalog.LATIN_VOWEL.title, fragment="o", suggestion="о")
+    ]
 
 
 @pytest.mark.parametrize(
@@ -188,6 +206,103 @@ def test_the_same_finding_is_reported_once() -> None:
 )
 def test_fragment(english: str, macedonian: str, fragment: str, terms: tuple[Term, ...]) -> None:
     assert [finding.fragment for finding in check(english, macedonian, terms)] == [fragment]
+
+
+@pytest.mark.parametrize(
+    ("english", "macedonian", "suggestion"),
+    [
+        pytest.param("Delete {name}", "Избриши {име}", "{name}", id="translated-placeholder"),
+        pytest.param("Hi %s", "Здраво %d", "%s", id="other-placeholder-type"),
+        pytest.param("Delete", "Избриши {name}", "", id="extra-placeholder"),
+        pytest.param("%s of %s", "%1$s од %3$s", "", id="other-notation"),
+        pytest.param("Select all", "Избери се\u0300", "сѐ", id="loose-accent"),
+        pytest.param("Select all", "Избери сè", "сѐ", id="latin-accent"),
+        pytest.param("Albums", "Aлбуми", "Албуми", id="mixed-alphabets"),
+        pytest.param("Supported", "Пoдржано", "", id="mixed-alphabets-in-a-misspelled-word"),
+        pytest.param("Page", "Страницы", "", id="russian-letter"),
+        pytest.param("In a file", "Во o датотека", "о", id="latin-vowel"),
+        pytest.param('The "x" file', 'Датотеката "икс"', "„икс“", id="quotes"),
+        pytest.param('Tag "x" and "y"', 'Ознака "x" и "y"', "", id="between-two-quotes"),
+        pytest.param("The x file", "Датотеката „икс”", "“", id="closing-quote"),
+        pytest.param("The x file", "Датотеката “икс”", "", id="closing-quote-of-an-english-pair"),
+        pytest.param('The "<b>x</b>" file', 'Датотеката "<b>икс</b>"', "", id="tag-inside-the-fragment"),
+        pytest.param("Open the folder", "отвори ја папката", "Отвори", id="capital-of-a-phrase"),
+        pytest.param("Open", "отвори", "Отвори", id="capital-of-a-glossary-word"),
+        pytest.param("Muharram", "мухарем", "", id="possible-name"),
+        pytest.param("Your iPhone is connected", "iPhone е поврзан", "", id="name-with-a-small-letter"),
+        pytest.param("It is saved", "Зачувано е.", "", id="full-stop"),
+        pytest.param("Open the folder", "Отвори folder", "", id="english-word"),
+        pytest.param("Delete album", "Бриши албум", "Избриши", id="term"),
+    ],
+)
+def test_suggestion(english: str, macedonian: str, suggestion: str, terms: tuple[Term, ...]) -> None:
+    suggestions = [finding.suggestion for finding in check(english, macedonian, terms) if finding.suggestion]
+    assert suggestions == ([suggestion] if suggestion else [])
+
+
+@pytest.mark.parametrize(
+    ("english", "macedonian", "missing"),
+    [
+        pytest.param("Delete {name}", "Избриши", ["{name}"], id="placeholder"),
+        pytest.param("{{ count }} files", "Датотеки", ["{{ count }}"], id="placeholder-as-written"),
+        pytest.param("%s of %d", "%d од %s", ["", "", "", ""], id="swapped-placeholders"),
+        pytest.param("<b>Go</b> to page", "Оди на страница", ["<b>"], id="first-of-two-tags"),
+        pytest.param('Go to <a href="x">page</a>', "Оди на страница", ['<a href="x">'], id="tag-as-written"),
+        pytest.param("Go to page", "Оди на <b>страница</b>", [""], id="extra-tag"),
+        pytest.param("Really?", "Навистина", ["?"], id="question-mark"),
+        pytest.param("Loading…", "Се вчитува", ["…"], id="ellipsis"),
+        pytest.param("Loading...", "Се вчитува", ["..."], id="three-dots"),
+        pytest.param("It is saved.", "Зачувано е", ["."], id="full-stop"),
+        pytest.param("Saved", "Зачувано!", [""], id="extra-exclamation-mark"),
+        pytest.param(f"{DAYS} {{x}}", "{n, plural, one {#} other {#}}", ["{x}"], id="icu-argument"),
+        pytest.param("{n, number} days", "{x, number} дена", ["", ""], id="icu-argument-with-a-format"),
+        pytest.param(DAYS, "{n, plural, other {# дена}}", ["one"], id="plural-form"),
+    ],
+)
+def test_missing(english: str, macedonian: str, missing: list[str]) -> None:
+    assert [finding.missing for finding in check(english, macedonian)] == missing
+
+
+@pytest.mark.parametrize(
+    ("english", "macedonian", "titles"),
+    [
+        pytest.param("Hi {name}", "Здраво", [catalog.MISSING_PLACEHOLDER.title], id="missing"),
+        pytest.param("Hi", "Здраво {name}", [catalog.EXTRA_PLACEHOLDER.title], id="extra"),
+        pytest.param("%s of %d", "%d од %s", [catalog.PLACEHOLDER_ORDER.title] * 4, id="swapped"),
+        pytest.param(
+            "%s of %d",
+            "%d",
+            [
+                catalog.MISSING_PLACEHOLDER.title,
+                catalog.PLACEHOLDER_ORDER.title,
+                catalog.PLACEHOLDER_ORDER.title,
+            ],
+            id="one-missing-and-the-other-moved",
+        ),
+        pytest.param("Name", "Име:", [catalog.EXTRA_END_SIGN.title], id="extra-sign"),
+        pytest.param("Name:", "Име", [catalog.MISSING_END_SIGN.title], id="missing-sign"),
+    ],
+)
+def test_rule(english: str, macedonian: str, titles: list[Message]) -> None:
+    assert [finding.rule for finding in check(english, macedonian)] == titles
+
+
+def test_rule_of_a_term_names_both_words(terms: tuple[Term, ...]) -> None:
+    titles = [finding.rule for finding in check("Open the files", "Отвори ги Фајл", terms)]
+    assert titles == [Message("фајл → датотека", "фајл → датотека")]
+
+
+@pytest.mark.parametrize(
+    ("macedonian", "message"),
+    [
+        pytest.param("Оди", "Недостасуваат <b>, </b>", id="missing"),
+        pytest.param("<b>Оди", "Недостасува </b>", id="one-missing"),
+        pytest.param("<b>Оди</b><i>", "Вишок: <i>", id="extra"),
+        pytest.param("<i>Оди", "Недостасуваат <b>, </b>; вишок: <i>", id="both"),
+    ],
+)
+def test_macedonian_message_about_tags(macedonian: str, message: str) -> None:
+    assert [finding.message.macedonian for finding in check("<b>Go</b>", macedonian)] == [message]
 
 
 def test_macedonian_message(terms: tuple[Term, ...]) -> None:

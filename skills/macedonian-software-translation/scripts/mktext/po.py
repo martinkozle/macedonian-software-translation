@@ -6,13 +6,17 @@ import re
 from collections.abc import Iterable, Iterator
 from dataclasses import dataclass
 
-from mktext.findings import warning
+from mktext import catalog
+from mktext.findings import BilingualError, Message
 from mktext.plurals import english_for_one
 from mktext.translation import LocatedFinding, TextPair, Translation, count_empty
 
-_FIELD = re.compile(r'(?P<name>msgctxt|msgid_plural|msgid|msgstr(?:\[\d+\])?)\s*(?P<value>".*")$')
+_QUOTED = r'"(?:[^"\\]|\\.)*"'
+_FIELD = re.compile(rf"(?P<name>msgctxt|msgid_plural|msgid|msgstr(?:\[\d+\])?)\s*(?P<value>{_QUOTED})$")
+_CORRECT_LINE = re.compile(rf"$|#|{_QUOTED}$|{_FIELD.pattern}")
 _ESCAPE = re.compile(r"\\(.)")
 _CONTROL_CHARACTERS = {"n": "\n", "t": "\t", "r": "\r"}
+_LANGUAGE = re.compile(r"^Language:[ \t]*(\S+)", re.MULTILINE)
 _PLURAL_RULE = re.compile(r"Plural-Forms:([^\n]*)")
 _RIGHT_PLURAL_RULE = "nplurals=2; plural=(n%10==1 && n%100!=11) ? 0 : 1;"
 
@@ -27,9 +31,14 @@ class PoEntry:
     is_fuzzy: bool = False
 
 
-def parse_po(text: str) -> Iterator[PoEntry]:
-    lines = [line.strip() for line in text.splitlines()]
-    return (_parse_entry(entry) for entry in _split_entries(lines))
+def parse_po(text: str) -> list[PoEntry]:
+    lines = [line.strip() for line in text.split("\n")]  # not splitlines, which also splits at \r
+    for number, line in enumerate(lines, 1):
+        if not _CORRECT_LINE.match(line):
+            raise BilingualError(
+                f"line {number} is not correct: {line[:80]}", f"Ред {number} не е исправен: {line[:80]}"
+            )
+    return [_parse_entry(entry) for entry in _split_entries(lines)]
 
 
 def _split_entries(lines: Iterable[str]) -> Iterator[list[str]]:
@@ -82,14 +91,20 @@ def translation_from_po(text: str) -> Translation:
     pairs: list[TextPair] = []
     findings: list[LocatedFinding] = []
     fuzzy = 0
+    language = ""
     for entry in parse_po(text):
         if not entry.msgid:
             findings += _check_header(entry.msgstr)
+            language = _declared_language(entry.msgstr)
         elif entry.is_fuzzy:  # gettext does not show these
             fuzzy += 1
         else:
             pairs += _pairs(entry)
-    return Translation(pairs, findings, untranslated=fuzzy + count_empty(pairs))
+    return Translation(pairs, findings, untranslated=fuzzy + count_empty(pairs), language=language)
+
+
+def _declared_language(header: str) -> str:
+    return next((match.group(1) for match in _LANGUAGE.finditer(header)), "")
 
 
 def english_from_po(text: str) -> list[str]:
@@ -101,11 +116,11 @@ def english_from_po(text: str) -> list[str]:
 def _check_header(header: str) -> Iterator[LocatedFinding]:
     rule = _PLURAL_RULE.search(header)
     if rule and not ("nplurals=2" in _without_spaces(rule[1]) and "%100" in _without_spaces(rule[1])):
-        advice = warning(
+        message = Message(
             f"Plural-Forms should be: {_RIGHT_PLURAL_RULE}",
             f"Plural-Forms треба да биде: {_RIGHT_PLURAL_RULE}",
         )
-        yield LocatedFinding("header", advice)
+        yield LocatedFinding("header", catalog.PLURAL_HEADER.finding(message))
 
 
 def _without_spaces(text: str) -> str:

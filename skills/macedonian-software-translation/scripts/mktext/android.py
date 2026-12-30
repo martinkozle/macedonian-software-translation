@@ -8,8 +8,9 @@ from collections.abc import Iterable, Iterator, Mapping, Sequence
 from dataclasses import dataclass, replace
 from xml.etree.ElementTree import Element
 
+from mktext import catalog
 from mktext.android_text import read_string
-from mktext.findings import BilingualError, error, warning
+from mktext.findings import BilingualError, Message
 from mktext.plurals import PLURAL_FORMS, english_for_one, wrong_form
 from mktext.translation import LocatedFinding, TextPair, Translation, unknown_key
 from mktext.xml_tree import local_name, parse_xml
@@ -93,13 +94,14 @@ def _missing_forms(
             forms[text.key].add(text.quantity)
     for key, quantities in forms.items():
         if "other" not in quantities:
-            yield LocatedFinding(key, error('there is no form "other"', "Нема форма „other“"))
+            message = Message('there is no form "other"', "Нема форма „other“")
+            yield LocatedFinding(key, catalog.NO_FORM_OTHER.finding(message, missing="other"))
         if "one" not in quantities and f"{key} [one]" in english:
-            missing_one = warning(
+            message = Message(
                 'there is no form "one", which 1, 21, 31 and 101 need',
                 "Нема форма „one“, а таа е потребна за 1, 21, 31 и 101",
             )
-            yield LocatedFinding(key, missing_one)
+            yield LocatedFinding(key, catalog.NO_FORM_ONE.finding(message, missing="one"))
 
 
 def _count_untranslated(english: Iterable[AndroidText], macedonian: Iterable[AndroidText]) -> int:

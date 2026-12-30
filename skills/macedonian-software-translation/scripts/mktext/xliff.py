@@ -49,15 +49,30 @@ class _Scope:
 
 
 def translation_from_xliff(source: bytes) -> Translation:
-    pairs = _compare_plurals(parse_xliff(source))
-    return Translation(pairs, [], untranslated=count_empty(pairs))
+    root = _parse_root(source)
+    pairs = _compare_plurals(_all_pairs(root))
+    return Translation(pairs, [], untranslated=count_empty(pairs), language=_declared_language(root))
 
 
 def parse_xliff(source: bytes) -> list[TextPair]:
     """The texts to translate. The Macedonian is empty if a unit has no finished translation."""
+    return _all_pairs(_parse_root(source))
+
+
+def _parse_root(source: bytes) -> Element:
     root = parse_xml(source)
     if local_name(root) != "xliff":
         raise BilingualError("there is no <xliff> element", "Нема елемент <xliff>")
+    return root
+
+
+def _declared_language(root: Element) -> str:
+    """The attribute of <xliff> in 2.x, or of the first <file> in 1.2."""
+    in_files = [child.get("target-language", "") for child in root if local_name(child) == "file"]
+    return root.get("trgLang") or (in_files[0] if in_files else "")
+
+
+def _all_pairs(root: Element) -> list[TextPair]:
     files = [child for child in root if local_name(child) == "file"]
     return [
         pair

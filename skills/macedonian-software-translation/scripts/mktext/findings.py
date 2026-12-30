@@ -24,16 +24,27 @@ class Message:
 class Finding:
     level: Level
     message: Message
+    rule: Message
+    """The short title of the rule, the same for all its findings. The web page groups them by it."""
     fragment: str = ""
     """The wrong piece of the Macedonian text, exactly as it is there; empty if something is missing."""
+    suggestion: str = ""
+    """What to write in place of the fragment; empty if that is not certain."""
+    missing: str = ""
+    """What the translation lacks, exactly as in the English. If it lacks several things, the first one."""
 
 
-def error(english: str, macedonian: str, fragment: str = "") -> Finding:
-    return Finding(Level.ERROR, Message(english, macedonian), fragment)
+@dataclass(frozen=True)
+class Rule:
+    """What all findings of one rule have in common."""
 
+    level: Level
+    title: Message
 
-def warning(english: str, macedonian: str, fragment: str = "") -> Finding:
-    return Finding(Level.WARNING, Message(english, macedonian), fragment)
+    def finding(
+        self, message: Message, fragment: str = "", *, suggestion: str = "", missing: str = ""
+    ) -> Finding:
+        return Finding(self.level, message, self.title, fragment, suggestion, missing)
 
 
 class BilingualError(ValueError):

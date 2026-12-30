@@ -5,6 +5,7 @@ from __future__ import annotations
 from collections.abc import Sequence
 from pathlib import Path
 
+from mktext import catalog
 from mktext.android import compare_android, parse_android
 from mktext.findings import BilingualError, Message
 from mktext.json_texts import compare_json, parse_json
@@ -23,6 +24,22 @@ _XLIFF = frozenset({".xlf", ".xliff"})
 
 def read_translation(paths: Sequence[Path]) -> Translation:
     """Read one file with both languages, or two files. Raises ValueError for anything else."""
+    translation = _read_by_type(paths)
+    if not translation.pairs and any(
+        located.finding.rule == catalog.UNKNOWN_KEY.title for located in translation.findings
+    ):
+        raise BilingualError(
+            "the files are not from the same translation: they have no key in common",
+            "Датотеките не се од ист превод: немаат ниту еден заеднички клуч",
+        )
+    if not (translation.pairs or translation.findings or translation.untranslated):
+        raise BilingualError(
+            "the file has no texts of a translation", "Во датотеката нема текстови од превод"
+        )
+    return translation
+
+
+def _read_by_type(paths: Sequence[Path]) -> Translation:
     suffixes = [path.suffix.lower() for path in paths]
     if len(paths) == 2:
         english, macedonian = paths
@@ -58,7 +75,8 @@ def read_english(path: Path) -> list[str]:
 
 def _read_text(path: Path) -> str:
     try:
-        return path.read_text(encoding="utf-8-sig")
+        # Not read_text, which makes a line end of a \r inside a text; the .po files of WordPress have some.
+        return path.read_bytes().decode("utf-8-sig")
     except UnicodeDecodeError as problem:
         raise BilingualError(
             "the file is not encoded in UTF-8", "Датотеката не е кодирана во UTF-8"
