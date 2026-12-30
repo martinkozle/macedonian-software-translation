@@ -107,8 +107,8 @@ uv run scripts/build.py
 
 | Part | Licence |
 |---|---|
-| The glossary, the guide and all other texts and data | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/): use them for anything, without naming us |
-| The scripts, also those in the skill, and `tests/` | [MIT](https://opensource.org/license/mit) |
+| The glossary, the guide and all other texts and data | [CC0 1.0](LICENSE): use them for anything, without naming us |
+| The scripts, also those in the skill, and `tests/` | [MIT](LICENSE-MIT) |
 
 CC0 covers our own words: the choices, definitions and reasons. It does not cover the short quotations from programs, glossaries and books under *Precedents*. They stay under the terms of their owners, which `sources.yaml` names. A citation does not mean that the source agrees with us.
 
