@@ -6,6 +6,8 @@ A glossary and a short guide for translating software from English into Macedoni
 
 It is for people who translate apps and websites, for developers who add Macedonian to their program, and for anyone who gives translation work to a language model.
 
+**[Check a translation file in the browser](https://martinkozle.github.io/macedonian-software-translation/en/)**: the page marks the mistakes that a script can find. The file stays on your computer.
+
 This is not an official standard. No institution has approved it.
 
 ## How it was made
@@ -28,6 +30,7 @@ If you find a mistake, please report it.
 | `terms/` | The entries as YAML. Changes are made here |
 | `sources.yaml` | Every source, with its date, licence and grade |
 | `counts.tsv` | The search patterns and the counts given in the entries and the handbook |
+| [site/](site/README.md) | The web page that checks translation files |
 | [IMMICH.md](IMMICH.md) | How the Macedonian translation of Immich was made |
 
 ## For AI agents
@@ -117,7 +120,7 @@ uv run pytest
 | Part | Licence |
 |---|---|
 | The glossary, the guide and all other texts and data | [CC0 1.0](LICENSE): use them for anything, without naming us |
-| The scripts, also those in the skill, and `tests/` | [MIT](LICENSE-MIT) |
+| The scripts, also those in the skill, `site/` and `tests/` | [MIT](LICENSE-MIT) |
 
 CC0 covers our own words: the choices, definitions and reasons. It does not cover the short quotations from programs, glossaries and books under *Precedents*. They stay under the terms of their owners, which `sources.yaml` names. A citation does not mean that the source agrees with us.
 

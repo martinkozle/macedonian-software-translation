@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+  <file source-language="en" target-language="mk" datatype="plaintext" original="messages">
+    <body>
+      <trans-unit id="add_album">
+        <source>Add album</source>
+        <target>Додади албум</target>
+      </trans-unit>
+      <trans-unit id="settings">
+        <source>Settings</source>
+        <target>Поставки</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

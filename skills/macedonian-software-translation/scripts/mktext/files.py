@@ -60,7 +60,9 @@ def _read_text(path: Path) -> str:
     try:
         return path.read_text(encoding="utf-8-sig")
     except UnicodeDecodeError as problem:
-        raise BilingualError(str(problem), "Датотеката не е кодирана во UTF-8") from problem
+        raise BilingualError(
+            "the file is not encoded in UTF-8", "Датотеката не е кодирана во UTF-8"
+        ) from problem
 
 
 def translation_from_tsv(text: str) -> Translation:

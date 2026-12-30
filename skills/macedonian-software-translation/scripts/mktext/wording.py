@@ -82,6 +82,11 @@ WORDING_RULES = (
 )
 
 
+def is_misspelled(word: str) -> bool:
+    """Whether a rule reports this word as an error."""
+    return any(rule.level is Level.ERROR and rule.pattern.fullmatch(word) for rule in WORDING_RULES)
+
+
 def check_wording(text: str) -> Iterator[Finding]:
     """The first place in the text where each rule applies."""
     for rule in WORDING_RULES:

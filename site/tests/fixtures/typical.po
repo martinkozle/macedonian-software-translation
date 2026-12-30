@@ -1,0 +1,31 @@
+msgid ""
+msgstr ""
+"Language: mk\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Add album"
+msgstr "Додади албум"
+
+msgid "Delete %d file"
+msgid_plural "Delete %d files"
+msgstr[0] "Избриши %d датотека"
+msgstr[1] "Избриши датотеки"
+
+msgid "Save the changes?"
+msgstr "Да се зачуваат промените."
+
+msgid "The connection is still open. Click <b>Stop</b> to close it & go back."
+msgstr "Врскатa сеуште е отворена. Кликнете на <b>Запри</b> за да ја затворите & да се вратите."
+
+msgid "Install plugin"
+msgstr "Инсталирај плагин"
+
+msgid "Uninstall plugin"
+msgstr "Деинсталирај плагин"
+
+msgid "Search"
+msgstr "Пребарај"
+
+msgid "Not translated yet"
+msgstr ""

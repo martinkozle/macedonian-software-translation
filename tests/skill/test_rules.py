@@ -144,6 +144,10 @@ def test_term(terms: tuple[Term, ...]) -> None:
     assert_reported(check("Delete album", "Бриши албум", terms), Level.TERM, 'for "delete" (verb)')
 
 
+def test_misspelled_word_is_reported_once(terms: tuple[Term, ...]) -> None:
+    assert [finding.level for finding in check("Add album", "Додади албум", terms)] == [Level.ERROR]
+
+
 def test_rejected_word_that_is_right_for_another_term() -> None:
     accept = Term("accept", "verb", "прифати", "потврди", "", "")
     confirm = Term("confirm", "verb", "потврди", "", "", "")

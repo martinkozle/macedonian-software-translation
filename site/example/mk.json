@@ -1,0 +1,16 @@
+{
+  "download.running": "Превземањето сеуште трае. Не затворајте го прозорецот.",
+  "files.delete": "Избриши датотеки",
+  "files.too_large": "Овој фајл е преголем за прикачување.",
+  "album.create": "Додади албум",
+  "album.delete_confirm": "Дали сте сигурни дека сакате да го избришете албумов.",
+  "album.empty": "Албумот \"Одмор\" е празен.",
+  "photos.selected": "{count, plural, one {Избрана е 1 фотографија} other {Избрани се # фотографии}}",
+  "nav.albums": "Aлбуми",
+  "nav.settings": "Подешавања",
+  "auth.pin": "Внесете го PIN кодот",
+  "auth.sign_in": "Најави се",
+  "auth.forgot": "Ја заборавивте лозинката?",
+  "plugins.install": "Инсталирај плагин",
+  "search.no_results": "Нема резултати"
+}

@@ -1,0 +1,98 @@
+{
+  "page": {
+    "title": "Macedonian software translation",
+    "description": "Glossary, handbook and checker for software translated from English into Macedonian.",
+    "intro": "A glossary, a handbook and a checker for translating software from English into Macedonian. Choose a file with a translation, and the mistakes that a script can find are marked in the text. This page does not translate and does not use AI.",
+    "otherLanguage": "Македонски",
+    "skipLink": "Go to the content",
+    "needsScript": "The checker needs JavaScript. The example below works without it."
+  },
+  "choose": {
+    "heading": "Check a translation",
+    "drop": "Drop a file here or",
+    "button": "Choose files",
+    "oneFile": "One file: {formats}",
+    "twoFiles": "Two files, English and Macedonian: {formats}",
+    "privacy": "The file does not leave your computer. The checker runs in the browser."
+  },
+  "state": {
+    "loading": "The checker is loading in the background (about 6 MB). You can already choose a file.",
+    "ready": "The checker is ready.",
+    "waiting": "{files}: the check starts when the checker has loaded.",
+    "checking": "Checking: {files}",
+    "done": "Checked: {files}",
+    "needsEnglish": "{file} is the Macedonian file. Now choose the English one.",
+    "needsMacedonian": "{file} is the English file. Now choose the Macedonian one.",
+    "unknownType": "This type of file cannot be checked: {file}",
+    "tooMany": "Choose one translation at a time: one file, or two files of the same type.",
+    "noMacedonian": "Neither file has Cyrillic letters. One of the two must be the Macedonian translation.",
+    "unreadable": "The file cannot be read: {file}",
+    "loadFailed": "The checker did not load. Check the connection and reload the page.",
+    "crashed": "The checker stopped because of a mistake in its own code. Please report it."
+  },
+  "result": {
+    "example": "Example: a translation with typical mistakes",
+    "exampleFiles": "The files of the example, if you want to try the checker:",
+    "heading": "Result for {files}",
+    "checked_one": "{count} text checked",
+    "checked_other": "{count} texts checked",
+    "untranslated_one": "{count} without a translation",
+    "untranslated_other": "{count} without a translation",
+    "filter": "Show",
+    "texts_one": "text",
+    "texts_other": "texts",
+    "textsMeaning": "Everything that the script found.",
+    "errors_one": "error",
+    "errors_other": "errors",
+    "errorsMeaning": "They break the message or are spelling mistakes.",
+    "warnings_one": "warning",
+    "warnings_other": "warnings",
+    "warningsMeaning": "Often a mistake, but not always. Read the text and decide.",
+    "terms_one": "word",
+    "terms_other": "words",
+    "termsMeaning": "The glossary has another word. If your app always uses this one, keep it.",
+    "message": "Message",
+    "allMessages": "All messages",
+    "wholeFile": "About the whole file",
+    "moreTexts_one": "Show {count} more text",
+    "moreTexts_other": "Show {count} more texts",
+    "nothing": "The script found nothing.",
+    "nothingMeaning": "That does not mean that the translation is good. The script does not know whether a sentence is clear or has the right meaning. Let a native speaker read it.",
+    "nothingChecked": "There is nothing to check: the file has no translated texts."
+  },
+  "level": {
+    "error": "error",
+    "warning": "warning",
+    "term": "word"
+  },
+  "copy": {
+    "button": "Copy",
+    "findings": "Copy for an agent",
+    "findingsMeaning": "A prompt in English with the findings shown here.",
+    "done": "Copied",
+    "failed": "The browser did not allow copying."
+  },
+  "agent": {
+    "heading": "Give this to your agent",
+    "intro": "The same checker is part of a skill for AI agents, together with the glossary and the rules. The agent then gets the same errors as this page.",
+    "prompt": "Prompt",
+    "claude": "Install as a Claude Code plugin",
+    "others": "Install for Codex, Cursor and other agents",
+    "limits": "The skill needs Python 3.9 or later. There is no server and nothing to sign up for."
+  },
+  "links": {
+    "heading": "Glossary and handbook",
+    "glossary": "Glossary",
+    "glossaryMeaning": "The terms, with reasons, sources and the words that were not chosen. In English.",
+    "handbook": "Handbook",
+    "handbookMeaning": "Common mistakes, forms, plurals, punctuation and disputed terms.",
+    "repository": "Repository on GitHub",
+    "repositoryMeaning": "The data, the scripts and the skill. Free to use.",
+    "report": "Report a mistake",
+    "reportMeaning": "In a term, a rule, the checker or this page.",
+    "honesty": "AI agents wrote the glossary, the rules and this page. A person has read only a part. This is not an official standard."
+  },
+  "footer": {
+    "licences": "This page contains {parts}."
+  }
+}

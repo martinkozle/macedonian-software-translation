@@ -12,7 +12,7 @@ from mktext.findings import Finding, Level, Message, error, warning
 from mktext.glossary import Term
 from mktext.icu_rules import check_icu
 from mktext.placeholders import placeholders, replace_placeholders, tags
-from mktext.wording import check_wording
+from mktext.wording import check_wording, is_misspelled
 
 _ALPHABET = frozenset("абвгдѓежзѕијклљмнњопрстќуфхцчџшѐѝ")
 _CYRILLIC = re.compile(r"[Ѐ-ӿ]")
@@ -252,11 +252,14 @@ def check_first_letter(texts: Comparison) -> Iterator[Finding]:
 
 
 def check_terms(texts: Comparison) -> Iterator[Finding]:
-    """Words that the glossary rejects, unless they are right for another term in the same text."""
+    """Words that the glossary rejects, unless they are right for another term in the same text.
+
+    check_spelling already reports the misspelled ones.
+    """
     chosen = [term.macedonian for term in texts.terms]
     for term in texts.terms:
         for word in term.rejected_words:
-            if len(word) < 3 or any(_find_word(text, word) for text in chosen):
+            if len(word) < 3 or is_misspelled(word) or any(_find_word(text, word) for text in chosen):
                 continue
             match = _find_word(texts.plain, word)
             if match:

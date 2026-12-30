@@ -1,0 +1,16 @@
+{
+  "download.running": "The download is still running. Do not close this window.",
+  "files.delete": "Delete {count} files",
+  "files.too_large": "The file is too large to upload.",
+  "album.create": "Create album",
+  "album.delete_confirm": "Are you sure you want to delete this album?",
+  "album.empty": "The album “Holiday” is empty.",
+  "photos.selected": "{count, plural, one {# photo selected} other {# photos selected}}",
+  "nav.albums": "Albums",
+  "nav.settings": "Settings",
+  "auth.pin": "Enter the PIN code",
+  "auth.sign_in": "Sign in",
+  "auth.forgot": "Forgot password?",
+  "plugins.install": "Install plugin",
+  "search.no_results": "No results"
+}
