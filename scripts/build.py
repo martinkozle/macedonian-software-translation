@@ -8,12 +8,13 @@ mk.tbx         Weblate and other tools; wrong terms are separate entries with th
 weblate.csv    Weblate, for components that cannot take TBX (no flags in this format)
 glotpress.csv  GlotPress (WordPress)
 GLOSSARY.md    for people
-prompt.tsv     compact table for language models; send only the rows that occur in the batch
+terms.tsv      compact table for language models, written into the skill in skills/
 """
 import argparse
 import collections
 import csv
 import io
+import re
 import sys
 import xml.etree.ElementTree as ET
 
@@ -22,6 +23,7 @@ sys.dont_write_bytecode = True  # keep scripts/ clean
 import validate  # noqa: E402
 
 DIST = validate.ROOT / "dist"
+SKILL = validate.ROOT / "skills" / "macedonian-software-translation" / "references"
 LANG = "{http://www.w3.org/XML/1998/namespace}lang"
 WORKS = {"mickoski2021": "https://repository.ukim.mk/handle/20.500.12188/16223", "mickoski2009": "http://imj.ukim.edu.mk/CMS/Upload/MAKEDONSKI-JAZIK-LX-2009.pdf",
          "nkz2015": "https://www.stat.gov.mk/KlasifikaciiNomenklaturi/NKZ_2015.pdf", "book:win95": "https://eprints.ugd.edu.mk/4230/",
@@ -100,15 +102,16 @@ def glotpress_csv(entries):
     return table(["en", "mk", "pos", "description"], rows)
 
 
-def prompt_tsv(entries):
+def terms_tsv(entries):
     several = collections.Counter(validate.key(e["en"]) for e in entries)
     rows = []
     for e in entries:
         # The sense is only worth its tokens when the English word has more than one row.
         sense = flat(e["definition"]) if several[validate.key(e["en"])] > 1 else ""
-        never = "; ".join(r["term"] for r in rejected(e, "error") + rejected(e, "avoid"))
-        rows.append([e["en"], e["pos"], e["mk"], never, sense])
-    return table(["en", "pos", "mk", "never", "sense"], rows, delimiter="\t", quoting=csv.QUOTE_NONE, quotechar=None, escapechar="\\")
+        # A Cyrillic word with a Latin letter looks the same as the right one; check.py finds it.
+        never = "; ".join(r["term"] for r in rejected(e, "error") + rejected(e, "avoid") if not re.search(r"[А-ш][a-zè]|[a-zè][А-ш]", r["term"]))
+        rows.append([e["en"], e["pos"], e["mk"], never, sense, flat(e.get("context") or "")])
+    return table(["en", "pos", "mk", "never", "sense", "note"], rows, delimiter="\t", quoting=csv.QUOTE_NONE, quotechar=None, escapechar="\\")
 
 
 def cell(text):
@@ -181,7 +184,7 @@ def glossary_md(files, sources):
            "",
            "The year after a precedent says how old the text is at least: *by 2016* means that a version from 2016 already"
            " has it. Text from after November 2022 may be the output of a language model, so it is shown"
-           " but is no independent evidence. Numbers in the reasons count only older text; `STYLE.md` explains how.", "",
+           " but is no independent evidence. Numbers in the reasons count only older text; `METHOD.md` explains how.", "",
            "Terms that people argue about have a list of *evidence by kind of source*. The kinds are never added together:"
            " what a dictionary says, what software writes and what people type are three different questions.", ""]
     out += [f"- [{topic(f)}](#{f.removesuffix('.yaml')}) ({len(es)})" for f, es in files.items()]
@@ -235,15 +238,15 @@ def main():
     entries.sort(key=lambda e: (e["en"].lower(), e["id"]))
     DIST.mkdir(exist_ok=True)
     outputs = {
-        "mk.tbx": tbx(entries),
-        "weblate.csv": weblate_csv(entries),
-        "glotpress.csv": glotpress_csv(entries),
-        "GLOSSARY.md": glossary_md(files, sources),
-        "prompt.tsv": prompt_tsv(entries),
+        DIST / "mk.tbx": tbx(entries),
+        DIST / "weblate.csv": weblate_csv(entries),
+        DIST / "glotpress.csv": glotpress_csv(entries),
+        DIST / "GLOSSARY.md": glossary_md(files, sources),
+        SKILL / "terms.tsv": terms_tsv(entries),
     }
-    for name, text in outputs.items():
-        (DIST / name).write_text(text, encoding="utf-8")
-        print(f"dist/{name}: {len(text.encode()):,} bytes")
+    for file, text in outputs.items():
+        file.write_text(text, encoding="utf-8")
+        print(f"{file.relative_to(validate.ROOT)}: {len(text.encode()):,} bytes")
     print(f"{len(entries)} entries from {len(files)} files")
     return 0
 

@@ -989,8 +989,8 @@
   mk: оддалечен
   forms: {m: оддалечен, f: оддалечена, n: оддалечено, plural: оддалечени}
   context: >-
-    When "remote" simply means the server, на серверот is clearer. Nextcloud translates "Remote
-    folder" as Папка на серверот.
+    "Remote access", "remote control" and "remote sign-in" are далечински. When "remote" simply means
+    the server, на серверот is clearer. Nextcloud translates "Remote folder" as Папка на серверот.
   status: disputed
   confidence: medium
   reason: >-

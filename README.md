@@ -22,12 +22,35 @@ If you find a mistake, please report it.
 | File or folder | Content |
 |---|---|
 | [GUIDE.md](GUIDE.md) | Short handbook: common mistakes, forms, plurals, punctuation, disputed terms |
-| [STYLE.md](STYLE.md) | The full rules with reasons and sources. Meant mainly for language models |
+| [skills/](skills/macedonian-software-translation/SKILL.md) | A skill for AI agents: instructions, the [full rules](skills/macedonian-software-translation/references/STYLE.md) with reasons and sources, a term table and two scripts |
+| [METHOD.md](METHOD.md) | What counts as evidence and how a term is changed |
 | [dist/GLOSSARY.md](dist/GLOSSARY.md) | The glossary for reading |
 | `terms/` | The entries as YAML. Changes are made here |
 | `sources.yaml` | Every source, with its date, licence and grade |
 | `counts.tsv` | The search patterns and the counts given in the entries and the handbook |
 | [IMMICH.md](IMMICH.md) | How the Macedonian translation of Immich was made |
+
+## For AI agents
+
+Claude Code, as a plugin:
+
+```
+/plugin install macedonian-software-translation --marketplace martinkozle/macedonian-software-translation
+```
+
+Codex, Cursor and other agents, or Claude Code without the plugin:
+
+```sh
+npx skills add martinkozle/macedonian-software-translation
+```
+
+Then ask the agent to translate your app into Macedonian or to review a translation. The skill makes it look up the terms, follow the rules and run a script that finds common mistakes, such as Latin letters in Cyrillic words, wrong plural forms and missing placeholders. The script works without an agent too, for JSON and PO files:
+
+```sh
+python3 skills/macedonian-software-translation/scripts/check.py en.json mk.json
+```
+
+It cannot tell whether a sentence sounds right. Let a native speaker read the result.
 
 ## How to use the files in `dist/`
 
@@ -39,7 +62,6 @@ The files are generated from `terms/`. Do not edit them.
 | `mk.tbx` | Weblate and other tools that read TBX. Wrong terms are separate entries marked as forbidden |
 | `weblate.csv` | A Weblate glossary that cannot take TBX. It has no marks for forbidden terms |
 | `glotpress.csv` | GlotPress, the tool of WordPress |
-| `prompt.tsv` | Language models. Send only the rows whose words occur in your text |
 
 Try the import on a test project first. An import into a live Weblate or GlotPress has not been tested.
 
@@ -63,7 +85,7 @@ Sources that are not software have a grade:
 | C | Everyday use: familiar, not necessarily correct |
 | D | Later than November 2022, or without a date |
 
-Grades A to C are for text from before the cut-off. Different kinds of source are never added together, and several texts by one author count as one source. [STYLE.md](STYLE.md#evidence) explains the method.
+Grades A to C are for text from before the cut-off. Different kinds of source are never added together, and several texts by one author count as one source. [METHOD.md](METHOD.md#evidence) explains the method.
 
 When no older source exists, the entry says that the choice is a judgement.
 
@@ -86,7 +108,7 @@ uv run scripts/build.py
 | Part | Licence |
 |---|---|
 | The glossary, the guide and all other texts and data | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/): use them for anything, without naming us |
-| `scripts/` | [MIT](https://opensource.org/license/mit) |
+| The scripts, also those in the skill, and `tests/` | [MIT](https://opensource.org/license/mit) |
 
 CC0 covers our own words: the choices, definitions and reasons. It does not cover the short quotations from programs, glossaries and books under *Precedents*. They stay under the terms of their owners, which `sources.yaml` names. A citation does not mean that the source agrees with us.
 

@@ -8,7 +8,7 @@ The CC0 licence covers our own words: the choices, definitions and reasons. The 
 
 Each topic starts with a short table; the reasons follow it. **Wrong** marks a mistake, **not used** marks correct Macedonian that this glossary does not choose. Under *Precedents*, ✓ agrees with the chosen term and ✗ uses another.
 
-The year after a precedent says how old the text is at least: *by 2016* means that a version from 2016 already has it. Text from after November 2022 may be the output of a language model, so it is shown but is no independent evidence. Numbers in the reasons count only older text; `STYLE.md` explains how.
+The year after a precedent says how old the text is at least: *by 2016* means that a version from 2016 already has it. Text from after November 2022 may be the output of a language model, so it is shown but is no independent evidence. Numbers in the reasons count only older text; `METHOD.md` explains how.
 
 Terms that people argue about have a list of *evidence by kind of source*. The kinds are never added together: what a dictionary says, what software writes and what people type are three different questions.
 
@@ -3137,6 +3137,7 @@ To open something in order to look at it.
 
 - Forms: imperative: прикажи, user form: прикажете, perfective: прикаже, imperfective: прикажува, noun: прикажување, participle: прикажан
 - Why: As a command the app is told to show the item, so it is the same verb as "show". The English label is often the noun (a view, the View menu), which is приказ.
+- Context: When a person is the subject, as in "Anyone with the link can view", use види or гледа.
 - **Not used**: види. Short and common on the web; says what the user does, not what the app should do.
 - **Wrong**: поглед. Means a look or a scenic view; older GNOME menus have it.
 - Example (button): View details → Прикажи ги деталите
@@ -3868,7 +3869,7 @@ On another computer or server, reached over the network.
 
 - Forms: m: оддалечен, f: оддалечена, n: оддалечено, plural: оддалечени
 - Why: Two meanings share one English word, and the academic works keep them apart. A thing that is far away (a server, a folder, a user) is оддалечен, so Бахтовски 2017 and Наџински 2018. An action done from a distance (control, access, sign-in) is далечински, so Гелев 2012, Панајотов 2013 and Гаврилов 2017. In software before December 2022 оддалечен is in 239 strings from 15 projects and далечински in 157 from 13. Google and Microsoft write далечински for both senses.
-- Context: When "remote" simply means the server, на серверот is clearer. Nextcloud translates "Remote folder" as Папка на серверот.
+- Context: "Remote access", "remote control" and "remote sign-in" are далечински. When "remote" simply means the server, на серверот is clearer. Nextcloud translates "Remote folder" as Папка на серверот.
 - Evidence by kind of source, read on 2026-12-28:
   - State lists and services: The 2009 list: далечински пристап for remote access. ([Поимник на македонски зборови од областа на информатичката технологија (2009)](#source-mio-poimnik-2009))
   - University work: Theses keep the senses apart: оддалечен for a thing, далечински for an action. ([Macedonian academic works, 1998 to 2021](#source-academic))
@@ -5758,7 +5759,7 @@ A message about a risk or a problem that has not stopped the work yet.
 Seven days in a row.
 
 - Forms: gender: f, plural: седмици, definite: седмицата, count: # седмици
-- Why: недела means both "week" and "Sunday", so in a calendar or a schedule „секоја недела“ has two readings. седмица has one. Google and CLDR use it, which means that dates formatted by the system already say „минатата седмица“ and the app should match. Against it: the dictionary at drmj.eu marks седмица as dialectal, and nearly everybody writes недела. This is the one place where the rule on dialectal words in STYLE.md (section 14) lets the marked word win, because the unmarked one can be misread on the same screen. That is a judgement. In a text without days of the week, недела is just as good.
+- Why: недела means both "week" and "Sunday", so in a calendar or a schedule „секоја недела“ has two readings. седмица has one. Google and CLDR use it, which means that dates formatted by the system already say „минатата седмица“ and the app should match. Against it: the dictionary at drmj.eu marks седмица as dialectal, and nearly everybody writes недела. This is the one place where the rule on dialectal words in METHOD.md lets the marked word win, because the unmarked one can be misread on the same screen. That is a judgement. In a text without days of the week, недела is just as good.
 - Evidence by kind of source, read on 2026-12-28:
   - Dictionaries and orthography: drmj.eu marks the sense "week" of седмица as dialectal and points to недела. CLDR has седмица. ([Digital dictionary of the Macedonian language](#source-drmj), [Unicode CLDR, Macedonian locale data](#source-cldr))
   - University work: недела 20 works, седмица 2. ([Macedonian academic works, 1998 to 2021](#source-academic))

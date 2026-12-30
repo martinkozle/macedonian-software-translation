@@ -7239,7 +7239,7 @@
         <langSet xml:lang="mk">
           <tig>
             <term>оддалечен</term>
-            <note from="translator">m: оддалечен, f: оддалечена, n: оддалечено, plural: оддалечени. Two meanings share one English word, and the academic works keep them apart. A thing that is far away (a server, a folder, a user) is оддалечен, so Бахтовски 2017 and Наџински 2018. An action done from a distance (control, access, sign-in) is далечински, so Гелев 2012, Панајотов 2013 and Гаврилов 2017. In software before December 2022 оддалечен is in 239 strings from 15 projects and далечински in 157 from 13. Google and Microsoft write далечински for both senses. When "remote" simply means the server, на серверот is clearer. Nextcloud translates "Remote folder" as Папка на серверот. Not далечински: Right for "remote control" and "remote access". For a file it sounds as if the file were operated from afar. Not далечен: GNOME; only says distant. Status: disputed.</note>
+            <note from="translator">m: оддалечен, f: оддалечена, n: оддалечено, plural: оддалечени. Two meanings share one English word, and the academic works keep them apart. A thing that is far away (a server, a folder, a user) is оддалечен, so Бахтовски 2017 and Наџински 2018. An action done from a distance (control, access, sign-in) is далечински, so Гелев 2012, Панајотов 2013 and Гаврилов 2017. In software before December 2022 оддалечен is in 239 strings from 15 projects and далечински in 157 from 13. Google and Microsoft write далечински for both senses. "Remote access", "remote control" and "remote sign-in" are далечински. When "remote" simply means the server, на серверот is clearer. Nextcloud translates "Remote folder" as Папка на серверот. Not далечински: Right for "remote control" and "remote access". For a file it sounds as if the file were operated from afar. Not далечен: GNOME; only says distant. Status: disputed.</note>
           </tig>
         </langSet>
       </termEntry>
@@ -10106,7 +10106,7 @@
         <langSet xml:lang="mk">
           <tig>
             <term>прикажи</term>
-            <note from="translator">imperative: прикажи, user form: прикажете, perfective: прикаже, imperfective: прикажува, noun: прикажување, participle: прикажан. As a command the app is told to show the item, so it is the same verb as "show". The English label is often the noun (a view, the View menu), which is приказ. Not види: Short and common on the web; says what the user does, not what the app should do. Not поглед: Means a look or a scenic view; older GNOME menus have it. Status: proposed.</note>
+            <note from="translator">imperative: прикажи, user form: прикажете, perfective: прикаже, imperfective: прикажува, noun: прикажување, participle: прикажан. As a command the app is told to show the item, so it is the same verb as "show". The English label is often the noun (a view, the View menu), which is приказ. When a person is the subject, as in "Anyone with the link can view", use види or гледа. Not види: Short and common on the web; says what the user does, not what the app should do. Not поглед: Means a look or a scenic view; older GNOME menus have it. Status: proposed.</note>
           </tig>
         </langSet>
       </termEntry>
@@ -10213,7 +10213,7 @@
         <langSet xml:lang="mk">
           <tig>
             <term>седмица</term>
-            <note from="translator">gender: f, plural: седмици, definite: седмицата, count: # седмици. недела means both "week" and "Sunday", so in a calendar or a schedule „секоја недела“ has two readings. седмица has one. Google and CLDR use it, which means that dates formatted by the system already say „минатата седмица“ and the app should match. Against it: the dictionary at drmj.eu marks седмица as dialectal, and nearly everybody writes недела. This is the one place where the rule on dialectal words in STYLE.md (section 14) lets the marked word win, because the unmarked one can be misread on the same screen. That is a judgement. In a text without days of the week, недела is just as good. Not недела: Standard and far more common; also means Sunday. Status: disputed.</note>
+            <note from="translator">gender: f, plural: седмици, definite: седмицата, count: # седмици. недела means both "week" and "Sunday", so in a calendar or a schedule „секоја недела“ has two readings. седмица has one. Google and CLDR use it, which means that dates formatted by the system already say „минатата седмица“ and the app should match. Against it: the dictionary at drmj.eu marks седмица as dialectal, and nearly everybody writes недела. This is the one place where the rule on dialectal words in METHOD.md lets the marked word win, because the unmarked one can be misread on the same screen. That is a judgement. In a text without days of the week, недела is just as good. Not недела: Standard and far more common; also means Sunday. Status: disputed.</note>
           </tig>
         </langSet>
       </termEntry>

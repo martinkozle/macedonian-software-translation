@@ -1943,6 +1943,8 @@
   definition: "To open something in order to look at it."
   mk: прикажи
   forms: {imperative: прикажи, user_form: прикажете, perfective: прикаже, imperfective: прикажува, noun: прикажување, participle: прикажан}
+  context: >-
+    When a person is the subject, as in "Anyone with the link can view", use види or гледа.
   status: proposed
   confidence: medium
   reason: >-

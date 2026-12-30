@@ -1044,7 +1044,7 @@ znuny:
 
 
 # --- Language experts and lists for editors ---
-# From here on: date = when the text was written or crawled; grade = A to D, explained in STYLE.md under "Grades".
+# From here on: date = when the text was written or crawled; grade = A to D, explained in METHOD.md under "Grades".
 
 makedonski-gov:
   title: "Official digital dictionary of the Macedonian language"

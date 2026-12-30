@@ -24,7 +24,7 @@ ROOT = Path(__file__).resolve().parent.parent
 ORIGINS = {"professional", "community", "unknown"}
 KINDS = "norm linguist official school books academic software local media web forums translation".split()
 ERAS = {"before", "after", "mixed", "unknown"}
-GRADES = {"A", "B", "C", "D"}  # see "Grades" in STYLE.md
+GRADES = {"A", "B", "C", "D"}  # see "Grades" in METHOD.md
 CUTOFF = "2022-11-30"  # later translations may be AI output and are no independent evidence
 
 

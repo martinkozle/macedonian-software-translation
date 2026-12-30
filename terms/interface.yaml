@@ -1,5 +1,5 @@
 # Interface vocabulary: controls, settings, messages, states, dates and field names.
-# Fields are described in STYLE.md, section 14, and checked by schema.json.
+# Fields are described in METHOD.md and checked by schema.json.
 # Counts in the reasons are corpus projects with that exact label, sources of unknown origin left out,
 # taken on 2026-12-28. "avoid" is correct Macedonian that we do not use; "error" is wrong.
 
@@ -2493,7 +2493,7 @@
     readings. седмица has one. Google and CLDR use it, which means that dates formatted by the system
     already say „минатата седмица“ and the app should match. Against it: the dictionary at drmj.eu marks
     седмица as dialectal, and nearly everybody writes недела. This is the one place where the rule on
-    dialectal words in STYLE.md (section 14) lets the marked word win, because the unmarked one can be
+    dialectal words in METHOD.md lets the marked word win, because the unmarked one can be
     misread on the same screen. That is a judgement. In a text without days of the week, недела is just
     as good.
   evidence:

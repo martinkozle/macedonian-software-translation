@@ -1,0 +1,12 @@
+{
+  "name": "macedonian-software-translation",
+  "description": "English to Macedonian software translation",
+  "owner": { "name": "Martin Popovski" },
+  "plugins": [
+    {
+      "name": "macedonian-software-translation",
+      "source": "./",
+      "description": "Translate software from English into Macedonian: glossary, style rules and a script that finds common mistakes"
+    }
+  ]
+}
