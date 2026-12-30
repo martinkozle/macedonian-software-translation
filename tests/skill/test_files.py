@@ -33,6 +33,24 @@ def test_android(tmp_path: Path) -> None:
     assert files.read_translation([english, macedonian]).pairs == [TextPair("add", "Add", "Додај")]
 
 
+@pytest.mark.parametrize(
+    "names",
+    [
+        pytest.param(("en.md", "mk.md"), id="markdown"),
+        pytest.param(("en.txt", "mk.txt"), id="text"),
+        pytest.param(("en.MARKDOWN", "mk.txt"), id="different-endings"),
+    ],
+)
+def test_prose(tmp_path: Path, names: tuple[str, str]) -> None:
+    english, macedonian = (tmp_path / name for name in names)
+    english.write_bytes(b"# Add\r\n\r\nOpen the\r\nalbum")
+    macedonian.write_bytes("# Додај\r\n\r\nОтвори го\r\nалбумот".encode())
+    assert files.read_translation([english, macedonian]).pairs == [
+        TextPair("line 1", "Add", "Додај"),
+        TextPair("line 3", "Open the album", "Отвори го албумот"),
+    ]
+
+
 @pytest.mark.parametrize("name", ["mk.xlf", "mk.xliff"])
 def test_xliff(tmp_path: Path, name: str) -> None:
     path = tmp_path / name
@@ -68,6 +86,8 @@ def test_tsv_without_a_tab() -> None:
         pytest.param(["mk.docx"], id="unknown-type"),
         pytest.param(["en.json", "mk.xml"], id="different-types"),
         pytest.param(["en.xlf", "mk.xlf"], id="two-xliff-files"),
+        pytest.param(["mk.md"], id="one-markdown-file"),
+        pytest.param(["en.md", "mk.json"], id="markdown-and-json"),
         pytest.param([], id="no-file"),
     ],
 )

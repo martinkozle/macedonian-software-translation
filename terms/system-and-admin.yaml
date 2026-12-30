@@ -1351,7 +1351,7 @@
   definition: >-
     To look for faults in a program and remove them.
   mk: отстрани грешки
-  forms: {user_form: отстранете грешки, imperfective: отстранува грешки, noun: отстранување грешки}
+  forms: {user_form: отстранете грешки, perfective: отстрани грешки, imperfective: отстранува грешки, noun: отстранување грешки}
   context: >-
     Among programmers дебагирај and the noun дебагирање are accepted technical words. The log levels
     DEBUG, INFO and WARN stay in English, because they are values and not words.
@@ -1572,7 +1572,7 @@
   pos: verb
   definition: To set a time at which something will happen.
   mk: закажи
-  forms: {imperative: закажи, user_form: закажете, imperfective: закажува, noun: закажување, state: закажан}
+  forms: {imperative: закажи, user_form: закажете, perfective: закаже, imperfective: закажува, noun: закажување, state: закажан}
   status: proposed
   confidence: high
   reason: >-
@@ -1737,7 +1737,7 @@
   definition: >-
     To choose settings so that a system works as wanted.
   mk: конфигурирај
-  forms: {imperative: конфигурирај, user_form: конфигурирајте, imperfective: конфигурира, noun: конфигурирање}
+  forms: {imperative: конфигурирај, user_form: конфигурирајте, perfective: конфигурира, imperfective: конфигурира, noun: конфигурирање}
   status: proposed
   confidence: high
   reason: >-
@@ -2195,7 +2195,7 @@
   definition: >-
     To replace something with a newer state or version.
   mk: ажурирај
-  forms: {imperative: ажурирај, user_form: ажурирајте, imperfective: ажурира, noun: ажурирање, state: ажуриран}
+  forms: {imperative: ажурирај, user_form: ажурирајте, perfective: ажурира, imperfective: ажурира, noun: ажурирање, state: ажуриран}
   status: proposed
   confidence: high
   reason: >-

@@ -164,7 +164,7 @@ A secret string that lets a program use an API in the name of a user.
 
 To prove who you are, or to check who someone is.
 
-- Forms: imperative: автентицирај, user form: автентицирајте, imperfective: автентицира, noun: автентикација, reflexive: автентицирај се
+- Forms: imperative: автентицирај, user form: автентицирајте, perfective: автентицира, imperfective: автентицира, noun: автентикација, reflexive: автентицирај се
 - Why: Follows the noun and is used by Android and Mozilla. Follow the English: "sign in" stays најави се.
 - Example (message): Could not authenticate with the server. → Не може да се автентицира на серверот.
 - Precedents: ✓ [Mozilla terminology for Macedonian](#source-mozilla-terminology) автентицира (by 2022); ✓ [Android framework, core strings](#source-aosp-framework-core) Не може да се автентицира. (by 2022); ✗ [Android Settings](#source-aosp-settings) Користење на лицето за проверка (by 2022)
@@ -372,7 +372,7 @@ One message sent by email.
 
 To turn data into a form that only the holder of a key can read. The opposite is "decrypt".
 
-- Forms: imperative: шифрирај, user form: шифрирајте, imperfective: шифрира, noun: шифрирање, opposite: дешифрирај
+- Forms: imperative: шифрирај, user form: шифрирајте, perfective: шифрира, imperfective: шифрира, noun: шифрирање, opposite: дешифрирај
 - Why: The verb of шифрирање, chosen for the same reasons; енкриптирај is in 9 projects against 7. The opposite is дешифрирај, as in Microsoft's terms and the government list.
 - **Not used**: енкриптирај. See encryption.
 - **Wrong**: кодирај. Means "encode".
@@ -539,7 +539,7 @@ The message or link that asks someone to join.
 
 To ask someone to join a group, a server or a shared item.
 
-- Forms: imperative: покани, user form: поканете, imperfective: поканува, noun: поканување
+- Forms: imperative: покани, user form: поканете, perfective: покани, imperfective: поканува, noun: поканување
 - Why: The ordinary verb, without rivals. Careful: покани is also the plural of the noun покана, so a menu item "Invites" needs its context checked.
 - Example (button): Invite people → Покани луѓе
 - Precedents: ✓ [Microsoft Terminology Collection](#source-microsoft-terminology) покани (before 2022-12); ✓ [Signal for Android](#source-signal-android) Покани сега (by 2022)
@@ -580,7 +580,7 @@ The permission to use software and its conditions, or the key that proves it was
 
 To block use or changes until a secret is entered or the lock is removed.
 
-- Forms: imperative: заклучи, user form: заклучете, imperfective: заклучува, noun: заклучување, state: заклучен
+- Forms: imperative: заклучи, user form: заклучете, perfective: заклучи, imperfective: заклучува, noun: заклучување, state: заклучен
 - Why: The ordinary verb, without rivals. The noun for the lock icon is катанец.
 - Example (button): Lock screen → Заклучи го екранот
 - Precedents: ✓ [Android Settings](#source-aosp-settings) Заклучи (**after 2022-11**); ✓ [Android framework, core strings](#source-aosp-framework-core) Заклучи (**after 2022-11**); ✓ [GNOME](#source-gnome) Заклучи (by 2012)
@@ -872,7 +872,7 @@ The checkbox that keeps the user signed in on this device.
 
 To take back a permission, a key or a link so that it stops working.
 
-- Forms: imperative: повлечи, user form: повлечете, imperfective: повлекува, noun: повлекување
+- Forms: imperative: повлечи, user form: повлечете, perfective: повлече, imperfective: повлекува, noun: повлекување
 - Why: Sources split. отповикај is in 11 projects and 49 strings from before December 2022, повлечи in 7 and 26; Google and Mozilla use both. повлечи was chosen because it goes with all the usual objects: повлечи дозвола, пристап, клуч.
 - **Not used**: отповикај. More frequent in older text and correct. Used for recalling a person or cancelling an order; KDE also has it for "undo".
 - **Not used**: одземи. Right for taking a right away from a person, wrong for a key or a link.
@@ -956,7 +956,7 @@ The switch that makes the typed password readable.
 
 To identify yourself to a service and start using it. The same term serves "log in" and "log on".
 
-- Forms: imperative: најави се, user form: најавете се, imperfective: се најавува, noun: најавување
+- Forms: imperative: најави се, user form: најавете се, perfective: се најави, imperfective: се најавува, noun: најавување
 - Why: Google and most community projects say најав-: 859 strings in 28 projects, against 46 strings in 12 projects with пријав-, Microsoft among them. Original academic writing agrees: 17 works from 2010 to 2021 have најава or најавување and 3 have пријавување. Google writes the plural even on buttons; we keep the singular, as for every other command. One translation for "sign in", "log in" and "log on", because the English difference is only a matter of house style. The preposition is со for the method (најави се со OAuth) and на or во for the place.
 - Evidence by kind of source, read on 2026-12-28:
   - State lists and services: The 2009 list has пријавување for log on. Public services: најави се 12, логирај се 3, пријави се 1. ([Поимник на македонски зборови од областа на информатичката технологија (2009)](#source-mio-poimnik-2009), [Macedonian sites and guides of the state, banks and telecoms](#source-public-services))
@@ -979,7 +979,7 @@ To identify yourself to a service and start using it. The same term serves "log 
 
 To end your use of a service under your account. Also "log out" and "log off".
 
-- Forms: imperative: одјави се, user form: одјавете се, imperfective: се одјавува, noun: одјавување
+- Forms: imperative: одјави се, user form: одјавете се, perfective: се одјави, imperfective: се одјавува, noun: одјавување
 - Why: The natural pair of најави се and the form of Google, Microsoft and the community projects that have the term.
 - **Not used**: излези. Means closing or leaving the app, not ending the session.
 - Example (button): Sign out → Одјави се
@@ -994,7 +994,7 @@ To end your use of a service under your account. Also "log out" and "log off".
 
 To create a new account for yourself.
 
-- Forms: imperative: регистрирај се, user form: регистрирајте се, imperfective: се регистрира, noun: регистрација
+- Forms: imperative: регистрирај се, user form: регистрирајте се, perfective: се регистрира, imperfective: се регистрира, noun: регистрација
 - Why: Clearly different from најави се, which matters because both buttons stand side by side. In English the two differ by one word; in Macedonian they should not look alike. The noun регистрација is well attested, and регистрирај се is what Macedonian websites had on this button in 2022. No older software was found that has it: зачлени се is in 3 projects and запиши се in 1.
 - Evidence by kind of source, read on 2026-12-28:
   - Software: зачлени се 13 strings in 3 projects, запиши се 1 string in 1 project.
@@ -1120,7 +1120,7 @@ Sign-in that asks for two different kinds of proof, for example a password and a
 
 To make something usable again after it was locked.
 
-- Forms: imperative: отклучи, user form: отклучете, imperfective: отклучува, noun: отклучување, state: отклучен
+- Forms: imperative: отклучи, user form: отклучете, perfective: отклучи, imperfective: отклучува, noun: отклучување, state: отклучен
 - Why: The ordinary opposite of заклучи.
 - Example (button): Unlock with fingerprint → Отклучи со отпечаток
 - Precedents: ✓ [Microsoft Terminology Collection](#source-microsoft-terminology) отклучи (before 2022-12); ✓ [Chromium, desktop and shared components](#source-chromium-desktop) Отклучи (by 2020)
@@ -1175,7 +1175,7 @@ A short code sent to the user to confirm an address, a phone or a sign-in.
 
 To check that something is genuine, for example an email address or a phone number.
 
-- Forms: imperative: потврди, user form: потврдете, imperfective: потврдува, noun: потврда
+- Forms: imperative: потврди, user form: потврдете, perfective: потврди, imperfective: потврдува, noun: потврда
 - Why: Google's choice and the most common one: 150 strings in 13 projects against 99 in 16 for провери, which Microsoft prefers. It says what the user does: confirms that the address is theirs. When the program does the checking (files, a backup), use провери.
 - **Not used**: верифицирај. Understood, but a loan where a plain verb exists.
 - Example (title): Verify your email address → Потврдете ја адресата на е-пошта
@@ -2331,7 +2331,7 @@ To start sound, video or a slideshow.
 
 To like or choose one thing before others; in settings, to let the app use one option first when it can.
 
-- Forms: imperative: претпочитај, user form: претпочитајте, noun: претпочитање, participle: претпочитан
+- Forms: imperative: претпочитај, user form: претпочитајте, imperfective: претпочита, noun: претпочитање, participle: претпочитан
 - Why: Both verbs are in the Macedonian dictionary, which explains преферира through претпочита. Before December 2022 претпочита is in 156 strings from 10 projects, Android, Chrome, Microsoft and KDE among them; преферира is in 35 strings from 9, led by GNOME. The number of projects is almost equal, so the choice rests on the larger publishers and on the native verb. For преферира: it is shorter to say and common in speech.
 - Evidence by kind of source, read on 2026-12-28:
   - Dictionaries and orthography: drmj.eu has both and explains преферира through претпочита. ([Digital dictionary of the Macedonian language](#source-drmj))
@@ -2417,7 +2417,7 @@ The link from a short text to the whole one.
 
 To move something from one person or owner to another.
 
-- Forms: imperative: префрли на, user form: префрлете на, imperfective: префрла на, noun: префрлање на, participle: префрлен на
+- Forms: imperative: префрли на, user form: префрлете на, perfective: префрли на, imperfective: префрла на, noun: префрлање на, participle: префрлен на
 - Why: A judgement: no older precedent has this phrase. Before December 2022 6 projects have the word, and they differ: GNOME and WordPress write додели (пак), KDE преповрзи, Chrome and OpenStreetMap преназначи. префрли на says that the thing leaves one owner and goes to another, and always names the receiver.
 - **Not used**: додели пак. Means to give the same thing once more, perhaps to the same person.
 - **Not used**: преназначи. Understandable; formed by copying the English prefix.
@@ -2563,7 +2563,7 @@ To return settings or values to their initial state.
 
 To settle a conflict, a duplicate or a reported problem so that nothing is left to decide.
 
-- Forms: imperative: реши, user form: решете, imperfective: решава, noun: решавање, participle: решен
+- Forms: imperative: реши, user form: решете, perfective: реши, imperfective: решава, noun: решавање, participle: решен
 - Why: The everyday verb: a problem or a dispute се решава. Before December 2022 the two verbs are close. реши is in 36 strings from 7 projects (OpenStreetMap, Wikimedia, Chrome), разреши in 36 strings from 10 (KDE, GNOME, LibreOffice), which includes host names. For conflicts between files разреши is the more frequent of the two. реши was chosen because it is the plain word and leaves разреши to the network sense.
 - Context: Not for "resolve a host name", which is разреши in network texts.
 - **Not used**: разреши. Correct, and the usual word for conflicts in KDE and for host names. The strongest rival.
@@ -3213,7 +3213,7 @@ To open something in order to look at it.
 
 To mark an item as a favorite.
 
-- Forms: imperfective: додава во омилени, user form: додајте во омилени, noun: додавање во омилени, participle: додаден во омилени
+- Forms: perfective: додаде во омилени, imperfective: додава во омилени, user form: додајте во омилени, noun: додавање во омилени, participle: додаден во омилени
 - Why: The phrase is the plain Macedonian way to say it, and the older strings for "add to favorites" have it. The bare English verb "favorite" gets the same translation, and the opposite is отстрани од омилени.
 - **Wrong**: омили. Not a usable verb in this sense.
 - Example (button): Add to favorites → Додај во омилени
@@ -3290,7 +3290,7 @@ A file added to a message, note or record.
 
 To make a backup of data.
 
-- Forms: imperfective: прави резервна копија, user form: направете резервна копија, noun: правење резервна копија, participle: со резервна копија
+- Forms: perfective: направи резервна копија, imperfective: прави резервна копија, user form: направете резервна копија, noun: правење резервна копија, participle: со резервна копија
 - Why: Follows from the noun; Microsoft and Android use this phrase. There is no single verb. The object takes на: Направи резервна копија на фотографиите. The status "backed up" is easiest as Има резервна копија.
 - **Wrong**: бекапирај. Slang.
 - **Not used**: прави бекап. Google in places; see the noun.
@@ -3355,7 +3355,7 @@ A group of items put together by the user or by the app.
 
 To make data take less space.
 
-- Forms: imperfective: компримира, user form: компримирајте, noun: компресија, participle: компримиран
+- Forms: perfective: компримира, imperfective: компримира, user form: компримирајте, noun: компресија, participle: компримиран
 - Why: Both verbs are regular and mean the same. Microsoft, Android and the 2009 government list have компримирај, and the noun is компресија for both. Usage goes against this choice: компресирај, built from that noun, is more frequent in community software and on the web, and a little more in school sources. компримирај stays for its professional support; компресирај is no mistake.
 - Evidence by kind of source, read on 2026-12-28:
   - State lists and services: The 2009 list: компримирај!, збиј!, згусни! ([Поимник на македонски зборови од областа на информатичката технологија (2009)](#source-mio-poimnik-2009))
@@ -3434,7 +3434,7 @@ The act of downloading, or a file that was downloaded.
 
 To copy a file from a server or another device to this device.
 
-- Forms: imperfective: презема, user form: преземете, noun: преземање, participle: преземен
+- Forms: perfective: преземе, imperfective: презема, user form: преземете, noun: преземање, participle: преземен
 - Why: Used by Google, Microsoft, Firefox and the government dictionary: 431 strings in 28 projects, against 247 in 17 for симни. Мицкоски 2021 also gives преземање. The 2017 orthography says that в is neither written nor pronounced in преземе.
 - **Wrong**: превземи. Misspelling with an extra в. Frequent in Kodi and older community work, so check for it automatically.
 - **Not used**: симни. Correct Macedonian, mostly older KDE and speech.
@@ -3482,7 +3482,7 @@ An item that is the same as another one.
 
 To delete for good everything that is in the trash.
 
-- Forms: imperfective: ја празни корпата, user form: испразнете ја корпата, noun: празнење на корпата
+- Forms: perfective: ја испразни корпата, imperfective: ја празни корпата, user form: испразнете ја корпата, noun: празнење на корпата
 - Why: It follows the decision on the noun. The object is definite, so the short pronoun ја is needed.
 - **Not used**: испразни корпа. Telegraphic. Leaves out the article and the pronoun, though one known trash is meant.
 - **Wrong**: празна корпа. Reads "empty" as an adjective.
@@ -3497,7 +3497,7 @@ To delete for good everything that is in the trash.
 
 To save data from this program in a form other programs can use.
 
-- Forms: imperfective: извезува, user form: извезете, noun: извоз, participle: извезен
+- Forms: perfective: извезе, imperfective: извезува, user form: извезете, noun: извоз, participle: извезен
 - Why: The pair of увези in the same sources. The noun is извоз.
 - **Not used**: изнеси. Older KDE; to carry out or to present.
 - **Not used**: експортирај. Loanword without need.
@@ -3643,7 +3643,7 @@ A value of fixed length that a one-way function calculates from data.
 
 To bring data from another program or place into this one.
 
-- Forms: imperfective: увезува, user form: увезете, noun: увоз, participle: увезен
+- Forms: perfective: увезе, imperfective: увезува, user form: увезете, noun: увоз, participle: увезен
 - Why: Google, Microsoft, Mozilla and 30 projects in all agree, and the noun увоз is short enough for a title.
 - **Not used**: внеси. Older KDE. It means to enter or type in, which forms need.
 - **Not used**: импортирај. Loanword without need.
@@ -3774,7 +3774,7 @@ On this device or network, not on a remote server.
 
 To delete an item in a way that can still be reversed.
 
-- Forms: imperfective: преместува во корпата, user form: преместете во корпата, noun: преместување во корпата, participle: преместен во корпата
+- Forms: perfective: премести во корпата, imperfective: преместува во корпата, user form: преместете во корпата, noun: преместување во корпата, participle: преместен во корпата
 - Why: It follows the decision on the noun. English also uses "trash" alone as a verb; translate that with the same phrase, because no single Macedonian verb is in use. For the opposite, "restore from trash", write врати од корпата.
 - **Not used**: фрли. KDE has Фрли ја датотеката. Lively, but it suggests that the item is gone.
 - **Wrong**: избриши. Hides the difference between a step that can be undone and a final one.
@@ -3889,7 +3889,7 @@ On another computer or server, reached over the network.
 
 To bring data back from a backup.
 
-- Forms: imperfective: враќа од резервна копија, user form: вратете од резервна копија, noun: враќање од резервна копија, participle: вратен од резервна копија
+- Forms: perfective: врати од резервна копија, imperfective: враќа од резервна копија, user form: вратете од резервна копија, noun: враќање од резервна копија, participle: вратен од резервна копија
 - Why: Combines the accepted врати (restore) with резервна копија. Say what is restored when English does: Врати ги податоците од резервна копија.
 - **Not used**: обнови од резервна копија. Correct; обнови is also read as "refresh" or "renew".
 - **Not used**: врати резервна копија. Common, but literally it returns the copy, not the data.
@@ -3904,7 +3904,7 @@ To bring data back from a backup.
 
 To give other people access to an item, or to send it to another app.
 
-- Forms: imperfective: споделува, user form: споделете, noun: споделување, participle: споделен
+- Forms: perfective: сподели, imperfective: споделува, user form: споделете, noun: споделување, participle: споделен
 - Why: Close to unanimous: 27 of the 28 projects that have the word use it. The noun is споделување, the adjective споделен.
 - **Not used**: дели. Older KDE. It first means to divide.
 - **Wrong**: шерни. Slang.
@@ -4012,7 +4012,7 @@ The process or the feature that keeps two sets of data the same.
 
 To make two sets of data the same.
 
-- Forms: imperfective: синхронизира, user form: синхронизирајте, noun: синхронизација, participle: синхронизиран
+- Forms: perfective: синхронизира, imperfective: синхронизира, user form: синхронизирајте, noun: синхронизација, participle: синхронизиран
 - Why: No competing word in any source: 16 of the 18 projects that have the word.
 - **Wrong**: синк. Slang.
 - Example (button): Sync now → Синхронизирај сега
@@ -4041,7 +4041,7 @@ The movement of data from one place to another, in either direction.
 
 To move data, or the right to it, from one place or owner to another.
 
-- Forms: imperfective: пренесува, user form: пренесете, noun: пренесување, participle: пренесен
+- Forms: perfective: пренесе, imperfective: пренесува, user form: пренесете, noun: пренесување, participle: пренесен
 - Why: Microsoft has пренеси, and it forms a pair with the noun пренос. Keep премести for moving an item inside one app.
 - **Not used**: префрли. Fine in speech; also used for "switch".
 - Example (button): Transfer ownership → Пренеси ја сопственоста
@@ -4080,7 +4080,7 @@ The place where deleted items stay until they are removed for good.
 
 To take an item out of the archive and back into the main view.
 
-- Forms: imperfective: вади од архива, user form: извадете од архива, noun: вадење од архива, participle: изваден од архива
+- Forms: perfective: извади од архива, imperfective: вади од архива, user form: извадете од архива, noun: вадење од архива, participle: изваден од архива
 - Why: No professional source has the word, and the few older community strings use four different ones, so this is a judgement. Извади од архива says what happens in ordinary Macedonian, and Google builds the same phrase for the trash ("Moving photo out of trash…" = Се вади фотографијата од корпата…).
 - **Not used**: одархивирај. WordPress and Odoo. Understandable, but a made-up verb copied from English.
 - **Not used**: деархивирај. Signal for Android. Same objection.
@@ -4111,7 +4111,7 @@ The act of uploading, or a file that was uploaded.
 
 To copy a file from this device to a server.
 
-- Forms: imperfective: прикачува, user form: прикачете, noun: прикачување, participle: прикачен
+- Forms: perfective: прикачи, imperfective: прикачува, user form: прикачете, noun: прикачување, participle: прикачен
 - Why: Sources split. Before December 2022 прикачи is in 301 strings in 10 projects, Google, Nextcloud and WordPress among them; подигни is in 324 strings in 9 projects, nearly all Wikimedia; постави in 93 strings in 10 projects, with Microsoft and the government list. прикачи was chosen because постави is also needed for "set" and "place", so Постави слика can mean "set the picture". The objection: Мицкоски (2021, 2024) calls прикачи unsuitable and asks for постави. His argument is about "attach", where приложи gives the noun прилог and прикачи gives none; for that sense we follow him (attachment = прилог). For "upload" the verbal noun прикачување is regular and in use.
 - Evidence by kind of source, read on 2026-12-28:
   - Language experts: Мицкоски (2021, p. 158, and 2024; the same voice as the 2009 list): постави. ([Macedonian academic works, 1998 to 2021](#source-academic), [Мицкоски, „Неологизми на македонските ИКТ-форуми“, Новоречје 11, pp. 44–51](#source-mickoski-2024))
@@ -5654,7 +5654,7 @@ A control with two positions, on and off, that takes effect at once.
 
 To change something from on to off, or from off to on.
 
-- Forms: noun: вклучување/исклучување, user form: вклучете/исклучете
+- Forms: noun: вклучување/исклучување, user form: вклучете/исклучете, perfective: вклучи/исклучи, imperfective: вклучува/исклучува
 - Why: Macedonian has no single verb for this. The pair with a slash is what Chrome, Android and 10 projects in all write. Смени says that something changes but not between which states.
 - Context: When the English object is something shown or hidden, use прикажи/сокриј.
 - **Not used**: смени. Too vague alone; acceptable with an object, as in „Смени ја темата“.
@@ -6026,7 +6026,7 @@ A short text that belongs to one photo or figure.
 
 To play media from this device on a TV or speaker.
 
-- Forms: imperfective: емитува, user form: емитувајте, noun: емитување, participle: емитуван
+- Forms: perfective: емитува, imperfective: емитува, user form: емитувајте, noun: емитување, participle: емитуван
 - Why: Google, which made the feature, and Microsoft both use it: 56 older strings, nearly all from Google. Name the target with на: Емитувај на телевизор.
 - Context: The product name Google Cast stays in English.
 - **Not used**: пренеси. Kept for transfer.
@@ -6087,7 +6087,7 @@ The picture that represents an album or a page.
 
 To cut away the edges of an image.
 
-- Forms: imperfective: сече, user form: исечете, noun: сечење, participle: исечен
+- Forms: perfective: исече, imperfective: сече, user form: исечете, noun: сечење, participle: исечен
 - Why: The government list, Microsoft, Android Camera and Android Gallery have исечи, and it leads as a button. отсечи is equally correct: Epson uses it in all its manuals and Microsoft lists it second. On the web the two are level. Pick one per product; исечи is also "cut", so where both commands stand side by side, отсечи is the better word for crop.
 - Context: Button and menu item in an image editor. As a noun name the object, because сечење alone is also cutting text: Сечење на сликата.
 - Evidence by kind of source, read on 2026-12-28:
@@ -6243,7 +6243,7 @@ A ready-made look that changes the colours or tone of a photo.
 
 To mirror an image from left to right or from top to bottom.
 
-- Forms: imperfective: превртува, user form: превртете, noun: превртување, participle: превртен
+- Forms: perfective: преврти, imperfective: превртува, user form: превртете, noun: превртување, participle: превртен
 - Why: Microsoft uses it for this meaning, and so do KDE, GNOME and GIMP. Always add the direction: хоризонтално or вертикално.
 - **Not used**: сврти. Microsoft for turning a foldable device; for an image it reads as rotate.
 - **Not used**: отсликај. Google for screen mirroring.
@@ -6735,7 +6735,7 @@ The number of pixels in an image, video or screen.
 
 To turn an image around its centre.
 
-- Forms: imperfective: ротира, user form: ротирајте, noun: ротирање, participle: ротиран
+- Forms: perfective: ротира, imperfective: ротира, user form: ротирајте, noun: ротирање, participle: ротиран
 - Why: Used by Google and Microsoft. The setting or gesture is the noun ротација. Directions: налево, надесно.
 - **Not used**: заврти. Good Macedonian, but some projects use it for flip.
 - Example (button): Rotate left → Ротирај налево
@@ -6849,7 +6849,7 @@ Several similar photos shown as one, for example a burst.
 
 To put several photos into one stack.
 
-- Forms: imperfective: става во куп, user form: ставете во куп, noun: ставање во куп, participle: ставен во куп
+- Forms: perfective: стави во куп, imperfective: става во куп, user form: ставете во куп, noun: ставање во куп, participle: ставен во куп
 - Why: Uses the noun, so the button and the result carry the same word. No source has this phrase, so it is a judgement; Microsoft's verb is нареди, which also means "arrange" and "order".
 - **Not used**: нареди. Microsoft. Without context it does not say that photos disappear into one pile.
 - **Wrong**: подреди. Sort. Nextcloud has it for stacking.
@@ -6897,7 +6897,7 @@ A word the user attaches to items in order to find them.
 
 To attach a tag to an item, or to say who is in a photo.
 
-- Forms: imperfective: означува, user form: означете, noun: означување, participle: означен
+- Forms: perfective: означи, imperfective: означува, user form: означете, noun: означување, participle: означен
 - Why: 10 projects have it, and it belongs to the same root as ознака.
 - Context: Означи is sometimes used for "select". Use избери for that, so that the two stay apart.
 - **Not used**: тагирај. Informal. The government dictionary lists тагирање as a second form.
@@ -6958,7 +6958,7 @@ Converting media from one format or quality to another.
 
 To take photos out of a stack so that each is shown separately.
 
-- Forms: imperative: растури го купот, user form: растурете го купот, noun: растурање на купот, participle: растурен
+- Forms: imperative: растури го купот, user form: растурете го купот, perfective: го растури купот, imperfective: го растура купот, noun: растурање на купот, participle: растурен
 - Why: The button breaks up the whole pile, and растури says that. The only older precedent is Microsoft's bare растури. The object must stay, because растури alone sounds like damage. The other side: извади од куп is the exact opposite of стави во куп and sounds milder, but it says that one photo is taken out. For that action write Отстрани од купот.
 - **Not used**: извади од куп. Milder, but names one photo leaving the pile. Fits "remove from stack".
 - **Not used**: растури. Microsoft. Without an object it sounds like damage.
@@ -7360,7 +7360,7 @@ The full set of settings with which a system runs.
 
 To choose settings so that a system works as wanted.
 
-- Forms: imperative: конфигурирај, user form: конфигурирајте, imperfective: конфигурира, noun: конфигурирање
+- Forms: imperative: конфигурирај, user form: конфигурирајте, perfective: конфигурира, imperfective: конфигурира, noun: конфигурирање
 - Why: The verb in 29 of the 33 projects that have the word, Android and Chrome among them.
 - **Not used**: подеси. Means "to adjust, to tune".
 - Example (button): Configure → Конфигурирај
@@ -7432,7 +7432,7 @@ An organised store of data that a program reads and writes.
 
 To look for faults in a program and remove them.
 
-- Forms: user form: отстранете грешки, imperfective: отстранува грешки, noun: отстранување грешки
+- Forms: user form: отстранете грешки, perfective: отстрани грешки, imperfective: отстранува грешки, noun: отстранување грешки
 - Why: For everybody who is not a programmer отстранување грешки says what happens, and Android's developer options have made it familiar; Microsoft and the 2009 government list agree. For дебагирање: more projects have it, teachers of programming say it, and it is one word with a verb and a noun. In a tool made for programmers it is a good choice.
 - Context: Among programmers дебагирај and the noun дебагирање are accepted technical words. The log levels DEBUG, INFO and WARN stay in English, because they are values and not words.
 - Evidence by kind of source, read on 2026-12-28:
@@ -8208,7 +8208,7 @@ A plan of when something will happen.
 
 To set a time at which something will happen.
 
-- Forms: imperative: закажи, user form: закажете, imperfective: закажува, noun: закажување, state: закажан
+- Forms: imperative: закажи, user form: закажете, perfective: закаже, imperfective: закажува, noun: закажување, state: закажан
 - Why: The natural verb, familiar from appointments, and the choice of Microsoft and WordPress. распореди means "to arrange, to distribute".
 - **Wrong**: распореди. To arrange or assign.
 - Example (button): Schedule backup → Закажи резервна копија
@@ -8419,7 +8419,7 @@ A newer version or a change that is installed, or the act of installing it.
 
 To replace something with a newer state or version.
 
-- Forms: imperative: ажурирај, user form: ажурирајте, imperfective: ажурира, noun: ажурирање, state: ажуриран
+- Forms: imperative: ажурирај, user form: ажурирајте, perfective: ажурира, imperfective: ажурира, noun: ажурирање, state: ажуриран
 - Why: The word on Android phones and in 33 of the 39 projects that have it. It serves for programs and for data.
 - **Not used**: освежи. Means "refresh".
 - **Not used**: поднови. MediaWiki family; also "renew".

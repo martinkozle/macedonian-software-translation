@@ -33,7 +33,7 @@ async function startPython(): Promise<PyodideAPI> {
   return api;
 }
 
-/** The Python files and the glossary table of the skill, by their path in it. */
+/** The Python files and the tables of the skill, by their path in it. */
 async function loadSources(): Promise<Record<string, string>> {
   const response = await fetch(new URL("skill.json", import.meta.url));
   if (!response.ok) throw new Error(`skill.json: ${response.status}`);

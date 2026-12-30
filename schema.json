@@ -6,6 +6,19 @@
   "items": { "$ref": "#/$defs/entry" },
   "$defs": {
     "text": { "type": "string", "minLength": 1, "pattern": "\\S" },
+    "verb": {
+      "description": "One item of verbs.yaml: the forms of a verb, one word each",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["imperative", "imperative_plural", "perfective", "imperfective"],
+      "properties": {
+        "imperative": { "$ref": "#/$defs/cyrillic_word" },
+        "imperative_plural": { "$ref": "#/$defs/cyrillic_word" },
+        "perfective": { "description": "Third person singular, as after да", "$ref": "#/$defs/cyrillic_word" },
+        "imperfective": { "description": "Third person singular", "$ref": "#/$defs/cyrillic_word" }
+      }
+    },
+    "cyrillic_word": { "type": "string", "pattern": "^[а-шѓѕјљњќџ]+$" },
     "entry": {
       "type": "object",
       "additionalProperties": false,
@@ -22,7 +35,7 @@
         "mk": { "description": "The one preferred term. Equal to en when the term stays in English.", "$ref": "#/$defs/text" },
         "keep_english": { "type": "boolean" },
         "forms": {
-          "description": "What a translator needs to inflect the term. Keys are free: gender, plural, definite, count, user_form, noun ... Use invariable: true for words without forms.",
+          "description": "What a translator needs to inflect the term. Keys are free: gender, plural, definite, count, user_form, noun ... Use invariable: true for words without forms. A verb needs imperative (if mk is not the imperative), user_form, perfective and imperfective: the grammar checks of the skill use them.",
           "type": "object",
           "additionalProperties": { "type": ["string", "boolean", "null"] }
         },

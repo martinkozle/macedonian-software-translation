@@ -1,1 +1,1 @@
-"""The glossary in terms/ and sources.yaml: reading, checking, exporting and counting."""
+"""The glossary in terms/, sources.yaml and verbs.yaml: reading, checking, exporting and counting."""

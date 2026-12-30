@@ -22,9 +22,10 @@ This skill holds the terms that this glossary has chosen and the points where mo
 5. **Check**, correct, and check again until no error is left:
    ```sh
    python3 scripts/check.py en.json mk.json     # two files, English first: JSON, ARB, Android strings.xml
+   python3 scripts/check.py guide.md guide.mk.md  # Markdown or .txt, English first, paragraph by paragraph
    python3 scripts/check.py mk.po               # one file: .po, .xlf, .xliff, or .tsv with English<tab>Macedonian
    ```
-   For other formats, write the pairs to a `.tsv` file. In XLIFF, `<x id="1"/>` is reported as `<x-1>`. Read every warning; some are false alarms. Then reread your Macedonian without the English and rewrite what sounds translated.
+   For other formats, write the pairs to a `.tsv` file. In XLIFF, `<x id="1"/>` is reported as `<x-1>`. The script also finds some grammar mistakes, but far from all. Read every warning; some are false alarms. Then reread your Macedonian without the English and rewrite what sounds translated.
 6. **Report** the strings whose meaning you guessed, the terms you invented because the glossary has none, and the places where you left the glossary. Do not say that a native speaker checked the text, unless one did. Suggest that one does.
 
 ## Rules
@@ -70,9 +71,16 @@ Without plural support, put the number after a colon: „Избрани дато
 - False friends: eventually is „на крајот“, not „евентуално“ (possibly).
 - Administrators know the English term. Where the Macedonian one is new or disputed, give the English once in brackets: „атрибут (claim)“. Do not do that in texts for everybody.
 
+**Long texts** (help pages, release notes, policies)
+- Everything that speaks to the reader is in the вие form, also headings and steps: „Отворете“, not „Отвори“. A heading of a task can be a verbal noun: „Враќање на белешките“.
+- Names of buttons and menus stay in the form that the app uses: „Допрете **Зачувај**“.
+- Translate paragraph by paragraph, but join, split and turn round sentences when that reads better. Do not keep an English comma after an opening phrase: „На некои телефони копчето е долу“.
+- Keep the number of paragraphs, list items and table rows, or `check.py` refuses the files.
+
 ## Files
 
 - `references/terms.tsv`: the term table that `terms.py` reads.
+- `references/verbs.tsv`: the forms of verbs that `check.py` reads.
 - The reasons, sources and rejected words of each term: https://github.com/martinkozle/macedonian-software-translation/blob/main/dist/GLOSSARY.md. Fetch it only if someone asks why a word was chosen; it is large.
 
 AI agents wrote the glossary and the rules, and a person has read only a part of them. They are not an official standard.

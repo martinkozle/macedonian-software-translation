@@ -956,7 +956,7 @@
   definition: >-
     To move something from one person or owner to another.
   mk: префрли на
-  forms: {imperative: префрли на, user_form: префрлете на, imperfective: префрла на, noun: префрлање на, participle: префрлен на}
+  forms: {imperative: префрли на, user_form: префрлете на, perfective: префрли на, imperfective: префрла на, noun: префрлање на, participle: префрлен на}
   status: proposed
   confidence: low
   reason: >-
@@ -1006,7 +1006,7 @@
   definition: >-
     To settle a conflict, a duplicate or a reported problem so that nothing is left to decide.
   mk: реши
-  forms: {imperative: реши, user_form: решете, imperfective: решава, noun: решавање, participle: решен}
+  forms: {imperative: реши, user_form: решете, perfective: реши, imperfective: решава, noun: решавање, participle: решен}
   context: >-
     Not for "resolve a host name", which is разреши in network texts.
   status: disputed
@@ -1309,7 +1309,7 @@
     To like or choose one thing before others; in settings, to let the app use one option first when
     it can.
   mk: претпочита
-  forms: {imperative: претпочитај, user_form: претпочитајте, noun: претпочитање, participle: претпочитан}
+  forms: {imperative: претпочитај, user_form: претпочитајте, imperfective: претпочита, noun: претпочитање, participle: претпочитан}
   status: disputed
   confidence: medium
   reason: >-

@@ -4,9 +4,10 @@ import collections
 import csv
 import io
 from collections.abc import Iterable, Sequence
+from dataclasses import astuple, fields
 
 from glossary.exports.note import translator_note
-from glossary.model import Entry, RejectionLevel
+from glossary.model import Entry, RejectionLevel, Verb
 from glossary.text import mixed_scripts, normalized, one_line
 
 GLOTPRESS_PARTS_OF_SPEECH = {"phrase": "expression", "abbreviation": "noun", "proper noun": "noun"}
@@ -50,6 +51,11 @@ def skill_tsv(entries: Sequence[Entry]) -> str:
         for entry in entries
     ]
     return _table(["en", "pos", "mk", "never", "sense", "note"], rows, delimiter="\t")
+
+
+def verbs_tsv(verbs: Iterable[Verb]) -> str:
+    header = [field.name for field in fields(Verb)]
+    return _table(header, [list(astuple(verb)) for verb in verbs], delimiter="\t")
 
 
 def _terms_to_avoid(entry: Entry) -> list[str]:

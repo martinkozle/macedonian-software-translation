@@ -276,7 +276,7 @@
     To identify yourself to a service and start using it. The same term serves "log in" and "log
     on".
   mk: најави се
-  forms: {imperative: најави се, user_form: најавете се, imperfective: се најавува, noun: најавување}
+  forms: {imperative: најави се, user_form: најавете се, perfective: се најави, imperfective: се најавува, noun: најавување}
   status: disputed
   confidence: high
   reason: >-
@@ -517,7 +517,7 @@
   definition: >-
     To end your use of a service under your account. Also "log out" and "log off".
   mk: одјави се
-  forms: {imperative: одјави се, user_form: одјавете се, imperfective: се одјавува, noun: одјавување}
+  forms: {imperative: одјави се, user_form: одјавете се, perfective: се одјави, imperfective: се одјавува, noun: одјавување}
   status: proposed
   confidence: high
   reason: >-
@@ -563,7 +563,7 @@
   definition: >-
     To create a new account for yourself.
   mk: регистрирај се
-  forms: {imperative: регистрирај се, user_form: регистрирајте се, imperfective: се регистрира, noun: регистрација}
+  forms: {imperative: регистрирај се, user_form: регистрирајте се, perfective: се регистрира, imperfective: се регистрира, noun: регистрација}
   status: disputed
   confidence: medium
   reason: >-
@@ -619,7 +619,7 @@
   pos: verb
   definition: To ask someone to join a group, a server or a shared item.
   mk: покани
-  forms: {imperative: покани, user_form: поканете, imperfective: поканува, noun: поканување}
+  forms: {imperative: покани, user_form: поканете, perfective: покани, imperfective: поканува, noun: поканување}
   status: proposed
   confidence: high
   reason: >-
@@ -910,7 +910,7 @@
   definition: >-
     To prove who you are, or to check who someone is.
   mk: автентицирај
-  forms: {imperative: автентицирај, user_form: автентицирајте, imperfective: автентицира, noun: автентикација, reflexive: автентицирај се}
+  forms: {imperative: автентицирај, user_form: автентицирајте, perfective: автентицира, imperfective: автентицира, noun: автентикација, reflexive: автентицирај се}
   status: proposed
   confidence: medium
   reason: >-
@@ -957,7 +957,7 @@
   definition: >-
     To check that something is genuine, for example an email address or a phone number.
   mk: потврди
-  forms: {imperative: потврди, user_form: потврдете, imperfective: потврдува, noun: потврда}
+  forms: {imperative: потврди, user_form: потврдете, perfective: потврди, imperfective: потврдува, noun: потврда}
   status: disputed
   confidence: medium
   reason: >-
@@ -1232,7 +1232,7 @@
   definition: >-
     To turn data into a form that only the holder of a key can read. The opposite is "decrypt".
   mk: шифрирај
-  forms: {imperative: шифрирај, user_form: шифрирајте, imperfective: шифрира, noun: шифрирање, opposite: дешифрирај}
+  forms: {imperative: шифрирај, user_form: шифрирајте, perfective: шифрира, imperfective: шифрира, noun: шифрирање, opposite: дешифрирај}
   status: proposed
   confidence: medium
   reason: >-
@@ -1375,7 +1375,7 @@
   definition: >-
     To take back a permission, a key or a link so that it stops working.
   mk: повлечи
-  forms: {imperative: повлечи, user_form: повлечете, imperfective: повлекува, noun: повлекување}
+  forms: {imperative: повлечи, user_form: повлечете, perfective: повлече, imperfective: повлекува, noun: повлекување}
   status: disputed
   confidence: medium
   reason: >-
@@ -1403,7 +1403,7 @@
   definition: >-
     To block use or changes until a secret is entered or the lock is removed.
   mk: заклучи
-  forms: {imperative: заклучи, user_form: заклучете, imperfective: заклучува, noun: заклучување, state: заклучен}
+  forms: {imperative: заклучи, user_form: заклучете, perfective: заклучи, imperfective: заклучува, noun: заклучување, state: заклучен}
   status: proposed
   confidence: high
   reason: >-
@@ -1422,7 +1422,7 @@
   pos: verb
   definition: To make something usable again after it was locked.
   mk: отклучи
-  forms: {imperative: отклучи, user_form: отклучете, imperfective: отклучува, noun: отклучување, state: отклучен}
+  forms: {imperative: отклучи, user_form: отклучете, perfective: отклучи, imperfective: отклучува, noun: отклучување, state: отклучен}
   status: proposed
   confidence: high
   reason: >-

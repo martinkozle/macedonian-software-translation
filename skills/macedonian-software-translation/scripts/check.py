@@ -3,6 +3,7 @@
 
     python3 scripts/check.py en.json mk.json       # flat or nested JSON, i18next, ARB
     python3 scripts/check.py values/strings.xml values-mk/strings.xml   # Android
+    python3 scripts/check.py guide.md guide.mk.md  # Markdown or .txt, paired paragraph by paragraph
     python3 scripts/check.py mk.po                 # gettext
     python3 scripts/check.py mk.xlf                # XLIFF 1.2 or 2.x, also .xliff
     python3 scripts/check.py pairs.tsv             # English <tab> Macedonian, one pair per line

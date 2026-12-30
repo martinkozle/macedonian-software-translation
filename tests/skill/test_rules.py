@@ -130,6 +130,7 @@ def test_error(english: str, macedonian: str, message: str, terms: tuple[Term, .
     ("english", "macedonian", "message"),
     [
         pytest.param("Any file", "Било која датотека", "the pronoun comes first", id="any"),
+        pytest.param("Delete the album", "Избриши албумот", "a definite object also needs", id="grammar"),
         pytest.param("5 days", "5 денови", "after a number: дена", id="number"),
         pytest.param("PIN", "PIN-от", "put the article on a noun", id="article"),
         pytest.param("Files", "Датотека/и", "do not write two forms", id="two-forms"),

@@ -1,0 +1,41 @@
+# Common verbs of interface texts that have no entry in terms/, because their translation is not in question.
+# The grammar checks of the skill need their forms. scripts/build.py joins them with the verbs in terms/ and
+# writes skills/macedonian-software-translation/references/verbs.tsv.
+#
+# perfective and imperfective are the third person singular: да внесе, внесува.
+# If the imperative is of an imperfective verb, give that verb in both.
+# A verb that gets an entry in terms/ is removed here; scripts/validate.py finds the ones that are in both.
+
+- {imperative: внеси, imperative_plural: внесете, perfective: внесе, imperfective: внесува}
+- {imperative: впиши, imperative_plural: впишете, perfective: впише, imperfective: впишува}
+- {imperative: добиј, imperative_plural: добијте, perfective: добие, imperfective: добива}
+- {imperative: дознај, imperative_plural: дознајте, perfective: дознае, imperfective: дознава}
+- {imperative: запомни, imperative_plural: запомнете, perfective: запомни, imperfective: запомнува}
+- {imperative: заштити, imperative_plural: заштитете, perfective: заштити, imperfective: заштитува}
+- {imperative: зголеми, imperative_plural: зголемете, perfective: зголеми, imperfective: зголемува}
+- {imperative: испечати, imperative_plural: испечатете, perfective: испечати, imperfective: печати}
+- {imperative: испробај, imperative_plural: испробајте, perfective: испроба, imperfective: испробува}
+- {imperative: кликни, imperative_plural: кликнете, perfective: кликне, imperfective: кликнува}
+- {imperative: купи, imperative_plural: купете, perfective: купи, imperfective: купува}
+- {imperative: намали, imperative_plural: намалете, perfective: намали, imperfective: намалува}
+- {imperative: напиши, imperative_plural: напишете, perfective: напише, imperfective: пишува}
+- {imperative: напушти, imperative_plural: напуштете, perfective: напушти, imperfective: напушта}
+- {imperative: обнови, imperative_plural: обновете, perfective: обнови, imperfective: обновува}
+- {imperative: објави, imperative_plural: објавете, perfective: објави, imperfective: објавува}
+- {imperative: одвој, imperative_plural: одвојте, perfective: одвои, imperfective: одвојува}
+- {imperative: одземи, imperative_plural: одземете, perfective: одземе, imperfective: одзема}
+- {imperative: остави, imperative_plural: оставете, perfective: остави, imperfective: остава}
+- {imperative: откачи, imperative_plural: откачете, perfective: откачи, imperfective: откачува}
+- {imperative: отпакувај, imperative_plural: отпакувајте, perfective: отпакува, imperfective: отпакува}
+- {imperative: плати, imperative_plural: платете, perfective: плати, imperfective: плаќа}
+- {imperative: побарај, imperative_plural: побарајте, perfective: побара, imperfective: бара}
+- {imperative: почекај, imperative_plural: почекајте, perfective: почека, imperfective: чека}
+- {imperative: премини, imperative_plural: преминете, perfective: премине, imperfective: преминува}
+- {imperative: претплати, imperative_plural: претплатете, perfective: претплати, imperfective: претплаќа}
+- {imperative: приклучи, imperative_plural: приклучете, perfective: приклучи, imperfective: приклучува}
+- {imperative: притисни, imperative_plural: притиснете, perfective: притисне, imperfective: притиска}
+- {imperative: пријави, imperative_plural: пријавете, perfective: пријави, imperfective: пријавува}
+- {imperative: прочитај, imperative_plural: прочитајте, perfective: прочита, imperfective: чита}
+- {imperative: смени, imperative_plural: сменете, perfective: смени, imperfective: менува}
+- {imperative: сокриј, imperative_plural: сокријте, perfective: сокрие, imperfective: крие}
+- {imperative: спречи, imperative_plural: спречете, perfective: спречи, imperfective: спречува}

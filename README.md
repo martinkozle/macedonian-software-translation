@@ -28,6 +28,7 @@ If you find a mistake, please report it.
 | [METHOD.md](METHOD.md) | What counts as evidence and how a term is changed |
 | [dist/GLOSSARY.md](dist/GLOSSARY.md) | The glossary for reading |
 | `terms/` | The entries as YAML. Changes are made here |
+| `verbs.yaml` | Forms of common verbs that have no entry in `terms/`. The script that finds mistakes uses them |
 | `sources.yaml` | Every source, with its date, licence and grade |
 | `counts.tsv` | The search patterns and the counts given in the entries and the handbook |
 | [site/](site/README.md) | The web page that checks translation files |
@@ -47,7 +48,7 @@ Codex, Cursor and other agents, or Claude Code without the plugin:
 npx skills add martinkozle/macedonian-software-translation
 ```
 
-Then ask the agent to translate your app into Macedonian or to review a translation. The skill makes it look up the terms, follow the rules and run a script that finds common mistakes, such as Latin letters in Cyrillic words, wrong plural forms and missing placeholders. The script works without an agent too, for JSON, ARB, PO (gettext), XLIFF and Android `strings.xml` files:
+Then ask the agent to translate your app into Macedonian or to review a translation. The skill makes it look up the terms, follow the rules and run a script that finds common mistakes, such as Latin letters in Cyrillic words, wrong forms of verbs, missing short pronouns, wrong plural forms and missing placeholders. The script works without an agent too, for JSON, ARB, PO (gettext), XLIFF and Android `strings.xml` files, and for longer texts in two Markdown or `.txt` files with the same paragraphs:
 
 ```sh
 python3 skills/macedonian-software-translation/scripts/check.py en.json mk.json
@@ -99,7 +100,7 @@ When no older source exists, the entry says that the choice is a judgement.
 
 One good argument is enough to change a `proposed` entry. Taste alone does not change a `reviewed` one. You do not have to be a linguist to take part.
 
-After a change in `terms/`, run:
+After a change in `terms/` or `verbs.yaml`, run:
 
 ```sh
 uv run scripts/validate.py

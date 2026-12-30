@@ -15,7 +15,7 @@ from glossary.checks import check_glossary
 from glossary.findings import Finding, Severity, count, in_whole_file
 from glossary.load import load_glossary
 from glossary.model import Glossary
-from glossary.paths import ROOT
+from glossary.paths import ROOT, SOURCES_FILE, VERBS_FILE
 
 
 def main(arguments: Sequence[str] | None = None) -> int:
@@ -40,19 +40,21 @@ def main(arguments: Sequence[str] | None = None) -> int:
 
 def _all_files(glossary: Glossary, findings: list[Finding]) -> list[str]:
     """The files of the glossary, and "terms/" if a finding is about the folder."""
-    return ["sources.yaml", *glossary.topics, *(finding.file for finding in findings)]
+    return [SOURCES_FILE, VERBS_FILE, *glossary.topics, *(finding.file for finding in findings)]
 
 
 def _findings_in(file: str, glossary: Glossary, findings: list[Finding]) -> list[Finding]:
     in_file = [finding for finding in findings if finding.file == file]
-    if not in_file and file != "sources.yaml" and file not in glossary.topics:
+    if not in_file and file not in (SOURCES_FILE, VERBS_FILE, *glossary.topics):
         return [in_whole_file(file, "no such file in terms/")]
     return in_file
 
 
 def _print_file(file: str, glossary: Glossary, findings: list[Finding]) -> None:
-    if file == "sources.yaml":
+    if file == SOURCES_FILE:
         size = f"{len(glossary.sources)} sources"
+    elif file == VERBS_FILE:
+        size = f"{len(glossary.other_verbs)} verbs"
     else:
         size = f"{len(glossary.topics.get(file, ()))} valid entries"
     errors = count(findings, Severity.ERROR)

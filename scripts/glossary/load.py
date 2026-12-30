@@ -1,4 +1,4 @@
-"""Reading sources.yaml and terms/*.yaml into the model."""
+"""Reading sources.yaml, verbs.yaml and terms/*.yaml into the model."""
 
 import json
 from pathlib import Path
@@ -10,7 +10,8 @@ import yaml
 from glossary.fields import Fields
 from glossary.findings import Finding, error, in_whole_file
 from glossary.model import Entry, Glossary, Source
-from glossary.parsing import parse_entry, parse_source
+from glossary.parsing import parse_entry, parse_source, parse_verb
+from glossary.paths import SOURCES_FILE, VERBS_FILE
 from glossary.text import one_line
 from glossary.yaml12 import parse_yaml
 
@@ -27,23 +28,29 @@ class _LoadedSources(NamedTuple):
     findings: list[Finding]
 
 
-class _LoadedTopic(NamedTuple):
-    entries: tuple[Entry, ...]
+class _LoadedItems(NamedTuple):
+    """The items of a list that fit schema.json."""
+
+    items: list[Fields]
     findings: list[Finding]
 
 
 def load_glossary(root: Path) -> LoadedGlossary:
-    """Read the glossary. An entry that does not fit schema.json is reported and left out."""
-    sources, findings = _load_sources(root / "sources.yaml")
-    checker = _entry_checker(root / "schema.json")
+    """Read the glossary. An entry or a verb that does not fit schema.json is reported and left out."""
+    sources, findings = _load_sources(root / SOURCES_FILE)
+    verbs = _load_items(root / VERBS_FILE, _checker(root / "schema.json", "verb"))
+    findings += verbs.findings
+    entry_checker = _checker(root / "schema.json", "entry")
     topics: dict[str, tuple[Entry, ...]] = {}
     for path in sorted((root / "terms").glob("*.yaml")):
-        topic = _load_topic(path, checker)
-        topics[path.name] = topic.entries
+        topic = _load_items(path, entry_checker)
+        topics[path.name] = tuple(parse_entry(item) for item in topic.items)
         findings += topic.findings
     if not topics:
         findings.append(in_whole_file("terms/", "no term files found"))
-    return LoadedGlossary(Glossary(sources, topics), findings)
+    return LoadedGlossary(
+        Glossary(sources, topics, tuple(parse_verb(item) for item in verbs.items)), findings
+    )
 
 
 def _load_sources(path: Path) -> _LoadedSources:
@@ -58,20 +65,20 @@ def _load_sources(path: Path) -> _LoadedSources:
     )
 
 
-def _entry_checker(schema_path: Path) -> jsonschema.Draft202012Validator:
-    """A validator for one entry; schema.json itself describes a whole file."""
+def _checker(schema_path: Path, definition: str) -> jsonschema.Draft202012Validator:
+    """A validator for one item of a list; schema.json itself describes a whole file in terms/."""
     schema = json.loads(schema_path.read_text(encoding="utf-8"))
-    return jsonschema.Draft202012Validator({"$ref": "#/$defs/entry", "$defs": schema["$defs"]})
+    return jsonschema.Draft202012Validator({"$ref": f"#/$defs/{definition}", "$defs": schema["$defs"]})
 
 
-def _load_topic(path: Path, checker: jsonschema.Draft202012Validator) -> _LoadedTopic:
+def _load_items(path: Path, checker: jsonschema.Draft202012Validator) -> _LoadedItems:
     try:
         data = parse_yaml(path.read_text(encoding="utf-8"))
     except (OSError, yaml.YAMLError) as exception:
-        return _LoadedTopic((), [in_whole_file(path.name, f"does not parse: {one_line(str(exception))}")])
+        return _LoadedItems([], [in_whole_file(path.name, f"does not parse: {one_line(str(exception))}")])
     if not isinstance(data, list) or not data:
-        return _LoadedTopic((), [in_whole_file(path.name, "expected a list of entries")])
-    entries: list[Entry] = []
+        return _LoadedItems([], [in_whole_file(path.name, "expected a list of entries")])
+    items: list[Fields] = []
     findings: list[Finding] = []
     for number, item in enumerate(data, 1):
         problems = sorted(checker.iter_errors(item), key=_path_in_entry)
@@ -79,8 +86,8 @@ def _load_topic(path: Path, checker: jsonschema.Draft202012Validator) -> _Loaded
             where = str(item.get("id", f"entry {number}")) if isinstance(item, dict) else f"entry {number}"
             findings += [Finding(path.name, where, error(_message(problem))) for problem in problems]
         else:
-            entries.append(parse_entry(Fields(item)))
-    return _LoadedTopic(tuple(entries), findings)
+            items.append(Fields(item))
+    return _LoadedItems(items, findings)
 
 
 def _path_in_entry(problem: jsonschema.ValidationError) -> list[str]:

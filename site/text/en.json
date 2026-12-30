@@ -105,7 +105,8 @@
     "singleTerms": "Terms that occur once",
     "position": "Rule {number} of {total}",
     "key": "Key",
-    "header": "Header of the file"
+    "header": "Header of the file",
+    "line": "line {number}"
   },
   "table": {
     "kind": "kind",

@@ -6,8 +6,10 @@ from typing import NamedTuple
 
 from glossary.checks.suggestion import did_you_mean
 from glossary.findings import Finding, Problem, error, warning
-from glossary.model import Entry, Glossary, RejectionLevel
+from glossary.model import Entry, Glossary, RejectionLevel, Verb
+from glossary.paths import VERBS_FILE
 from glossary.text import normalized, variants
+from glossary.verbs import verb_of
 
 
 class _Translation(NamedTuple):
@@ -21,12 +23,18 @@ class _PlacedEntry(NamedTuple):
     part_of_speech: str
 
 
+class _PlacedVerb(NamedTuple):
+    place: str
+    verb: Verb
+
+
 _PreferredBy = dict[_Translation, set[_PlacedEntry]]
 
 
 def check_across_entries(glossary: Glossary) -> Iterator[Finding]:
     known_ids = [entry.id for entry in glossary.entries()]
     yield from _repeated_ids(glossary)
+    yield from _repeated_verbs(glossary)
     preferred_by = _entries_by_preferred_term(glossary)
     for file, entries in glossary.topics.items():
         for entry in entries:
@@ -44,6 +52,25 @@ def _repeated_ids(glossary: Glossary) -> Iterator[Finding]:
                 yield Finding(file, entry.id, error(f"duplicate id, first used in {first_file[entry.id]}"))
             else:
                 first_file[entry.id] = file
+
+
+def _repeated_verbs(glossary: Glossary) -> Iterator[Finding]:
+    """verbs.tsv has one row for a verb, so all entries have to agree on its forms."""
+    known: dict[str, _PlacedVerb] = {}
+    for file, entries in glossary.topics.items():
+        for entry in entries:
+            verb = verb_of(entry)
+            if verb is None:
+                continue
+            first = known.setdefault(verb.imperative, _PlacedVerb(entry.id, verb))
+            if first.verb != verb:
+                yield Finding(
+                    file, entry.id, error(f"forms: '{verb.imperative}' has other forms in {first.place}")
+                )
+    for verb in glossary.other_verbs:
+        place = known.setdefault(verb.imperative, _PlacedVerb(VERBS_FILE, verb)).place
+        if known[verb.imperative].verb is not verb:
+            yield Finding(VERBS_FILE, verb.imperative, error(f"not needed, {place} has the verb"))
 
 
 def _entries_by_preferred_term(glossary: Glossary) -> _PreferredBy:

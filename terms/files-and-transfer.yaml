@@ -225,7 +225,7 @@
   definition: >-
     To take an item out of the archive and back into the main view.
   mk: извади од архива
-  forms: {imperfective: вади од архива, user_form: извадете од архива, noun: вадење од архива, participle: изваден од архива}
+  forms: {perfective: извади од архива, imperfective: вади од архива, user_form: извадете од архива, noun: вадење од архива, participle: изваден од архива}
   status: proposed
   confidence: low
   reason: >-
@@ -253,7 +253,7 @@
   definition: >-
     To copy a file from a server or another device to this device.
   mk: преземи
-  forms: {imperfective: презема, user_form: преземете, noun: преземање, participle: преземен}
+  forms: {perfective: преземе, imperfective: презема, user_form: преземете, noun: преземање, participle: преземен}
   status: reviewed
   confidence: high
   reason: >-
@@ -306,7 +306,7 @@
   definition: >-
     To copy a file from this device to a server.
   mk: прикачи
-  forms: {imperfective: прикачува, user_form: прикачете, noun: прикачување, participle: прикачен}
+  forms: {perfective: прикачи, imperfective: прикачува, user_form: прикачете, noun: прикачување, participle: прикачен}
   status: reviewed
   confidence: medium
   reason: >-
@@ -418,7 +418,7 @@
   definition: >-
     To move data, or the right to it, from one place or owner to another.
   mk: пренеси
-  forms: {imperfective: пренесува, user_form: пренесете, noun: пренесување, participle: пренесен}
+  forms: {perfective: пренесе, imperfective: пренесува, user_form: пренесете, noun: пренесување, participle: пренесен}
   status: proposed
   confidence: medium
   reason: >-
@@ -439,7 +439,7 @@
   definition: >-
     To give other people access to an item, or to send it to another app.
   mk: сподели
-  forms: {imperfective: споделува, user_form: споделете, noun: споделување, participle: споделен}
+  forms: {perfective: сподели, imperfective: споделува, user_form: споделете, noun: споделување, participle: споделен}
   status: proposed
   confidence: high
   reason: >-
@@ -676,7 +676,7 @@
   definition: >-
     To make a backup of data.
   mk: направи резервна копија
-  forms: {imperfective: прави резервна копија, user_form: направете резервна копија, noun: правење резервна копија, participle: со резервна копија}
+  forms: {perfective: направи резервна копија, imperfective: прави резервна копија, user_form: направете резервна копија, noun: правење резервна копија, participle: со резервна копија}
   status: reviewed
   confidence: high
   reason: >-
@@ -702,7 +702,7 @@
   definition: >-
     To bring data back from a backup.
   mk: врати од резервна копија
-  forms: {imperfective: враќа од резервна копија, user_form: вратете од резервна копија, noun: враќање од резервна копија, participle: вратен од резервна копија}
+  forms: {perfective: врати од резервна копија, imperfective: враќа од резервна копија, user_form: вратете од резервна копија, noun: враќање од резервна копија, participle: вратен од резервна копија}
   status: reviewed
   confidence: high
   reason: >-
@@ -725,7 +725,7 @@
   definition: >-
     To make two sets of data the same.
   mk: синхронизирај
-  forms: {imperfective: синхронизира, user_form: синхронизирајте, noun: синхронизација, participle: синхронизиран}
+  forms: {perfective: синхронизира, imperfective: синхронизира, user_form: синхронизирајте, noun: синхронизација, participle: синхронизиран}
   status: proposed
   confidence: high
   reason: >-
@@ -1135,7 +1135,7 @@
   definition: >-
     To delete an item in a way that can still be reversed.
   mk: премести во корпата
-  forms: {imperfective: преместува во корпата, user_form: преместете во корпата, noun: преместување во корпата, participle: преместен во корпата}
+  forms: {perfective: премести во корпата, imperfective: преместува во корпата, user_form: преместете во корпата, noun: преместување во корпата, participle: преместен во корпата}
   status: disputed
   confidence: medium
   reason: >-
@@ -1163,7 +1163,7 @@
   definition: >-
     To delete for good everything that is in the trash.
   mk: испразни ја корпата
-  forms: {imperfective: ја празни корпата, user_form: испразнете ја корпата, noun: празнење на корпата}
+  forms: {perfective: ја испразни корпата, imperfective: ја празни корпата, user_form: испразнете ја корпата, noun: празнење на корпата}
   status: disputed
   confidence: medium
   reason: >-
@@ -1237,7 +1237,7 @@
   definition: >-
     To mark an item as a favorite.
   mk: додај во омилени
-  forms: {imperfective: додава во омилени, user_form: додајте во омилени, noun: додавање во омилени, participle: додаден во омилени}
+  forms: {perfective: додаде во омилени, imperfective: додава во омилени, user_form: додајте во омилени, noun: додавање во омилени, participle: додаден во омилени}
   status: proposed
   confidence: high
   reason: >-
@@ -1466,7 +1466,7 @@
   definition: >-
     To bring data from another program or place into this one.
   mk: увези
-  forms: {imperfective: увезува, user_form: увезете, noun: увоз, participle: увезен}
+  forms: {perfective: увезе, imperfective: увезува, user_form: увезете, noun: увоз, participle: увезен}
   status: proposed
   confidence: high
   reason: >-
@@ -1492,7 +1492,7 @@
   definition: >-
     To save data from this program in a form other programs can use.
   mk: извези
-  forms: {imperfective: извезува, user_form: извезете, noun: извоз, participle: извезен}
+  forms: {perfective: извезе, imperfective: извезува, user_form: извезете, noun: извоз, participle: извезен}
   status: proposed
   confidence: high
   reason: >-
@@ -1678,7 +1678,7 @@
   definition: >-
     To make data take less space.
   mk: компримирај
-  forms: {imperfective: компримира, user_form: компримирајте, noun: компресија, participle: компримиран}
+  forms: {perfective: компримира, imperfective: компримира, user_form: компримирајте, noun: компресија, participle: компримиран}
   status: disputed
   confidence: medium
   reason: >-

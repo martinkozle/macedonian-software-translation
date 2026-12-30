@@ -10,6 +10,8 @@ from functools import cache, cached_property
 from pathlib import Path
 from typing import NamedTuple
 
+from mktext.patterns import any_of
+
 TABLE = Path(__file__).resolve().parents[2] / "references" / "terms.tsv"
 COLUMNS = ("en", "pos", "mk", "never", "sense", "note")
 
@@ -50,16 +52,11 @@ class Term:
         if self.english == "on":  # not the preposition
             return _ON_AS_A_STATE
         words = self.english.rstrip("?!. ").lower().split()
-        phrase = r"[\s-]+".join(_any_of(_inflections(word)) for word in words)
+        phrase = r"[\s-]+".join(any_of(_inflections(word)) for word in words)
         return re.compile(rf"(?<![\w-]){phrase}(?!\w)", re.IGNORECASE)
 
     def spans_in(self, text: str) -> list[Span]:
         return [Span(*match.span()) for match in self.pattern.finditer(text)]
-
-
-def _any_of(words: Iterable[str]) -> str:
-    longest_first = sorted(words, key=len, reverse=True)
-    return "(?:" + "|".join(re.escape(word) for word in longest_first) + ")"
 
 
 def _inflections(word: str) -> set[str]:

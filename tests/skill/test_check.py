@@ -151,6 +151,16 @@ def test_xliff_file(command: Command) -> None:
     )
 
 
+def test_markdown_files(command: Command) -> None:
+    command.write("en.md", "# Add\n\nDelete the album.\n")
+    command.write("mk.md", "# Додади\n\nИзбриши албумот.\n")
+    assert command.run("en.md", "mk.md").findings.splitlines() == [
+        "error: line 1: „Додади“: the imperative ends in -дај: додај, создај",
+        "warning: line 3: „Избриши албумот“: a definite object also needs го, ја or ги before it: "
+        "Избриши го албумот",
+    ]
+
+
 def test_android_files(command: Command) -> None:
     text = '<resources><plurals name="days"><item quantity="{}">{}</item></plurals></resources>'
     command.write("en.xml", text.format("other", "%d days"))

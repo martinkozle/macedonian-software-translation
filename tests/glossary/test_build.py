@@ -4,6 +4,8 @@ from pathlib import Path
 import pytest
 
 import build
+from glossary.load import load_glossary
+from glossary.paths import ROOT
 
 DIST_FILES = ("dist/mk.tbx", "dist/weblate.csv", "dist/glotpress.csv", "dist/GLOSSARY.md")
 
@@ -32,11 +34,33 @@ def test_build_writes_all_files(
         "Open",
         "save",
     ]
-    written = [*(Path(name) for name in DIST_FILES), terms_tsv.relative_to(root)]
+    references = terms_tsv.parent.relative_to(root)
+    written = [*map(Path, DIST_FILES), references / "terms.tsv", references / "verbs.tsv"]
     assert capsys.readouterr().out.splitlines() == [
         *(f"{path}: {(root / path).stat().st_size:,} bytes" for path in written),
         "3 entries from 2 files",
     ]
+
+
+def test_verbs_come_from_the_entries_and_from_the_list(
+    terms_tsv: Path, write_terms: Callable[[str, list[str]], None]
+) -> None:
+    write_terms(
+        "a.yaml", ["{mk: додај, forms: {user_form: додајте, perfective: додаде, imperfective: додава}}"]
+    )
+    assert build.main([]) == 0
+    assert terms_tsv.with_name("verbs.tsv").read_text(encoding="utf-8") == (
+        "imperative\timperative_plural\tperfective\timperfective\n"
+        "додај\tдодајте\tдодаде\tдодава\n"
+        "кликни\tкликнете\tкликне\tкликнува\n"
+    )
+
+
+def test_generated_tables_are_up_to_date() -> None:
+    """Fails after a change in terms/ or verbs.yaml without a run of build.py."""
+    glossary = load_glossary(ROOT).glossary
+    for path, text in build.exports(glossary).items():
+        assert (ROOT / path).read_text(encoding="utf-8") == text, f"run build.py: {path} is old"
 
 
 def test_build_stops_at_errors(

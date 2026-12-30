@@ -5,7 +5,7 @@ optional field is not there.
 """
 
 from collections.abc import Iterator
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from enum import Enum
 
 
@@ -145,9 +145,21 @@ class Source:
 
 
 @dataclass(frozen=True)
+class Verb:
+    """The forms of one verb, a single word each."""
+
+    imperative: str
+    imperative_plural: str
+    perfective: str
+    """Third person singular, as after „да“. The imperfective form if the imperative is of that verb."""
+    imperfective: str
+
+
+@dataclass(frozen=True)
 class Glossary:
     sources: dict[str, Source]
     topics: dict[str, tuple[Entry, ...]]  # by the name of the file in terms/
+    other_verbs: tuple[Verb, ...] = ()  # from verbs.yaml
 
     def entries(self) -> Iterator[Entry]:
         for entries in self.topics.values():
@@ -164,4 +176,4 @@ class Glossary:
                     seen.add(entry.id)
                     kept.append(entry)
             topics[file] = tuple(kept)
-        return Glossary(self.sources, topics)
+        return replace(self, topics=topics)

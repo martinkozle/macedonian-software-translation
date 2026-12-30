@@ -70,6 +70,25 @@ test("two Android files are checked, although both are called strings.xml", asyn
   await expect(checker.marks).toHaveText("Додади");
 });
 
+test("two Markdown files are checked paragraph by paragraph", async ({ page }) => {
+  await checker.choose(fixture("guide.mk.md"), fixture("guide.md"));
+  await checker.expectResultFor("guide.md, guide.mk.md");
+  await expect(checker.rows).toHaveCount(2);
+  await expect(checker.marks).toHaveText(["Додади", "Избриши албумот"]);
+  await expect(page.locator("#result .row .key")).toHaveText(["line 1", "line 8"]);
+  const expected = runCheck(fixture("guide.md"), fixture("guide.mk.md"));
+  expect(readFindings(await checker.copyWith(page.locator("#copy-findings")))).toEqual(
+    [...expected.findings].sort(),
+  );
+});
+
+test("the Macedonian page names the line of a paragraph in Macedonian", async ({ page }) => {
+  await checker.open("");
+  await checker.choose(fixture("guide.mk.md"), fixture("guide.md"));
+  await checker.expectResultFor("guide.md, guide.mk.md");
+  await expect(page.locator("#result .row .key").first()).toHaveText("ред 1");
+});
+
 test("two JSON files are put in the right order", async () => {
   await checker.choose(fixture("translation.json"), fixture("source.json"));
   await checker.expectResultFor("source.json, translation.json");
@@ -197,6 +216,24 @@ const REFUSED = [
     ],
     heading: en.refusal.unreadable,
     detail: "no key in common",
+  },
+  {
+    name: "two texts with different paragraphs",
+    files: [
+      { name: "en.txt", text: "Add\n\nOpen" },
+      { name: "mk.txt", text: "Додај" },
+    ],
+    heading: en.refusal.unreadable,
+    detail: "the Macedonian one 1",
+  },
+  {
+    name: "a Markdown file and a JSON file",
+    files: [
+      { name: "en.md", text: "Add" },
+      { name: "mk.json", text: '{"add": "Додај"}' },
+    ],
+    heading: en.refusal.tooMany,
+    detail: en.refusal.noPair,
   },
 ] as const;
 

@@ -6,6 +6,7 @@ from glossary.checks.suggestion import did_you_mean
 from glossary.findings import Problem, error, warning
 from glossary.model import Confidence, Entry, Era, Evidence, Precedent, RejectionLevel, SourceKind
 from glossary.text import has_word, mixed_scripts, normalized
+from glossary.verbs import verb_of
 
 # Later translations may be AI output and are no independent evidence.
 CUTOFF = "2022-11-30"
@@ -22,6 +23,7 @@ def check_entry(entry: Entry, known_sources: Collection[str]) -> Iterator[Proble
         yield from _evidence_sources(entry.evidence, known_sources)
     yield from _preferred_and_rejected(entry)
     yield from _scripts(entry)
+    yield from _verb_forms(entry)
     yield from _examples(entry)
 
 
@@ -84,6 +86,14 @@ def _scripts(entry: Entry) -> Iterator[Problem]:
     for form in entry.forms:
         for problem in mixed_scripts(form.text or ""):
             yield error(f"forms.{form.name}: {problem}")
+
+
+def _verb_forms(entry: Entry) -> Iterator[Problem]:
+    """The forms that the grammar checks of the skill need, once the entry gives any imperative."""
+    given = {form.name for form in entry.forms}
+    is_complete = given >= {"perfective", "imperfective"}
+    if entry.part_of_speech == "verb" and "user_form" in given and not (is_complete or verb_of(entry)):
+        yield warning("forms: verbs.tsv needs both the perfective and the imperfective")
 
 
 def _examples(entry: Entry) -> Iterator[Problem]:

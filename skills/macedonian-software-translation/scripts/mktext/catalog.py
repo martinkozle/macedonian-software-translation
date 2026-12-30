@@ -1,4 +1,7 @@
-"""The rules with their levels and titles, except those in wording.py and those made from the glossary."""
+"""The rules with their levels and titles.
+
+Those about a pattern are in wording.py and grammar.py, and those about terms are made from the glossary.
+"""
 
 from __future__ import annotations
 

@@ -6,7 +6,7 @@ import pytest
 
 from glossary.findings import Finding, error, in_whole_file
 from glossary.load import load_glossary
-from glossary.model import Source
+from glossary.model import Source, Verb
 
 UNDECIDED = "decided: status 'reviewed' needs by and on; every other status needs null"
 
@@ -136,6 +136,17 @@ def test_broken_sources_file(
     glossary, findings = load_glossary(root)
     assert findings == [in_whole_file("sources.yaml", message)]
     assert glossary.sources == {}
+
+
+def test_verbs(root: Path) -> None:
+    text = (
+        "- {imperative: купи, imperative_plural: купете, perfective: купи, imperfective: купува}\n"
+        "- {imperative: купи се, imperative_plural: купете, perfective: купи}\n"
+    )
+    (root / "verbs.yaml").write_text(text, encoding="utf-8")
+    glossary, findings = load_glossary(root)
+    assert glossary.other_verbs == (Verb("купи", "купете", perfective="купи", imperfective="купува"),)
+    assert [(finding.file, finding.where) for finding in findings[:2]] == [("verbs.yaml", "entry 2")] * 2
 
 
 def test_missing_sources_file(root: Path) -> None:

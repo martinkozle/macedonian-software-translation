@@ -51,6 +51,16 @@ def _precedent(more: str) -> str:
             ],
             id="mixed scripts",
         ),
+        pytest.param(
+            "{mk: додај, forms: {user_form: додајте, imperfective: додава}}",
+            [warning("forms: verbs.tsv needs both the perfective and the imperfective")],
+            id="imperative without a perfective",
+        ),
+        pytest.param(
+            "{mk: следи, forms: {user_form: следете, imperfective: следи}}",
+            [],
+            id="verb without a perfective",
+        ),
     ],
 )
 def test_check_entry(make_entry: Callable[[str], Entry], fields: str, expected: list[Problem]) -> None:

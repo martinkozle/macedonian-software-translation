@@ -4,7 +4,7 @@ import pytest
 
 from glossary.checks.cross import check_across_entries
 from glossary.findings import Finding, Problem, error, warning
-from glossary.model import Entry, Glossary
+from glossary.model import Entry, Glossary, Verb
 
 MARKED_HERE = "'сними' is marked '{level}' here but preferred for 'save' in b.yaml:other"
 
@@ -51,6 +51,30 @@ def test_rejected_here_and_preferred_there(
     glossary = Glossary({}, {"a.yaml": (entry,), "b.yaml": (other_entry,)})
     assert list(check_across_entries(glossary)) == [
         Finding("a.yaml", "save", problem) for problem in expected
+    ]
+
+
+def test_entries_with_the_same_verb_have_to_agree(make_entry: Callable[[str], Entry]) -> None:
+    """verbs.tsv has one row for „исечи“, so „сече“ and „исекува“ cannot both be right there."""
+    forms = "user_form: исечете, perfective: исече"
+    crop = make_entry(f"{{id: crop, mk: исечи, forms: {{{forms}, imperfective: сече}}}}")
+    cut = make_entry(f"{{id: cut, mk: исечи, forms: {{{forms}, imperfective: исекува}}}}")
+    findings = list(check_across_entries(Glossary({}, {"a.yaml": (crop, cut)})))
+    assert findings == [Finding("a.yaml", "cut", error("forms: 'исечи' has other forms in crop"))]
+
+
+def test_verb_of_the_list_that_is_not_needed(make_entry: Callable[[str], Entry]) -> None:
+    add = make_entry(
+        "{id: add, mk: додај, forms: {user_form: додајте, perfective: додаде, imperfective: додава}}"
+    )
+    verbs = (
+        Verb("додај", "додајте", "додаде", "додава"),
+        Verb("купи", "купете", "купи", "купува"),
+        Verb("купи", "купете", "купи", "купува"),
+    )
+    assert list(check_across_entries(Glossary({}, {"a.yaml": (add,)}, verbs))) == [
+        Finding("verbs.yaml", "додај", error("not needed, add has the verb")),
+        Finding("verbs.yaml", "купи", error("not needed, verbs.yaml has the verb")),
     ]
 
 

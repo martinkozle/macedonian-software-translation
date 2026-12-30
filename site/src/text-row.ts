@@ -5,7 +5,7 @@ import { type Html, html, NOTHING } from "./html.ts";
 import { icon } from "./icons.ts";
 import { markEnglish, markMacedonian, type Piece } from "./marks.ts";
 import type { LocatedFinding, Message, TextPair } from "./review.ts";
-import { type Language, TEXTS } from "./text.ts";
+import { fill, type Language, TEXTS } from "./text.ts";
 
 /** One text of a result. */
 interface TextRow {
@@ -26,6 +26,9 @@ const UNBROKEN_LETTERS = 20;
 
 /** The key that the checker gives to a finding about the header of a .po file. */
 const HEADER = "header";
+
+/** The key of a paragraph in a Markdown or .txt file, which has no other name. */
+const LINE = /^line (\d+)$/;
 
 /** Cyrillic words, also several with spaces and commas between them. */
 const CYRILLIC_WORDS = /[Ѐ-ӿ]+(?:[\s,-]+[Ѐ-ӿ]+)*/g;
@@ -55,7 +58,7 @@ function renderPairRow(language: Language, row: TextRow, key: string, pair: Text
   const macedonian = fold(markMacedonian(pair, findings));
   const isFolded = [...english, ...macedonian].some((part) => part.isHidden);
   // The key of a gettext message is its whole English text.
-  const ownKey = key === pair.english ? NOTHING : html`<code class="key">${key}</code>`;
+  const ownKey = key === pair.english ? NOTHING : renderKey(language, key);
   const unfold = html`<button type="button" class="text-button unfold" data-action="unfold" aria-expanded="false">${TEXTS[language].result.wholeText}</button>`;
   return html`
       <li class="row">
@@ -63,6 +66,13 @@ function renderPairRow(language: Language, row: TextRow, key: string, pair: Text
         <div class="macedonian"><span lang="mk">${macedonian.map((part) => renderPart(part, row.hasCorrections))}</span>${isFolded ? unfold : NOTHING}</div>
         <div class="notes">${row.notes}</div>
       </li>`;
+}
+
+function renderKey(language: Language, key: string): Html {
+  const line = LINE.exec(key)?.[1];
+  return line
+    ? html`<span class="key">${fill(TEXTS[language].result.line, { number: line })}</span>`
+    : html`<code class="key">${key}</code>`;
 }
 
 /** In an English message the Macedonian words get their language, for their letter forms and for speech. */

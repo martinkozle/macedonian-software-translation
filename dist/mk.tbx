@@ -176,7 +176,7 @@
         <langSet xml:lang="mk">
           <tig>
             <term>додај во омилени</term>
-            <note from="translator">imperfective: додава во омилени, user form: додајте во омилени, noun: додавање во омилени, participle: додаден во омилени. The phrase is the plain Macedonian way to say it, and the older strings for "add to favorites" have it. The bare English verb "favorite" gets the same translation, and the opposite is отстрани од омилени. Not омили: Not a usable verb in this sense. Status: proposed.</note>
+            <note from="translator">perfective: додаде во омилени, imperfective: додава во омилени, user form: додајте во омилени, noun: додавање во омилени, participle: додаден во омилени. The phrase is the plain Macedonian way to say it, and the older strings for "add to favorites" have it. The bare English verb "favorite" gets the same translation, and the opposite is отстрани од омилени. Not омили: Not a usable verb in this sense. Status: proposed.</note>
           </tig>
         </langSet>
       </termEntry>
@@ -681,7 +681,7 @@
         <langSet xml:lang="mk">
           <tig>
             <term>автентицирај</term>
-            <note from="translator">imperative: автентицирај, user form: автентицирајте, imperfective: автентицира, noun: автентикација, reflexive: автентицирај се. Follows the noun and is used by Android and Mozilla. Follow the English: "sign in" stays најави се. Status: proposed.</note>
+            <note from="translator">imperative: автентицирај, user form: автентицирајте, perfective: автентицира, imperfective: автентицира, noun: автентикација, reflexive: автентицирај се. Follows the noun and is used by Android and Mozilla. Follow the English: "sign in" stays најави се. Status: proposed.</note>
           </tig>
         </langSet>
       </termEntry>
@@ -803,7 +803,7 @@
         <langSet xml:lang="mk">
           <tig>
             <term>направи резервна копија</term>
-            <note from="translator">imperfective: прави резервна копија, user form: направете резервна копија, noun: правење резервна копија, participle: со резервна копија. Follows from the noun; Microsoft and Android use this phrase. There is no single verb. The object takes на: Направи резервна копија на фотографиите. The status "backed up" is easiest as Има резервна копија. Not бекапирај: Slang. Not прави бекап: Google in places; see the noun. Status: reviewed.</note>
+            <note from="translator">perfective: направи резервна копија, imperfective: прави резервна копија, user form: направете резервна копија, noun: правење резервна копија, participle: со резервна копија. Follows from the noun; Microsoft and Android use this phrase. There is no single verb. The object takes на: Направи резервна копија на фотографиите. The status "backed up" is easiest as Има резервна копија. Not бекапирај: Slang. Not прави бекап: Google in places; see the noun. Status: reviewed.</note>
           </tig>
         </langSet>
       </termEntry>
@@ -1108,7 +1108,7 @@
         <langSet xml:lang="mk">
           <tig>
             <term>емитувај</term>
-            <note from="translator">imperfective: емитува, user form: емитувајте, noun: емитување, participle: емитуван. Google, which made the feature, and Microsoft both use it: 56 older strings, nearly all from Google. Name the target with на: Емитувај на телевизор. The product name Google Cast stays in English. Not пренеси: Kept for transfer. Not проектирај: Jellyfin; suggests a projector. Not кастирај: Slang, copied from English. Status: proposed.</note>
+            <note from="translator">perfective: емитува, imperfective: емитува, user form: емитувајте, noun: емитување, participle: емитуван. Google, which made the feature, and Microsoft both use it: 56 older strings, nearly all from Google. Name the target with на: Емитувај на телевизор. The product name Google Cast stays in English. Not пренеси: Kept for transfer. Not проектирај: Jellyfin; suggests a projector. Not кастирај: Slang, copied from English. Status: proposed.</note>
           </tig>
         </langSet>
       </termEntry>
@@ -1597,7 +1597,7 @@
         <langSet xml:lang="mk">
           <tig>
             <term>компримирај</term>
-            <note from="translator">imperfective: компримира, user form: компримирајте, noun: компресија, participle: компримиран. Both verbs are regular and mean the same. Microsoft, Android and the 2009 government list have компримирај, and the noun is компресија for both. Usage goes against this choice: компресирај, built from that noun, is more frequent in community software and on the web, and a little more in school sources. компримирај stays for its professional support; компресирај is no mistake. Not компресирај: Equally understandable, and more frequent. Not the form of Microsoft and Android. Not збиј: The government dictionary lists збивање; not in use. Status: disputed.</note>
+            <note from="translator">perfective: компримира, imperfective: компримира, user form: компримирајте, noun: компресија, participle: компримиран. Both verbs are regular and mean the same. Microsoft, Android and the 2009 government list have компримирај, and the noun is компресија for both. Usage goes against this choice: компресирај, built from that noun, is more frequent in community software and on the web, and a little more in school sources. компримирај stays for its professional support; компресирај is no mistake. Not компресирај: Equally understandable, and more frequent. Not the form of Microsoft and Android. Not збиј: The government dictionary lists збивање; not in use. Status: disputed.</note>
           </tig>
         </langSet>
       </termEntry>
@@ -1642,7 +1642,7 @@
         <langSet xml:lang="mk">
           <tig>
             <term>конфигурирај</term>
-            <note from="translator">imperative: конфигурирај, user form: конфигурирајте, imperfective: конфигурира, noun: конфигурирање. The verb in 29 of the 33 projects that have the word, Android and Chrome among them. Not подеси: Means "to adjust, to tune". Status: proposed.</note>
+            <note from="translator">imperative: конфигурирај, user form: конфигурирајте, perfective: конфигурира, imperfective: конфигурира, noun: конфигурирање. The verb in 29 of the 33 projects that have the word, Android and Chrome among them. Not подеси: Means "to adjust, to tune". Status: proposed.</note>
           </tig>
         </langSet>
       </termEntry>
@@ -1931,7 +1931,7 @@
         <langSet xml:lang="mk">
           <tig>
             <term>исечи</term>
-            <note from="translator">imperfective: сече, user form: исечете, noun: сечење, participle: исечен. The government list, Microsoft, Android Camera and Android Gallery have исечи, and it leads as a button. отсечи is equally correct: Epson uses it in all its manuals and Microsoft lists it second. On the web the two are level. Pick one per product; исечи is also "cut", so where both commands stand side by side, отсечи is the better word for crop. Button and menu item in an image editor. As a noun name the object, because сечење alone is also cutting text: Сечење на сликата. Not отсечи: Equally correct: Epson and the second form of Microsoft. It stresses the part that is removed. Not скрати: To shorten, which suits text or a video clip. Status: proposed.</note>
+            <note from="translator">perfective: исече, imperfective: сече, user form: исечете, noun: сечење, participle: исечен. The government list, Microsoft, Android Camera and Android Gallery have исечи, and it leads as a button. отсечи is equally correct: Epson uses it in all its manuals and Microsoft lists it second. On the web the two are level. Pick one per product; исечи is also "cut", so where both commands stand side by side, отсечи is the better word for crop. Button and menu item in an image editor. As a noun name the object, because сечење alone is also cutting text: Сечење на сликата. Not отсечи: Equally correct: Epson and the second form of Microsoft. It stresses the part that is removed. Not скрати: To shorten, which suits text or a video clip. Status: proposed.</note>
           </tig>
         </langSet>
       </termEntry>
@@ -2099,7 +2099,7 @@
         <langSet xml:lang="mk">
           <tig>
             <term>отстрани грешки</term>
-            <note from="translator">user form: отстранете грешки, imperfective: отстранува грешки, noun: отстранување грешки. For everybody who is not a programmer отстранување грешки says what happens, and Android's developer options have made it familiar; Microsoft and the 2009 government list agree. For дебагирање: more projects have it, teachers of programming say it, and it is one word with a verb and a noun. In a tool made for programmers it is a good choice. Among programmers дебагирај and the noun дебагирање are accepted technical words. The log levels DEBUG, INFO and WARN stay in English, because they are values and not words. Not дебагирај: Accepted among programmers, and more projects have it. Not clear to other readers. Not чистење од бубачки: A word-for-word joke that stuck in KDE. Status: disputed.</note>
+            <note from="translator">user form: отстранете грешки, perfective: отстрани грешки, imperfective: отстранува грешки, noun: отстранување грешки. For everybody who is not a programmer отстранување грешки says what happens, and Android's developer options have made it familiar; Microsoft and the 2009 government list agree. For дебагирање: more projects have it, teachers of programming say it, and it is one word with a verb and a noun. In a tool made for programmers it is a good choice. Among programmers дебагирај and the noun дебагирање are accepted technical words. The log levels DEBUG, INFO and WARN stay in English, because they are values and not words. Not дебагирај: Accepted among programmers, and more projects have it. Not clear to other readers. Not чистење од бубачки: A word-for-word joke that stuck in KDE. Status: disputed.</note>
           </tig>
         </langSet>
       </termEntry>
@@ -2636,7 +2636,7 @@
         <langSet xml:lang="mk">
           <tig>
             <term>преземи</term>
-            <note from="translator">imperfective: презема, user form: преземете, noun: преземање, participle: преземен. Used by Google, Microsoft, Firefox and the government dictionary: 431 strings in 28 projects, against 247 in 17 for симни. Мицкоски 2021 also gives преземање. The 2017 orthography says that в is neither written nor pronounced in преземе. Not превземи: Misspelling with an extra в. Frequent in Kodi and older community work, so check for it automatically. Not симни: Correct Macedonian, mostly older KDE and speech. Not спушти: Means to lower something. Status: reviewed.</note>
+            <note from="translator">perfective: преземе, imperfective: презема, user form: преземете, noun: преземање, participle: преземен. Used by Google, Microsoft, Firefox and the government dictionary: 431 strings in 28 projects, against 247 in 17 for симни. Мицкоски 2021 also gives преземање. The 2017 orthography says that в is neither written nor pronounced in преземе. Not превземи: Misspelling with an extra в. Frequent in Kodi and older community work, so check for it automatically. Not симни: Correct Macedonian, mostly older KDE and speech. Not спушти: Means to lower something. Status: reviewed.</note>
           </tig>
         </langSet>
       </termEntry>
@@ -2944,7 +2944,7 @@
         <langSet xml:lang="mk">
           <tig>
             <term>испразни ја корпата</term>
-            <note from="translator">imperfective: ја празни корпата, user form: испразнете ја корпата, noun: празнење на корпата. It follows the decision on the noun. The object is definite, so the short pronoun ја is needed. Not испразни корпа: Telegraphic. Leaves out the article and the pronoun, though one known trash is meant. Not празна корпа: Reads "empty" as an adjective. Status: disputed.</note>
+            <note from="translator">perfective: ја испразни корпата, imperfective: ја празни корпата, user form: испразнете ја корпата, noun: празнење на корпата. It follows the decision on the noun. The object is definite, so the short pronoun ја is needed. Not испразни корпа: Telegraphic. Leaves out the article and the pronoun, though one known trash is meant. Not празна корпа: Reads "empty" as an adjective. Status: disputed.</note>
           </tig>
         </langSet>
       </termEntry>
@@ -3036,7 +3036,7 @@
         <langSet xml:lang="mk">
           <tig>
             <term>шифрирај</term>
-            <note from="translator">imperative: шифрирај, user form: шифрирајте, imperfective: шифрира, noun: шифрирање, opposite: дешифрирај. The verb of шифрирање, chosen for the same reasons; енкриптирај is in 9 projects against 7. The opposite is дешифрирај, as in Microsoft's terms and the government list. Not енкриптирај: See encryption. Not кодирај: Means "encode". Status: proposed.</note>
+            <note from="translator">imperative: шифрирај, user form: шифрирајте, perfective: шифрира, imperfective: шифрира, noun: шифрирање, opposite: дешифрирај. The verb of шифрирање, chosen for the same reasons; енкриптирај is in 9 projects against 7. The opposite is дешифрирај, as in Microsoft's terms and the government list. Not енкриптирај: See encryption. Not кодирај: Means "encode". Status: proposed.</note>
           </tig>
         </langSet>
       </termEntry>
@@ -3326,7 +3326,7 @@
         <langSet xml:lang="mk">
           <tig>
             <term>извези</term>
-            <note from="translator">imperfective: извезува, user form: извезете, noun: извоз, participle: извезен. The pair of увези in the same sources. The noun is извоз. Not изнеси: Older KDE; to carry out or to present. Not експортирај: Loanword without need. Status: proposed.</note>
+            <note from="translator">perfective: извезе, imperfective: извезува, user form: извезете, noun: извоз, participle: извезен. The pair of увези in the same sources. The noun is извоз. Not изнеси: Older KDE; to carry out or to present. Not експортирај: Loanword without need. Status: proposed.</note>
           </tig>
         </langSet>
       </termEntry>
@@ -3784,7 +3784,7 @@
         <langSet xml:lang="mk">
           <tig>
             <term>преврти</term>
-            <note from="translator">imperfective: превртува, user form: превртете, noun: превртување, participle: превртен. Microsoft uses it for this meaning, and so do KDE, GNOME and GIMP. Always add the direction: хоризонтално or вертикално. Not сврти: Microsoft for turning a foldable device; for an image it reads as rotate. Not отсликај: Google for screen mirroring. Status: proposed.</note>
+            <note from="translator">perfective: преврти, imperfective: превртува, user form: превртете, noun: превртување, participle: превртен. Microsoft uses it for this meaning, and so do KDE, GNOME and GIMP. Always add the direction: хоризонтално or вертикално. Not сврти: Microsoft for turning a foldable device; for an image it reads as rotate. Not отсликај: Google for screen mirroring. Status: proposed.</note>
           </tig>
         </langSet>
       </termEntry>
@@ -4328,7 +4328,7 @@
         <langSet xml:lang="mk">
           <tig>
             <term>увези</term>
-            <note from="translator">imperfective: увезува, user form: увезете, noun: увоз, participle: увезен. Google, Microsoft, Mozilla and 30 projects in all agree, and the noun увоз is short enough for a title. Not внеси: Older KDE. It means to enter or type in, which forms need. Not импортирај: Loanword without need. Status: proposed.</note>
+            <note from="translator">perfective: увезе, imperfective: увезува, user form: увезете, noun: увоз, participle: увезен. Google, Microsoft, Mozilla and 30 projects in all agree, and the noun увоз is short enough for a title. Not внеси: Older KDE. It means to enter or type in, which forms need. Not импортирај: Loanword without need. Status: proposed.</note>
           </tig>
         </langSet>
       </termEntry>
@@ -4509,7 +4509,7 @@
         <langSet xml:lang="mk">
           <tig>
             <term>покани</term>
-            <note from="translator">imperative: покани, user form: поканете, imperfective: поканува, noun: поканување. The ordinary verb, without rivals. Careful: покани is also the plural of the noun покана, so a menu item "Invites" needs its context checked. Status: proposed.</note>
+            <note from="translator">imperative: покани, user form: поканете, perfective: покани, imperfective: поканува, noun: поканување. The ordinary verb, without rivals. Careful: покани is also the plural of the noun покана, so a menu item "Invites" needs its context checked. Status: proposed.</note>
           </tig>
         </langSet>
       </termEntry>
@@ -5045,7 +5045,7 @@
         <langSet xml:lang="mk">
           <tig>
             <term>заклучи</term>
-            <note from="translator">imperative: заклучи, user form: заклучете, imperfective: заклучува, noun: заклучување, state: заклучен. The ordinary verb, without rivals. The noun for the lock icon is катанец. Status: proposed.</note>
+            <note from="translator">imperative: заклучи, user form: заклучете, perfective: заклучи, imperfective: заклучува, noun: заклучување, state: заклучен. The ordinary verb, without rivals. The noun for the lock icon is катанец. Status: proposed.</note>
           </tig>
         </langSet>
       </termEntry>
@@ -5531,7 +5531,7 @@
         <langSet xml:lang="mk">
           <tig>
             <term>премести во корпата</term>
-            <note from="translator">imperfective: преместува во корпата, user form: преместете во корпата, noun: преместување во корпата, participle: преместен во корпата. It follows the decision on the noun. English also uses "trash" alone as a verb; translate that with the same phrase, because no single Macedonian verb is in use. For the opposite, "restore from trash", write врати од корпата. Not фрли: KDE has Фрли ја датотеката. Lively, but it suggests that the item is gone. Not избриши: Hides the difference between a step that can be undone and a final one. Not премести во отпад: WordPress; follows from отпад. Status: disputed.</note>
+            <note from="translator">perfective: премести во корпата, imperfective: преместува во корпата, user form: преместете во корпата, noun: преместување во корпата, participle: преместен во корпата. It follows the decision on the noun. English also uses "trash" alone as a verb; translate that with the same phrase, because no single Macedonian verb is in use. For the opposite, "restore from trash", write врати од корпата. Not фрли: KDE has Фрли ја датотеката. Lively, but it suggests that the item is gone. Not избриши: Hides the difference between a step that can be undone and a final one. Not премести во отпад: WordPress; follows from отпад. Status: disputed.</note>
           </tig>
         </langSet>
       </termEntry>
@@ -6507,7 +6507,7 @@
         <langSet xml:lang="mk">
           <tig>
             <term>претпочита</term>
-            <note from="translator">imperative: претпочитај, user form: претпочитајте, noun: претпочитање, participle: претпочитан. Both verbs are in the Macedonian dictionary, which explains преферира through претпочита. Before December 2022 претпочита is in 156 strings from 10 projects, Android, Chrome, Microsoft and KDE among them; преферира is in 35 strings from 9, led by GNOME. The number of projects is almost equal, so the choice rests on the larger publishers and on the native verb. For преферира: it is shorter to say and common in speech. Not преферира: A correct dictionary word and a synonym. GNOME, Mozilla and Moodle have it. Status: disputed.</note>
+            <note from="translator">imperative: претпочитај, user form: претпочитајте, imperfective: претпочита, noun: претпочитање, participle: претпочитан. Both verbs are in the Macedonian dictionary, which explains преферира through претпочита. Before December 2022 претпочита is in 156 strings from 10 projects, Android, Chrome, Microsoft and KDE among them; преферира is in 35 strings from 9, led by GNOME. The number of projects is almost equal, so the choice rests on the larger publishers and on the native verb. For преферира: it is shorter to say and common in speech. Not преферира: A correct dictionary word and a synonym. GNOME, Mozilla and Moodle have it. Status: disputed.</note>
           </tig>
         </langSet>
       </termEntry>
@@ -7010,7 +7010,7 @@
         <langSet xml:lang="mk">
           <tig>
             <term>префрли на</term>
-            <note from="translator">imperative: префрли на, user form: префрлете на, imperfective: префрла на, noun: префрлање на, participle: префрлен на. A judgement: no older precedent has this phrase. Before December 2022 6 projects have the word, and they differ: GNOME and WordPress write додели (пак), KDE преповрзи, Chrome and OpenStreetMap преназначи. префрли на says that the thing leaves one owner and goes to another, and always names the receiver. Not додели пак: Means to give the same thing once more, perhaps to the same person. Not преназначи: Understandable; formed by copying the English prefix. Status: proposed.</note>
+            <note from="translator">imperative: префрли на, user form: префрлете на, perfective: префрли на, imperfective: префрла на, noun: префрлање на, participle: префрлен на. A judgement: no older precedent has this phrase. Before December 2022 6 projects have the word, and they differ: GNOME and WordPress write додели (пак), KDE преповрзи, Chrome and OpenStreetMap преназначи. префрли на says that the thing leaves one owner and goes to another, and always names the receiver. Not додели пак: Means to give the same thing once more, perhaps to the same person. Not преназначи: Understandable; formed by copying the English prefix. Status: proposed.</note>
           </tig>
         </langSet>
       </termEntry>
@@ -7501,7 +7501,7 @@
         <langSet xml:lang="mk">
           <tig>
             <term>реши</term>
-            <note from="translator">imperative: реши, user form: решете, imperfective: решава, noun: решавање, participle: решен. The everyday verb: a problem or a dispute се решава. Before December 2022 the two verbs are close. реши is in 36 strings from 7 projects (OpenStreetMap, Wikimedia, Chrome), разреши in 36 strings from 10 (KDE, GNOME, LibreOffice), which includes host names. For conflicts between files разреши is the more frequent of the two. реши was chosen because it is the plain word and leaves разреши to the network sense. Not for "resolve a host name", which is разреши in network texts. Not разреши: Correct, and the usual word for conflicts in KDE and for host names. The strongest rival. Status: disputed.</note>
+            <note from="translator">imperative: реши, user form: решете, perfective: реши, imperfective: решава, noun: решавање, participle: решен. The everyday verb: a problem or a dispute се решава. Before December 2022 the two verbs are close. реши is in 36 strings from 7 projects (OpenStreetMap, Wikimedia, Chrome), разреши in 36 strings from 10 (KDE, GNOME, LibreOffice), which includes host names. For conflicts between files разреши is the more frequent of the two. реши was chosen because it is the plain word and leaves разреши to the network sense. Not for "resolve a host name", which is разреши in network texts. Not разреши: Correct, and the usual word for conflicts in KDE and for host names. The strongest rival. Status: disputed.</note>
           </tig>
         </langSet>
       </termEntry>
@@ -7578,7 +7578,7 @@
         <langSet xml:lang="mk">
           <tig>
             <term>врати од резервна копија</term>
-            <note from="translator">imperfective: враќа од резервна копија, user form: вратете од резервна копија, noun: враќање од резервна копија, participle: вратен од резервна копија. Combines the accepted врати (restore) with резервна копија. Say what is restored when English does: Врати ги податоците од резервна копија. Not обнови од резервна копија: Correct; обнови is also read as "refresh" or "renew". Not врати резервна копија: Common, but literally it returns the copy, not the data. Status: reviewed.</note>
+            <note from="translator">perfective: врати од резервна копија, imperfective: враќа од резервна копија, user form: вратете од резервна копија, noun: враќање од резервна копија, participle: вратен од резервна копија. Combines the accepted врати (restore) with резервна копија. Say what is restored when English does: Врати ги податоците од резервна копија. Not обнови од резервна копија: Correct; обнови is also read as "refresh" or "renew". Not врати резервна копија: Common, but literally it returns the copy, not the data. Status: reviewed.</note>
           </tig>
         </langSet>
       </termEntry>
@@ -7717,7 +7717,7 @@
         <langSet xml:lang="mk">
           <tig>
             <term>повлечи</term>
-            <note from="translator">imperative: повлечи, user form: повлечете, imperfective: повлекува, noun: повлекување. Sources split. отповикај is in 11 projects and 49 strings from before December 2022, повлечи in 7 and 26; Google and Mozilla use both. повлечи was chosen because it goes with all the usual objects: повлечи дозвола, пристап, клуч. Not отповикај: More frequent in older text and correct. Used for recalling a person or cancelling an order; KDE also has it for "undo". Not одземи: Right for taking a right away from a person, wrong for a key or a link. Status: disputed.</note>
+            <note from="translator">imperative: повлечи, user form: повлечете, perfective: повлече, imperfective: повлекува, noun: повлекување. Sources split. отповикај is in 11 projects and 49 strings from before December 2022, повлечи in 7 and 26; Google and Mozilla use both. повлечи was chosen because it goes with all the usual objects: повлечи дозвола, пристап, клуч. Not отповикај: More frequent in older text and correct. Used for recalling a person or cancelling an order; KDE also has it for "undo". Not одземи: Right for taking a right away from a person, wrong for a key or a link. Status: disputed.</note>
           </tig>
         </langSet>
       </termEntry>
@@ -7763,7 +7763,7 @@
         <langSet xml:lang="mk">
           <tig>
             <term>ротирај</term>
-            <note from="translator">imperfective: ротира, user form: ротирајте, noun: ротирање, participle: ротиран. Used by Google and Microsoft. The setting or gesture is the noun ротација. Directions: налево, надесно. Not заврти: Good Macedonian, but some projects use it for flip. Status: proposed.</note>
+            <note from="translator">perfective: ротира, imperfective: ротира, user form: ротирајте, noun: ротирање, participle: ротиран. Used by Google and Microsoft. The setting or gesture is the noun ротација. Directions: налево, надесно. Not заврти: Good Macedonian, but some projects use it for flip. Status: proposed.</note>
           </tig>
         </langSet>
       </termEntry>
@@ -7946,7 +7946,7 @@
         <langSet xml:lang="mk">
           <tig>
             <term>закажи</term>
-            <note from="translator">imperative: закажи, user form: закажете, imperfective: закажува, noun: закажување, state: закажан. The natural verb, familiar from appointments, and the choice of Microsoft and WordPress. распореди means "to arrange, to distribute". Not распореди: To arrange or assign. Status: proposed.</note>
+            <note from="translator">imperative: закажи, user form: закажете, perfective: закаже, imperfective: закажува, noun: закажување, state: закажан. The natural verb, familiar from appointments, and the choice of Microsoft and WordPress. распореди means "to arrange, to distribute". Not распореди: To arrange or assign. Status: proposed.</note>
           </tig>
         </langSet>
       </termEntry>
@@ -8234,7 +8234,7 @@
         <langSet xml:lang="mk">
           <tig>
             <term>сподели</term>
-            <note from="translator">imperfective: споделува, user form: споделете, noun: споделување, participle: споделен. Close to unanimous: 27 of the 28 projects that have the word use it. The noun is споделување, the adjective споделен. Not дели: Older KDE. It first means to divide. Not шерни: Slang. Status: proposed.</note>
+            <note from="translator">perfective: сподели, imperfective: споделува, user form: споделете, noun: споделување, participle: споделен. Close to unanimous: 27 of the 28 projects that have the word use it. The noun is споделување, the adjective споделен. Not дели: Older KDE. It first means to divide. Not шерни: Slang. Status: proposed.</note>
           </tig>
         </langSet>
       </termEntry>
@@ -8370,7 +8370,7 @@
         <langSet xml:lang="mk">
           <tig>
             <term>најави се</term>
-            <note from="translator">imperative: најави се, user form: најавете се, imperfective: се најавува, noun: најавување. Google and most community projects say најав-: 859 strings in 28 projects, against 46 strings in 12 projects with пријав-, Microsoft among them. Original academic writing agrees: 17 works from 2010 to 2021 have најава or најавување and 3 have пријавување. Google writes the plural even on buttons; we keep the singular, as for every other command. One translation for "sign in", "log in" and "log on", because the English difference is only a matter of house style. The preposition is со for the method (најави се со OAuth) and на or во for the place. Not пријави се: Microsoft's choice. пријави also means "report" and "apply", so "Пријави" beside "Report" is ambiguous. Not логирај се: Jargon. Status: disputed.</note>
+            <note from="translator">imperative: најави се, user form: најавете се, perfective: се најави, imperfective: се најавува, noun: најавување. Google and most community projects say најав-: 859 strings in 28 projects, against 46 strings in 12 projects with пријав-, Microsoft among them. Original academic writing agrees: 17 works from 2010 to 2021 have најава or најавување and 3 have пријавување. Google writes the plural even on buttons; we keep the singular, as for every other command. One translation for "sign in", "log in" and "log on", because the English difference is only a matter of house style. The preposition is со for the method (најави се со OAuth) and на or во for the place. Not пријави се: Microsoft's choice. пријави also means "report" and "apply", so "Пријави" beside "Report" is ambiguous. Not логирај се: Jargon. Status: disputed.</note>
           </tig>
         </langSet>
       </termEntry>
@@ -8385,7 +8385,7 @@
         <langSet xml:lang="mk">
           <tig>
             <term>одјави се</term>
-            <note from="translator">imperative: одјави се, user form: одјавете се, imperfective: се одјавува, noun: одјавување. The natural pair of најави се and the form of Google, Microsoft and the community projects that have the term. Not излези: Means closing or leaving the app, not ending the session. Status: proposed.</note>
+            <note from="translator">imperative: одјави се, user form: одјавете се, perfective: се одјави, imperfective: се одјавува, noun: одјавување. The natural pair of најави се and the form of Google, Microsoft and the community projects that have the term. Not излези: Means closing or leaving the app, not ending the session. Status: proposed.</note>
           </tig>
         </langSet>
       </termEntry>
@@ -8400,7 +8400,7 @@
         <langSet xml:lang="mk">
           <tig>
             <term>регистрирај се</term>
-            <note from="translator">imperative: регистрирај се, user form: регистрирајте се, imperfective: се регистрира, noun: регистрација. Clearly different from најави се, which matters because both buttons stand side by side. In English the two differ by one word; in Macedonian they should not look alike. The noun регистрација is well attested, and регистрирај се is what Macedonian websites had on this button in 2022. No older software was found that has it: зачлени се is in 3 projects and запиши се in 1. Not зачлени се: Means joining as a member of an organisation. Fine for a community, odd for a private server. Not запиши се: Suggests enrolling in a course or on a list. Not пријави се: Many readers understand it as "sign in". Status: disputed.</note>
+            <note from="translator">imperative: регистрирај се, user form: регистрирајте се, perfective: се регистрира, imperfective: се регистрира, noun: регистрација. Clearly different from најави се, which matters because both buttons stand side by side. In English the two differ by one word; in Macedonian they should not look alike. The noun регистрација is well attested, and регистрирај се is what Macedonian websites had on this button in 2022. No older software was found that has it: зачлени се is in 3 projects and запиши се in 1. Not зачлени се: Means joining as a member of an organisation. Fine for a community, odd for a private server. Not запиши се: Suggests enrolling in a course or on a list. Not пријави се: Many readers understand it as "sign in". Status: disputed.</note>
           </tig>
         </langSet>
       </termEntry>
@@ -8645,7 +8645,7 @@
         <langSet xml:lang="mk">
           <tig>
             <term>стави во куп</term>
-            <note from="translator">imperfective: става во куп, user form: ставете во куп, noun: ставање во куп, participle: ставен во куп. Uses the noun, so the button and the result carry the same word. No source has this phrase, so it is a judgement; Microsoft's verb is нареди, which also means "arrange" and "order". Not нареди: Microsoft. Without context it does not say that photos disappear into one pile. Not подреди: Sort. Nextcloud has it for stacking. Not натрупај: To heap up; sounds untidy. Status: reviewed.</note>
+            <note from="translator">perfective: стави во куп, imperfective: става во куп, user form: ставете во куп, noun: ставање во куп, participle: ставен во куп. Uses the noun, so the button and the result carry the same word. No source has this phrase, so it is a judgement; Microsoft's verb is нареди, which also means "arrange" and "order". Not нареди: Microsoft. Without context it does not say that photos disappear into one pile. Not подреди: Sort. Nextcloud has it for stacking. Not натрупај: To heap up; sounds untidy. Status: reviewed.</note>
           </tig>
         </langSet>
       </termEntry>
@@ -8948,7 +8948,7 @@
         <langSet xml:lang="mk">
           <tig>
             <term>синхронизирај</term>
-            <note from="translator">imperfective: синхронизира, user form: синхронизирајте, noun: синхронизација, participle: синхронизиран. No competing word in any source: 16 of the 18 projects that have the word. Not синк: Slang. Status: proposed.</note>
+            <note from="translator">perfective: синхронизира, imperfective: синхронизира, user form: синхронизирајте, noun: синхронизација, participle: синхронизиран. No competing word in any source: 16 of the 18 projects that have the word. Not синк: Slang. Status: proposed.</note>
           </tig>
         </langSet>
       </termEntry>
@@ -9040,7 +9040,7 @@
         <langSet xml:lang="mk">
           <tig>
             <term>означи</term>
-            <note from="translator">imperfective: означува, user form: означете, noun: означување, participle: означен. 10 projects have it, and it belongs to the same root as ознака. Означи is sometimes used for "select". Use избери for that, so that the two stay apart. Not тагирај: Informal. The government dictionary lists тагирање as a second form. Status: proposed.</note>
+            <note from="translator">perfective: означи, imperfective: означува, user form: означете, noun: означување, participle: означен. 10 projects have it, and it belongs to the same root as ознака. Означи is sometimes used for "select". Use избери for that, so that the two stay apart. Not тагирај: Informal. The government dictionary lists тагирање as a second form. Status: proposed.</note>
           </tig>
         </langSet>
       </termEntry>
@@ -9377,7 +9377,7 @@
         <langSet xml:lang="mk">
           <tig>
             <term>вклучи/исклучи</term>
-            <note from="translator">noun: вклучување/исклучување, user form: вклучете/исклучете. Macedonian has no single verb for this. The pair with a slash is what Chrome, Android and 10 projects in all write. Смени says that something changes but not between which states. When the English object is something shown or hidden, use прикажи/сокриј. Not смени: Too vague alone; acceptable with an object, as in „Смени ја темата“. Status: proposed.</note>
+            <note from="translator">noun: вклучување/исклучување, user form: вклучете/исклучете, perfective: вклучи/исклучи, imperfective: вклучува/исклучува. Macedonian has no single verb for this. The pair with a slash is what Chrome, Android and 10 projects in all write. Смени says that something changes but not between which states. When the English object is something shown or hidden, use прикажи/сокриј. Not смени: Too vague alone; acceptable with an object, as in „Смени ја темата“. Status: proposed.</note>
           </tig>
         </langSet>
       </termEntry>
@@ -9483,7 +9483,7 @@
         <langSet xml:lang="mk">
           <tig>
             <term>пренеси</term>
-            <note from="translator">imperfective: пренесува, user form: пренесете, noun: пренесување, participle: пренесен. Microsoft has пренеси, and it forms a pair with the noun пренос. Keep премести for moving an item inside one app. Not префрли: Fine in speech; also used for "switch". Status: proposed.</note>
+            <note from="translator">perfective: пренесе, imperfective: пренесува, user form: пренесете, noun: пренесување, participle: пренесен. Microsoft has пренеси, and it forms a pair with the noun пренос. Keep премести for moving an item inside one app. Not префрли: Fine in speech; also used for "switch". Status: proposed.</note>
           </tig>
         </langSet>
       </termEntry>
@@ -9635,7 +9635,7 @@
         <langSet xml:lang="mk">
           <tig>
             <term>извади од архива</term>
-            <note from="translator">imperfective: вади од архива, user form: извадете од архива, noun: вадење од архива, participle: изваден од архива. No professional source has the word, and the few older community strings use four different ones, so this is a judgement. Извади од архива says what happens in ordinary Macedonian, and Google builds the same phrase for the trash ("Moving photo out of trash…" = Се вади фотографијата од корпата…). Not одархивирај: WordPress and Odoo. Understandable, but a made-up verb copied from English. Not деархивирај: Signal for Android. Same objection. Not врати од архива: Nextcloud. Good Macedonian; not chosen because врати already covers restore and undo. Status: proposed.</note>
+            <note from="translator">perfective: извади од архива, imperfective: вади од архива, user form: извадете од архива, noun: вадење од архива, participle: изваден од архива. No professional source has the word, and the few older community strings use four different ones, so this is a judgement. Извади од архива says what happens in ordinary Macedonian, and Google builds the same phrase for the trash ("Moving photo out of trash…" = Се вади фотографијата од корпата…). Not одархивирај: WordPress and Odoo. Understandable, but a made-up verb copied from English. Not деархивирај: Signal for Android. Same objection. Not врати од архива: Nextcloud. Good Macedonian; not chosen because врати already covers restore and undo. Status: proposed.</note>
           </tig>
         </langSet>
       </termEntry>
@@ -9788,7 +9788,7 @@
         <langSet xml:lang="mk">
           <tig>
             <term>отклучи</term>
-            <note from="translator">imperative: отклучи, user form: отклучете, imperfective: отклучува, noun: отклучување, state: отклучен. The ordinary opposite of заклучи. Status: proposed.</note>
+            <note from="translator">imperative: отклучи, user form: отклучете, perfective: отклучи, imperfective: отклучува, noun: отклучување, state: отклучен. The ordinary opposite of заклучи. Status: proposed.</note>
           </tig>
         </langSet>
       </termEntry>
@@ -9803,7 +9803,7 @@
         <langSet xml:lang="mk">
           <tig>
             <term>растури го купот</term>
-            <note from="translator">imperative: растури го купот, user form: растурете го купот, noun: растурање на купот, participle: растурен. The button breaks up the whole pile, and растури says that. The only older precedent is Microsoft's bare растури. The object must stay, because растури alone sounds like damage. The other side: извади од куп is the exact opposite of стави во куп and sounds milder, but it says that one photo is taken out. For that action write Отстрани од купот. Not извади од куп: Milder, but names one photo leaving the pile. Fits "remove from stack". Not растури: Microsoft. Without an object it sounds like damage. Status: disputed.</note>
+            <note from="translator">imperative: растури го купот, user form: растурете го купот, perfective: го растури купот, imperfective: го растура купот, noun: растурање на купот, participle: растурен. The button breaks up the whole pile, and растури says that. The only older precedent is Microsoft's bare растури. The object must stay, because растури alone sounds like damage. The other side: извади од куп is the exact opposite of стави во куп and sounds milder, but it says that one photo is taken out. For that action write Отстрани од купот. Not извади од куп: Milder, but names one photo leaving the pile. Fits "remove from stack". Not растури: Microsoft. Without an object it sounds like damage. Status: disputed.</note>
           </tig>
         </langSet>
       </termEntry>
@@ -9864,7 +9864,7 @@
         <langSet xml:lang="mk">
           <tig>
             <term>ажурирај</term>
-            <note from="translator">imperative: ажурирај, user form: ажурирајте, imperfective: ажурира, noun: ажурирање, state: ажуриран. The word on Android phones and in 33 of the 39 projects that have it. It serves for programs and for data. Not освежи: Means "refresh". Not поднови: MediaWiki family; also "renew". Not надгради: Means "upgrade", a step to a higher version. The press and many websites use it for every update, so readers understand it. Status: proposed.</note>
+            <note from="translator">imperative: ажурирај, user form: ажурирајте, perfective: ажурира, imperfective: ажурира, noun: ажурирање, state: ажуриран. The word on Android phones and in 33 of the 39 projects that have it. It serves for programs and for data. Not освежи: Means "refresh". Not поднови: MediaWiki family; also "renew". Not надгради: Means "upgrade", a step to a higher version. The press and many websites use it for every update, so readers understand it. Status: proposed.</note>
           </tig>
         </langSet>
       </termEntry>
@@ -9925,7 +9925,7 @@
         <langSet xml:lang="mk">
           <tig>
             <term>прикачи</term>
-            <note from="translator">imperfective: прикачува, user form: прикачете, noun: прикачување, participle: прикачен. Sources split. Before December 2022 прикачи is in 301 strings in 10 projects, Google, Nextcloud and WordPress among them; подигни is in 324 strings in 9 projects, nearly all Wikimedia; постави in 93 strings in 10 projects, with Microsoft and the government list. прикачи was chosen because постави is also needed for "set" and "place", so Постави слика can mean "set the picture". The objection: Мицкоски (2021, 2024) calls прикачи unsuitable and asks for постави. His argument is about "attach", where приложи gives the noun прилог and прикачи gives none; for that sense we follow him (attachment = прилог). For "upload" the verbal noun прикачување is regular and in use. Not постави: Microsoft uses it. Valid, but collides with "set". Not подигни: Wikimedia uses it. Literally to lift; understood, less common in apps. Not качи: Everyday speech; informal on a button. Status: reviewed.</note>
+            <note from="translator">perfective: прикачи, imperfective: прикачува, user form: прикачете, noun: прикачување, participle: прикачен. Sources split. Before December 2022 прикачи is in 301 strings in 10 projects, Google, Nextcloud and WordPress among them; подигни is in 324 strings in 9 projects, nearly all Wikimedia; постави in 93 strings in 10 projects, with Microsoft and the government list. прикачи was chosen because постави is also needed for "set" and "place", so Постави слика can mean "set the picture". The objection: Мицкоски (2021, 2024) calls прикачи unsuitable and asks for постави. His argument is about "attach", where приложи gives the noun прилог and прикачи gives none; for that sense we follow him (attachment = прилог). For "upload" the verbal noun прикачување is regular and in use. Not постави: Microsoft uses it. Valid, but collides with "set". Not подигни: Wikimedia uses it. Literally to lift; understood, less common in apps. Not качи: Everyday speech; informal on a button. Status: reviewed.</note>
           </tig>
         </langSet>
       </termEntry>
@@ -10045,7 +10045,7 @@
         <langSet xml:lang="mk">
           <tig>
             <term>потврди</term>
-            <note from="translator">imperative: потврди, user form: потврдете, imperfective: потврдува, noun: потврда. Google's choice and the most common one: 150 strings in 13 projects against 99 in 16 for провери, which Microsoft prefers. It says what the user does: confirms that the address is theirs. When the program does the checking (files, a backup), use провери. Not верифицирај: Understood, but a loan where a plain verb exists. Status: disputed.</note>
+            <note from="translator">imperative: потврди, user form: потврдете, perfective: потврди, imperfective: потврдува, noun: потврда. Google's choice and the most common one: 150 strings in 13 projects against 99 in 16 for провери, which Microsoft prefers. It says what the user does: confirms that the address is theirs. When the program does the checking (files, a backup), use провери. Not верифицирај: Understood, but a loan where a plain verb exists. Status: disputed.</note>
           </tig>
         </langSet>
       </termEntry>

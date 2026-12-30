@@ -30,12 +30,12 @@ type Selection =
 const SINGLE_FILE_TYPES = [".po", ".xlf", ".xliff", ".tsv"];
 
 /** Files that hold one language each. The two files of a translation are from the same group. */
-const PAIRED_FILE_TYPES = [[".json", ".arb"], [".xml"]];
+const PAIRED_FILE_TYPES = [[".json", ".arb"], [".xml"], [".md", ".markdown", ".txt"]];
 
 export const ACCEPTED_TYPES = [...SINGLE_FILE_TYPES, ...PAIRED_FILE_TYPES.flat()];
 
 /** For the visitor: the types of a single file, and those of two. Not every .xml file is a translation. */
-export const ACCEPTED_FORMATS = [SINGLE_FILE_TYPES, [".json", ".arb", "strings.xml"]] as const;
+export const ACCEPTED_FORMATS = [SINGLE_FILE_TYPES, [".json", ".arb", "strings.xml", ".md", ".txt"]] as const;
 
 /** From this part of Cyrillic letters a file counts as Macedonian: its keys and tags are in Latin letters. */
 const MACEDONIAN_SHARE = 0.1;

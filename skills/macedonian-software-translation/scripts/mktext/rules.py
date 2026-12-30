@@ -14,6 +14,7 @@ from mktext import catalog
 from mktext.comparison import Comparison, compare
 from mktext.findings import Finding, Level, Message, Rule
 from mktext.glossary import Term
+from mktext.grammar import check_grammar
 from mktext.icu_rules import check_icu
 from mktext.letters import ALPHABET, has_clean_words, in_one_alphabet, letters_of
 from mktext.placeholders import Placeholder, placeholders, tags
@@ -230,6 +231,10 @@ def check_spelling(texts: Comparison) -> Iterator[Finding]:
     return check_wording(texts.plain)
 
 
+def check_verbs_and_pronouns(texts: Comparison) -> Iterator[Finding]:
+    return check_grammar(texts.plain)
+
+
 def check_untranslated(texts: Comparison) -> Iterator[Finding]:
     if texts.english != texts.macedonian:
         return
@@ -389,6 +394,7 @@ CHECKS: tuple[Check, ...] = (
     check_single_vowels,
     check_english_words,
     check_spelling,
+    check_verbs_and_pronouns,
     check_quotation_marks,
     check_end_signs,
     check_full_stop,

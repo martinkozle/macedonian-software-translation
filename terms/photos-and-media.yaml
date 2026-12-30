@@ -602,7 +602,7 @@
   definition: >-
     To cut away the edges of an image.
   mk: исечи
-  forms: {imperfective: сече, user_form: исечете, noun: сечење, participle: исечен}
+  forms: {perfective: исече, imperfective: сече, user_form: исечете, noun: сечење, participle: исечен}
   context: >-
     Button and menu item in an image editor. As a noun name the object, because сечење alone is also
     cutting text: Сечење на сликата.
@@ -651,7 +651,7 @@
   definition: >-
     To turn an image around its centre.
   mk: ротирај
-  forms: {imperfective: ротира, user_form: ротирајте, noun: ротирање, participle: ротиран}
+  forms: {perfective: ротира, imperfective: ротира, user_form: ротирајте, noun: ротирање, participle: ротиран}
   status: proposed
   confidence: high
   reason: >-
@@ -674,7 +674,7 @@
   definition: >-
     To mirror an image from left to right or from top to bottom.
   mk: преврти
-  forms: {imperfective: превртува, user_form: превртете, noun: превртување, participle: превртен}
+  forms: {perfective: преврти, imperfective: превртува, user_form: превртете, noun: превртување, participle: превртен}
   status: proposed
   confidence: medium
   reason: >-
@@ -1443,7 +1443,7 @@
   definition: >-
     To attach a tag to an item, or to say who is in a photo.
   mk: означи
-  forms: {imperfective: означува, user_form: означете, noun: означување, participle: означен}
+  forms: {perfective: означи, imperfective: означува, user_form: означете, noun: означување, participle: означен}
   context: >-
     Означи is sometimes used for "select". Use избери for that, so that the two stay apart.
   status: proposed
@@ -1878,7 +1878,7 @@
   definition: >-
     To put several photos into one stack.
   mk: стави во куп
-  forms: {imperfective: става во куп, user_form: ставете во куп, noun: ставање во куп, participle: ставен во куп}
+  forms: {perfective: стави во куп, imperfective: става во куп, user_form: ставете во куп, noun: ставање во куп, participle: ставен во куп}
   status: reviewed
   confidence: low
   reason: >-
@@ -1902,7 +1902,7 @@
   definition: >-
     To take photos out of a stack so that each is shown separately.
   mk: растури го купот
-  forms: {imperative: растури го купот, user_form: растурете го купот, noun: растурање на купот, participle: растурен}
+  forms: {imperative: растури го купот, user_form: растурете го купот, perfective: го растури купот, imperfective: го растура купот, noun: растурање на купот, participle: растурен}
   status: disputed
   confidence: low
   reason: >-
@@ -1926,7 +1926,7 @@
   definition: >-
     To play media from this device on a TV or speaker.
   mk: емитувај
-  forms: {imperfective: емитува, user_form: емитувајте, noun: емитување, participle: емитуван}
+  forms: {perfective: емитува, imperfective: емитува, user_form: емитувајте, noun: емитување, participle: емитуван}
   context: >-
     The product name Google Cast stays in English.
   status: proposed

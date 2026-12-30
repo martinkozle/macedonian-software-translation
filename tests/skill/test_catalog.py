@@ -4,10 +4,11 @@ import pytest
 
 from mktext import catalog
 from mktext.findings import Message, Rule
+from mktext.grammar import grammar_rules
 from mktext.wording import WORDING_RULES
 
 TITLES = [value.title for value in vars(catalog).values() if isinstance(value, Rule)] + [
-    wording.rule.title for wording in WORDING_RULES
+    pattern_rule.rule.title for pattern_rule in (*WORDING_RULES, *grammar_rules())
 ]
 
 

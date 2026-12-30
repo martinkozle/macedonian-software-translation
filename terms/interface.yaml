@@ -437,7 +437,7 @@
   definition: >-
     To change something from on to off, or from off to on.
   mk: вклучи/исклучи
-  forms: {noun: вклучување/исклучување, user_form: вклучете/исклучете}
+  forms: {noun: вклучување/исклучување, user_form: вклучете/исклучете, perfective: вклучи/исклучи, imperfective: вклучува/исклучува}
   context: >-
     When the English object is something shown or hidden, use прикажи/сокриј.
   status: proposed

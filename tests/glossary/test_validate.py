@@ -17,7 +17,10 @@ def test_good_glossary(
     write_terms("a.yaml", ["", "{id: open, en: open, mk: отвори}"])
     assert validate.main([]) == 0
     assert capsys.readouterr().out == (
-        "sources.yaml: 2 sources, 0 errors, 0 warnings\na.yaml: 2 valid entries, 0 errors, 0 warnings\nOK\n"
+        "sources.yaml: 2 sources, 0 errors, 0 warnings\n"
+        "verbs.yaml: 1 verbs, 0 errors, 0 warnings\n"
+        "a.yaml: 2 valid entries, 0 errors, 0 warnings\n"
+        "OK\n"
     )
 
 
@@ -32,6 +35,7 @@ def test_errors_of_all_checks(
     assert capsys.readouterr().out == (
         "sources.yaml: 1 sources, 1 errors, 0 warnings\n"
         "  error   app: 'origin' is missing\n"
+        "verbs.yaml: 1 verbs, 0 errors, 0 warnings\n"
         "a.yaml: 2 valid entries, 3 errors, 1 warnings\n"
         "  error   save: Additional properties are not allowed ('colour' was unexpected)\n"
         "  error   save: mk: 'зачувaј' mixes Cyrillic with the Latin letter(s) a\n"
@@ -78,6 +82,7 @@ def test_no_term_files(capsys: pytest.CaptureFixture[str]) -> None:
     assert validate.main([]) == 1
     assert capsys.readouterr().out == (
         "sources.yaml: 2 sources, 0 errors, 0 warnings\n"
+        "verbs.yaml: 1 verbs, 0 errors, 0 warnings\n"
         "terms/: 0 valid entries, 1 errors, 0 warnings\n"
         "  error   -: no term files found\n"
         "FAILED\n"

@@ -49,9 +49,11 @@ function copyFontLicences(): void {
   }
 }
 
-/** The Python files and the glossary table in one file, so that the browser needs no list of them. */
+/** The Python files and the tables that they read in one file, so that the browser needs no list of them. */
 function packSkill(): void {
-  const paths = [...globSync("scripts/mktext/*.py", { cwd: SKILL }), "references/terms.tsv"];
+  const paths = ["scripts/mktext/*.py", "references/*.tsv"].flatMap((pattern) =>
+    globSync(pattern, { cwd: SKILL }),
+  );
   const files = paths.map((path) => [path, readFileSync(join(SKILL, path), "utf8")]);
   const bridge = ["scripts/bridge.py", readFileSync(join(SITE, "bridge.py"), "utf8")];
   write("assets/skill.json", JSON.stringify(Object.fromEntries([...files, bridge])));

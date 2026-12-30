@@ -15,6 +15,7 @@ from glossary.model import (
     RejectionLevel,
     Source,
     SourceKind,
+    Verb,
 )
 
 
@@ -52,6 +53,16 @@ def parse_entry(fields: Fields) -> Entry:
         examples=tuple(_example(item) for item in fields.list_of_fields("examples")),
         see=fields.texts("see"),
         decided=_decision(fields.fields("decided")),
+    )
+
+
+def parse_verb(fields: Fields) -> Verb:
+    """Read a verb that fits schema.json."""
+    return Verb(
+        imperative=fields.text("imperative"),
+        imperative_plural=fields.text("imperative_plural"),
+        perfective=fields.text("perfective"),
+        imperfective=fields.text("imperfective"),
     )
 
 

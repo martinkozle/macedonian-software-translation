@@ -10,16 +10,19 @@ from mktext.android import compare_android, parse_android
 from mktext.findings import BilingualError, Message
 from mktext.json_texts import compare_json, parse_json
 from mktext.po import english_from_po, translation_from_po
+from mktext.prose import compare_prose
 from mktext.translation import TextPair, Translation, count_empty
 from mktext.xliff import parse_xliff, translation_from_xliff
 
 WHAT_TO_GIVE = Message(
-    "give one .po, .xlf, .xliff or .tsv file, or two JSON or Android .xml files, English first",
+    "give one .po, .xlf, .xliff or .tsv file, "
+    "or two JSON, Android .xml, Markdown or .txt files, English first",
     "Потребна е една датотека .po, .xlf, .xliff или .tsv, "
-    "или две датотеки JSON или .xml од Android, прво англиската",
+    "или две датотеки JSON, .xml од Android, Markdown или .txt, прво англиската",
 )
 _JSON = frozenset({".json", ".arb"})
 _XLIFF = frozenset({".xlf", ".xliff"})
+_PROSE = frozenset({".md", ".markdown", ".txt"})
 
 
 def read_translation(paths: Sequence[Path]) -> Translation:
@@ -45,6 +48,8 @@ def _read_by_type(paths: Sequence[Path]) -> Translation:
         english, macedonian = paths
         if set(suffixes) <= _JSON:
             return compare_json(parse_json(_read_text(english)), parse_json(_read_text(macedonian)))
+        if set(suffixes) <= _PROSE:
+            return compare_prose(_read_text(english), _read_text(macedonian))
         if suffixes == [".xml", ".xml"]:
             return compare_android(
                 parse_android(english.read_bytes()), parse_android(macedonian.read_bytes())

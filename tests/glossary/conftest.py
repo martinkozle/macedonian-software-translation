@@ -29,6 +29,7 @@ app:
   origin: community
   era: mixed
 """
+VERBS = "- {imperative: кликни, imperative_plural: кликнете, perfective: кликне, imperfective: кликнува}\n"
 ENTRY = """
 id: save
 en: save
@@ -50,9 +51,10 @@ def _mapping(text: str) -> dict[str, object]:
 
 @pytest.fixture
 def root(tmp_path: Path) -> Path:
-    """A repository with two sources, the real schema and no terms."""
+    """A repository with two sources, one verb, the real schema and no terms."""
     (tmp_path / "terms").mkdir()
     (tmp_path / "sources.yaml").write_text(SOURCES, encoding="utf-8")
+    (tmp_path / "verbs.yaml").write_text(VERBS, encoding="utf-8")
     shutil.copy(ROOT / "schema.json", tmp_path)
     return tmp_path
 
