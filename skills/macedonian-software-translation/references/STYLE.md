@@ -416,8 +416,7 @@ False friends: words that look like the English one and mean something else.
 
 | English | Bad | Good | Why | Source |
 |---|---|---|---|---|
-| actual size | актуелна големина | вистинска големина | актуелен is "current, topical" | `drmj` |
-| eventually | евентуално | на крајот, по некое време | евентуално is "possibly"; the dictionary explains it as „можеби“, although it gives "eventually" as the English word | `drmj` |
+| eventually | евентуално | на крајот, по некое време | евентуално is "possibly" | `wiktionary` |
 | magazine | магацин | списание | магацин is a warehouse | `drmj` |
 | concurrency | конкуренција | истовременост | конкуренција is business competition | judgement |
 

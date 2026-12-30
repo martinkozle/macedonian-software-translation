@@ -30,6 +30,16 @@ drmj:
   kind: dictionary
   note: "Its official status is not stated on the site. Name the headword in id."
 
+wiktionary:
+  title: "English Wiktionary"
+  publisher: "Wikimedia"
+  url: "https://en.wiktionary.org/"
+  licence: "CC-BY-SA-4.0"
+  origin: community
+  era: mixed
+  kind: dictionary
+  note: "Written by volunteers. Name the headword in id."
+
 friedman:
   title: "V. Friedman, Macedonian (grammar chapter)"
   publisher: "V. Friedman"

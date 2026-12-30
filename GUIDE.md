@@ -36,8 +36,7 @@ We searched the translations of 52 software projects, published before December 
 
 | English | ❌ | ✅ | Why |
 |---|---|---|---|
-| actual size | актуелна големина | вистинска големина | „Актуелен“ means "current" [drmj] |
-| eventually | евентуално | на крајот, по некое време | „Евентуално“ means "possibly"; the dictionary explains it as „можеби“, although it gives "eventually" as the English word [drmj] |
+| eventually | евентуално | на крајот, по некое време | „Евентуално“ means "possibly" [wiktionary] |
 | General (title) | Генерално | Општо | „Генерално“ means "mainly, in general" [judgement] |
 
 ## 2. Addressing the user
@@ -159,7 +158,7 @@ The sources disagree on these terms. The arguments for and against are in [dist/
 
 ## Sources
 
-The short names are keys in [`sources.yaml`](sources.yaml), with addresses and licences: `pravopis-2017` (the official orthography), `drmj` (digital dictionary), `friedman` (grammar), `cldr` (Unicode data for Macedonian), `microsoft-style-guide`, `foss-rules-2004` (rules of Free Software Macedonia), `makedonskijazik-mk` (school grammar).
+The short names are keys in [`sources.yaml`](sources.yaml), with addresses and licences: `pravopis-2017` (the official orthography), `drmj` (digital dictionary), `friedman` (grammar), `cldr` (Unicode data for Macedonian), `microsoft-style-guide`, `foss-rules-2004` (rules of Free Software Macedonia), `wiktionary` (written by volunteers), `makedonskijazik-mk` (school grammar).
 
 The numbers in section 1 were counted on 29 December 2026. The search patterns are in `counts.tsv`, in the rows named `GUIDE`.
 
