@@ -103,6 +103,15 @@ uv run scripts/validate.py
 uv run scripts/build.py
 ```
 
+After a change in a script, run:
+
+```sh
+uv run ruff format
+uv run ruff check
+uv run ty check
+uv run pytest
+```
+
 ## Licences
 
 | Part | Licence |

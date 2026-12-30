@@ -103,6 +103,15 @@ uv run scripts/validate.py
 uv run scripts/build.py
 ```
 
+По измена во скрипта извршете:
+
+```sh
+uv run ruff format
+uv run ruff check
+uv run ty check
+uv run pytest
+```
+
 ## Лиценци
 
 | Дел | Лиценца |

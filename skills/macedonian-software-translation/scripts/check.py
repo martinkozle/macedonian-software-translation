@@ -9,364 +9,117 @@
 
 error    breaks the message, or is a spelling mistake
 warning  often wrong; read the text and decide. A warning can be a false alarm.
-term     a word that the glossary does not choose, one line per word. If the project always uses that word, keep it.
+term     a word that the glossary does not choose, one line per word. \
+If the project always uses that word, keep it.
 
-It cannot tell whether a sentence is good Macedonian or has the right meaning. Exit code 1 if there is an error.
+It cannot tell whether a sentence is good Macedonian or has the right meaning. \
+Exit code 1 if there is an error.
 """
 
+from __future__ import annotations
+
 import argparse
-import collections
-import json
-import re
 import sys
-import unicodedata
+from collections import Counter, defaultdict
+from collections.abc import Sequence
+from dataclasses import dataclass
 from pathlib import Path
 
-from messages import (
-    BRACES,
-    ICU,
-    PRINTF,
-    TAG,
-    finished,
-    parse_icu,
-    placeholders,
-    po_entries,
-    tags,
-    text_of,
-    use_utf8,
-    visible,
-    walk,
-)
-
-import terms as glossary
-
-CODE = re.compile(r"https?://\S+|&#?\w+;|\S+@\S+\.\S+|`[^`]*`|\S*[/\\_*=]\S*|\b[\w-]+\.[a-z]{2,4}\b")
-ALPHABET = set("абвгдѓежзѕијклљмнњопрстќуфхцчџшѐѝ")
-PLURAL = {"one", "other"}
-ORDINAL = {"one", "two", "many", "other"}
-
-# (pattern, level, message). Spelling and grammar that is wrong whatever the English says.
-WRONG = [
-    (re.compile(p, re.I), level, message)
-    for p, level, message in [
-        (
-            r"\b(?:до|соз|пре|из|про|об)дади(?:те)?\b|\bсоздади(?:те)?\b",
-            "error",
-            "the imperative ends in -дај: додај, создај",
-        ),
-        (r"\bпревзе[мд]\w*", "error", "without „в“: преземи, преземање"),
-        (r"\bпо(?:држ|дрш)\w*", "error", "with two „д“: поддршка, поддржува"),
-        (
-            r"\bнемож(?:е|ам|ат|еш|еме|ете|еше)\b|\bнеуспеа(?:в|вме|вте|ја)?\b",
-            "error",
-            "„не“ stands apart from the verb",
-        ),
-        (r"\bсеуште\b", "error", "write „сѐ уште“"),
-        (r"\bсе уште\b(?! по)", "warning", '"still" and "yet" are „сѐ уште“'),
-        (r"\bво предвид\b", "error", "write „предвид“ without „во“"),
-        (r"\bда ли\b", "error", "write „дали“"),
-        (r"\b(?:све|сутра|вечерас|тачно|уствари|пречиц[аи]|подешавањ[ае]|обавештењ[ае])\b", "error", "this is Serbian"),
-        (
-            r"\bбило (?:кој|која|кое|кои|каков|каква|какво|какви|што|каде|кога|кого|чиј)\b",
-            "warning",
-            "the pronoun comes first: кој било, што било",
-        ),
-        (r"(?<=[\d}#] )(?:денови|часови)\b", "warning", "after a number: дена, часа"),
-        (r"\b(?-i:[A-Z]{2,5})-(?:от|та|то|от|ите)\b", "warning", "put the article on a noun: PIN-кодот, URL-адресата"),
-        (
-            r"\b(?-i:PIN|URL|IP|QR|SIM|USB|XML|PDF|HTML|JSON|CSV|API) (?:код|адрес|датотек|картичк|уред|документ|клуч)\w*",
-            "warning",
-            "a hyphen after the abbreviation: PIN-код",
-        ),
-        (r"\b(?:ве )?молиме\b", "warning", 'leave out "please"'),
-        (r"\.\.\.", "warning", "use one character: …"),
-        (r"—", "warning", "Macedonian uses the short dash: –"),
-        (
-            r"(?<=[а-шѓѕјљњќџ])(?:\((?:а|и|та|ти|на|ка)\)|/(?:а|и|та|ла)\b)",
-            "warning",
-            "do not write two forms; choose a wording without gender or number",
-        ),
-    ]
-]
+from mktext import glossary
+from mktext.console import use_utf8
+from mktext.files import TextPair, Translation, read_translation
+from mktext.findings import Level, LocatedFinding
+from mktext.rules import check
 
 
-# ---------------------------------------------------------------- ICU messages
+@dataclass(frozen=True)
+class Options:
+    files: list[Path]
+    pairs: list[TextPair]
+    only_errors: bool
 
 
-def shows_number(branch, name):
-    return any(n[2] is None and n[0] in ("#", name) for n in walk(branch))
-
-
-def check_icu(src, tgt, add):
-    have, want = ({n[0] for n in walk(t)} - {"#"} for t in (tgt, src))
-    for name in sorted(want - have):
-        add("error", f"{{{name}}} is missing")
-    for name in sorted(have - want):
-        add("error", f"{{{name}}} is not in the English")
-    selects = {n[0]: set(n[2]) for n in walk(src) if n[1] == "select"}
-    for name, kind, options in walk(tgt):
-        if options is None:
-            continue
-        if "other" not in options:
-            add("error", f'{{{name}, {kind}}} has no "other" branch')
-        if kind == "select":
-            for branch in sorted(set(options) - selects.get(name, set(options)) - {"other"}):
-                add("error", f'{{{name}, select}} has a branch "{branch}" that the English does not have')
-            continue
-        allowed = PLURAL if kind == "plural" else ORDINAL
-        for branch in options:
-            if branch not in allowed and not branch.startswith("="):
-                add("error", f'"{branch}" does not exist in Macedonian; use {", ".join(sorted(allowed))} or =N')
-        if kind != "plural":
-            continue
-        if "one" not in options:
-            if any(n[1] == "plural" and n[0] == name and "one" in n[2] for n in walk(src)):
-                add("warning", f'{{{name}, plural}} has no "one" branch, which 1, 21, 31 and 101 need')
-        elif shows_number(options.get("other", []), name) and not shows_number(options["one"], name):
-            add(
-                "error",
-                f'"one" of {{{name}}} also covers 21, 31 and 101: write # there, and put a text without a number in =1',
-            )
-
-
-# ---------------------------------------------------------------- one text
-
-
-def last(text):
-    text = TAG.sub("", text).rstrip(" \n\"”“'’)")
-    return "…" if text.endswith("...") else text[-1:]
-
-
-def check_letters(en, mk, own, add):
-    if unicodedata.normalize("NFC", mk) != mk:
-        add("error", "an accent is a separate character; use ѐ (U+0450) and ѝ (U+045D)")
-        mk = unicodedata.normalize("NFC", mk)
-    clean = CODE.sub(" ", mk)
-    english = {w.lower() for w in re.findall(r"[A-Za-z]+", en)}
-    cyrillic = re.search(r"[Ѐ-ӿ]", clean)
-    for word in dict.fromkeys(re.findall(r"[^\W\d_]+", clean)):
-        latin = [c for c in word if "LATIN" in unicodedata.name(c, "")]
-        other = [c for c in word if "CYRILLIC" in unicodedata.name(c, "")]
-        if latin and other:
-            few = latin if len(latin) <= len(other) else other
-            add(
-                "error",
-                f"„{word}“ mixes Latin and Cyrillic: "
-                + ", ".join(f"{c} is U+{ord(c):04X}" for c in dict.fromkeys(few)),
-            )
-        for c in dict.fromkeys(other if word not in en else ""):  # names of languages stay
-            if c.lower() not in ALPHABET:
-                add("error", f"„{c}“ in „{word}“ is not a Macedonian letter")
-    for word in dict.fromkeys(re.findall(r"(?<![\w-])[aeo](?![\w-])", clean)) if cyrillic else ():
-        if word not in english:
-            add("error", f'the word "{word}" is a Latin letter')
-    if cyrillic:
-        outside = re.sub(r"\([^)]*\)|\bhttps?\b", " ", clean)
-        left = [w for w in dict.fromkeys(re.findall(r"(?<![\w-])[a-z]{4,}(?![\w-])", outside)) if w in english - own]
-        if left:
-            add("warning", "English words left: " + ", ".join(left))
-
-
-def check_terms(matched, mk, add):
-    wanted = [r["mk"].lower() for r in matched]
-    for r in matched:
-        for form in (f.strip() for f in (r["never"] or "").split(";")):
-            if len(form) < 3 or any(re.search(r"(?<!\w)" + re.escape(form.lower()) + r"(?!\w)", w) for w in wanted):
-                continue  # right for another meaning of a word in this text
-            if re.search(r"(?<!\w)" + re.escape(form) + r"(?!\w)", mk, re.I):
-                add("term", f'„{form}“ for "{r["en"]}" ({r["pos"]}): the glossary has „{r["mk"]}“')
-
-
-def check(en, mk, rows=()):
-    """A list of (level, message) for one pair of texts."""
-    found = []
-
-    def add(level, message):
-        if (level, message) not in found:
-            found.append((level, message))
-
-    mk_text, en_end, mk_end = mk, en, mk
-    if ICU.search(en) or ICU.search(mk):
-        try:
-            src, tgt = parse_icu(en), None
-        except ValueError:
-            src = None
-        if src is not None:
-            try:
-                tgt = parse_icu(mk)
-            except ValueError as e:
-                add("error", f"the ICU message is broken: {e}")
-            else:
-                check_icu(src, tgt, add)
-                mk_text, en_end, mk_end = text_of(tgt), finished(src), finished(tgt)
-    else:
-        a, b = placeholders(en), placeholders(mk)
-        for x in sorted(set(a) - set(b)):
-            add("error", f"{a[x]} is missing")
-        for x in sorted(set(b) - set(a)):
-            add(
-                "error",
-                f"{b[x]} is not in the English"
-                + (
-                    ", or is in another place than there: number them, as in %2$s"
-                    if x[0] == "%" and x[1].isdigit()
-                    else ""
-                ),
-            )
-    a, b = tags(en), tags(mk)
-    if a != b:
-        add("error", "the tags differ: " + ", ".join(sorted(t + ">" for t in a ^ b)))
-
-    matched = glossary.find(rows, visible(en))
-    plain = BRACES.sub("{}", PRINTF.sub("{}", TAG.sub(" ", mk_text)))
-    own = {w for r in matched for w in re.findall(r"[a-z]+", r["mk"])}  # Latin words that the glossary itself uses
-    check_letters(en, plain, own, add)
-    for rx, level, message in WRONG:
-        m = rx.search(plain)
-        if m and not (message.startswith("use one") and "..." not in plain):
-            add(level, f"„{m.group().strip()}“: {message}")
-    if re.search(r'"[^"]*[Ѐ-ӿ][^"]*"|”', plain):
-        add("warning", "the quotation marks are „ and “")
-
-    x, y = last(en_end), last(mk_end)
-    for sign in ":?…":
-        if x and y and (x == sign) != (y == sign):
-            add("warning", f'the English {"ends" if x == sign else "does not end"} with "{sign}"')
-    if x and y and (x == ".") != (y == ".") and "!" not in (x, y) and len(en) > 4:
-        add("warning", f"the English {'ends' if x == '.' else 'does not end'} with a full stop")
-    if y == "!" and x != "!":
-        add("warning", "an exclamation mark that the English does not have")
-    if (len(en) - len(en.lstrip()), len(en) - len(en.rstrip())) != (
-        len(mk) - len(mk.lstrip()),
-        len(mk) - len(mk.rstrip()),
-    ):
-        add("error", "the spaces at the start or the end differ")
-    a, b = en.lstrip(' "“„'), mk.lstrip(' "“„')
-    if a[:1].isupper() and b[:1].islower():
-        add("warning", "the English starts with a capital letter")
-    if en == mk and re.search(r"\b[a-z]{3,}", BRACES.sub("", TAG.sub("", en))):
-        add("warning", "the text is still English")
-    check_terms(matched, plain, add)
-    return found
-
-
-# ---------------------------------------------------------------- files
-
-
-def flat(value, prefix=""):
-    items = value.items() if isinstance(value, dict) else enumerate(value)
-    for k, v in items:
-        if str(k).startswith("@"):  # ARB metadata
-            continue
-        if isinstance(v, (dict, list)):
-            yield from flat(v, f"{prefix}{k}.")
-        elif isinstance(v, str):
-            yield f"{prefix}{k}", v
-
-
-def counted(one, other):
-    """The English to compare the form for one with. It also covers 21, 31 and 101, so it needs the number."""
-    return other if set(placeholders(one)) < set(placeholders(other)) else one
-
-
-def read_json(en_file, mk_file):
-    en, mk = (dict(flat(json.loads(Path(f).read_text(encoding="utf-8-sig")))) for f in (en_file, mk_file))
-    pairs, notes = [], []
-    for key, text in mk.items():
-        if not text:
-            continue
-        m = re.fullmatch(r"(.*[_.])(zero|one|two|few|many|other)", key, re.S)  # i18next, Rails
-        stem, form = m.groups() if m else ("", "")
-        other = en.get(stem + "other") if form else None
-        if other is None and key in en:
-            pairs.append((key, en[key], text))
-        elif other is None:
-            notes.append((key, "error", "this key is not in the English file"))
-        elif form not in (ORDINAL if stem.endswith("ordinal_") else PLURAL | {"zero"}):
-            notes.append((key, "error", "Macedonian has only the forms one and other"))
-        elif form != "zero":
-            pairs.append((key, counted(en.get(key, other), other), text))
-    return pairs, notes, sum(1 for k in en if not mk.get(k))
-
-
-def read_po(text):
-    """Pairs of a gettext file, notes on its header, and the number of texts without a translation."""
-    pairs, notes, missing = [], [], 0
-    for e in po_entries(text):
-        en, many = e.get("msgid", ""), e.get("msgid_plural")
-        if not en:
-            m = re.search(r"Plural-Forms:([^\n]*)", e.get("msgstr", ""))
-            rule = re.sub(r"\s", "", m.group(1)) if m else ""
-            if m and not ("nplurals=2" in rule and "%100" in rule):
-                notes.append(
-                    ("header", "warning", "Plural-Forms should be: nplurals=2; plural=(n%10==1 && n%100!=11) ? 0 : 1;")
-                )
-        elif e.get("fuzzy"):  # gettext does not show these
-            missing += 1
-        elif many is None:
-            pairs.append((en, en, e.get("msgstr", "")))
-        else:
-            pairs += [
-                (en + " [0]", counted(en, many), e.get("msgstr[0]", "")),
-                (en + " [1]", many, e.get("msgstr[1]", "")),
-            ]
-    return pairs, notes, missing + sum(1 for p in pairs if not p[2])
-
-
-def read(files):
-    kinds = [Path(f).suffix.lower() for f in files]
-    if len(files) == 2 and set(kinds) <= {".json", ".arb"}:
-        return read_json(*files)
-    if kinds == [".po"]:
-        return read_po(Path(files[0]).read_text(encoding="utf-8-sig"))
-    if kinds == [".tsv"]:
-        lines = [x.split("\t") for x in Path(files[0]).read_text(encoding="utf-8-sig").splitlines() if x.strip()]
-        for n, x in enumerate(lines, 1):
-            if len(x) < 2:
-                raise ValueError(f"no tab in line {n}")
-        return [(x[0], x[0], x[1]) for x in lines], [], sum(1 for x in lines if not x[1])
-    raise ValueError("give two JSON files (English first), one .po file or one .tsv file")
-
-
-def main():
-    use_utf8()
-    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("files", nargs="*")
-    p.add_argument("--pair", nargs=2, action="append", default=[], metavar=("EN", "MK"))
-    p.add_argument("--errors", action="store_true", help="print only the errors")
-    o = p.parse_args()
-    if not (o.files or o.pair):
-        p.error("give two JSON files, one .po file, one .tsv file or --pair")
-    pairs, notes, missing = [], [], 0
-    if o.files:
-        try:
-            pairs, notes, missing = read(o.files)
-        except (OSError, ValueError) as e:
-            sys.exit(f"cannot read the files: {e}")
-    pairs += [(en, en, mk) for en, mk in o.pair]
-    rows = glossary.load()
-    results = notes + [(key, *f) for key, en, mk in pairs if mk for f in check(en, mk, rows)]
-    count = collections.Counter(level for _, level, _ in results)
-    words = collections.defaultdict(list)
-    for key, level, message in results:
-        name = " ".join(key.split())[:80]
-        if level == "term":
-            words[message].append(name)
-        elif level == "error" or not o.errors:
-            print(f"{level}: {name}: {message}")
-    if not o.errors:
-        for message, keys in sorted(words.items(), key=lambda x: -len(x[1])):
-            print(
-                f"term: {message}; {len(keys)} text{'s' * (len(keys) > 1)}: "
-                + ", ".join(keys[:3])
-                + (" …" if len(keys) > 3 else "")
-            )
-    print(
-        f"{sum(1 for x in pairs if x[2])} texts checked, {count['error']} errors, {count['warning']} warnings, {len(words)} words to look at"
-        + (f", {missing} without a translation" if missing else ""),
-        file=sys.stderr,
+def parse_options() -> Options:
+    parser = argparse.ArgumentParser(
+        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
-    return 1 if count["error"] else 0
+    parser.add_argument("files", nargs="*", type=Path)
+    parser.add_argument("--pair", nargs=2, action="append", default=[], metavar=("EN", "MK"))
+    parser.add_argument("--errors", action="store_true", help="print only the errors")
+    arguments = parser.parse_args()
+    if not (arguments.files or arguments.pair):
+        parser.error("give two JSON files, one .po file, one .tsv file or --pair")
+    pairs = [TextPair(english, english, macedonian) for english, macedonian in arguments.pair]
+    return Options(arguments.files, pairs, arguments.errors)
+
+
+def read_files(paths: Sequence[Path]) -> Translation:
+    if not paths:
+        return Translation([], [], untranslated=0)
+    try:
+        return read_translation(paths)
+    except (OSError, ValueError) as error:
+        sys.exit(f"cannot read the files: {error}")
+
+
+def check_pairs(pairs: Sequence[TextPair]) -> list[LocatedFinding]:
+    terms = glossary.load()
+    return [
+        LocatedFinding(pair.key, finding)
+        for pair in pairs
+        if pair.macedonian
+        for finding in check(pair.english, pair.macedonian, terms)
+    ]
+
+
+def short_name(key: str) -> str:
+    """The key on one line. The key of a gettext message is its whole English text."""
+    return " ".join(key.split())[:80]
+
+
+def print_findings(findings: Sequence[LocatedFinding], *, only_errors: bool) -> None:
+    for located in findings:
+        level = located.finding.level
+        if level is Level.ERROR or (level is Level.WARNING and not only_errors):
+            print(f"{level.value}: {short_name(located.key)}: {located.finding.message}")
+
+
+def group_terms(findings: Sequence[LocatedFinding]) -> dict[str, list[str]]:
+    """The names of the texts for each message about a word, the most frequent message first."""
+    names: defaultdict[str, list[str]] = defaultdict(list)
+    for located in findings:
+        if located.finding.level is Level.TERM:
+            names[located.finding.message].append(short_name(located.key))
+    return dict(sorted(names.items(), key=lambda item: -len(item[1])))
+
+
+def print_terms(terms: dict[str, list[str]]) -> None:
+    for message, names in terms.items():
+        plural = "s" if len(names) > 1 else ""
+        more = " …" if len(names) > 3 else ""
+        print(f"term: {message}; {len(names)} text{plural}: {', '.join(names[:3])}{more}")
+
+
+def main() -> int:
+    use_utf8()
+    options = parse_options()
+    translation = read_files(options.files)
+    pairs = translation.pairs + options.pairs
+    findings = translation.findings + check_pairs(pairs)
+    terms = group_terms(findings)
+    print_findings(findings, only_errors=options.only_errors)
+    if not options.only_errors:
+        print_terms(terms)
+
+    count = Counter(located.finding.level for located in findings)
+    summary = (
+        f"{sum(bool(pair.macedonian) for pair in pairs)} texts checked, {count[Level.ERROR]} errors, "
+        f"{count[Level.WARNING]} warnings, {len(terms)} words to look at"
+    )
+    if translation.untranslated:
+        summary += f", {translation.untranslated} without a translation"
+    print(summary, file=sys.stderr)
+    return 1 if count[Level.ERROR] else 0
 
 
 if __name__ == "__main__":

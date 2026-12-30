@@ -27,6 +27,7 @@ jobs:
       - run: uv run scripts/build.py
       # Fails if somebody changed terms/ without running build.py, or edited a generated file.
       - run: git diff --exit-code
+      - run: uv run pytest tests/glossary
 
   skill:
     strategy:
@@ -38,4 +39,4 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: astral-sh/setup-uv@v10.4.2
-      - run: uv run --no-project --python ${{ matrix.python }} python -m unittest discover tests
+      - run: uv run --no-project --python ${{ matrix.python }} --with pytest pytest tests/skill
