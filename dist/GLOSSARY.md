@@ -8547,6 +8547,7 @@ A defined series of steps that is carried out by itself or by people.
 |---|---|---|---|---|---|
 | <a id="source-pravopis-2017"></a>[Правопис на македонскиот јазик, 2nd edition (2017)](https://web.archive.org/web/20190414161902id_/https://pravopis.mk/sites/default/files/Pravopis-2017.PDF) | Institute for the Macedonian Language | professional | before 2022-12 |  | Free for non-commercial use only; paraphrase, do not quote at length |
 | <a id="source-drmj"></a>[Digital dictionary of the Macedonian language](http://drmj.eu/) | drmj.eu (also makedonski.info) | professional | before 2022-12 |  | Not stated |
+| <a id="source-wiktionary"></a>[English Wiktionary](https://en.wiktionary.org/) | Wikimedia | community | both |  | CC-BY-SA-4.0 |
 | <a id="source-friedman"></a>[V. Friedman, Macedonian (grammar chapter)](https://www.coli.uni-saarland.de/%7Etania/Slavic/topics%20selection/Macedonian.pdf) | V. Friedman | professional | before 2022-12 |  | Copyrighted; cite only |
 | <a id="source-makedonskijazik-mk"></a>[makedonskijazik.mk, school grammar notes](https://makedonskijazik.mk/2018/11/%D0%B2%D0%B8%D0%B4%D0%BE%D0%B2%D0%B8-%D0%BC%D0%BD%D0%BE%D0%B6%D0%B8%D0%BD%D0%B0-%D0%BA%D0%B0%D1%98-%D0%B8%D0%BC%D0%B5%D0%BD%D0%BA%D0%B8%D1%82%D0%B5.html) | makedonskijazik.mk | unknown | before 2022-12 |  | Not stated |
 | <a id="source-cldr"></a>[Unicode CLDR, Macedonian locale data](https://github.com/unicode-org/cldr/blob/main/common/main/mk.xml) | Unicode Consortium | professional | both |  | Unicode License v3 |
