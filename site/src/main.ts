@@ -1,45 +1,82 @@
-/** Connects the page with the checker: the choice of files, the state line and the result. */
+/** Connects the parts of the page: the choice of files, the checker, the picture and the result. */
 
 import { Checker } from "./checker.ts";
+import { acceptedFormats, type Choice, describeChoice, type Refusal } from "./choice.ts";
 import { enableCopyButton } from "./copy.ts";
+import { enableDrop } from "./drop.ts";
 import { getElement } from "./elements.ts";
-import { type Selection, type SourceFile, selectFiles } from "./files.ts";
-import { INSTALL_CLAUDE, INSTALL_OTHERS, SKILL_PROMPT } from "./prompts.ts";
+import { findBrokenFile, findBrokenLine } from "./file-preview.ts";
+import { type SourceFile, selectFiles } from "./files.ts";
+import { enableGlossarySearch } from "./glossary-search.ts";
+import { Navigation } from "./navigation.ts";
+import { renderNotice } from "./notice.ts";
+import { renderPanel } from "./panel.ts";
+import { PictureView } from "./picture-view.ts";
+import { type Result, summarize } from "./result-page.ts";
 import { ResultView } from "./result-view.ts";
-import { parseReview } from "./review.ts";
-import { fill, inLanguage, type Language, TEXTS } from "./text.ts";
+import { type Message, parseReview } from "./review.ts";
+import { enableTabs } from "./tabs.ts";
+import { fill, formatNumber, inLanguage, type Language, sentenceCase, TEXTS } from "./text.ts";
 
 const language: Language = document.documentElement.lang === "en" ? "en" : "mk";
-const text = TEXTS[language];
+const { refusal, copy } = TEXTS[language];
 
-const state = getElement("state", HTMLParagraphElement);
-const problem = getElement("problem", HTMLParagraphElement);
+const panel = getElement("panel", HTMLElement);
+const notice = getElement("notice", HTMLDivElement);
+const status = getElement("status", HTMLParagraphElement);
 const input = getElement("files", HTMLInputElement);
-const dropArea = getElement("drop-area", HTMLDivElement);
 const resultView = new ResultView(language);
+const navigation = new Navigation(fillPlace);
 
 /** Created after the page is shown, because Python is large. */
 let checker: Checker | null = null;
 let isLoaded = false;
 let hasLoadFailed = false;
-/** One file of two, while the page waits for the other language. */
-let waitingFile: SourceFile | null = null;
-/** Counts the selections, so that the answer to an earlier one is not shown. */
-let latestSelection = 0;
+let current: Choice = { kind: "empty", isLoaded };
+/** Counts the choices of files, so that the answer to an earlier one is not shown. */
+let latestChoice = 0;
 
-function setState(message: string, detail = ""): void {
-  state.textContent = message;
-  problem.textContent = detail;
-  problem.hidden = detail === "";
-  // On a phone the line can be below the window.
-  if (latestSelection > 0) (detail ? problem : state).scrollIntoView({ block: "nearest" });
+/** The results behind the two addresses. */
+const results: { example: Result | null; result: Result | null } = { example: null, result: null };
+
+// ---------------------------------------------------------------- what is shown
+
+/** The panel shows it on the first page and the notice over a result, which stays until there is a new one. */
+function show(choice: Choice): void {
+  const hadFocus = panel.contains(document.activeElement);
+  current = choice;
+  panel.dataset.state = choice.kind;
+  panel.innerHTML = renderPanel(language, choice).source;
+  notice.innerHTML = renderNotice(language, choice).source;
+  const { heading, detail } = describeChoice(language, choice);
+  status.textContent = `${heading} ${detail}`.trim();
+  if (hadFocus) panel.querySelector("button")?.focus({ preventScroll: true });
+  if (navigation.isHome && choice.kind !== "empty") panel.scrollIntoView({ block: "nearest" });
 }
 
-/** Shows why there is no result. An earlier result would look like the answer, so it goes. */
-function refuse(message: string, detail = ""): void {
-  setState(message, detail);
-  state.classList.add("refused");
-  resultView.hideEarlierResult();
+function refuse(files: readonly SourceFile[], title: string, detail: string): void {
+  const reason: Refusal = { title, detail, brokenLine: null, remedy: "choose-file" };
+  show({ kind: "refused", files, refusal: reason });
+}
+
+/** Of two files only the broken one is shown, if it is known which one that is. */
+function refuseUnreadable(files: readonly SourceFile[], problem: Message): void {
+  const broken = findBrokenFile(files);
+  const reason: Refusal = {
+    title: refusal.unreadable,
+    detail: sentenceCase(inLanguage(language, problem)),
+    brokenLine: broken && findBrokenLine(problem.english),
+    remedy: "choose-file",
+  };
+  show({ kind: "refused", files: broken ? [broken] : files, refusal: reason });
+}
+
+function fillPlace(place: "example" | "result"): boolean {
+  const result = results[place];
+  if (!result) return false;
+  resultView.show(result);
+  status.textContent = summarize(language, result.review);
+  return true;
 }
 
 // ---------------------------------------------------------------- the checker
@@ -49,52 +86,70 @@ function startChecker(): Checker {
   started.ready.then(
     () => {
       isLoaded = true;
-      if (latestSelection === 0) setState(text.state.ready);
+      if (current.kind === "empty") show({ kind: "empty", isLoaded });
     },
     (error: unknown) => {
       console.error(error);
       hasLoadFailed = true;
-      refuse(text.state.loadFailed);
+      if (current.kind === "empty" || current.kind === "waiting") refuseLoading([]);
     },
   );
   return started;
 }
 
+function refuseLoading(files: readonly SourceFile[]): void {
+  const { loadFailed: title, loadFailedMeaning: detail } = refusal;
+  show({ kind: "refused", files, refusal: { title, detail, brokenLine: null, remedy: "reload" } });
+}
+
 async function check(files: readonly SourceFile[]): Promise<void> {
-  const selection = latestSelection;
-  const names = [...new Set(files.map((file) => file.name))].join(", "); // two files strings.xml: once
-  if (hasLoadFailed) return refuse(text.state.loadFailed);
+  const choice = latestChoice;
+  if (hasLoadFailed) return refuseLoading(files);
   checker ??= startChecker();
   if (!isLoaded) {
-    setState(fill(text.state.waiting, { files: names }));
+    show({ kind: "waiting", files });
     await checker.ready;
-    if (selection !== latestSelection) return;
+    if (choice !== latestChoice) return;
   }
-  setState(fill(text.state.checking, { files: names }));
+  show({ kind: "checking", files });
   const review = await checker.check(files);
-  if (selection !== latestSelection) return;
-  if ("problem" in review) {
-    refuse(fill(text.state.unreadable, { file: names }), inLanguage(language, review.problem));
-  } else {
-    setState(fill(text.state.done, { files: names }));
-    resultView.show(names, review);
+  if (choice !== latestChoice) return;
+  if ("problem" in review) return refuseUnreadable(files, review.problem);
+  if (review.checked === 0 && review.findings.length === 0) {
+    const count = formatNumber(language, review.untranslated);
+    return refuse(files, refusal.untranslated, fill(refusal.untranslatedMeaning, { count }));
   }
+  const name = [...new Set(files.map((file) => file.name))].join(", "); // two files strings.xml: once
+  const isAgain = results.result?.name === name;
+  results.result = { name, review, isExample: false };
+  show({ kind: "empty", isLoaded });
+  navigation.open("result", isAgain);
 }
 
 // ---------------------------------------------------------------- the choice of files
 
 async function choose(files: readonly File[]): Promise<void> {
   if (files.length === 0) return;
-  latestSelection += 1;
-  const selection = latestSelection;
-  state.classList.remove("refused");
+  latestChoice += 1;
+  const choice = latestChoice;
+  const chosen = await readFiles(files);
+  if (choice !== latestChoice) return;
+  if (!chosen) return refuse([], refusal.unreadable, files.map((file) => file.name).join(", "));
   try {
-    const chosen = await Promise.all(files.map(readFile));
-    if (selection === latestSelection) await handle(selectFiles(chosen, waitingFile));
+    await handle(chosen);
   } catch (error) {
-    if (hasLoadFailed || selection !== latestSelection) return;
+    if (hasLoadFailed || choice !== latestChoice) return;
     console.error(error);
-    refuse(text.state.crashed);
+    refuse(chosen, refusal.crashed, refusal.crashedMeaning);
+  }
+}
+
+/** Null if one cannot be read, for example because it is a folder. */
+async function readFiles(files: readonly File[]): Promise<SourceFile[] | null> {
+  try {
+    return await Promise.all(files.map(readFile));
+  } catch {
+    return null;
   }
 }
 
@@ -102,22 +157,21 @@ async function readFile(file: File): Promise<SourceFile> {
   return { name: file.name, bytes: new Uint8Array(await file.arrayBuffer()) };
 }
 
-async function handle(selection: Selection): Promise<void> {
-  waitingFile = null;
+async function handle(chosen: readonly SourceFile[]): Promise<void> {
+  const selection = selectFiles(chosen, current.kind === "needs-other" ? current.file : null);
   switch (selection.kind) {
     case "complete":
       return check(selection.files);
-    case "needs-other": {
-      waitingFile = selection.file;
-      const message = selection.isMacedonian ? text.state.needsEnglish : text.state.needsMacedonian;
-      return setState(fill(message, { file: selection.file.name }));
-    }
+    case "needs-other":
+      return show(selection);
     case "unknown-type":
-      return refuse(fill(text.state.unknownType, { file: selection.file.name }));
+      return refuse([selection.file], refusal.unknownType, acceptedFormats(language));
     case "too-many":
-      return refuse(text.state.tooMany);
+      return refuse(chosen, refusal.tooMany, fill(refusal.bothLanguages, { type: selection.type }));
+    case "no-pair":
+      return refuse(chosen, refusal.tooMany, refusal.noPair);
     case "no-macedonian":
-      return refuse(text.state.noMacedonian);
+      return refuse(chosen, refusal.noMacedonian, refusal.noMacedonianMeaning);
   }
 }
 
@@ -126,35 +180,35 @@ input.addEventListener("change", async () => {
   input.value = ""; // so that the same file can be chosen again after a correction
 });
 
-// A file can be dropped anywhere: outside the area the browser would open it and leave the page.
-document.addEventListener("dragover", (event) => {
-  event.preventDefault();
-  dropArea.classList.add("dragging");
+document.addEventListener("click", (event) => {
+  const target = event.target instanceof Element ? event.target : null;
+  const action = target?.closest<HTMLElement>("[data-action]")?.dataset.action;
+  if (action === "start-over") show({ kind: "empty", isLoaded });
+  else if (action === "home") navigation.goHome();
+  else if (action === "reload") location.reload();
+  else if (action === "choose-file" || panel.contains(target)) input.click(); // the whole panel is a button
 });
-document.addEventListener("dragleave", (event) => {
-  if (event.relatedTarget === null) dropArea.classList.remove("dragging");
-});
-document.addEventListener("drop", (event) => {
-  event.preventDefault();
-  dropArea.classList.remove("dragging");
-  void choose([...(event.dataTransfer?.files ?? [])]);
-});
+
+enableDrop((files) => void choose(files));
 
 // ---------------------------------------------------------------- start
 
-const copied = { "copy-prompt": SKILL_PROMPT, "copy-claude": INSTALL_CLAUDE, "copy-others": INSTALL_OTHERS };
-for (const [id, content] of Object.entries(copied)) {
-  enableCopyButton(getElement(id, HTMLButtonElement), () => content, text.copy);
+for (const list of document.querySelectorAll('[role="tablist"]')) enableTabs(list);
+for (const button of document.querySelectorAll<HTMLButtonElement>("[data-copy]")) {
+  const getText = (): string => button.parentElement?.querySelector("pre")?.textContent ?? "";
+  enableCopyButton({ button, getText, getLabel: () => copy.button }, copy);
 }
+new PictureView(language);
+enableGlossarySearch(language);
 
-async function adoptExample(): Promise<void> {
+async function loadExample(): Promise<void> {
   const response = await fetch(new URL("example.json", import.meta.url));
   const review = parseReview(await response.text());
-  if (latestSelection === 0 && !("problem" in review)) resultView.adoptExample("en.json, mk.json", review);
+  if ("problem" in review) return;
+  results.example = { name: "en.json, mk.json", review, isExample: true };
 }
 
-setState(text.state.loading);
-void adoptExample();
+void loadExample().then(() => navigation.showAddress());
 requestAnimationFrame(() =>
   setTimeout(() => {
     checker ??= startChecker();

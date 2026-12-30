@@ -15,13 +15,18 @@ npx playwright install chromium    # once
 npm test                           # tests of dist/, so build first
 ```
 
-| Where       | What                                                                                                                    |
-| ----------- | ----------------------------------------------------------------------------------------------------------------------- |
-| `text/`     | All texts of the page. Change both files together                                                                       |
-| `example/`  | The two files of the example. The build checks them and puts the result in the page                                     |
-| `bridge.py` | The only Python here: calls the checker and gives the result as JSON                                                    |
-| `src/`      | The scripts and the style. `main.ts` connects the page, `worker.ts` runs Python, `report.ts` makes the HTML of a result |
-| `build/`    | `build.ts` writes `dist/`, `page.ts` is the HTML of the page, `serve.ts` serves it locally                              |
-| `tests/`    | Playwright tests, with the real checker                                                                                 |
+| Where         | What                                                                                                                      |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| `text/`       | All texts of the page. Change both files together                                                                         |
+| `example/`    | The example in the picture: English, Macedonian with mistakes and corrected. The build checks both                        |
+| `bridge.py`   | The only Python here: calls the checker and gives the result as JSON                                                      |
+| `src/`        | The scripts. `main.ts` connects the parts, `worker.ts` runs Python, `result-page.ts` makes the HTML of a result           |
+| `src/styles/` | The style, one file for each part of the page. The colours and fonts are in `base.css`                                    |
+| `build/`      | `build.ts` writes `dist/`, `page.ts` is the HTML of the page, `picture.ts` is the app in it, `serve.ts` serves it locally |
+| `tests/`      | Playwright tests, with the real checker                                                                                   |
+
+The build reads the marks and messages in the picture from the checker, the terms from `terms.tsv` (the search on the page loads all of them from `assets/glossary.json`), and the common mistakes from the table in `GUIDE.md`. It stops if the picture needs a finding that the checker does not give, or if the checker finds something in the corrected example.
+
+The security policy of the page allows only our own files, so there are no `style` attributes in the HTML. Text from a file goes into the page only through the `html` tag in `src/html.ts`, which escapes it.
 
 The files of the skill are copied from `skills/` at each build. `.github/workflows/pages.yml` builds, tests and publishes the page from `main`. All links to our own files are relative, so the page works at any address.

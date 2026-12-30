@@ -1,0 +1,68 @@
+/* All movement of the page, for visitors who did not ask for less. */
+
+@media (prefers-reduced-motion: no-preference) {
+  .callout.placed {
+    transition:
+      translate 0.28s cubic-bezier(0.2, 0.8, 0.2, 1),
+      background 0.2s;
+  }
+
+  .ring {
+    animation: turn 1.6s linear infinite;
+  }
+
+  .progress::after {
+    animation: wander 1.4s ease-in-out infinite alternate;
+  }
+
+  /* A chosen file lands in the panel. */
+  .files .page {
+    animation: land 0.34s cubic-bezier(0.2, 0.9, 0.3, 1.2) backwards;
+  }
+
+  .files.checking .page::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 5px;
+    background: var(--error);
+    animation: scan 0.9s ease-in-out infinite alternate;
+  }
+
+  /* The outline waits for the file. */
+  .drop-target i {
+    animation: wait 0.7s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes turn {
+  to {
+    rotate: 1turn;
+  }
+}
+
+@keyframes wander {
+  to {
+    translate: 150%;
+  }
+}
+
+@keyframes land {
+  from {
+    opacity: 0;
+    translate: 0 -46px;
+    rotate: -7deg;
+  }
+}
+
+@keyframes wait {
+  to {
+    translate: 0 14px;
+  }
+}
+
+@keyframes scan {
+  to {
+    top: 97%;
+  }
+}

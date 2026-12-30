@@ -11,8 +11,14 @@ export interface Message {
 export interface Finding {
   readonly level: Level;
   readonly message: Message;
+  /** The title of the rule, the same for all its findings. For a word from the glossary: „фајл → датотека“. */
+  readonly rule: Message;
   /** The wrong piece of the Macedonian text; empty if something is missing. */
   readonly fragment: string;
+  /** The correct form of the fragment; empty if the checker is not certain. */
+  readonly suggestion: string;
+  /** The piece of the English text that the translation lacks. */
+  readonly missing: string;
 }
 
 export interface TextPair {
@@ -77,7 +83,10 @@ function isFinding(value: unknown): value is Finding {
     isRecord(value) &&
     LEVELS.some((level) => level === value.level) &&
     isMessage(value.message) &&
-    typeof value.fragment === "string"
+    isMessage(value.rule) &&
+    typeof value.fragment === "string" &&
+    typeof value.suggestion === "string" &&
+    typeof value.missing === "string"
   );
 }
 

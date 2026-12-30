@@ -1,0 +1,344 @@
+/* The colours, the fonts and what all parts share. */
+
+:root {
+  color-scheme: light dark;
+  --yellow: #ffcb05;
+  --black: #16150f;
+
+  /* The first screen and the head of a result. */
+  --field: var(--yellow);
+  --on-field: var(--black);
+
+  /* The panel for the files always stands out from the field. */
+  --panel: var(--black);
+  --on-panel: #fff;
+  --on-panel-quiet: #c9c5b6;
+  --panel-accent: var(--yellow);
+  --on-panel-accent: var(--black);
+  --panel-line: #56534a;
+  --sheet: #fff;
+  --sheet-behind: #d2cebf;
+
+  --page: #fff;
+  --ink: var(--black);
+  --quiet: #5b5a55;
+  --line: #dedddb;
+  --soft: #f3f3f2;
+  --focus: #0a55c4;
+
+  /* The three kinds of findings: solid, and as a background of a text with a line under it. */
+  --error: #cf0f2e;
+  --error-tint: #fde0e3;
+  --error-line: #cf0f2e;
+  --warning: #ffcb05;
+  --warning-tint: #fff0b3;
+  --warning-line: #b98a00;
+  --warning-mark: #ffe27a;
+  --term: #0a55c4;
+  --term-tint: #dce9fc;
+  --term-line: #0a55c4;
+  /* The wrong letters in a word, and the small squares. */
+  --error-mark: var(--error);
+  --term-mark: var(--term);
+  --on-mark: #fff;
+  --right: #0a7440;
+  --right-tint: #d5f2e0;
+
+  /* The app in the picture. */
+  --app: #fff;
+  --app-side: #f4f4f5;
+  --app-ink: #1c1c1f;
+  --app-quiet: #62626a;
+  --app-line: #e1e1e5;
+  --app-edge: #1c1c1f;
+  --shadow: 0 1px 2px #0003, 0 14px 34px -10px #4a3a0080;
+
+  --sans: "Commissioner Variable", system-ui, sans-serif;
+  --app-font: "Wix Madefor Text Variable", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --side: clamp(16px, 2.6vw, 48px);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --field: #16150f;
+    --on-field: #fff;
+    --panel: var(--yellow);
+    --on-panel: var(--black);
+    --on-panel-quiet: #463a00;
+    --panel-accent: var(--black);
+    --on-panel-accent: #fff;
+    --panel-line: #a88300;
+    --sheet-behind: #f3e3a1;
+
+    --page: #1e1d18;
+    --ink: #f4f3ee;
+    --quiet: #b5b2a7;
+    --line: #3d3c35;
+    --soft: #282721;
+    --focus: #8ab8ff;
+
+    /* On the tint of a word its wrong letters need a lighter colour than the large counts. */
+    --error-mark: #ff7583;
+    --term-mark: #8ab8ff;
+    --on-mark: var(--black);
+    --error-tint: #5a1720;
+    --error-line: #ff6b78;
+    --warning-tint: #4d3d00;
+    --warning-line: #ffcb05;
+    --term-tint: #173a70;
+    --term-line: #7fb2ff;
+    --right: #5fd896;
+    --right-tint: #12432a;
+
+    --app: #2a2a2e;
+    --app-side: #222225;
+    --app-ink: #f1f1f3;
+    --app-quiet: #b0b0b8;
+    --app-line: #404046;
+    --app-edge: #55555e;
+    --shadow: 0 0 0 1px #ffffff14, 0 16px 40px -8px #000c;
+  }
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+[hidden] {
+  /* biome-ignore lint/complexity/noImportantStyles: no display of a class may show a hidden element */
+  display: none !important;
+}
+
+body {
+  font: 400 17px / 1.45 var(--sans);
+  color: var(--ink);
+  background: var(--page);
+  overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+ul,
+ol {
+  list-style: none;
+  padding: 0;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: inherit;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: default;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+[tabindex="-1"]:focus {
+  outline: none;
+}
+
+[tabindex="-1"]:is(button):focus-visible {
+  outline: 3px solid var(--focus);
+}
+
+code,
+pre {
+  font-family: var(--mono);
+}
+
+.wrap {
+  max-width: 1640px;
+  margin-inline: auto;
+  padding-inline: var(--side);
+}
+
+.icon {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip {
+  position: absolute;
+  left: 12px;
+  top: -80px;
+  z-index: 20;
+  padding: 12px 18px;
+  border-radius: 8px;
+  background: var(--ink);
+  color: var(--page);
+  font-weight: 700;
+}
+
+.skip:focus {
+  top: 12px;
+}
+
+@media (scripting: none) {
+  .needs-script {
+    /* biome-ignore lint/complexity/noImportantStyles: stronger than the display of each such element */
+    display: none !important;
+  }
+}
+
+/* ---- buttons ---- */
+
+/* The colours of a button. Under the mouse its background goes a step towards the colour of its text. */
+.solid,
+.outline {
+  --fill: var(--ink);
+  --label: var(--page);
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 18px;
+  border: 2px solid var(--fill);
+  border-radius: 9px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.solid {
+  background: var(--fill);
+  color: var(--label);
+}
+
+.solid:disabled {
+  opacity: 0.4;
+}
+
+.solid:not(:disabled):hover {
+  border-color: color-mix(in srgb, var(--fill) 76%, var(--label));
+  background: color-mix(in srgb, var(--fill) 76%, var(--label));
+}
+
+.outline:hover {
+  background: var(--fill);
+  color: var(--label);
+}
+
+.text-button {
+  font-weight: 650;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.text-button:hover {
+  text-decoration-thickness: 2px;
+}
+
+.turn {
+  display: flex;
+  gap: 6px;
+}
+
+.turn button {
+  --fill: var(--ink);
+  --label: var(--page);
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 2px solid var(--fill);
+  border-radius: 9px;
+}
+
+.turn button:not(:disabled):hover {
+  background: var(--fill);
+  color: var(--label);
+}
+
+.turn button:disabled {
+  opacity: 0.3;
+}
+
+/* Two or three choices in one frame. */
+.switch {
+  display: flex;
+  border: 2px solid currentColor;
+  border-radius: 9px;
+  font-weight: 700;
+}
+
+.switch button {
+  padding: 5px 15px;
+  border-radius: 6px;
+}
+
+.switch [aria-pressed="false"]:hover {
+  background: color-mix(in srgb, currentColor 16%, transparent);
+}
+
+/* Outside of the frame, where the ring has the field behind it. */
+.switch :focus-visible {
+  outline-offset: 4px;
+}
+
+/* ---- links to other pages ---- */
+
+a > .icon {
+  width: 0.72em;
+  height: 0.72em;
+  margin-left: 0.3em;
+  stroke-width: 2.4;
+}
+
+.more {
+  display: inline-block;
+  font-size: 18px;
+  font-weight: 700;
+}

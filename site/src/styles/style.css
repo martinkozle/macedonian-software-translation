@@ -1,0 +1,11 @@
+@import "@fontsource-variable/commissioner/index.css";
+@import "@fontsource-variable/wix-madefor-text/index.css";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/600.css";
+@import "./base.css";
+@import "./marks.css";
+@import "./panel.css";
+@import "./picture.css";
+@import "./home.css";
+@import "./result.css";
+@import "./motion.css";

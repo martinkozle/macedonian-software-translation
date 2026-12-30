@@ -4,9 +4,9 @@ import en from "../text/en.json" with { type: "json" };
 import mk from "../text/mk.json" with { type: "json" };
 import type { Message } from "./review.ts";
 
-export const LANGUAGES = ["mk", "en"] as const;
+const LANGUAGES = ["mk", "en"] as const;
 export type Language = (typeof LANGUAGES)[number];
-export type Text = typeof en;
+type Text = typeof en;
 
 export const TEXTS: Readonly<Record<Language, Text>> = { mk, en };
 
@@ -39,4 +39,8 @@ export function plural(language: Language, count: number, forms: PluralForms): s
 
 export function inLanguage(language: Language, message: Message): string {
   return language === "mk" ? message.macedonian : message.english;
+}
+
+export function sentenceCase(text: string): string {
+  return text.charAt(0).toUpperCase() + text.slice(1);
 }

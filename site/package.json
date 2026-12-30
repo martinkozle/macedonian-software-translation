@@ -17,8 +17,9 @@
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
     "@biomejs/biome": "^2.6.12",
-    "@fontsource-variable/source-sans-3": "^6.0.1",
-    "@fontsource-variable/source-serif-4": "^6.0.2",
+    "@fontsource-variable/commissioner": "^6.0.1",
+    "@fontsource-variable/wix-madefor-text": "^6.0.2",
+    "@fontsource/ibm-plex-mono": "^6.0.1",
     "@playwright/test": "^1.66.1",
     "@types/node": "^26.6.12",
     "esbuild": "^0.28.2",

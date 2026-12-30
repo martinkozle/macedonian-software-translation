@@ -1,0 +1,907 @@
+/* The page with a result. */
+
+#result {
+  min-height: 100svh;
+}
+
+.result-head {
+  background: var(--field);
+  color: var(--on-field);
+}
+
+.result-head .wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-block: 14px;
+}
+
+.result-name {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 16px;
+  padding-inline: 8px;
+}
+
+.result-name h1 {
+  font-size: 30px;
+  line-height: 1.15;
+}
+
+.result-name h1,
+.result-name .file-name {
+  max-width: 100%;
+}
+
+.change-of-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-right: 10px;
+  padding: 1px 9px;
+  border-radius: 6px;
+  background: var(--right);
+  color: var(--page);
+}
+
+.result-head .outline {
+  --fill: var(--on-field);
+  --label: var(--field);
+}
+
+.result-head .solid {
+  --fill: var(--panel);
+  --label: var(--on-panel);
+}
+
+/* ---- what happens with other files ---- */
+
+.notice {
+  position: sticky;
+  top: 0;
+  z-index: 6;
+  background: var(--ink);
+  color: var(--page);
+}
+
+.notice .refused {
+  background: var(--error);
+  color: #fff;
+}
+
+.notice .wrap {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 60px;
+  padding-block: 8px;
+}
+
+.notice p {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.notice .file-name {
+  margin-right: 6px;
+  vertical-align: bottom;
+  font-family: var(--mono);
+  font-size: 0.94em;
+}
+
+.notice .outline {
+  --fill: var(--page);
+  --label: var(--ink);
+}
+
+.notice .refused .outline {
+  --fill: #fff;
+  --label: var(--black);
+}
+
+.notice .close {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+}
+
+.notice :focus-visible {
+  outline-color: currentColor;
+}
+
+/* ---- the counts, which are the filter ---- */
+
+.filter {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  border-bottom: 1px solid var(--line);
+  background: var(--page);
+}
+
+.levels {
+  display: flex;
+  gap: 8px;
+  padding-block: 10px;
+}
+
+/* The chosen level is filled with its colour; the others have a small square of it. */
+.filter button {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 7px 13px;
+  border: 1.5px solid var(--line);
+  border-radius: 8px;
+  font-weight: 650;
+  line-height: 1.1;
+}
+
+.filter button:hover {
+  border-color: var(--ink);
+}
+
+.filter [aria-pressed="true"],
+.filter [aria-pressed="true"]:hover {
+  border-color: var(--solid);
+  background: var(--solid);
+  color: var(--on-solid);
+}
+
+.filter button:not(.all)::before {
+  content: "";
+  display: inline-block;
+  width: 13px;
+  height: 13px;
+  margin-right: 9px;
+  border-radius: 3px;
+  background: var(--letters);
+}
+
+.filter button[aria-pressed="true"]::before {
+  background: var(--on-solid);
+}
+
+.filter .none:not([aria-pressed="true"]) {
+  color: var(--quiet);
+}
+
+.filter .none:not([aria-pressed="true"])::before {
+  background: var(--line);
+}
+
+.filter b {
+  margin-right: 4px;
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+/* ---- the rules at the side ---- */
+
+.grouped {
+  --under-filter: 65px;
+  display: grid;
+  grid-template-columns: clamp(290px, 26vw, 390px) minmax(0, 1fr);
+}
+
+.rail {
+  position: sticky;
+  top: var(--under-filter);
+  display: flex;
+  flex-direction: column;
+  height: calc(100svh - var(--under-filter));
+  margin-left: -10px;
+  border-right: 1px solid var(--line);
+}
+
+.rail .search {
+  margin: 16px 18px 6px 10px;
+}
+
+#rules {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0 10px 24px 0;
+}
+
+#rules h2 {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 14px 10px 6px;
+  background: var(--page);
+  font-size: 16px;
+  letter-spacing: 0;
+}
+
+/* What goes under the heading fades. */
+#rules h2::after {
+  content: "";
+  position: absolute;
+  inset: 100% 0 auto;
+  height: 10px;
+  background: linear-gradient(var(--page), transparent);
+  pointer-events: none;
+}
+
+#rules h2 span {
+  margin-left: auto;
+}
+
+/* What the level means. */
+#rules p {
+  padding: 0 10px 6px;
+  color: var(--quiet);
+  font-size: 15px;
+  line-height: 1.3;
+}
+
+#rules button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 7px 10px;
+  border-radius: 7px;
+  font-size: 16px;
+  line-height: 1.3;
+}
+
+#rules button > :first-child {
+  flex: 1;
+  min-width: 0;
+}
+
+#rules button:not([aria-current="true"]):hover {
+  background: var(--soft);
+}
+
+#rules [aria-current="true"] {
+  background: var(--ink);
+  color: var(--page);
+}
+
+#rules :focus-visible {
+  outline-offset: -3px;
+}
+
+/* In the list a correction is only text: the colours are for the open rule. */
+:is(#rules, .dock) del {
+  padding: 0;
+  background: none;
+  box-shadow: none;
+}
+
+:is(#rules, .dock) .correction ins {
+  font-weight: 650;
+}
+
+#rules .count {
+  font-weight: 650;
+}
+
+/* ---- the texts of one rule ---- */
+
+#group {
+  min-width: 0;
+  padding: 20px 0 56px clamp(16px, 2.6vw, 44px);
+  scroll-margin-top: var(--under-filter);
+}
+
+#group > header {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+#group h2 {
+  font-size: 29px;
+  line-height: 1.2;
+}
+
+#group h2:has(.correction) {
+  font-size: 40px;
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+#group header .count {
+  flex: none;
+  min-width: 36px;
+  padding: 3px 10px;
+  border-radius: 7px;
+  background: var(--solid);
+  color: var(--on-solid);
+  font-size: 18px;
+  font-weight: 800;
+  text-align: center;
+}
+
+#group header .turn {
+  margin-left: auto;
+}
+
+.corrections {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 44px;
+  margin-top: 12px;
+  font-size: 40px;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.corrections small {
+  color: var(--quiet);
+  font-size: 18px;
+  font-weight: 650;
+  letter-spacing: 0;
+}
+
+#group > .detail {
+  margin-top: 8px;
+  color: var(--quiet);
+}
+
+.rows {
+  margin-top: 18px;
+  border-top: 2px solid var(--ink);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 3px 28px;
+  align-items: baseline;
+  padding: 9px 0 10px;
+  border-bottom: 1px solid var(--line);
+}
+
+.row > * {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.row [lang] {
+  white-space: pre-wrap;
+}
+
+.row .english {
+  grid-row: span 2;
+  color: var(--quiet);
+  font-size: 16px;
+}
+
+.row .macedonian {
+  font-size: 18px;
+}
+
+.row .key {
+  display: block;
+  margin-top: 2px;
+  font-size: 14px;
+}
+
+.row ins {
+  padding: 1px 3px;
+  border-radius: 3px;
+  background: var(--right-tint);
+  color: var(--ink);
+  font-weight: 650;
+}
+
+.row .unbroken {
+  white-space: nowrap;
+}
+
+.row .notes {
+  grid-column: 2;
+  color: var(--quiet);
+  font-size: 16px;
+}
+
+.row .notes:empty {
+  display: none;
+}
+
+.row .rule {
+  color: var(--ink);
+  font-weight: 650;
+}
+
+.fold span,
+.unfolded .fold::before {
+  display: none;
+}
+
+.fold::before {
+  content: "… ";
+}
+
+.unfolded .fold span {
+  display: inline;
+}
+
+.unfold {
+  display: block;
+  margin-top: 4px;
+  font-size: 15px;
+}
+
+.next {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 2px 14px;
+  width: 100%;
+  margin-top: 26px;
+  padding: 14px 20px;
+  border-radius: 11px;
+  background: var(--soft);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.next small {
+  grid-column: 1 / -1;
+  color: var(--quiet);
+  font-size: 15px;
+  font-weight: 400;
+}
+
+.next:hover {
+  box-shadow: inset 0 0 0 2px var(--ink);
+}
+
+.empty {
+  display: grid;
+  justify-items: start;
+  gap: 16px;
+  padding-block: 12px;
+  font-size: 20px;
+}
+
+.empty .outline {
+  font-size: 17px;
+}
+
+.dock {
+  display: none;
+}
+
+/* ---- a short result, text by text ---- */
+
+.by-text {
+  max-width: 1640px;
+  margin: 0 auto;
+  padding: 4px var(--side) 56px;
+  border: 0;
+}
+
+.by-text .row {
+  grid-template-columns: minmax(0, 3fr) minmax(0, 5fr) minmax(0, 4fr);
+  padding-block: 17px;
+}
+
+.by-text .english {
+  grid-row: auto;
+}
+
+.by-text .macedonian {
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.by-text .notes {
+  grid-column: 3;
+  color: var(--ink);
+}
+
+.by-text .notes li {
+  position: relative;
+  padding-left: 23px;
+  line-height: 1.38;
+}
+
+.by-text .notes li + li {
+  margin-top: 6px;
+}
+
+.by-text .notes li::before {
+  position: absolute;
+  left: 0;
+  top: 0.26em;
+}
+
+/* ---- nothing found: the field goes on, with the drawn file on it ---- */
+
+#findings:has(.nothing) {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-height: 100svh;
+  background: var(--field);
+  color: var(--on-field);
+}
+
+.nothing {
+  display: grid;
+  grid-template-columns: minmax(0, 400px) minmax(0, 620px);
+  place-content: center;
+  align-items: center;
+  height: 100%;
+  gap: 40px clamp(40px, 7vw, 110px);
+  padding-block: 32px 12svh;
+  font-size: 20px;
+}
+
+.nothing .page {
+  --corner: 44px;
+  padding: 26px 30px 24px;
+  font-size: 17px;
+}
+
+.nothing .page ul {
+  margin-top: 16px;
+  font: 650 21px / 1.3 var(--sans);
+}
+
+.nothing .page li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-block: 13px;
+  border-top: 1px solid #dedddb;
+}
+
+.nothing .page :is(.icon, i) {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+}
+
+.nothing .page .icon {
+  padding: 6px;
+  background: #0a7440;
+  color: #fff;
+  stroke-width: 2.6;
+}
+
+.nothing .page i {
+  border: 2px dashed #5b5a55;
+}
+
+.nothing .page small {
+  margin-left: auto;
+  color: #5b5a55;
+  font-size: 16px;
+  font-weight: 400;
+}
+
+.nothing h2 {
+  margin-bottom: 14px;
+  font-size: clamp(34px, 4.4vw, 60px);
+  line-height: 1.04;
+}
+
+.nothing .solid {
+  --fill: var(--panel);
+  --label: var(--on-panel);
+  min-height: 60px;
+  margin-top: 26px;
+  padding-inline: 30px;
+  font-size: 20px;
+}
+
+.nothing details {
+  margin-top: 20px;
+  font-size: 17px;
+}
+
+.nothing summary {
+  list-style: none;
+  width: fit-content;
+  cursor: pointer;
+}
+
+.nothing pre {
+  margin-top: 12px;
+  font-size: 14.5px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* ---- narrower ---- */
+
+@media (max-width: 999px) {
+  .by-text .row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .by-text .notes {
+    grid-column: 1;
+    margin-top: 4px;
+  }
+}
+
+/* The export can also be found by its sign. */
+@media (max-width: 1180px) {
+  .result-head .other span {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+
+  .result-head .other {
+    padding-inline: 12px;
+  }
+}
+
+@media (max-width: 999px) {
+  .result-head .back {
+    padding: 0;
+    border-color: transparent;
+  }
+
+  /* The name for a screen reader stays. */
+  .result-head .back span {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+
+  .result-head .back .icon {
+    width: 26px;
+    height: 26px;
+  }
+
+  .result-name {
+    padding: 0;
+  }
+
+  .grouped {
+    display: block;
+    padding-bottom: 84px;
+  }
+
+  .rail {
+    position: static;
+    height: auto;
+    margin: 0;
+    border: 0;
+  }
+
+  .rail .search {
+    margin: 14px 0 0;
+  }
+
+  /* The list of rules lies over the texts, up to the bar that opens it. */
+  #rules {
+    position: fixed;
+    inset: 0 0 67px;
+    z-index: 7;
+    display: none;
+    padding: 6px calc(var(--side) - 10px) 20px;
+    background: var(--page);
+  }
+
+  .grouped:has([aria-expanded="true"]#open-rules) #rules {
+    display: block;
+  }
+
+  #rules button {
+    padding-block: 10px;
+  }
+
+  .result-head :is(.solid, .outline):not(.back) {
+    padding-inline: 13px;
+  }
+
+  .filter button {
+    flex-basis: auto;
+    white-space: nowrap;
+  }
+
+  #group header .turn {
+    display: none;
+  }
+
+  #group {
+    padding: 20px 0 16px;
+  }
+
+  .dock {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 8;
+    display: flex;
+    gap: 8px;
+    padding: 9px var(--side) calc(9px + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--line);
+    background: var(--page);
+  }
+
+  #open-rules {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+    height: 48px;
+    padding-inline: 12px;
+    border: 2px solid var(--ink);
+    border-radius: 9px;
+    line-height: 1.2;
+  }
+
+  #open-rules > span:not(.count) {
+    flex: 1;
+    display: grid;
+    min-width: 0;
+  }
+
+  #open-rules small {
+    color: var(--quiet);
+    font-size: 13px;
+  }
+
+  #open-rules .title {
+    overflow: hidden;
+    font-size: 15.5px;
+    font-weight: 650;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  #open-rules .count {
+    font-weight: 750;
+  }
+
+  .dock .turn button {
+    width: 48px;
+    height: 48px;
+  }
+
+  /* The foot must not lie under the choice of rules. */
+  body:has(#result:not([hidden]) .dock) footer {
+    padding-bottom: 68px;
+  }
+}
+
+@media (max-width: 640px) {
+  .result-head .wrap {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr) auto;
+    gap: 10px 8px;
+    padding-block: 10px 12px;
+  }
+
+  .result-name {
+    grid-column: 2 / 4;
+    display: block;
+  }
+
+  .result-name h1 {
+    font-size: 24px;
+  }
+
+  .result-head .other {
+    grid-area: 1 / 4;
+  }
+
+  #download-findings {
+    grid-column: 1 / 3;
+  }
+
+  #copy-findings {
+    grid-column: 3 / 5;
+  }
+
+  .result-head :is(#download-findings, #copy-findings) {
+    padding-inline: 6px;
+    font-size: clamp(13px, 3.8vw, 15px);
+    white-space: nowrap;
+  }
+
+  .levels {
+    gap: 6px;
+  }
+
+  .filter button {
+    position: relative;
+    padding: 5px 7px 6px;
+    font-size: clamp(11.5px, 3.3vw, 13px);
+  }
+
+  .filter button:not(.all)::before {
+    position: absolute;
+    top: 9px;
+    right: 7px;
+    width: 10px;
+    height: 10px;
+    margin: 0;
+  }
+
+  .filter b {
+    display: block;
+    font-size: 20px;
+    line-height: 1.1;
+  }
+
+  .notice .wrap {
+    flex-wrap: wrap;
+    gap: 6px 10px;
+  }
+
+  .notice p {
+    flex-basis: 70%;
+  }
+
+  .notice .close {
+    order: 1;
+  }
+
+  .notice .outline {
+    order: 2;
+    flex: 1;
+  }
+
+  #group > header {
+    justify-content: space-between;
+  }
+
+  #group h2 {
+    font-size: 24px;
+  }
+
+  #group h2:has(.correction),
+  .corrections {
+    font-size: 30px;
+  }
+
+  .row {
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: 11px 12px;
+  }
+
+  .row .english {
+    grid-row: auto;
+    font-size: 15.5px;
+  }
+
+  .row .notes {
+    grid-column: 1;
+  }
+
+  .nothing {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: 28px;
+    padding-block: 20px 40px;
+  }
+
+  .nothing .solid {
+    width: 100%;
+  }
+
+  .nothing .page {
+    padding: 20px 22px 14px;
+  }
+
+  .nothing .page ul {
+    margin-top: 12px;
+    font-size: 18px;
+  }
+
+  .nothing .page li {
+    padding-block: 9px;
+  }
+}

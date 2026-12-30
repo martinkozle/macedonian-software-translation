@@ -1,0 +1,461 @@
+/* The panel that takes the files. On a wide window it is as tall as the picture beside it. */
+
+.panel {
+  position: relative;
+  container: panel / inline-size;
+  display: flex;
+  flex-direction: column;
+  padding: 30px 30px 24px;
+  border-radius: 18px;
+  background: var(--panel);
+  color: var(--on-panel);
+  cursor: pointer;
+}
+
+.panel::after {
+  content: "";
+  position: absolute;
+  inset: 11px;
+  border: 2px dashed var(--panel-accent);
+  border-radius: 10px;
+  pointer-events: none;
+}
+
+.panel :focus-visible {
+  outline-color: var(--on-panel);
+}
+
+/* The longest line, „преводот тука“, fills the width. */
+.panel h2 {
+  font-size: min(14.7cqi, 54px);
+  line-height: 1.03;
+}
+
+/* The other headings are longer. */
+.panel:not([data-state="empty"]) h2 {
+  font-size: min(12cqi, 44px);
+}
+
+.panel .detail {
+  margin-top: 12px;
+  font-size: 17px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.for-touch {
+  display: none;
+}
+
+@media (hover: none) {
+  .for-mouse {
+    display: none;
+  }
+
+  .for-touch {
+    display: inline;
+  }
+}
+
+/* ---- empty: the two kinds of translations ---- */
+
+.kinds {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-height: 0;
+  padding-block: 24px;
+}
+
+.kind {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.stack {
+  flex: 1;
+  display: grid;
+  min-height: 0;
+  max-height: 250px;
+}
+
+/* A drawn file: a sheet with a cut corner, its name and the start of its text. */
+.page {
+  --corner: 20px;
+  position: relative;
+  overflow: hidden;
+  padding: 10px 0 0 13px;
+  border-radius: 6px;
+  background: var(--sheet);
+  color: var(--black);
+  font: clamp(12px, 4.4cqi, 15px) / 1.5 var(--mono);
+  clip-path: polygon(0 0, calc(100% - var(--corner)) 0, 100% var(--corner), 100% 100%, 0 100%);
+}
+
+/* As high as the free place; the text is cut. */
+:is(.stack, .files) .page {
+  contain: size;
+}
+
+.stack .page {
+  grid-area: 1 / 1;
+}
+
+.page .file-name {
+  max-width: calc(100% - var(--corner));
+  font-weight: 600;
+}
+
+.page pre {
+  margin-top: 5px;
+  font: inherit;
+}
+
+/* An entry of a .po file. */
+.page pre span {
+  display: block;
+  margin-bottom: 6px;
+}
+
+/* Two sheets: the Macedonian one in front. */
+.page.english {
+  margin: 0 34% 12px 0;
+  background: var(--sheet-behind);
+}
+
+.page.english + .page {
+  margin: 12px 0 0 36%;
+}
+
+.kind > p {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 12px;
+  margin-top: 10px;
+}
+
+.kind b {
+  font-weight: 700;
+}
+
+.page b {
+  font-weight: 600;
+}
+
+.page.macedonian b {
+  background: var(--warning-mark);
+}
+
+/* The last line fades, so that no line is cut in half. */
+:is(.stack, .files) .page::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 26px;
+  background: linear-gradient(transparent, var(--sheet) 80%);
+}
+
+.stack .english::after {
+  background: linear-gradient(transparent, var(--sheet-behind) 80%);
+}
+
+.formats {
+  color: var(--on-panel-quiet);
+  font: 14px / 1.45 var(--mono);
+}
+
+.formats span {
+  white-space: nowrap;
+}
+
+.pick {
+  --fill: var(--panel-accent);
+  --label: var(--on-panel-accent);
+  min-height: 58px;
+  border-radius: 10px;
+  font-size: 20px;
+  font-weight: 750;
+}
+
+.panel-note {
+  margin-top: 12px;
+  font-size: 16px;
+  line-height: 1.35;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.progress {
+  overflow: hidden;
+  height: 5px;
+  margin-top: 10px;
+  border-radius: 3px;
+  background: var(--panel-line);
+}
+
+.progress.done {
+  visibility: hidden;
+}
+
+.progress::after {
+  content: "";
+  display: block;
+  width: 40%;
+  height: 100%;
+  border-radius: 3px;
+  background: var(--panel-accent);
+}
+
+/* ---- with files ---- */
+
+.files {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-height: 0;
+  padding-block: 22px;
+}
+
+.files > :is(.page, .slot) {
+  flex: 1;
+  max-height: 340px;
+}
+
+.files .page {
+  font-size: clamp(12px, 4.4cqi, 14px);
+}
+
+/* The broken line. */
+.page mark {
+  display: block;
+  margin-left: -13px;
+  padding: 1px 0 1px 13px;
+  border-radius: 0;
+  background: #cf0f2e;
+  color: #fff;
+  box-shadow: none;
+}
+
+.page strong {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #cf0f2e;
+  font-size: 44px;
+  font-weight: 600;
+}
+
+/* The place of the file that is still missing. */
+.slot {
+  display: grid;
+  place-items: center;
+  border: 3px dashed var(--on-panel);
+  border-radius: 6px;
+  font: 600 38px / 1 var(--mono);
+}
+
+.files li {
+  display: flex;
+  padding-block: 7px;
+  border-top: 1px solid var(--panel-line);
+  font: 15px / 1.35 var(--mono);
+}
+
+/* The end of a long stem is cut, the extension never. */
+.file-name {
+  display: inline-flex;
+  max-width: 100%;
+  white-space: pre;
+}
+
+.file-name > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ---- a file over the page: only the place for it, as large as the window ---- */
+
+.drop-target {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: none;
+  place-content: center;
+  justify-items: center;
+  gap: 5svh;
+  padding: 6vw;
+  background: var(--panel);
+  color: var(--on-panel);
+  font-size: clamp(36px, 6.4vw, 96px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.02;
+  text-align: center;
+}
+
+.dragging .drop-target {
+  display: grid;
+}
+
+.drop-target::after {
+  content: "";
+  position: absolute;
+  inset: 24px;
+  border: 4px dashed var(--panel-accent);
+  border-radius: 18px;
+}
+
+/* A sheet with a cut corner. */
+.drop-target i {
+  width: min(30svh, 40vw);
+  aspect-ratio: 3 / 4;
+  background: var(--panel-accent);
+  clip-path: polygon(0 0, 70% 0, 100% 22.5%, 100% 100%, 0 100%);
+}
+
+/* A low window has no room for the drawn files. */
+@media (max-height: 720px) and (min-width: 1000px) {
+  .stack {
+    display: none;
+  }
+
+  .kind {
+    justify-content: center;
+  }
+}
+
+/* ---- narrower: the panel lies over the picture ---- */
+
+@media (max-width: 999px) {
+  .panel {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 4fr);
+    grid-template-rows: 1fr auto auto auto 1fr;
+    column-gap: 30px;
+    height: 264px;
+    padding: 28px 30px;
+  }
+
+  .panel > * {
+    grid-column: 1;
+  }
+
+  .panel h2 {
+    align-self: end;
+    margin-bottom: 20px;
+    font-size: min(5.7cqi, 44px);
+  }
+
+  .panel:not([data-state="empty"]) {
+    grid-template-rows: none;
+    align-content: center;
+    height: auto;
+    min-height: 264px;
+  }
+
+  .panel:not([data-state="empty"]) h2 {
+    font-size: 31px;
+  }
+
+  .panel .detail {
+    margin: -8px 0 18px;
+    font-size: 16px;
+    line-height: 1.3;
+  }
+
+  .panel .kinds,
+  .panel .files {
+    grid-area: 1 / 2 / span 5;
+    flex-direction: row;
+    padding-block: 0;
+  }
+
+  .files > :is(.page, .slot) {
+    height: 208px;
+  }
+
+  .page {
+    font-size: 12px;
+  }
+
+  .page.english {
+    margin-right: 24%;
+  }
+
+  .page.english + .page {
+    margin-left: 26%;
+  }
+}
+
+@media (max-width: 640px) {
+  .panel {
+    display: flex;
+    height: auto;
+    padding: 24px 24px 18px;
+    border-radius: 16px;
+  }
+
+  .panel::after {
+    inset: 8px;
+  }
+
+  .panel h2,
+  .panel:not([data-state="empty"]) h2 {
+    align-self: start;
+    margin: 0;
+    font-size: 30px;
+  }
+
+  .panel .detail {
+    margin: 8px 0 0;
+  }
+
+  .panel .kinds {
+    gap: 12px;
+    padding-block: 14px 16px;
+  }
+
+  .stack {
+    display: none;
+  }
+
+  .kind > p {
+    display: block;
+    margin: 0;
+  }
+
+  .kind b {
+    display: block;
+    font-size: 16px;
+  }
+
+  .formats {
+    font-size: 13.5px;
+  }
+
+  .pick {
+    min-height: 52px;
+  }
+
+  .panel-note {
+    margin-top: 10px;
+    font-size: 15px;
+  }
+
+  .panel .files {
+    gap: 12px;
+    padding-block: 18px;
+  }
+
+  .files > :is(.page, .slot) {
+    flex: 1 1 0;
+    height: 128px;
+  }
+}

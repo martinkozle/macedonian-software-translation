@@ -1,0 +1,448 @@
+/* The first page: its first screen, the skill for agents, the glossary and the common mistakes. */
+
+.first {
+  background: var(--field);
+  color: var(--on-field);
+}
+
+.first > .wrap {
+  padding-block: 18px 24px;
+}
+
+.first header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  column-gap: 32px;
+  margin-bottom: 20px;
+}
+
+.first h1 {
+  font-size: clamp(33px, 5.9vw - 23px, 68px);
+  letter-spacing: -0.026em;
+  line-height: 1.02;
+}
+
+.first header p {
+  grid-column: 1 / -1;
+  margin-top: 7px;
+  font-size: 18px;
+}
+
+.first nav {
+  display: flex;
+  gap: clamp(16px, 1.75vw, 24px);
+  font-weight: 650;
+}
+
+.first nav a {
+  padding-block: 4px;
+  text-decoration-color: transparent;
+}
+
+.first nav a:hover {
+  text-decoration-color: currentColor;
+}
+
+.first main {
+  display: grid;
+  grid-template-columns: minmax(296px, 350fr) minmax(0, 846fr);
+  gap: clamp(18px, 2.4vw, 40px);
+}
+
+/* ---- the skill for agents: a band in the colours of the panel ---- */
+
+.agent {
+  background: var(--panel);
+  color: var(--on-panel);
+}
+
+:is(.agent, .glossary, .handbook) > .wrap {
+  padding-block: 60px;
+}
+
+:is(.agent, .glossary, .handbook) h2 {
+  font-size: clamp(30px, 3.2vw, 48px);
+  line-height: 1.06;
+}
+
+/* The name at the side, and what it is about beside it. */
+:is(.agent, .glossary) > .wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: 32px clamp(32px, 5vw, 80px);
+}
+
+.fact {
+  margin-top: 8px;
+  color: var(--quiet);
+}
+
+.agent .fact {
+  color: var(--on-panel-quiet);
+}
+
+.agent :focus-visible {
+  outline-color: var(--panel-accent);
+}
+
+.tabs {
+  display: flex;
+  gap: clamp(16px, 2vw, 28px);
+  margin-bottom: 14px;
+}
+
+.tabs button {
+  padding: 6px 0;
+  border-bottom: 3px solid transparent;
+  color: var(--on-panel-quiet);
+  font-weight: 650;
+}
+
+.tabs button:hover {
+  color: var(--on-panel);
+}
+
+.tabs [aria-selected="true"] {
+  border-color: var(--panel-accent);
+  color: var(--on-panel);
+}
+
+.way {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+  padding: 16px 16px 18px 24px;
+  border-radius: 14px;
+  background: #2b2920;
+  color: #f1efe6;
+}
+
+.way + .way {
+  margin-top: 12px;
+}
+
+@media (scripting: enabled) {
+  .way + .way {
+    margin-top: 0;
+  }
+
+  .way[data-closed] {
+    display: none;
+  }
+}
+
+/* A command breaks at its spaces, and only a word that is too long inside. */
+.way pre {
+  flex: 1;
+  min-width: 0;
+  padding-block: 9px;
+  font-size: 15.5px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+
+.way:not(.prompt) pre {
+  color: #ffcb05;
+  font-weight: 600;
+}
+
+.way .solid {
+  --fill: #ffcb05;
+  --label: var(--black);
+}
+
+/* ---- the glossary: a search, and terms as in a dictionary ---- */
+
+.search {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding-inline: 12px;
+  border: 1px solid var(--quiet);
+  border-radius: 9px;
+  color: var(--quiet);
+}
+
+.search:focus-within {
+  outline: 3px solid var(--focus);
+  outline-offset: 1px;
+}
+
+.search input {
+  flex: 1;
+  min-width: 0;
+  padding-block: 10px;
+  border: 0;
+  outline: none;
+  background: none;
+  color: var(--ink);
+}
+
+.search input::placeholder {
+  color: var(--quiet);
+  opacity: 1;
+}
+
+.glossary .search {
+  margin-top: 20px;
+  border: 2px solid var(--ink);
+  color: var(--ink);
+  font-size: 20px;
+}
+
+.glossary .search input {
+  padding-block: 13px;
+}
+
+.glossary :is(.more, #all-terms) {
+  margin-top: 18px;
+}
+
+.terms {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  align-content: start;
+  gap: 26px 32px;
+  min-height: 262px;
+}
+
+.terms li {
+  padding-top: 11px;
+  border-top: 3px solid var(--ink);
+}
+
+.terms small {
+  color: var(--quiet);
+  font-size: 14px;
+}
+
+.terms .chosen {
+  margin-block: 2px 4px;
+  font-size: 29px;
+  font-weight: 750;
+  letter-spacing: -0.015em;
+  line-height: 1.15;
+}
+
+.terms :is(.rejected, .sense) {
+  color: var(--quiet);
+  font-size: 15.5px;
+  line-height: 1.35;
+}
+
+/* Many terms: smaller, in a list that scrolls, so that the page does not become endless. */
+.terms.long {
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 14px 32px;
+  max-height: min(640px, 76svh);
+  overflow-y: auto;
+  padding-right: 14px;
+  overscroll-behavior: contain;
+}
+
+.terms.long li {
+  padding-top: 8px;
+  border-width: 1px;
+}
+
+.terms.long .chosen {
+  margin-block: 0 2px;
+  font-size: 21px;
+}
+
+/* ---- the handbook: its common mistakes, three large and the others as a list ---- */
+
+.handbook {
+  background: var(--soft);
+}
+
+.handbook header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 32px;
+}
+
+.handbook h3 {
+  margin-top: 28px;
+  font-size: 24px;
+}
+
+.handbook .fact {
+  margin-top: 2px;
+}
+
+.handbook .large {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px clamp(24px, 3.5vw, 56px);
+  margin-top: 26px;
+}
+
+.handbook .large li {
+  container-type: inline-size;
+}
+
+/* The longest one, „било кој → кој било“, fills its column at every width. */
+.handbook .large .correction {
+  font-size: min(10.2cqi, 44px);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.projects {
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  margin: 18px 0 8px;
+  fill: var(--line);
+}
+
+.projects .full {
+  fill: var(--error);
+}
+
+.handbook .small {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 0 24px;
+  margin-top: 36px;
+  font-size: 16px;
+}
+
+.handbook .small li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 48px;
+  border-top: 1px solid var(--line);
+}
+
+.handbook .small b:last-child {
+  font-weight: 700;
+}
+
+/* ---- foot ---- */
+
+footer {
+  border-top: 1px solid var(--line);
+  color: var(--quiet);
+  font-size: 15px;
+}
+
+footer .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px 32px;
+  padding-block: 24px 32px;
+}
+
+footer p:first-child {
+  color: var(--ink);
+  font-size: 16px;
+}
+
+/* ---- lower: the panel and the controls stay in the window ---- */
+
+@media (max-height: 720px) and (min-width: 1000px) {
+  .first > .wrap {
+    padding-top: 10px;
+  }
+
+  .first header {
+    margin-bottom: 12px;
+  }
+
+  .first h1 {
+    font-size: 42px;
+  }
+}
+
+/* ---- narrower ---- */
+
+@media (max-width: 999px) {
+  .first main {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  :is(.agent, .glossary) > .wrap {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 24px;
+  }
+}
+
+@media (max-width: 760px) {
+  .first > .wrap {
+    padding-block: 10px 24px;
+  }
+
+  .first header {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    margin-bottom: 16px;
+  }
+
+  .first nav {
+    order: -1;
+    gap: clamp(11px, 9vw - 21px, 18px);
+    margin-bottom: 8px;
+    font-size: clamp(15px, 4.2vw, 16px);
+  }
+
+  .first .language {
+    margin-left: auto;
+  }
+
+  .first header p {
+    margin-top: 5px;
+    font-size: 16.5px;
+    line-height: 1.35;
+  }
+
+  .handbook .large {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .first main {
+    gap: 18px;
+  }
+
+  :is(.agent, .glossary, .handbook) > .wrap {
+    padding-block: 44px;
+  }
+
+  .way {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    padding: 10px 16px 16px;
+  }
+
+  .way pre {
+    font-size: 14.5px;
+    overflow-wrap: anywhere;
+  }
+
+  .terms {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .terms li {
+    padding-top: 9px;
+    border-width: 2px;
+  }
+
+  .terms .chosen {
+    font-size: 25px;
+  }
+}
