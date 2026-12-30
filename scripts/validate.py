@@ -9,6 +9,7 @@ Prints the problems of each file and exits with 1 if there is an error.
 --corpus   also check that every precedent exists in DIR/<source>.jsonl
 Naming files limits the report, not the checks: duplicates are still found across all of terms/.
 """
+
 import argparse
 import collections
 import difflib
@@ -155,12 +156,16 @@ def check_entry(file, e, sources, report):
     for p in e["precedents"]:
         if p["source"] not in sources:
             near = difflib.get_close_matches(p["source"], sources, 1)
-            report.error(file, eid, f"unknown source '{p['source']}'" + (f", did you mean '{near[0]}'?" if near else ""))
+            report.error(
+                file, eid, f"unknown source '{p['source']}'" + (f", did you mean '{near[0]}'?" if near else "")
+            )
         if p.get("date"):
             if p.get("era") not in ("before", "after"):
                 report.error(file, eid, f"precedent {p['source']} {p['id']}: a date needs the era before or after")
             elif (p["date"] > CUTOFF[: len(p["date"])]) != (p["era"] == "after"):
-                report.error(file, eid, f"precedent {p['source']} {p['id']}: date {p['date']} does not fit the era {p['era']}")
+                report.error(
+                    file, eid, f"precedent {p['source']} {p['id']}: date {p['date']} does not fit the era {p['era']}"
+                )
     kinds = [x["kind"] for x in (e.get("evidence") or {}).get("by_kind", [])]
     if len(kinds) != len(set(kinds)):
         report.error(file, eid, "evidence: a kind of source occurs twice; put its finding in one place")
@@ -206,7 +211,9 @@ def check_across(files, report):
     for file, entries in files.items():
         for e in entries:
             for r in e.get("rejected") or []:
-                others = {o for t in variants(r["term"]) for o in preferred.get((key(e["en"]), t), [])} - {(file, e["id"], e["pos"])}
+                others = {o for t in variants(r["term"]) for o in preferred.get((key(e["en"]), t), [])} - {
+                    (file, e["id"], e["pos"])
+                }
                 for other_file, other_id, pos in sorted(others):
                     if r["level"] == "avoid" and pos != e["pos"]:
                         continue  # "use the verb, not the noun" is no contradiction
@@ -215,7 +222,9 @@ def check_across(files, report):
             for ref in e.get("see") or []:
                 if ref not in first:
                     near = difflib.get_close_matches(ref, first, 1)
-                    report.warn(file, e["id"], f"see: no entry '{ref}'" + (f", did you mean '{near[0]}'?" if near else ""))
+                    report.warn(
+                        file, e["id"], f"see: no entry '{ref}'" + (f", did you mean '{near[0]}'?" if near else "")
+                    )
                 elif ref == e["id"]:
                     report.warn(file, e["id"], "see: points to itself")
 

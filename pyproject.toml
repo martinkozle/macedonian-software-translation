@@ -1,0 +1,28 @@
+# Only for development. The scripts themselves need no installation.
+[project]
+name = "macedonian-software-translation"
+version = "0"
+requires-python = ">=3.10"
+dependencies = ["jsonschema>=4.18", "pyyaml>=6"]
+
+[dependency-groups]
+dev = ["ruff>=0.17", "ty>=0.0.51", "types-jsonschema", "types-pyyaml"]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 120
+target-version = "py39" # the scripts of the skill support Python 3.9
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
+ignore = [
+  "SIM905", # a word list is easier to read as one string
+  "E501", # the formatter wraps code; long texts stay on one line
+  "RUF001", "RUF002", "RUF003", # Cyrillic letters are not a typo here
+]
+
+[tool.ty.environment]
+python-version = "3.9"
+extra-paths = ["scripts", "skills/macedonian-software-translation/scripts"]

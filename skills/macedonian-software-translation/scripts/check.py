@@ -13,6 +13,7 @@ term     a word that the glossary does not choose, one line per word. If the pro
 
 It cannot tell whether a sentence is good Macedonian or has the right meaning. Exit code 1 if there is an error.
 """
+
 import argparse
 import collections
 import json
@@ -21,8 +22,23 @@ import sys
 import unicodedata
 from pathlib import Path
 
+from messages import (
+    BRACES,
+    ICU,
+    PRINTF,
+    TAG,
+    finished,
+    parse_icu,
+    placeholders,
+    po_entries,
+    tags,
+    text_of,
+    use_utf8,
+    visible,
+    walk,
+)
+
 import terms as glossary
-from messages import BRACES, ICU, PRINTF, TAG, finished, parse_icu, placeholders, po_entries, tags, text_of, use_utf8, visible, walk
 
 CODE = re.compile(r"https?://\S+|&#?\w+;|\S+@\S+\.\S+|`[^`]*`|\S*[/\\_*=]\S*|\b[\w-]+\.[a-z]{2,4}\b")
 ALPHABET = set("абвгдѓежзѕијклљмнњопрстќуфхцчџшѐѝ")
@@ -30,28 +46,52 @@ PLURAL = {"one", "other"}
 ORDINAL = {"one", "two", "many", "other"}
 
 # (pattern, level, message). Spelling and grammar that is wrong whatever the English says.
-WRONG = [(re.compile(p, re.I), level, message) for p, level, message in [
-    (r"\b(?:до|соз|пре|из|про|об)дади(?:те)?\b|\bсоздади(?:те)?\b", "error", "the imperative ends in -дај: додај, создај"),
-    (r"\bпревзе[мд]\w*", "error", "without „в“: преземи, преземање"),
-    (r"\bпо(?:држ|дрш)\w*", "error", "with two „д“: поддршка, поддржува"),
-    (r"\bнемож(?:е|ам|ат|еш|еме|ете|еше)\b|\bнеуспеа(?:в|вме|вте|ја)?\b", "error", "„не“ stands apart from the verb"),
-    (r"\bсеуште\b", "error", "write „сѐ уште“"),
-    (r"\bсе уште\b(?! по)", "warning", "\"still\" and \"yet\" are „сѐ уште“"),
-    (r"\bво предвид\b", "error", "write „предвид“ without „во“"),
-    (r"\bда ли\b", "error", "write „дали“"),
-    (r"\b(?:све|сутра|вечерас|тачно|уствари|пречиц[аи]|подешавањ[ае]|обавештењ[ае])\b", "error", "this is Serbian"),
-    (r"\bбило (?:кој|која|кое|кои|каков|каква|какво|какви|што|каде|кога|кого|чиј)\b", "warning", "the pronoun comes first: кој било, што било"),
-    (r"(?<=[\d}#] )(?:денови|часови)\b", "warning", "after a number: дена, часа"),
-    (r"\b(?-i:[A-Z]{2,5})-(?:от|та|то|от|ите)\b", "warning", "put the article on a noun: PIN-кодот, URL-адресата"),
-    (r"\b(?-i:PIN|URL|IP|QR|SIM|USB|XML|PDF|HTML|JSON|CSV|API) (?:код|адрес|датотек|картичк|уред|документ|клуч)\w*", "warning", "a hyphen after the abbreviation: PIN-код"),
-    (r"\b(?:ве )?молиме\b", "warning", "leave out \"please\""),
-    (r"\.\.\.", "warning", "use one character: …"),
-    (r"—", "warning", "Macedonian uses the short dash: –"),
-    (r"(?<=[а-шѓѕјљњќџ])(?:\((?:а|и|та|ти|на|ка)\)|/(?:а|и|та|ла)\b)", "warning", "do not write two forms; choose a wording without gender or number"),
-]]
+WRONG = [
+    (re.compile(p, re.I), level, message)
+    for p, level, message in [
+        (
+            r"\b(?:до|соз|пре|из|про|об)дади(?:те)?\b|\bсоздади(?:те)?\b",
+            "error",
+            "the imperative ends in -дај: додај, создај",
+        ),
+        (r"\bпревзе[мд]\w*", "error", "without „в“: преземи, преземање"),
+        (r"\bпо(?:држ|дрш)\w*", "error", "with two „д“: поддршка, поддржува"),
+        (
+            r"\bнемож(?:е|ам|ат|еш|еме|ете|еше)\b|\bнеуспеа(?:в|вме|вте|ја)?\b",
+            "error",
+            "„не“ stands apart from the verb",
+        ),
+        (r"\bсеуште\b", "error", "write „сѐ уште“"),
+        (r"\bсе уште\b(?! по)", "warning", '"still" and "yet" are „сѐ уште“'),
+        (r"\bво предвид\b", "error", "write „предвид“ without „во“"),
+        (r"\bда ли\b", "error", "write „дали“"),
+        (r"\b(?:све|сутра|вечерас|тачно|уствари|пречиц[аи]|подешавањ[ае]|обавештењ[ае])\b", "error", "this is Serbian"),
+        (
+            r"\bбило (?:кој|која|кое|кои|каков|каква|какво|какви|што|каде|кога|кого|чиј)\b",
+            "warning",
+            "the pronoun comes first: кој било, што било",
+        ),
+        (r"(?<=[\d}#] )(?:денови|часови)\b", "warning", "after a number: дена, часа"),
+        (r"\b(?-i:[A-Z]{2,5})-(?:от|та|то|от|ите)\b", "warning", "put the article on a noun: PIN-кодот, URL-адресата"),
+        (
+            r"\b(?-i:PIN|URL|IP|QR|SIM|USB|XML|PDF|HTML|JSON|CSV|API) (?:код|адрес|датотек|картичк|уред|документ|клуч)\w*",
+            "warning",
+            "a hyphen after the abbreviation: PIN-код",
+        ),
+        (r"\b(?:ве )?молиме\b", "warning", 'leave out "please"'),
+        (r"\.\.\.", "warning", "use one character: …"),
+        (r"—", "warning", "Macedonian uses the short dash: –"),
+        (
+            r"(?<=[а-шѓѕјљњќџ])(?:\((?:а|и|та|ти|на|ка)\)|/(?:а|и|та|ла)\b)",
+            "warning",
+            "do not write two forms; choose a wording without gender or number",
+        ),
+    ]
+]
 
 
 # ---------------------------------------------------------------- ICU messages
+
 
 def shows_number(branch, name):
     return any(n[2] is None and n[0] in ("#", name) for n in walk(branch))
@@ -83,10 +123,14 @@ def check_icu(src, tgt, add):
             if any(n[1] == "plural" and n[0] == name and "one" in n[2] for n in walk(src)):
                 add("warning", f'{{{name}, plural}} has no "one" branch, which 1, 21, 31 and 101 need')
         elif shows_number(options.get("other", []), name) and not shows_number(options["one"], name):
-            add("error", f'"one" of {{{name}}} also covers 21, 31 and 101: write # there, and put a text without a number in =1')
+            add(
+                "error",
+                f'"one" of {{{name}}} also covers 21, 31 and 101: write # there, and put a text without a number in =1',
+            )
 
 
 # ---------------------------------------------------------------- one text
+
 
 def last(text):
     text = TAG.sub("", text).rstrip(" \n\"”“'’)")
@@ -105,7 +149,11 @@ def check_letters(en, mk, own, add):
         other = [c for c in word if "CYRILLIC" in unicodedata.name(c, "")]
         if latin and other:
             few = latin if len(latin) <= len(other) else other
-            add("error", f"„{word}“ mixes Latin and Cyrillic: " + ", ".join(f"{c} is U+{ord(c):04X}" for c in dict.fromkeys(few)))
+            add(
+                "error",
+                f"„{word}“ mixes Latin and Cyrillic: "
+                + ", ".join(f"{c} is U+{ord(c):04X}" for c in dict.fromkeys(few)),
+            )
         for c in dict.fromkeys(other if word not in en else ""):  # names of languages stay
             if c.lower() not in ALPHABET:
                 add("error", f"„{c}“ in „{word}“ is not a Macedonian letter")
@@ -126,7 +174,7 @@ def check_terms(matched, mk, add):
             if len(form) < 3 or any(re.search(r"(?<!\w)" + re.escape(form.lower()) + r"(?!\w)", w) for w in wanted):
                 continue  # right for another meaning of a word in this text
             if re.search(r"(?<!\w)" + re.escape(form) + r"(?!\w)", mk, re.I):
-                add("term", f"„{form}“ for \"{r['en']}\" ({r['pos']}): the glossary has „{r['mk']}“")
+                add("term", f'„{form}“ for "{r["en"]}" ({r["pos"]}): the glossary has „{r["mk"]}“')
 
 
 def check(en, mk, rows=()):
@@ -156,7 +204,15 @@ def check(en, mk, rows=()):
         for x in sorted(set(a) - set(b)):
             add("error", f"{a[x]} is missing")
         for x in sorted(set(b) - set(a)):
-            add("error", f"{b[x]} is not in the English" + (", or is in another place than there: number them, as in %2$s" if x[0] == "%" and x[1].isdigit() else ""))
+            add(
+                "error",
+                f"{b[x]} is not in the English"
+                + (
+                    ", or is in another place than there: number them, as in %2$s"
+                    if x[0] == "%" and x[1].isdigit()
+                    else ""
+                ),
+            )
     a, b = tags(en), tags(mk)
     if a != b:
         add("error", "the tags differ: " + ", ".join(sorted(t + ">" for t in a ^ b)))
@@ -177,10 +233,13 @@ def check(en, mk, rows=()):
         if x and y and (x == sign) != (y == sign):
             add("warning", f'the English {"ends" if x == sign else "does not end"} with "{sign}"')
     if x and y and (x == ".") != (y == ".") and "!" not in (x, y) and len(en) > 4:
-        add("warning", f'the English {"ends" if x == "." else "does not end"} with a full stop')
+        add("warning", f"the English {'ends' if x == '.' else 'does not end'} with a full stop")
     if y == "!" and x != "!":
         add("warning", "an exclamation mark that the English does not have")
-    if (len(en) - len(en.lstrip()), len(en) - len(en.rstrip())) != (len(mk) - len(mk.lstrip()), len(mk) - len(mk.rstrip())):
+    if (len(en) - len(en.lstrip()), len(en) - len(en.rstrip())) != (
+        len(mk) - len(mk.lstrip()),
+        len(mk) - len(mk.rstrip()),
+    ):
         add("error", "the spaces at the start or the end differ")
     a, b = en.lstrip(' "“„'), mk.lstrip(' "“„')
     if a[:1].isupper() and b[:1].islower():
@@ -192,6 +251,7 @@ def check(en, mk, rows=()):
 
 
 # ---------------------------------------------------------------- files
+
 
 def flat(value, prefix=""):
     items = value.items() if isinstance(value, dict) else enumerate(value)
@@ -216,14 +276,15 @@ def read_json(en_file, mk_file):
         if not text:
             continue
         m = re.fullmatch(r"(.*[_.])(zero|one|two|few|many|other)", key, re.S)  # i18next, Rails
-        other = en.get(m.group(1) + "other") if m else None
+        stem, form = m.groups() if m else ("", "")
+        other = en.get(stem + "other") if form else None
         if other is None and key in en:
             pairs.append((key, en[key], text))
         elif other is None:
             notes.append((key, "error", "this key is not in the English file"))
-        elif m.group(2) not in (ORDINAL if m.group(1).endswith("ordinal_") else PLURAL | {"zero"}):
+        elif form not in (ORDINAL if stem.endswith("ordinal_") else PLURAL | {"zero"}):
             notes.append((key, "error", "Macedonian has only the forms one and other"))
-        elif m.group(2) != "zero":
+        elif form != "zero":
             pairs.append((key, counted(en.get(key, other), other), text))
     return pairs, notes, sum(1 for k in en if not mk.get(k))
 
@@ -237,13 +298,18 @@ def read_po(text):
             m = re.search(r"Plural-Forms:([^\n]*)", e.get("msgstr", ""))
             rule = re.sub(r"\s", "", m.group(1)) if m else ""
             if m and not ("nplurals=2" in rule and "%100" in rule):
-                notes.append(("header", "warning", "Plural-Forms should be: nplurals=2; plural=(n%10==1 && n%100!=11) ? 0 : 1;"))
+                notes.append(
+                    ("header", "warning", "Plural-Forms should be: nplurals=2; plural=(n%10==1 && n%100!=11) ? 0 : 1;")
+                )
         elif e.get("fuzzy"):  # gettext does not show these
             missing += 1
         elif many is None:
             pairs.append((en, en, e.get("msgstr", "")))
         else:
-            pairs += [(en + " [0]", counted(en, many), e.get("msgstr[0]", "")), (en + " [1]", many, e.get("msgstr[1]", ""))]
+            pairs += [
+                (en + " [0]", counted(en, many), e.get("msgstr[0]", "")),
+                (en + " [1]", many, e.get("msgstr[1]", "")),
+            ]
     return pairs, notes, missing + sum(1 for p in pairs if not p[2])
 
 
@@ -290,9 +356,16 @@ def main():
             print(f"{level}: {name}: {message}")
     if not o.errors:
         for message, keys in sorted(words.items(), key=lambda x: -len(x[1])):
-            print(f"term: {message}; {len(keys)} text{'s' * (len(keys) > 1)}: " + ", ".join(keys[:3]) + (" …" if len(keys) > 3 else ""))
-    print(f"{sum(1 for x in pairs if x[2])} texts checked, {count['error']} errors, {count['warning']} warnings, {len(words)} words to look at"
-          + (f", {missing} without a translation" if missing else ""), file=sys.stderr)
+            print(
+                f"term: {message}; {len(keys)} text{'s' * (len(keys) > 1)}: "
+                + ", ".join(keys[:3])
+                + (" …" if len(keys) > 3 else "")
+            )
+    print(
+        f"{sum(1 for x in pairs if x[2])} texts checked, {count['error']} errors, {count['warning']} warnings, {len(words)} words to look at"
+        + (f", {missing} without a translation" if missing else ""),
+        file=sys.stderr,
+    )
     return 1 if count["error"] else 0
 
 

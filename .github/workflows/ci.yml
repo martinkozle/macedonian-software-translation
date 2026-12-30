@@ -9,6 +9,15 @@ permissions:
   contents: read
 
 jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+      - run: uv run ruff check
+      - run: uv run ruff format --check
+      - run: uv run ty check
+
   glossary:
     runs-on: ubuntu-latest
     steps:
@@ -21,13 +30,12 @@ jobs:
 
   skill:
     strategy:
+      fail-fast: false
       matrix:
         os: [ubuntu-latest, windows-latest]
         python: ["3.9", "3.14"]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-python@v7
-        with:
-          python-version: ${{ matrix.python }}
-      - run: python -m unittest discover tests
+      - uses: astral-sh/setup-uv@v10.4.2
+      - run: uv run --no-project --python ${{ matrix.python }} python -m unittest discover tests

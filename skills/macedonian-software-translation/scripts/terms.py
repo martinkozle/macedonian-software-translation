@@ -8,6 +8,7 @@
 Prints rows of references/terms.tsv: en, part of speech, mk, words not to use, meaning, note.
 One English word can have several rows. Choose by part of speech and meaning. A word without a row is not in the glossary.
 """
+
 import argparse
 import csv
 import json
@@ -20,7 +21,7 @@ from messages import po_entries, use_utf8, visible
 TABLE = Path(__file__).resolve().parent.parent / "references" / "terms.tsv"
 
 
-def inflections(word):
+def inflections(word: str) -> set[str]:
     out = {word, word + "s", word + "es", word + "ed", word + "ing"}
     if word.endswith("e"):
         out |= {word + "d", word[:-1] + "ing"}
@@ -31,8 +32,11 @@ def inflections(word):
     return out
 
 
-def pattern(lemma):
-    words = ["(?:%s)" % "|".join(sorted(map(re.escape, inflections(w)), key=len, reverse=True)) for w in lemma.lower().split()]
+def pattern(lemma: str) -> re.Pattern[str]:
+    words = []
+    for word in lemma.lower().split():
+        longest_first = sorted(inflections(word), key=len, reverse=True)
+        words.append("(?:" + "|".join(re.escape(w) for w in longest_first) + ")")
     return re.compile(r"(?<![\w-])" + r"[\s-]+".join(words) + r"(?!\w)", re.I)
 
 
@@ -40,7 +44,9 @@ def load():
     with open(TABLE, encoding="utf-8", newline="") as f:
         rows = list(csv.DictReader(f, delimiter="\t"))
     for r in rows:
-        r["re"] = pattern(r["en"].rstrip("?!. ")) if r["en"] != "on" else re.compile(r"(?:^|: )on\s*$", re.I | re.M)  # not the preposition
+        r["re"] = (
+            pattern(r["en"].rstrip("?!. ")) if r["en"] != "on" else re.compile(r"(?:^|: )on\s*$", re.I | re.M)
+        )  # not the preposition
     return rows
 
 
@@ -49,7 +55,9 @@ def find(rows, text):
     hits = [(r, [m.span() for m in r["re"].finditer(text)]) for r in rows]
     hits = [(r, spans) for r, spans in hits if spans]
     every = [s for _, spans in hits for s in spans]
-    return [r for r, spans in hits if not all(any(a <= x and y <= b and b - a > y - x for a, b in every) for x, y in spans)]
+    return [
+        r for r, spans in hits if not all(any(a <= x and y <= b and b - a > y - x for a, b in every) for x, y in spans)
+    ]
 
 
 def strings(value):

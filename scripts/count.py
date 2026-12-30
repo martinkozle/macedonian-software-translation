@@ -15,6 +15,7 @@ One project counts once: all of Android is one, and so are Chrome with ChromeOS,
 with ownCloud, KDE 3 and 4, GNOME with MATE, OpenStreetMap, and Signal. Academic works are not counted here.
 DIR holds one <source>.jsonl per source and dates.jsonl, which says when each text was written.
 """
+
 import argparse
 import collections
 import csv
@@ -25,13 +26,25 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 FAMILIES = [
-    ("android", "aosp androidx material-components-android"), ("chrome", "chromium"),
-    ("mozilla", "firefox thunderbird mozilla"), ("wikimedia", "mediawiki wikipedia commons-android"),
-    ("wordpress", "wordpress"), ("nextcloud", "nextcloud owncloud"), ("kde", "kde"), ("gnome", "gnome mate"),
-    ("openstreetmap", "openstreetmap osm-id"), ("signal", "signal"),
-    ("microsoft", "microsoft"), ("government", "mio-poimnik"),
+    ("android", "aosp androidx material-components-android"),
+    ("chrome", "chromium"),
+    ("mozilla", "firefox thunderbird mozilla"),
+    ("wikimedia", "mediawiki wikipedia commons-android"),
+    ("wordpress", "wordpress"),
+    ("nextcloud", "nextcloud owncloud"),
+    ("kde", "kde"),
+    ("gnome", "gnome mate"),
+    ("openstreetmap", "openstreetmap osm-id"),
+    ("signal", "signal"),
+    ("microsoft", "microsoft"),
+    ("government", "mio-poimnik"),
 ]
-GROUPS = {"google": {"android", "chrome"}, "microsoft": {"microsoft"}, "mozilla": {"mozilla"}, "government": {"government"}}
+GROUPS = {
+    "google": {"android", "chrome"},
+    "microsoft": {"microsoft"},
+    "mozilla": {"mozilla"},
+    "government": {"government"},
+}
 GROUPS["professional"] = set().union(*GROUPS.values())
 
 
@@ -91,7 +104,9 @@ def main():
             found = count(rows, r["scope"], r["from"], r["english"], r["macedonian"])
             if (len(found), sum(found.values())) != (int(r["projects"]), int(r["strings"])):
                 changed += 1
-                print(f"{r['entry']}: {r['macedonian'] or '(all)'} was {r['projects']}/{r['strings']}, is {len(found)}/{sum(found.values())}")
+                print(
+                    f"{r['entry']}: {r['macedonian'] or '(all)'} was {r['projects']}/{r['strings']}, is {len(found)}/{sum(found.values())}"
+                )
         print(f"{len(table)} rows, {changed} changed")
         return 1 if changed else 0
     if not args.english:
