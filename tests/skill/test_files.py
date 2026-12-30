@@ -104,6 +104,12 @@ def test_read_english(tmp_path: Path, name: str, text: str, expected: list[str])
     assert files.read_english(path) == expected
 
 
+def test_line_ends_of_windows(tmp_path: Path) -> None:
+    path = tmp_path / "notes.txt"
+    path.write_bytes(b"Add\r\nOpen")
+    assert files.read_english(path) == ["Add\nOpen"]
+
+
 def test_files_of_different_translations(tmp_path: Path) -> None:
     english, macedonian = tmp_path / "en.json", tmp_path / "mk.json"
     english.write_text('{"a": "Add"}', encoding="utf-8")

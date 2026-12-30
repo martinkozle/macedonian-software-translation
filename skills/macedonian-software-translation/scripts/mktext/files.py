@@ -76,7 +76,7 @@ def read_english(path: Path) -> list[str]:
 def _read_text(path: Path) -> str:
     try:
         # Not read_text, which makes a line end of a \r inside a text; the .po files of WordPress have some.
-        return path.read_bytes().decode("utf-8-sig")
+        return path.read_bytes().decode("utf-8-sig").replace("\r\n", "\n")
     except UnicodeDecodeError as problem:
         raise BilingualError(
             "the file is not encoded in UTF-8", "Датотеката не е кодирана во UTF-8"
