@@ -37,7 +37,7 @@ We searched the translations of 52 software projects, published before December 
 | English | ❌ | ✅ | Why |
 |---|---|---|---|
 | actual size | актуелна големина | вистинска големина | „Актуелен“ means "current" [drmj] |
-| eventually | евентуално | на крајот, по некое време | „Евентуално“ means "possibly" [drmj] |
+| eventually | евентуално | на крајот, по некое време | „Евентуално“ means "possibly"; the dictionary explains it as „можеби“, although it gives "eventually" as the English word [drmj] |
 | General (title) | Генерално | Општо | „Генерално“ means "mainly, in general" [judgement] |
 
 ## 2. Addressing the user
