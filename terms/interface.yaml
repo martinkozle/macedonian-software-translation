@@ -1,0 +1,2818 @@
+# Interface vocabulary: controls, settings, messages, states, dates and field names.
+# Fields are described in STYLE.md, section 14, and checked by schema.json.
+# Counts in the reasons are corpus projects with that exact label, sources of unknown origin left out,
+# taken on 2026-12-28. "avoid" is correct Macedonian that we do not use; "error" is wrong.
+
+- id: button
+  en: button
+  pos: noun
+  definition: >-
+    A control that starts an action when the user presses it.
+  mk: копче
+  forms: {gender: n, plural: копчиња, definite: копчето}
+  status: proposed
+  confidence: high
+  reason: >-
+    32 of the 34 projects that have the word use it, Microsoft, Google, KDE and GNOME among them. It
+    covers physical buttons too, so no second word is needed.
+  rejected:
+    - {term: дугме, level: avoid, why: 'Understood, but no source in the corpus uses it for a screen button.'}
+  precedents:
+    - {source: microsoft-terminology, id: '11107_323645_443012', mk: копче, supports: true, era: before}
+    - {source: chromium-desktop, id: IDS_AX_ROLE_BUTTON, mk: копче, supports: true, era: before, date: '2020-02'}
+    - {source: kde, id: kdebase/kcmstyle@4.4.5, mk: Копче, supports: true, era: before, date: '2009-06'}
+  examples:
+    - {en: Press the button to continue., mk: Притиснете го копчето за да продолжите., where: message}
+  see: [toggle.noun, icon]
+  decided: null
+
+- id: menu
+  en: menu
+  pos: noun
+  definition: >-
+    A list of commands or choices that opens from a control or a bar.
+  mk: мени
+  forms: {gender: "n", plural: менија, definite: менито}
+  status: proposed
+  confidence: high
+  reason: >-
+    The established loanword, neuter, with a regular plural in -ја. There is no competing term.
+  precedents:
+    - {source: microsoft-terminology, id: "10015_79664_441756", mk: мени, supports: true, era: before}
+    - {source: aosp-framework-core, id: "core/res:accessibility_system_action_menu_label", mk: Мени, supports: true, era: before, date: '2022-09'}
+    - {source: libreoffice, id: "helpcontent2/source/text/scalc#main0100.xhp tit help.text", en: Menus, mk: Менија, supports: true, era: before, date: '2022-11'}
+  examples:
+    - {en: "Open menu", mk: "Отвори мени", where: button}
+    - {en: "Choose a command from the menu.", mk: "Изберете команда од менито.", where: message}
+  see: [dropdown]
+  decided: null
+
+- id: dropdown
+  en: drop-down menu
+  pos: noun
+  definition: >-
+    A menu that opens below a field or button and shows the possible choices.
+  mk: паѓачко мени
+  forms: {gender: "n", plural: паѓачки менија, definite: паѓачкото мени}
+  status: proposed
+  confidence: high
+  reason: >-
+    Паѓачко describes something that drops down, which is what the menu does. When the control is
+    a list of values, паѓачка листа fits as well; it is in the
+    2009 government list, and Microsoft has паѓачки список.
+  rejected:
+    - {term: опаѓачко мени, level: error, why: "Опаѓачки means decreasing and is the word for descending order. The menu does not decrease."}
+  precedents:
+    - {source: androidx, id: "compose/ui/ui/src/androidMain:dropdown_menu", en: Dropdown menu, mk: Паѓачко мени, supports: true, era: before, date: '2022-11'}
+    - {source: microsoft-terminology, id: "10894_225713_442399", en: drop-down list, mk: паѓачки список, supports: true, era: before}
+    - {source: home-assistant, id: "frontend:ui.panel.config.helpers.types.input_select", en: Dropdown, mk: Опаѓачко мени, supports: false, note: The confusion that this entry warns about., era: after}
+  examples:
+    - {en: "Choose a language from the drop-down menu.", mk: "Изберете јазик од паѓачкото мени.", where: message}
+  see: [menu, list, descending]
+  decided: null
+
+- id: window
+  en: window
+  pos: noun
+  definition: >-
+    A framed area of the screen that belongs to one program or document.
+  mk: прозорец
+  forms: {gender: m, plural: прозорци, definite: прозорецот, count: '# прозорци'}
+  status: proposed
+  confidence: high
+  reason: >-
+    Used by Microsoft, Google, Firefox, KDE and GNOME, 33 projects in all. The dictionary lists
+    прозор as a synonym, but software text has settled on прозорец, and the plural прозорци belongs
+    to it.
+  rejected:
+    - {term: прозор, level: avoid, why: 'A standard synonym, but mixing the two in one product looks careless.'}
+  precedents:
+    - {source: microsoft-terminology, id: '8846_132882_442054', mk: прозорец, supports: true, era: before}
+    - {source: chromium-chromeos, id: IDS_APP_LIST_CONTEXT_MENU_NEW_WINDOW, en: New window, mk: Нов прозорец, supports: true, era: before, date: '2020-02'}
+    - {source: nextcloud, id: recognize:Window, mk: Прозор, supports: false, era: before, date: '2022-11'}
+    - {source: ghostty, id: New Window, en: New Window, mk: Нов прозор, supports: false, note: The same file has прозорец in other strings., era: after}
+  examples:
+    - {en: Open in new window, mk: Отвори во нов прозорец, where: menu item}
+    - {en: Close window, mk: Затвори го прозорецот, where: button}
+  see: [dialog, tab.browser]
+  decided: null
+
+- id: dialog
+  en: dialog
+  pos: noun
+  definition: >-
+    A small window that asks for a decision or for input before work continues.
+  mk: дијалог
+  forms: {gender: m, plural: дијалози, definite: дијалогот}
+  status: proposed
+  confidence: high
+  reason: >-
+    Short, and the usual form in Google, Firefox, KDE, GNOME and LibreOffice. Дијалог-рамка
+    (Microsoft, government list) translates "dialog box" literally; the second word tells the user
+    nothing.
+  rejected:
+    - {term: дијалог-рамка, level: avoid, why: 'Correct, but longer without a gain in meaning.'}
+    - {term: кутија за дијалог, level: avoid, why: 'Literal rendering of "box"; found only in older GNOME text.'}
+  precedents:
+    - {source: androidx, id: compose/material3/material3/src/androidMain:m3c_dialog, mk: Дијалог, supports: true, era: before, date: '2022-11'}
+    - {source: chromium-android, id: IDS_BOOKMARK_TOOLBAR_CLOSE, en: Close dialog, mk: Затвори дијалог, supports: true, era: before, date: '2020-02'}
+    - {source: microsoft-terminology, id: '8815_45439_1371617', en: dialog box, mk: дијалог-рамка, supports: false, era: before}
+  examples:
+    - {en: Close dialog, mk: Затвори го дијалогот, where: button}
+  see: [window]
+  decided: null
+
+- id: ok
+  en: OK
+  pos: phrase
+  definition: >-
+    The button that closes a message or a dialog and agrees to what it says.
+  mk: во ред
+  status: proposed
+  confidence: high
+  reason: >-
+    Во ред is what Google writes on this button and it is the label in 18 projects against 9 with ок
+    or OK. It is ordinary Macedonian for "all right". On a button that starts something, name the
+    action instead.
+  rejected:
+    - {term: ок, level: avoid, why: 'Speech, and spelled in several ways (ок, ОК, О.К.).'}
+  precedents:
+    - {source: androidx, id: car/app/app-samples/showcase/common/src/main:ok_action_title, mk: Во ред, supports: true, era: before, date: '2022-11-30'}
+    - {source: microsoft-terminology, id: '44933_2531354_2536149', mk: ОК, supports: false, era: before}
+  examples:
+    - {en: OK, mk: Во ред, where: button}
+  see: [confirm, close]
+  decided: null
+
+- id: tab.page
+  en: tab
+  pos: noun
+  definition: >-
+    One of several pages inside a dialog, a settings window or a page of an app, reached through a
+    labelled handle.
+  mk: картичка
+  forms: {gender: f, plural: картички, definite: картичката}
+  context: >-
+    Pages of a web browser have their own entry, because there most programs say јазиче. The Tab key
+    keeps its English name, because that is what the keyboard shows. In an app that also has cards
+    (payment, SIM), check that both kinds of картичка stay clear.
+  status: disputed
+  confidence: medium
+  reason: >-
+    A school book draws the line: the page is картичка, and the handle that sticks out and that you click
+    is јазиче (Петреска, Програмирање IV, 2010, p. 13). Three school books, the ministry list of 2009 and
+    Microsoft name the pages of a dialog this way. Elsewhere usage goes against it. Many projects do not
+    keep the two apart and use јазиче for the page as well: in all senses it is in 437 strings in 15
+    projects, картичка in 502 strings in 6 projects, most of them from Chrome. Handbooks have таб more
+    often, people say it, and the dictionary of Мургоски has it. Whichever you take, never mix two words
+    in one product.
+  evidence:
+    counted: '2026-12-28'
+    by_kind:
+      - kind: norm
+        finding: >-
+          Мургоски has таб for computing. Neither картичка nor јазиче was found in a dictionary in this sense.
+        sources: [murgoski]
+      - kind: official
+        finding: >-
+          The 2009 list has картичка and табулатор for tab, картички за брз пристап for quick tabs, and
+          both контрола за картички and контрола за таб for tab control. Мицкоски (2009, the same voice as
+          the list) writes картички for parts of an interface.
+        sources: [mio-poimnik-2009, academic]
+      - kind: school
+        finding: >-
+          In dialogs and settings: картичка in 3 books; јазиче as the name of the handle. A book of 2020
+          has јазиче and таб.
+        sources: [school-books]
+      - kind: books
+        finding: >-
+          таб 3, картичка or картица 2, јазиче 1.
+        sources: [handbooks]
+      - kind: software
+        finding: >-
+          All senses together: картичка 502 strings in 6 projects, most of them from Chrome; јазиче 437
+          strings in 15 projects; ливче 332 strings in 4 projects; таб 52 strings in 12 projects.
+      - kind: media
+        finding: >-
+          Mostly for dialogs, јазиче on 1 site; картичка on none.
+        sources: [it-media]
+  rejected:
+    - {term: ливче, level: avoid, why: KDE only in practice; elsewhere it means a small sheet of paper.}
+    - {term: таб, level: avoid, why: The spoken loanword; a full Macedonian term exists.}
+    - {term: табулатор, level: error, why: 'That is the tab character or stop in a text, a different thing.'}
+  precedents:
+    - {source: microsoft-terminology, id: '7058_150156_442207', mk: картичка, supports: true, era: before}
+    - {source: mio-poimnik-2009, id: tab, mk: 'картичка, табулатор', supports: true, era: before, date: 2009-09}
+    - {source: androidx, id: 'compose/ui/ui/src/androidMain:tab', mk: Картичка, supports: true, era: before, date: '2022-11-30'}
+    - {source: firefox, id: 'accessible.properties:tab', mk: јазиче, supports: false, era: before, date: 2022-11}
+    - {source: kde, id: kdesdk/umbrello@4.4.5, mk: Ливче, supports: false, era: before, date: 2006-09}
+  examples:
+    - {en: Open the Privacy tab, mk: Отворете ја картичката „Приватност“, where: message}
+    - {en: Advanced tab, mk: Картичка „Напредно“, where: title}
+  see: [tab.browser, window]
+  decided: null
+
+- id: tab.browser
+  en: tab
+  pos: noun
+  definition: >-
+    One of several web pages or terminals that are open in the same window.
+  mk: јазиче
+  forms: {gender: n, plural: јазичиња, definite: јазичето}
+  context: >-
+    For the pages of a dialog or of settings see tab.page.
+  status: disputed
+  confidence: medium
+  reason: >-
+    Most programs that open pages in tabs say јазиче: Firefox, GNOME, WordPress and Wikimedia. In software
+    картичка in this sense comes almost only from Chrome. That is one publisher, but the browser that most
+    people use, and the 2009 government list has the word for tabbed browsing, so картичка is understood
+    too. A school book of 2009 has јазиче for the browser, later programmes and a book of 2018 have таб,
+    and таб is what people say. јазиче was chosen as the Macedonian word with the widest support in
+    software.
+  evidence:
+    counted: '2026-12-28'
+    by_kind:
+      - kind: norm
+        finding: >-
+          Мургоски has таб for computing.
+        sources: [murgoski]
+      - kind: official
+        finding: >-
+          The 2009 list: прегледување со картички for tabbed browsing.
+        sources: [mio-poimnik-2009]
+      - kind: school
+        finding: >-
+          For the browser: јазиче in 1 book (2009), which once has таб too; таб in 3 programmes (2016 to
+          2018) and in a book of 2018; картичка in none.
+        sources: [school-books]
+      - kind: software
+        finding: >-
+          In phrases about opening and closing pages: јазиче 268 strings in 11 projects, картичка 228 strings
+          in 3 projects, ливче 144 strings in 2 projects, таб 9 strings in 5 projects.
+      - kind: local
+        finding: >-
+          Too few to decide: јазиче, 1 voice.
+        sources: [site-interfaces-2022]
+      - kind: media
+        finding: >-
+          таб on 3 sites; јазиче on 1, mostly for dialogs; картичка on none.
+        sources: [it-media]
+      - kind: web
+        finding: >-
+          таб 323 documents on 110 sites, јазиче 91 on 49. картичка has 53 on 34, but about four in five of
+          them are bank or SIM cards.
+        sources: [webcorpus]
+      - kind: forums
+        finding: >-
+          таб 24 writers, јазиче 4, картичка none.
+        sources: [macedonian-forums]
+      - kind: translation
+        finding: >-
+          A few lines only: јазиче : таб is 1 : 2 in Global Voices and 3 : 3 on websites; картичка none.
+        sources: [globalvoices, macocu]
+  rejected:
+    - {term: ливче, level: avoid, why: KDE and Konqueror only; elsewhere it means a small sheet of paper.}
+    - {term: таб, level: avoid, why: What people say. A loanword that has a Macedonian equivalent.}
+  precedents:
+    - {source: firefox, id: 'jumpLists.ftl:jump-list-task-new-tab.label', en: Open new tab, mk: Отвори ново јазиче, supports: true, era: before, date: '2022-11-23'}
+    - {source: gnome, id: 'epiphany-browser:po/mk.po[one]', en: Open in New Tab, mk: Отвори во ново јазиче, supports: true, era: before, date: '2012-01-07'}
+    - {source: wordpress, id: Open link in a new tab, en: Open link in a new tab, mk: Отвори во ново јазиче, supports: true, era: before, date: '2022-10-01'}
+    - {source: ghostty, id: New Tab, en: New Tab, mk: Ново јазиче, supports: true, era: after, note: Recent work by native speakers.}
+    - {source: chromium-android, id: IDS_TAB_GROUP_SUGGESTION_ACTION_CHIP_LABEL, en: Group tabs, mk: Групирај картички, supports: false, era: before, date: 2020-02}
+    - {source: kde, id: kdebase/konqueror@4.4.5, en: Open in New Tab, mk: Отвори во ново ливче, supports: false, era: before, date: '2010-01-30'}
+  examples:
+    - {en: Open in new tab, mk: Отвори во ново јазиче, where: menu item}
+    - {en: Close all tabs, mk: Затвори ги сите јазичиња, where: button}
+  see: [tab.page, window]
+  decided: null
+
+- id: sidebar
+  en: sidebar
+  pos: noun
+  definition: >-
+    A narrow vertical area at the edge of a window that holds navigation or extra content.
+  mk: странична лента
+  forms: {gender: f, plural: странични ленти, definite: страничната лента}
+  status: proposed
+  confidence: high
+  reason: >-
+    As a whole label it is in 7 of the 9 projects that have it as a label, among them Microsoft and
+    Firefox. The article goes on the adjective - страничната лента.
+  rejected:
+    - {term: страничник, level: avoid, why: 'A neat single word, but only Deluge and MediaWiki use it.'}
+  precedents:
+    - {source: microsoft-terminology, id: '12237_112548_1465442', mk: странична лента, supports: true, era: before}
+    - {source: firefox, id: menubar.ftl:menu-view-sidebar.label, mk: Странична лента, supports: true, era: before, date: '2022-11'}
+    - {source: deluge, id: deluge:deluge/i18n/mk.po, mk: Страничник, supports: false, era: before, date: '2019-06'}
+  examples:
+    - {en: Hide sidebar, mk: Сокриј ја страничната лента, where: button}
+  see: [toolbar, panel]
+  decided: null
+
+- id: toolbar
+  en: toolbar
+  pos: noun
+  definition: >-
+    A row or column of buttons for frequent commands.
+  mk: алатник
+  forms: {gender: m, plural: алатници, definite: алатникот}
+  status: proposed
+  confidence: high
+  reason: >-
+    One word, with regular forms, used by Microsoft, Google, Firefox and KDE: 281 strings from 14
+    projects against 110 from 12 for лента со алатки. Лента со алатки is clear too, but phrases
+    built on it get long (копчето во лентата со алатки) and it competes with странична лента.
+  rejected:
+    - {term: лента со алатки, level: avoid, why: Correct and used by GNOME and WordPress; longer.}
+  precedents:
+    - {source: microsoft-terminology, id: '10839_2108_441161', mk: алатник, supports: true, era: before}
+    - {source: chromium-desktop, id: IDS_TASK_MANAGER_WEBUI_TOOLBAR, mk: Алатник, supports: true, era: before, date: '2020-02'}
+    - {source: wordpress, id: Toolbar, mk: Лента со алатки, supports: false, era: before, date: '2022-10'}
+  examples:
+    - {en: Customize toolbar, mk: Приспособи го алатникот, where: menu item}
+  see: [sidebar]
+  decided: null
+
+- id: panel
+  en: panel
+  pos: noun
+  definition: >-
+    A part of a window, often collapsible, that groups related information or controls.
+  mk: панел
+  forms: {gender: m, plural: панели, definite: панелот}
+  status: disputed
+  confidence: medium
+  reason: >-
+    Microsoft's term and the common one in KDE, GNOME and Firefox. Google writes табла. Three
+    academic works from 2019 to 2021 have панел. We avoid табла here because the word is already
+    busy - табла со исечоци is the clipboard and контролна табла the dashboard - so „во таблата“
+    would not say which one is meant.
+  rejected:
+    - {term: табла, level: avoid, why: 'Google''s choice; correct, but collides with clipboard and dashboard.'}
+  precedents:
+    - {source: microsoft-terminology, id: '9204_494727_2352842', mk: панел, supports: true, era: before}
+    - {source: gnome, id: gnome-panel:po/mk.po, mk: Панел, supports: true, era: before, date: '2012-01'}
+    - {source: aosp-documentsui, id: a11y_peek_show_info_button, en: Show info panel, mk: Прикажи ја таблата со информации, supports: false, era: after}
+    - {source: academic, id: ukim:17582:p15:panel, mk: панел, supports: true, note: 'Станков 2021, doctoral thesis, PDF p. 15', era: before, date: '2021'}
+  examples:
+    - {en: Close panel, mk: Затвори го панелот, where: button}
+    - {en: Details panel, mk: Панел со детали, where: title}
+  see: [sidebar, clipboard]
+  decided: null
+
+- id: field
+  en: field
+  pos: noun
+  definition: >-
+    A place in a form where the user enters or reads one value.
+  mk: поле
+  forms: {gender: n, plural: полиња, definite: полето}
+  status: proposed
+  confidence: high
+  reason: >-
+    29 of the 29 projects that have the word use it.
+  precedents:
+    - {source: microsoft-terminology, id: '3638_53737_441577', mk: поле, supports: true, era: before}
+    - {source: django, id: This field is required., en: This field is required., mk: Ова поле е задолжително., supports: true, era: before, date: '2022-11'}
+  examples:
+    - {en: This field is required., mk: Ова поле е задолжително., where: error}
+  see: [required, optional, checkbox]
+  decided: null
+
+- id: checkbox
+  en: checkbox
+  pos: noun
+  definition: >-
+    A small square that the user marks to turn one option on or off.
+  mk: поле за избор
+  forms: {gender: "n", plural: полиња за избор, definite: полето за избор}
+  context: >-
+    In instructions, name the option instead of the control when you can. For the verb see
+    check-box.
+  status: proposed
+  confidence: medium
+  reason: >-
+    Google, KDE and the 2009 government list agree. Microsoft writes поле за избирање, which means
+    the same; the shorter noun reads better.
+  rejected:
+    - {term: поле за избирање, level: avoid, why: "Microsoft's form; the same meaning in a longer shape."}
+    - {term: поле за чекирање, level: avoid, why: "Mixes in the English verb \"check\"."}
+  precedents:
+    - {source: chromium-desktop, id: IDS_AX_ROLE_CHECK_BOX, mk: поле за избор, supports: true, era: before, date: '2020-02'}
+    - {source: mio-poimnik-2009, id: term, en: check box, mk: поле за избор, supports: true, era: before, date: '2009-09'}
+    - {source: microsoft-terminology, id: "2889_30927_441390", en: check box, mk: поле за избирање, supports: false, era: before}
+  examples:
+    - {en: "Select the checkbox to confirm.", mk: "Штиклирајте го полето за избор за да потврдите.", where: message}
+  see: [check-box, toggle.noun, field]
+  decided: null
+
+- id: toggle.noun
+  en: toggle
+  pos: noun
+  definition: >-
+    A control with two positions, on and off, that takes effect at once.
+  mk: прекинувач
+  forms: {gender: m, plural: прекинувачи, definite: прекинувачот}
+  status: proposed
+  confidence: medium
+  reason: >-
+    The dictionary word for a light switch, so the picture and the word match. Older evidence is
+    thin: 4 strings from 2 projects, Microsoft among them. It works for both "toggle" and "switch".
+    Преклопно копче (Microsoft, Chromium) is a technical name that users do not say.
+  rejected:
+    - {term: преклопно копче, level: avoid, why: Correct technical term for a toggle button; unfamiliar to users.}
+  precedents:
+    - {source: home-assistant, id: frontend:ui.card.common.toggle, mk: Прекинувач, supports: true, era: after}
+    - {source: androidx, id: compose/ui/ui/src/androidMain:switch_role, en: Switch, mk: Прекинувач, supports: true, era: before, date: '2022-11'}
+    - {source: microsoft-terminology, id: '11305_149234_442197', en: toggle button, mk: преклопно копче, supports: false, era: before}
+  examples:
+    - {en: Use the toggle to turn on notifications., mk: Вклучете ги известувањата со прекинувачот., where: message}
+  see: [toggle.verb, on, off]
+  decided: null
+
+- id: toggle.verb
+  en: toggle
+  pos: verb
+  definition: >-
+    To change something from on to off, or from off to on.
+  mk: вклучи/исклучи
+  forms: {noun: вклучување/исклучување, user_form: вклучете/исклучете}
+  context: >-
+    When the English object is something shown or hidden, use прикажи/сокриј.
+  status: proposed
+  confidence: medium
+  reason: >-
+    Macedonian has no single verb for this. The pair with a slash is what Chrome, Android and 10
+    projects in all write. Смени says that something changes but not between which states.
+  rejected:
+    - {term: смени, level: avoid, why: 'Too vague alone; acceptable with an object, as in „Смени ја темата“.'}
+  precedents:
+    - {source: aosp-settings, id: safety_center_toggle, mk: Вклучи/исклучи, supports: true, era: after}
+    - {source: home-assistant, id: frontend:ui.components.device-picker.toggle, mk: Вклучи/исклучи, supports: true, era: after}
+    - {source: ghostty, id: Toggle Fullscreen, en: Toggle Fullscreen, mk: Вклучи или исклучи цел екран, supports: true, note: Writes the pair with или., era: after}
+    - {source: aosp-systemui, id: packages/SystemUI:quick_step_accessibility_toggle_overview, en: Toggle Overview, mk: Вклучи/исклучи преглед, supports: true, era: before, date: '2022-09-25'}
+    - {source: signal-desktop, id: icu:CallsList__ToggleFilterByMissed__RoleDescription.messageformat, mk: Смени, supports: false, era: after}
+  examples:
+    - {en: Toggle full screen, mk: Вклучи/исклучи цел екран, where: tooltip}
+    - {en: Toggle sidebar, mk: Прикажи/сокриј ја страничната лента, where: tooltip}
+  see: [toggle.noun]
+  decided: null
+
+- id: grid
+  en: grid
+  pos: noun
+  definition: >-
+    Items arranged in rows and columns.
+  mk: мрежа
+  forms: {gender: f, plural: мрежи, definite: мрежата}
+  context: >-
+    Мрежа is also "network". Say приказ како мрежа for a layout, like приказ како листа for a list,
+    never мрежен приказ, which reads as a network view.
+  status: proposed
+  confidence: medium
+  reason: >-
+    13 of the 14 projects that have the word use it, Microsoft and ChromeOS among them, and it fits
+    the picture of crossing lines. Решетка avoids the clash with "network" but its first meaning is
+    bars on a window.
+  rejected:
+    - {term: решетка, level: avoid, why: Possible where the app also talks about networks; rare in practice.}
+    - {term: мрежен приказ, level: avoid, why: Suggests something about a network.}
+  precedents:
+    - {source: microsoft-terminology, id: '37531_2139464_2263384', mk: Мрежа, supports: true, era: before}
+    - {source: chromium-chromeos, id: IDS_OPEN_GRID_PANEL_BUTTON, mk: Мрежа, supports: true, era: before, date: '2020-02'}
+    - {source: aosp-documentsui, id: menu_grid, en: Grid view, mk: Мрежен приказ, supports: false, era: before, date: '2017-08'}
+    - {source: newpipe, id: grid, mk: Решетка, supports: false, era: before, date: '2022-11'}
+  examples:
+    - {en: Grid view, mk: Приказ како мрежа, where: menu item}
+    - {en: Grid size, mk: Големина на мрежата, where: field}
+  see: [list, column, row]
+  decided: null
+
+- id: column
+  en: column
+  pos: noun
+  definition: >-
+    A vertical line of cells in a table or grid.
+  mk: колона
+  forms: {gender: f, plural: колони, definite: колоната}
+  status: proposed
+  confidence: high
+  reason: >-
+    No competing term in the sources. Столб is a pillar, not a table column.
+  precedents:
+    - {source: microsoft-terminology, id: "13159_34845_1953716", mk: колона, supports: true, era: before}
+    - {source: chromium-chromeos, id: IDS_CHROMEVOX_ROLE_COLUMN, mk: Колона, supports: true, era: before, date: '2020-02'}
+  examples:
+    - {en: "Number of columns", mk: "Број на колони", where: field}
+  see: [row, grid]
+  decided: null
+
+- id: row
+  en: row
+  pos: noun
+  definition: >-
+    A horizontal line of cells in a table or grid.
+  mk: ред
+  forms: {gender: m, plural: редови, definite: редот}
+  status: proposed
+  confidence: high
+  reason: >-
+    Microsoft, Google and the government list use ред. Редица, which WordPress and older GNOME
+    have, is the usual word for a queue, so keeping them apart removes an ambiguity.
+  rejected:
+    - {term: редица, level: avoid, why: "Needed for \"queue\"."}
+  precedents:
+    - {source: microsoft-terminology, id: "13325_106410_441905", mk: ред, supports: true, era: before}
+    - {source: mio-poimnik-2009, id: term, mk: ред, supports: true, era: before, date: '2009-09'}
+    - {source: wordpress, id: block keyword, mk: редица, supports: false, era: before, date: '2022-10'}
+  examples:
+    - {en: "Delete row", mk: "Избриши ред", where: menu item}
+  see: [column]
+  decided: null
+
+- id: icon
+  en: icon
+  pos: noun
+  definition: >-
+    A small picture that stands for a command, file or app.
+  mk: икона
+  forms: {gender: f, plural: икони, definite: иконата}
+  status: proposed
+  confidence: high
+  reason: >-
+    31 of the 32 projects that have the word use it. Иконка is a diminutive heard in speech and adds
+    nothing.
+  rejected:
+    - {term: иконка, level: avoid, why: Colloquial diminutive.}
+  precedents:
+    - {source: microsoft-terminology, id: '1979_63495_441636', mk: икона, supports: true, era: before}
+    - {source: aosp-settings, id: notification_log_details_icon, mk: икона, supports: true, era: before, date: '2016-11'}
+    - {source: moodle, id: moodle:icon, mk: Иконка, supports: false, era: unknown}
+  examples:
+    - {en: Select an icon, mk: Изберете икона, where: title}
+  see: [button]
+  decided: null
+
+- id: shortcut
+  en: keyboard shortcut
+  pos: noun
+  definition: >-
+    A key or key combination that runs a command.
+  mk: кратенка на тастатурата
+  forms: {gender: f, plural: кратенки на тастатурата, definite: кратенката на тастатурата, short: кратенка}
+  context: >-
+    After the first mention, or when it is clear from context, кратенка alone is enough. The word
+    also covers app shortcuts on a home screen.
+  status: proposed
+  confidence: medium
+  reason: >-
+    Кратенка is settled in Google, Microsoft, KDE, GNOME and Firefox, although the dictionary still
+    lists only the sense "abbreviation". The projects differ on the preposition (на, од, за); на is
+    Microsoft's and the most frequent.
+  rejected:
+    - {term: скратеница, level: error, why: 'An abbreviation such as PDF or САД, not a key combination.'}
+    - {term: пречица, level: error, why: Serbian; no entry in the Macedonian dictionary and not used in any Macedonian source checked.}
+  precedents:
+    - {source: microsoft-terminology, id: '2000_72983_1371402', mk: кратенка на тастатурата, supports: true, era: before}
+    - {source: paperless-ngx, id: '7005745151564974365', en: Keyboard shortcuts, mk: Кратенки на тастатурата, supports: true, era: after}
+    - {source: chromium-desktop, id: IDS_EXTENSIONS_SIDEBAR_KEYBOARD_SHORTCUTS, en: Keyboard shortcuts, mk: Кратенки од тастатурата, supports: false, era: after}
+    - {source: gimagereader, id: gimagereader:po/mk.po, en: Keyboard shortcuts, mk: Скратеници за тастатура, supports: false, era: before, date: '2020-05'}
+  examples:
+    - {en: Keyboard shortcuts, mk: Кратенки на тастатурата, where: title}
+  see: [button]
+  decided: null
+
+- id: clipboard
+  en: clipboard
+  pos: noun
+  definition: >-
+    The temporary place where the system keeps what was last copied or cut.
+  mk: табла со исечоци
+  forms: {gender: f, plural: табли со исечоци, definite: таблата со исечоци}
+  context: >-
+    A message after copying rarely needs the noun - „Копирано“ or „Линкот е копиран“ says it all and
+    avoids the disputed term.
+  status: disputed
+  confidence: medium
+  reason: >-
+    As a label it leads, 6 projects against 2 for привремена меморија before December 2022, and it
+    runs from KDE and Firefox to Google. Google's newer messages switch to привремена меморија,
+    which is easy to understand but also sounds like cache or RAM. The preposition is на: Копирано
+    на таблата со исечоци.
+  evidence:
+    counted: '2026-12-28'
+    by_kind:
+      - kind: software
+        finding: >-
+          As a label: табла со исечоци 10 strings in 6 projects, привремена меморија 2 strings in 2 projects.
+      - kind: web
+        finding: >-
+          clipboard in English on 21 sites, табла со исечоци on 5, клипборд on 5, привремена меморија on 3.
+        sources: [webcorpus]
+  rejected:
+    - {term: привремена меморија, level: avoid, why: 'Google''s newer variant; correct, but suggests cache or RAM.'}
+    - {term: клипборд, level: avoid, why: Transcribed English; common in community text.}
+    - {term: склад, level: avoid, why: 'Microsoft''s term; reads as a warehouse or storage.'}
+    - {term: меѓусклад, level: avoid, why: Used only by the MediaWiki family.}
+  precedents:
+    - {source: chromium-desktop, id: IDS_SITE_SETTINGS_TYPE_CLIPBOARD, mk: Табла со исечоци, supports: true, era: before, date: '2020-02'}
+    - {source: firefox, id: contentanalysis.ftl:contentanalysis-operationtype-clipboard, mk: табла со исечоци, supports: true, era: after}
+    - {source: chromium-desktop, id: IDS_COPIED_TO_CLIPBOARD_TOAST_BODY, en: Copied to clipboard, mk: Копирано во привремената меморија, supports: false, era: before, date: '2021-05'}
+    - {source: ghostty, id: Copied to clipboard, en: Copied to clipboard, mk: Копирано во привремена меморија, supports: false, era: after}
+    - {source: microsoft-terminology, id: '7182_32688_1371569', mk: склад, supports: false, era: before}
+    - {source: home-assistant, id: frontend:ui.common.copied_clipboard, en: Copied to clipboard, mk: Копирано во клипборд, supports: false, era: after}
+  examples:
+    - {en: Copied to clipboard, mk: Копирано, where: message}
+    - {en: Paste from clipboard, mk: Залепи од таблата со исечоци, where: menu item}
+  see: [panel]
+  decided: null
+
+- id: drag-and-drop
+  en: drag and drop
+  pos: phrase
+  definition: >-
+    To move something by holding it with the pointer or a finger and letting it go elsewhere.
+  mk: повлечи и спушти
+  forms: {noun: повлекување и спуштање, user_form: повлечете и спуштете}
+  status: disputed
+  confidence: low
+  reason: >-
+    The sources split on both verbs. Повлечи is the perfective partner of влече, which a one-time
+    command needs. For "drop", Google writes спушти and most community projects пушти: 8 strings
+    against 64 before December 2022. Academic writing has влечење и пуштање (Станков 2021). Пушти is
+    good Macedonian for letting go, but in media software it is the word for "play", so спушти
+    cannot be misread.
+  rejected:
+    - {term: повлечи и пушти, level: avoid, why: 'Correct and common in community text; пушти also means "play".'}
+    - {term: влечи и пушти, level: avoid, why: Влечи is imperfective - it asks the user to keep dragging.}
+  precedents:
+    - {source: chromium-chromeos, id: IDS_OS_SETTINGS_ACCESSIBILITY_FACEGAZE_MACRO_LABEL_LONG_CLICK_LEFT, mk: Влечи и спушти, supports: true, note: 'Supports спушти, not влечи.', era: after}
+    - {source: chromium-desktop, id: 'IDS_NTP_COMPOSE_DRAG_AND_DROP_HINT#one', en: Drop files here, mk: Спуштете ги датотеките тука, supports: true, era: after}
+    - {source: microsoft-terminology, id: '1944_321903_1371399', en: drag-and-drop, mk: повлечи па спушти, supports: true, era: before}
+    - {source: microsoft-terminology, id: '43301_2452357_2455690', mk: Влечи и пушти, supports: false, era: before}
+    - {source: home-assistant, id: frontend:ui.panel.lovelace.cards.todo-list.drag_and_drop, mk: Повлечи и пушти, supports: false, era: after}
+  examples:
+    - {en: Drag and drop files here, mk: Повлечете ги и спуштете ги датотеките тука, where: message}
+    - {en: Drop files to upload, mk: Спуштете ги датотеките за да ги прикачите, where: message}
+  see: [clipboard]
+  decided: null
+
+- id: home
+  en: home
+  pos: noun
+  definition: >-
+    The first page or main view of an app or site, and the link that leads to it.
+  mk: почетна
+  forms: {gender: f, definite: почетната, full: почетна страница}
+  context: >-
+    For the main screen of a phone use почетен екран. For a person's home or house (smart-home apps)
+    дом and дома are right.
+  status: disputed
+  confidence: medium
+  reason: >-
+    Дома is the most frequent label (16 projects against 4 for Почетна and 3 for Почетна страница),
+    but it means "at home", a place and not a page. Почетна is short for почетна страница, fits a
+    navigation bar, and forms a normal sentence - „Назад на почетната“. Three academic works have
+    почетна страница.
+  evidence:
+    counted: '2026-12-28'
+    by_kind:
+      - kind: official
+        finding: >-
+          The 2009 list: почетна страница for home page, почеток for home alone.
+        sources: [mio-poimnik-2009]
+      - kind: software
+        finding: >-
+          As a label: дома 24 strings in 16 projects, почетна 5 strings in 4 projects, почетна страница 3
+          strings in 3 projects.
+      - kind: local
+        finding: >-
+          почетна 329 voices, дома 162, насловна 52.
+        sources: [site-interfaces-2022]
+  rejected:
+    - {term: дома, level: avoid, why: 'Literal translation of "home"; widespread, so expect the question.'}
+    - {term: почеток, level: avoid, why: The beginning of something; Microsoft uses it for the Home tab.}
+  precedents:
+    - {source: wordpress, id: Theme starter content, mk: Почетна, supports: true, era: before, date: '2022-10'}
+    - {source: wikipedia-android, id: home, mk: Почетна, supports: true, era: before, date: '2022-11'}
+    - {source: aosp-settings, id: 'action_corner_action_titles[1]', mk: Почетна страница, supports: true, era: after}
+    - {source: chromium-desktop, id: IDS_SETTINGS_HOME, mk: Дома, supports: false, era: before, date: '2020-02'}
+    - {source: microsoft-terminology, id: '11472_211374_442359', mk: Почеток, supports: false, era: before}
+  examples:
+    - {en: Home, mk: Почетна, where: navigation}
+    - {en: Back to home, mk: Назад на почетната, where: link}
+  see: [page]
+  decided: null
+
+- id: page
+  en: page
+  pos: noun
+  definition: >-
+    One screenful or document in a site, app or printed file.
+  mk: страница
+  forms: {gender: f, plural: страници, definite: страницата}
+  status: proposed
+  confidence: high
+  reason: >-
+    30 of the 33 projects that have the word use it. Страна also means "side" and "party", so it is
+    less exact.
+  rejected:
+    - {term: страна, level: avoid, why: 'Also "side"; keep it for left and right side.'}
+  precedents:
+    - {source: firefox, id: viewer.ftl:pdfjs-page-input.title, mk: Страница, supports: true, era: before, date: '2022-11'}
+    - {source: microsoft-terminology, id: '53058_3017122_3018339', mk: страница, supports: true, era: before}
+    - {source: mate, id: atril:po/mk.po, mk: СТРАНА, supports: false, era: before, date: '2018-03'}
+  examples:
+    - {en: Page not found, mk: Страницата не е пронајдена, where: title}
+    - {en: 'Page {number} of {total}', mk: 'Страница {number} од {total}', where: message}
+  see: [home]
+  decided: null
+
+- id: settings
+  en: settings
+  pos: noun
+  definition: >-
+    The place where the user changes how the app works, and the values set there.
+  mk: поставки
+  forms: {gender: f, plural: поставки, singular: поставка, definite: поставките}
+  context: >-
+    "Setup" and "setting up" are поставување, an action, not поставки.
+  status: disputed
+  confidence: high
+  reason: >-
+    Google and Firefox write поставки, and it leads as a label. It names a thing, not an action, so
+    „промени ја поставката“ works in the singular too. No candidate has the dictionary behind it: поставка
+    is there only in other senses (a thesis, a staging, an exhibition), and подеси, the verb behind
+    подесувања, is marked as dialectal. For подесувања: it is what most people say, in forums above all,
+    and some teachers and school books write it. Microsoft writes параметри, which users know as the
+    parameters of a function.
+  evidence:
+    counted: '2026-12-28'
+    by_kind:
+      - kind: norm
+        finding: >-
+          drmj.eu marks the verb подеси as dialectal and has поставка only in other senses.
+        sources: [drmj]
+      - kind: linguist
+        finding: >-
+          Мицкоски (2021, p. 101) rejects подесување in favour of поставување.
+        sources: [academic]
+      - kind: official
+        finding: >-
+          The 2009 list: параметри, поставувања, приспособувања; for personal settings also лични
+          поставки. Public services: поставки 5, подесувања 3, нагодувања 2.
+        sources: [mio-poimnik-2009, public-services]
+      - kind: school
+        finding: >-
+          подесувања 2 voices, нагодувања 2, поставки 1.
+        sources: [school-books]
+      - kind: books
+        finding: >-
+          Even, 6 and 6.
+        sources: [handbooks]
+      - kind: academic
+        finding: >-
+          No common word. In the courses on user interfaces подесувања leads with 3 authors, beside
+          поставувања and поставки with 1 each; in those on networks and programming поставки and
+          нагодувања occur.
+        sources: [finki-teaching]
+      - kind: software
+        finding: >-
+          поставки 940 strings in 29 projects, подесувања 196 strings in 21 projects; as a label 39 strings in
+          13 projects and 8 strings in 8 projects.
+      - kind: local
+        finding: >-
+          поставки 21 voices, подесувања 11, нагодувања 7.
+        sources: [site-interfaces-2022]
+      - kind: media
+        finding: >-
+          No common word: поставки on 3 sites, подесувања, прилагодувања and сетинзи on 2 each. Many leave
+          Settings in English.
+        sources: [it-media]
+      - kind: web
+        finding: >-
+          поставки 564 documents on 182 sites, подесувања 408 on 176. Before 2018 подесувања led.
+        sources: [webcorpus]
+      - kind: forums
+        finding: >-
+          подесувања 57 writers, сетинзи or settings 51, поставки 3 in one sample; подесување 19, сетинзи
+          18, поставки 2 in the other.
+        sources: [macedonian-forums]
+  rejected:
+    - {term: подесувања, level: avoid, why: 'The spoken word, understood by everybody. The dictionary marks the verb подеси as dialectal, and the unmarked поставки is just as clear.'}
+    - {term: параметри, level: avoid, why: 'Microsoft and Nextcloud. Also "parameters", which technical apps need as a separate word.'}
+    - {term: поставувања, level: avoid, why: Older KDE and GNOME; reads as the action of setting something up.}
+    - {term: нагодувања, level: avoid, why: 'The MediaWiki choice, rare elsewhere.'}
+  precedents:
+    - {source: aosp-settings, id: settings_label, mk: Поставки, supports: true, era: before, date: '2016-11'}
+    - {source: firefox, id: appmenu.ftl:appmenuitem-settings.label, mk: Поставки, supports: true, era: before, date: '2022-11'}
+    - {source: microsoft-terminology, id: '3777_380742_1832357', mk: Параметри, supports: false, era: before}
+    - {source: wordpress-glossary, id: settings (noun), mk: подесувања, supports: false, era: after}
+  examples:
+    - {en: Settings, mk: Поставки, where: title}
+    - {en: Save settings, mk: Зачувај ги поставките, where: button}
+  see: [preferences, options]
+  decided: null
+
+- id: comment.noun
+  en: comment
+  pos: noun
+  definition: >-
+    A remark that somebody writes under a post, a photo or a document.
+  mk: коментар
+  forms: {gender: m, plural: коментари, definite: коментарот, count: '# коментари'}
+  status: proposed
+  confidence: high
+  reason: >-
+    No rival: the label in 66 strings in 24 projects for the singular and the plural, and the word of
+    the 2009 government list.
+  precedents:
+    - {source: mio-poimnik-2009, id: comment, mk: коментар, supports: true, era: before, date: 2009-09}
+    - {source: microsoft-terminology, id: '22246_1034324_1519927', mk: коментар, supports: true, era: before}
+    - {source: wordpress-glossary, id: comment (noun), mk: коментар, supports: true, era: before, date: '2020-11-28'}
+  examples:
+    - {en: No comments yet, mk: Сѐ уште нема коментари, where: message}
+  see: [comment.verb, reply.noun]
+  decided: null
+
+- id: reply.noun
+  en: reply
+  pos: noun
+  definition: >-
+    An answer to a message or a comment.
+  mk: одговор
+  forms: {gender: m, plural: одговори, definite: одговорот, count: '# одговори'}
+  status: proposed
+  confidence: high
+  reason: >-
+    The ordinary word for an answer, with no rival. On a button use the verb.
+  precedents:
+    - {source: briar, id: btn_reply, en: Reply, mk: Одговор, supports: true, era: before, date: '2022-11-23'}
+    - {source: znuny, id: 'znuny:i18n/Znuny/Znuny.mk.po', en: Reply, mk: Одговор, supports: true, era: before, date: '2018-09-20'}
+  examples:
+    - {en: 3 replies, mk: 3 одговори, where: label}
+  see: [reply.verb, comment.noun]
+  decided: null
+
+- id: faq
+  en: FAQ
+  pos: noun
+  definition: >-
+    A list of questions that many users ask, with the answers.
+  mk: Често поставувани прашања
+  forms: {gender: n, number: plural, short: ЧПП}
+  context: >-
+    The short form ЧПП is common in software; use it only where there is no room.
+  status: disputed
+  confidence: medium
+  reason: >-
+    The 2009 government list has it, it leads on the web, and често is all that "frequently" says. For
+    најчесто поставувани прашања, "most frequently asked": it is about as common on local websites, and
+    the thesis of Мицкоски writes најчести прашања.
+  evidence:
+    counted: '2026-12-28'
+    by_kind:
+      - kind: linguist
+        finding: >-
+          Мицкоски (2021, p. 54): најчести прашања.
+        sources: [academic]
+      - kind: official
+        finding: >-
+          The 2009 list: често поставувани прашања (ЧПП).
+        sources: [mio-poimnik-2009]
+      - kind: software
+        finding: >-
+          As a label: Често поставувани прашања 3 strings in 3 projects, ЧПП 7 strings in 5 projects.
+      - kind: local
+        finding: >-
+          ЧПП 29 voices, најчесто поставувани 17, често поставувани 13.
+        sources: [site-interfaces-2022]
+      - kind: web
+        finding: >-
+          As a short label: често поставувани прашања on 192 sites, најчесто поставувани on 154, ЧПП on 55.
+        sources: [webcorpus]
+  rejected:
+    - {term: Најчесто поставувани прашања, level: avoid, why: Correct and nearly as common; says "most" where the English does not.}
+  precedents:
+    - {source: mio-poimnik-2009, id: term, en: frequently asked questions, mk: често поставувани прашања (ЧПП), supports: true, era: before, date: 2009-09}
+    - {source: deluge, id: 'deluge:deluge/i18n/mk.po', en: Frequently Asked Questions, mk: Често Поставувани Прашања, supports: true, era: before, date: '2019-06-06'}
+    - {source: microsoft-terminology, id: '2446_1253_2344186', mk: ЧПП, supports: true, era: before}
+    - {source: academic, id: 'mickoski2021:p54:FAQ', mk: најчести прашања, supports: false, era: before, date: '2021', note: 'Мицкоски 2021, doctoral thesis, PDF p. 54'}
+  examples:
+    - {en: FAQ, mk: Често поставувани прашања, where: link}
+  see: [documentation]
+  decided: null
+
+- id: search-results
+  en: search results
+  pos: noun
+  definition: >-
+    What a search has found.
+  mk: резултати од пребарувањето
+  forms: {gender: m, number: plural, definite: резултатите од пребарувањето}
+  status: proposed
+  confidence: high
+  reason: >-
+    Follows search = пребарај. It is the label in 16 strings in 10 projects, against 2 strings in 2
+    projects with барање, which also means "request".
+  rejected:
+    - {term: резултати од барањето, level: avoid, why: Барање is also "request".}
+  precedents:
+    - {source: chromium-android, id: IDS_SEARCH_IN_SETTINGS_RESULTS, en: Search results, mk: Резултати од пребарувањето, supports: true, era: before, date: '2020-02-03'}
+    - {source: firefox, id: 'preferences.ftl:search-results-header', en: Search results, mk: Резултати од пребарувањето, supports: true, era: before, date: '2022-11-23'}
+    - {source: microsoft-terminology, id: '8757_558600_1943099', mk: резултати од пребарување, supports: true, era: before}
+    - {source: moodle, id: 'forum:searchresults', en: Search results, mk: Резултати од барањето, supports: false, era: before, date: '2012-10-15'}
+  examples:
+    - {en: Search results, mk: Резултати од пребарувањето, where: title}
+  see: [search]
+  decided: null
+
+- id: skip-to-content
+  en: skip to content
+  pos: phrase
+  definition: >-
+    A hidden first link that takes keyboard and screen reader users past the menu.
+  mk: Оди на содржината
+  forms: {main content: Оди на главната содржина}
+  status: proposed
+  confidence: medium
+  reason: >-
+    The user is taken to a place, and оди says that in the shortest way. The English label has a
+    Macedonian text in only 6 strings in 3 projects: WordPress has оди на, Nextcloud and Moodle оди до.
+    Websites of today often have прескокни до содржината; older ones hardly have the link at all.
+  evidence:
+    counted: '2026-12-28'
+    by_kind:
+      - kind: local
+        finding: >-
+          Оди на 3 voices, a form of прескокни none.
+        sources: [site-interfaces-2022]
+  rejected:
+    - {term: Прескокни до содржината, level: avoid, why: 'Understandable, and frequent on websites after 2022. One skips something, not to something.'}
+  precedents:
+    - {source: wordpress, id: Skip to content, en: Skip to content, mk: Оди на содржината, supports: true, era: before, date: '2022-10-01'}
+    - {source: nextcloud, id: 'core:Skip to main content', en: Skip to main content, mk: Оди до главната содржина, supports: true, era: before, date: '2022-11-30'}
+  examples:
+    - {en: Skip to content, mk: Оди на содржината, where: link}
+  decided: null
+
+- id: interface
+  en: interface
+  pos: noun
+  definition: >-
+    What a person sees and uses to work with a program; also the point where two programs or devices
+    meet.
+  mk: интерфејс
+  forms: {gender: m, plural: интерфејси, definite: интерфејсот, phrase: кориснички интерфејс}
+  status: proposed
+  confidence: high
+  reason: >-
+    The established term, in the 2009 government list and in 282 strings in 27 projects. Only Wikimedia
+    and OpenStreetMap write посредник (21 strings in 2 projects), which in everyday language is a
+    middleman.
+  rejected:
+    - {term: посредник, level: avoid, why: The word of Wikimedia. A person who mediates.}
+  precedents:
+    - {source: mio-poimnik-2009, id: interface, mk: интерфејс, supports: true, era: before, date: 2009-09}
+    - {source: microsoft-terminology, id: '13838_68604_441668', mk: интерфејс, supports: true, era: before}
+    - {source: academic, id: 'mickoski2009:p269:interface', mk: интерфејс, supports: true, era: before, date: '2009', note: 'Мицкоски 2009, Македонски јазик LX, p. 269'}
+  examples:
+    - {en: User interface, mk: Кориснички интерфејс, where: label}
+  decided: null
+
+- id: post
+  en: post
+  pos: noun
+  definition: >-
+    A text, photo or video that somebody publishes on a social network, a forum or a blog.
+  mk: објава
+  forms: {gender: f, plural: објави, definite: објавата}
+  status: disputed
+  confidence: medium
+  reason: >-
+    The noun of објави (publish), so button and result match. It is in the most projects. For напис:
+    WordPress uses it throughout, and it is good for a written article, but not for a photo. For пост:
+    people say it, and it is short, but пост is also fasting, and the word is a loan.
+  evidence:
+    counted: '2026-12-28'
+    by_kind:
+      - kind: software
+        finding: >-
+          објав- 176 strings in 15 projects, напис 550 strings in 2 projects (WordPress), пост 71 strings in 7
+          projects.
+      - kind: translation
+        finding: >-
+          пост : објава : напис in lines is 438 : 180 : 165 in Global Voices; on websites објава 113, пост 81.
+        sources: [globalvoices, macocu]
+  rejected:
+    - {term: напис, level: avoid, why: The WordPress word. An article; does not fit a photo or a short message.}
+    - {term: пост, level: avoid, why: The spoken word. Also "fasting".}
+  precedents:
+    - {source: microsoft-terminology, id: '8290_14790_2081399', mk: објава, supports: true, era: before}
+    - {source: microsoft-terminology, id: '8290_14790_441264', mk: напис, supports: false, era: before}
+    - {source: openstreetmap-website, id: users.diary_comments.page.post, en: Post, mk: Објава, supports: true, era: before, date: '2022-11-30'}
+    - {source: odoo, id: Posts, en: Posts, mk: Постови, supports: false, era: before, date: '2016-07-12'}
+    - {source: wordpress-glossary, id: post (noun), mk: напис, supports: false, era: before, date: '2020-11-28'}
+  examples:
+    - {en: New post, mk: Нова објава, where: button}
+  see: [comment.noun, hashtag]
+  decided: null
+
+- id: hashtag
+  en: hashtag
+  pos: noun
+  definition: >-
+    A word with the sign # in front, which collects posts on one subject.
+  mk: хаштаг
+  forms: {gender: m, plural: хаштагови, definite: хаштагот}
+  status: proposed
+  confidence: medium
+  reason: >-
+    Everybody writes it, and nearly always with а. Software from before December 2022 hardly has the
+    word (2 strings in 2 projects). Мицкоски proposes хаш-ознака, which is clear and well formed but not
+    in use.
+  evidence:
+    counted: '2026-12-28'
+    by_kind:
+      - kind: linguist
+        finding: >-
+          Мицкоски (2021, p. 163): хаш-ознака.
+        sources: [academic]
+      - kind: web
+        finding: >-
+          хаштаг 465 documents on 189 sites, хештег 11 on 9.
+        sources: [webcorpus]
+      - kind: translation
+        finding: >-
+          Global Voices: хаштаг 155 lines, хештег 4.
+        sources: [globalvoices]
+  rejected:
+    - {term: хештег, level: avoid, why: Closer to the English sound; rare.}
+    - {term: хаш-ознака, level: avoid, why: A good Macedonian formation that has not taken hold.}
+  precedents:
+    - {source: microsoft-terminology, id: '40621_2357849_2360913', en: Hashtags, mk: хаштаг, supports: true, era: before}
+    - {source: mastodon, id: hashtag.column_settings.select.placeholder, en: Enter hashtags…, mk: Внеси хаштагови…, supports: true, era: before, date: '2022-11-30'}
+    - {source: academic, id: 'mickoski2021:p163:hashtag', mk: хаш-ознака, supports: false, era: before, date: '2021', note: 'Мицкоски 2021, doctoral thesis, PDF p. 163'}
+  examples:
+    - {en: Add hashtags, mk: Додај хаштагови, where: field}
+  see: [post, tag.noun, hash]
+  decided: null
+
+- id: newsletter
+  en: newsletter
+  pos: noun
+  definition: >-
+    News that is sent by email to everybody who has subscribed.
+  mk: билтен
+  forms: {gender: m, plural: билтени, definite: билтенот}
+  status: proposed
+  confidence: high
+  reason: >-
+    The word that all sources with a translation have: the 2009 government list, Microsoft, Nextcloud
+    and Odoo, 6 strings in 5 projects. Many websites leave the English word, which a Macedonian text
+    does not need.
+  evidence:
+    counted: '2026-12-28'
+    by_kind:
+      - kind: local
+        finding: >-
+          билтен 27 voices, newsletter in English 30.
+        sources: [site-interfaces-2022]
+      - kind: web
+        finding: >-
+          As a short label: билтен on 17 sites, newsletter on 15.
+        sources: [webcorpus]
+  precedents:
+    - {source: mio-poimnik-2009, id: newsletter, mk: билтен, supports: true, era: before, date: 2009-09}
+    - {source: microsoft-terminology, id: '2215_295551_442715', mk: билтен, supports: true, era: before}
+    - {source: odoo, id: Newsletter, en: Newsletter, mk: Билтен, supports: true, era: before, date: '2016-07-12'}
+  examples:
+    - {en: Subscribe to the newsletter, mk: Претплати се на билтенот, where: button}
+  decided: null
+
+- id: contact
+  en: contact
+  pos: noun
+  definition: >-
+    A person in an address book; as a heading, the ways to reach somebody.
+  mk: контакт
+  forms: {gender: m, plural: контакти, definite: контактот}
+  context: >-
+    On a website both Контакт and Контактирајте нѐ are good; the first is the usual one.
+  status: proposed
+  confidence: high
+  reason: >-
+    No rival, in 1,246 strings in 26 projects, the 2009 government list and the menus of Macedonian
+    websites, where контакти and контактирајте нѐ are far rarer.
+  precedents:
+    - {source: mio-poimnik-2009, id: contact, mk: контакт, supports: true, era: before, date: 2009-09}
+    - {source: microsoft-terminology, id: '11744_38453_441445', mk: контакт, supports: true, era: before}
+    - {source: signal-android, id: AttachmentKeyboard_contact, en: Contact, mk: Контакт, supports: true, era: before, date: '2022-11-30'}
+  examples:
+    - {en: Add contact, mk: Додај контакт, where: button}
+  decided: null
+
+- id: preferences
+  en: preferences
+  pos: noun
+  definition: >-
+    Settings that reflect one user's taste rather than how the system works.
+  mk: поставки
+  forms: {gender: f, plural: поставки, singular: поставка, definite: поставките}
+  context: >-
+    When one screen has both Settings and Preferences, write лични поставки for the second.
+  status: proposed
+  confidence: medium
+  reason: >-
+    Most apps use "preferences" and "settings" for the same thing, and Google translates both with
+    поставки. One word for one thing is easier for the user. Преференции is a dictionary word and in
+    139 older strings from 9 projects, against 66 from 9 with поставки; it is bookish, and few
+    people would use it for their own choices.
+  rejected:
+    - {term: преференции, level: avoid, why: 'Bookish; found in GNOME, Firefox and LibreOffice.'}
+    - {term: параметри, level: avoid, why: The older open source choice; means parameters.}
+    - {term: претпочитани вредности, level: avoid, why: Exact but heavy; used by Chromium.}
+  precedents:
+    - {source: aosp-settings, id: regional_preferences_title, en: Regional preferences, mk: Регионални поставки, supports: true, era: after}
+    - {source: gimagereader, id: gimagereader:po/mk.po, mk: Поставки, supports: true, era: before, date: '2020-05-09'}
+    - {source: chromium-desktop, id: IDS_SETTINGS_GLIC_PREFERENCES_SECTION, mk: Претпочитани вредности, supports: false, era: before, date: '2020-02'}
+    - {source: firefox, id: menubar.ftl:menu-application-preferences.label, mk: Преференции, supports: false, era: before, date: '2022-11'}
+    - {source: gnome, id: gnome-panel:po/mk.po, mk: Параметри, supports: false, era: before, date: '2012-01'}
+  examples:
+    - {en: Email preferences, mk: Поставки за е-пошта, where: title}
+    - {en: Your preferences were saved., mk: Вашите поставки се зачувани., where: message}
+  see: [settings]
+  decided: null
+
+- id: options
+  en: options
+  pos: noun
+  definition: >-
+    The choices that belong to one command, field or feature.
+  mk: опции
+  forms: {gender: f, plural: опции, singular: опција, definite: опциите}
+  status: proposed
+  confidence: high
+  reason: >-
+    As a label it has 22 projects behind it and no real rival. Избори would be read as elections.
+  rejected:
+    - {term: избори, level: error, why: Elections.}
+  precedents:
+    - {source: microsoft-terminology, id: '13809_88455_441818', mk: Опции, supports: true, era: before}
+    - {source: aosp-settings, id: keyboard_options_category, mk: Опции, supports: true, era: before, date: '2022-08'}
+    - {source: firefox, id: screenshot.properties:screenshotGroupOptions, mk: Опции, supports: true, era: before, date: '2022-11'}
+  examples:
+    - {en: More options, mk: Повеќе опции, where: button}
+  see: [settings, more]
+  decided: null
+
+- id: general
+  en: general
+  pos: adjective
+  definition: >-
+    The group of settings that do not belong to a more specific group.
+  mk: општо
+  forms: {masc: општ, fem: општа, neut: општо, plural: општи}
+  context: >-
+    As a section title on its own, use the neuter - Општо. Before a noun it agrees - Општи поставки.
+  status: reviewed
+  confidence: high
+  reason: >-
+    20 projects use Општо as the label. Генерално is an adverb borrowed for "generally" and does not
+    name a section.
+  rejected:
+    - {term: генерално, level: avoid, why: 'Loanword; means "in general".'}
+  precedents:
+    - {source: aosp-settings, id: time_zone_notifications_category_title, mk: Општо, supports: true, era: before, date: '2022-08'}
+    - {source: firefox, id: pageInfo.ftl:general-tab.label, mk: Општо, supports: true, era: before, date: '2022-11'}
+    - {source: gnome, id: totem:po/mk.po, mk: Генерално, supports: false, era: before, date: '2012-01'}
+  examples:
+    - {en: General, mk: Општо, where: title}
+    - {en: General settings, mk: Општи поставки, where: title}
+  see: [advanced, settings]
+  decided: {by: Martin, "on": 2026-12-28}
+
+- id: advanced
+  en: advanced
+  pos: adjective
+  definition: >-
+    Options for experienced users that most people can ignore.
+  mk: напредно
+  forms: {masc: напреден, fem: напредна, neut: напредно, plural: напредни}
+  context: >-
+    Alone as a title it is neuter - Напредно. With a noun it agrees - Напредни поставки.
+  status: proposed
+  confidence: high
+  reason: >-
+    The neuter label is used by 20 projects, against 4 with the plural. Chrome's plural Напредни
+    assumes a hidden noun (поставки) that the user does not see.
+  precedents:
+    - {source: aosp-settings, id: accessibility_shortcut_edit_dialog_title_advance, mk: Напредно, supports: true, era: before, date: '2022-08'}
+    - {source: firefox, id: aboutReader.ftl:about-reader-advanced-layout-header, mk: Напредно, supports: true, era: before, date: '2022-11'}
+    - {source: chromium-desktop, id: IDS_SETTINGS_TRACKING_PROTECTION_ADVANCED_LABEL, mk: Напредни, supports: false, era: before, date: '2020-02'}
+  examples:
+    - {en: Advanced settings, mk: Напредни поставки, where: title}
+  see: [general]
+  decided: null
+
+- id: appearance
+  en: appearance
+  pos: noun
+  definition: >-
+    How the app looks, such as its theme, colours and font size.
+  mk: изглед
+  forms: {gender: m, plural: изгледи, definite: изгледот}
+  status: proposed
+  confidence: high
+  reason: >-
+    17 of the 18 projects that have the word use it. The other dictionary equivalent, појава, means
+    that something appears.
+  rejected:
+    - {term: појава, level: error, why: An occurrence or phenomenon.}
+  precedents:
+    - {source: aosp-settings, id: category_name_appearance, mk: Изглед, supports: true, era: before, date: '2022-08'}
+    - {source: firefox, id: preferences.ftl:pane-appearance-title, mk: Изглед, supports: true, era: before, date: '2022-11'}
+    - {source: kde3, id: kdebase/clockapplet, mk: Појава, supports: false, era: before, date: '2005-12'}
+  examples:
+    - {en: Appearance, mk: Изглед, where: title}
+  see: [theme]
+  decided: null
+
+- id: theme
+  en: theme
+  pos: noun
+  definition: >-
+    A set of colours and styles that changes how the whole app looks.
+  mk: тема
+  forms: {gender: f, plural: теми, definite: темата}
+  status: proposed
+  confidence: high
+  reason: >-
+    The label in 17 projects, Microsoft, Google and Firefox among them. Изглед, seen in the
+    Wikipedia apps, is better kept for "appearance".
+  precedents:
+    - {source: microsoft-terminology, id: '20542_725949_1832397', mk: тема, supports: true, era: before}
+    - {source: chromium-desktop, id: IDS_SETTINGS_THEMES, mk: Тема, supports: true, era: before, date: '2021-05'}
+    - {source: wikipedia-android, id: article_menu_bar_theme_button, mk: Изглед, supports: false, era: before, date: '2022-11'}
+  examples:
+    - {en: Choose a theme, mk: Изберете тема, where: title}
+  see: [appearance, dark-theme, light-theme]
+  decided: null
+
+- id: dark-theme
+  en: dark theme
+  pos: noun
+  definition: >-
+    A theme with light text on a dark background.
+  mk: темна тема
+  forms: {gender: f, plural: темни теми, definite: темната тема}
+  context: >-
+    "Dark" alone in a list under the title Theme is feminine - Темна - because it agrees with тема.
+    "Dark mode" is темен режим.
+  status: proposed
+  confidence: high
+  reason: >-
+    Google used it before December 2022, and it is the only rendering with several older strings
+    (21). Темен режим translates "dark mode"; follow the English, or use one of the two throughout.
+  precedents:
+    - {source: aosp-settings, id: keywords_systemui_theme, mk: темна тема, supports: true, era: before, date: '2022-08'}
+    - {source: firefox, id: aboutReader.ftl:about-reader-color-dark-theme.title, mk: Темна тема, supports: true, era: after}
+    - {source: microsoft-terminology, id: '49917_2823673_2828027', en: Dark Mode, mk: Темен режим, supports: false, note: 'A translation of "mode", not a rival for "theme".', era: before}
+  examples:
+    - {en: Dark, mk: Темна, where: option under Тема}
+    - {en: Use dark theme, mk: Користи темна тема, where: toggle}
+  see: [light-theme, theme]
+  decided: null
+
+- id: light-theme
+  en: light theme
+  pos: noun
+  definition: >-
+    A theme with dark text on a light background.
+  mk: светла тема
+  forms: {gender: f, plural: светли теми, definite: светлата тема}
+  context: >-
+    "Light" alone under the title Theme is Светла. "Light mode" is светол режим.
+  status: proposed
+  confidence: medium
+  reason: >-
+    The natural pair of темна тема; before December 2022 only Chrome has the whole term. "Light"
+    here is about brightness; лесна means light in weight or easy.
+  rejected:
+    - {term: лесна тема, level: error, why: 'Mistakes "light" (bright) for "light" (not heavy).'}
+  precedents:
+    - {source: chromium-chromeos, id: IDS_THEME_LIGHT_LABEL, mk: Светла тема, supports: true, era: before, date: '2022-11'}
+    - {source: firefox, id: aboutReader.ftl:about-reader-color-light-theme.title, mk: Светла тема, supports: true, era: after}
+    - {source: kde, id: kdebase/kfontinst@4.4.5, en: Light, mk: Лесен, supports: false, note: 'The wrong sense of "light".', era: before, date: '2010-02'}
+  examples:
+    - {en: Light, mk: Светла, where: option under Тема}
+  see: [dark-theme, theme]
+  decided: null
+
+- id: language
+  en: language
+  pos: noun
+  definition: >-
+    The human language in which the app shows its text.
+  mk: јазик
+  forms: {gender: m, plural: јазици, definite: јазикот}
+  context: >-
+    Names of languages are written in lower case inside a sentence - македонски, англиски - and
+    with a capital only as the first word of a list item.
+  status: proposed
+  confidence: high
+  reason: >-
+    There is no alternative.
+  precedents:
+    - {source: aosp-settings, id: app_locale_preference_title, mk: Јазик, supports: true, era: before, date: '2022-08'}
+    - {source: firefox, id: "preferences.ftl:language-header", mk: Јазик, supports: true, era: before, date: '2022-11'}
+  examples:
+    - {en: "App language", mk: "Јазик на апликацијата", where: field}
+  see: [settings]
+  decided: null
+
+- id: notification
+  en: notification
+  pos: noun
+  definition: >-
+    A message that tells the user about an event, inside the app or from the system.
+  mk: известување
+  forms: {gender: "n", plural: известувања, definite: известувањето, verb: извести}
+  status: reviewed
+  confidence: high
+  reason: >-
+    Microsoft, Google, Firefox and the government list agree. Нотификација has no entry in the
+    digital dictionary and says nothing that известување does not.
+  rejected:
+    - {term: нотификација, level: avoid, why: "Unneeded loanword; appears in AntennaPod, Kodi and Mastodon."}
+  precedents:
+    - {source: microsoft-terminology, id: "12283_503140_1652128", mk: известување, supports: true, era: before}
+    - {source: aosp-settings, id: "action_corner_action_titles[3]", en: Notifications, mk: Известувања, supports: true, era: before, date: '2022-08'}
+    - {source: mastodon, id: tabs_bar.notifications, en: Notifications, mk: Нотификации, supports: false, era: before, date: '2022-11'}
+  examples:
+    - {en: "Turn on notifications", mk: "Вклучи известувања", where: button}
+    - {en: "No new notifications", mk: "Нема нови известувања", where: empty state}
+  see: [alert]
+  decided: {by: Martin, "on": "2026-12-28"}
+
+- id: alert
+  en: alert
+  pos: noun
+  definition: >-
+    A message that asks for attention because something may need action.
+  mk: предупредување
+  forms: {gender: n, plural: предупредувања, definite: предупредувањето, verb: предупреди}
+  context: >-
+    If the "alert" is only a neutral message (news, a reminder), it is an известување. If the app
+    has both alerts and warnings on one screen, ask the developer what the difference is before
+    choosing.
+  status: proposed
+  confidence: low
+  reason: >-
+    Google and Firefox use this word, 53 older strings from 8 projects. English "alert" lies between
+    "notification" and "warning", so the content decides - danger or a problem is предупредување,
+    plain news is известување.
+  rejected:
+    - {term: тревога, level: avoid, why: An alarm; too strong outside security or smart-home apps.}
+    - {term: внимание, level: avoid, why: '"Attention!" - good as a heading, but it is not a countable noun.'}
+  precedents:
+    - {source: chromium-chromeos, id: IDS_CHROMEVOX_ROLE_ALERT, mk: Предупредување, supports: true, era: before, date: '2020-02'}
+    - {source: firefox, id: commonDialogs.properties:Alert, mk: Предупредување, supports: true, era: before, date: '2022-11'}
+    - {source: aosp-framework-core, id: core/res:notification_channel_network_alerts, en: Network alerts, mk: Известувања на мрежа, supports: false, era: before, date: '2022-09'}
+    - {source: microsoft-terminology, id: '19338_652972_1519920', mk: внимание, supports: false, era: before}
+  examples:
+    - {en: Security alert, mk: Безбедносно предупредување, where: title}
+  see: [notification, warning]
+  decided: null
+
+- id: warning
+  en: warning
+  pos: noun
+  definition: >-
+    A message about a risk or a problem that has not stopped the work yet.
+  mk: предупредување
+  forms: {gender: n, plural: предупредувања, definite: предупредувањето, verb: предупреди}
+  context: >-
+    As the lead-in to a sentence, „Внимание:“ is also natural.
+  status: proposed
+  confidence: high
+  reason: >-
+    20 projects have it as the label, and the dictionary gives exactly this meaning.
+  precedents:
+    - {source: microsoft-terminology, id: '2145_131187_1543895', mk: предупредување, supports: true, era: before}
+    - {source: chromium-desktop, id: IDS_EXTENSIONS_LOG_LEVEL_WARN, mk: Предупредување, supports: true, era: before, date: '2020-02'}
+    - {source: drmj, id: предупредување, mk: предупредување, supports: true, era: before, date: '2012-07'}
+  examples:
+    - {en: 'Warning: this will delete all files.', mk: 'Предупредување: ова ќе ги избрише сите датотеки.', where: message}
+  see: [alert, error]
+  decided: null
+
+- id: error
+  en: error
+  pos: noun
+  definition: >-
+    A fault that stopped an action, and the message about it.
+  mk: грешка
+  forms: {gender: f, plural: грешки, definite: грешката}
+  context: >-
+    For the sentence patterns (Не успеа…, Настана грешка) see STYLE.md.
+  status: proposed
+  confidence: high
+  reason: >-
+    30 of the 30 projects that have the label use it.
+  precedents:
+    - {source: microsoft-terminology, id: '4419_315149_442850', mk: грешка, supports: true, era: before}
+    - {source: aosp-settings, id: 'bt_stack_log_level_entries[4]', mk: Грешка, supports: true, era: before, date: '2022-08'}
+    - {source: firefox, id: webconsole.properties:level.error, mk: Грешка, supports: true, era: before, date: '2022-11'}
+  examples:
+    - {en: Error loading the page, mk: Грешка при вчитувањето на страницата, where: message}
+    - {en: An error occurred., mk: Настана грешка., where: message}
+  see: [failed, warning]
+  decided: null
+
+- id: info
+  en: info
+  pos: noun
+  definition: >-
+    Facts about an item or about the app; short for "information".
+  mk: информации
+  forms: {gender: f, plural: информации, singular: информација, definite: информациите}
+  status: proposed
+  confidence: high
+  reason: >-
+    The label in 9 projects against 8 for Инфо. Macedonian uses the plural for information in
+    general; the singular is one piece of it. Инфо saves space, but it is clipped speech, so use it
+    only where nothing longer fits.
+  rejected:
+    - {term: инфо, level: avoid, why: Colloquial clipping; acceptable only in very narrow space.}
+  precedents:
+    - {source: aosp-settings, id: 'bt_stack_log_level_entries[2]', mk: Информации, supports: true, era: after}
+    - {source: microsoft-terminology, id: '8292_66163_1519938', en: information, mk: информации, supports: true, era: before}
+    - {source: nextcloud, id: logreader:Info, mk: Инфо, supports: false, era: before, date: '2022-11'}
+  examples:
+    - {en: Show info, mk: Прикажи информации, where: button}
+    - {en: More information, mk: Повеќе информации, where: link}
+  see: [details]
+  decided: null
+
+- id: details
+  en: details
+  pos: noun
+  definition: >-
+    The full data about one item, shown when the user asks for it.
+  mk: детали
+  forms: {gender: m, plural: детали, singular: детал, definite: деталите}
+  status: proposed
+  confidence: high
+  reason: >-
+    The label in 20 projects against 2 for подробно. Поединости is good Macedonian, but it is hardly
+    used outside the MediaWiki family.
+  rejected:
+    - {term: поединости, level: avoid, why: Correct and purer; unusual in software.}
+  precedents:
+    - {source: aosp-documentsui, id: peek_metadata_header_title, mk: Детали, supports: true, era: after}
+    - {source: firefox, id: deviceManager.ftl:devmgr-header-details.label, mk: Детали, supports: true, era: before, date: '2022-11'}
+    - {source: mediawiki-core, id: upload-form-label-infoform-title, mk: Подробно, supports: false, era: before, date: '2022-11'}
+  examples:
+    - {en: Show details, mk: Прикажи детали, where: button}
+  see: [info]
+  decided: null
+
+- id: help
+  en: help
+  pos: noun
+  definition: >-
+    Instructions and answers for the user, and the command that opens them.
+  mk: помош
+  forms: {gender: f, definite: помошта, plural: not used}
+  status: proposed
+  confidence: high
+  reason: >-
+    The label in 38 of the 38 projects that have it. It has no plural in this sense.
+  precedents:
+    - {source: microsoft-terminology, id: '13846_61010_441619', mk: помош, supports: true, era: before}
+    - {source: aosp-settings, id: tethering_help_button_text, mk: Помош, supports: true, era: before, date: '2016-11'}
+    - {source: firefox, id: appmenu.ftl:appmenuitem-help.label, mk: Помош, supports: true, era: before, date: '2022-11'}
+  examples:
+    - {en: Help and feedback, mk: Помош и повратни информации, where: title}
+  see: [about, feedback]
+  decided: null
+
+- id: about
+  en: about
+  pos: phrase
+  definition: >-
+    The page with the app's version, authors and licence.
+  mk: за апликацијата
+  forms: {pattern: За + име на апликацијата}
+  context: >-
+    Use the app's name when you know it - „За Firefox“. For a site or an organisation „За нас“ fits.
+  status: proposed
+  confidence: medium
+  reason: >-
+    The bare За, the label in 15 projects against 1 for the full phrase, is a preposition with
+    nothing after it and looks cut off in Macedonian. One more word repairs it. Where space allows
+    only one word, За is the accepted short form.
+  rejected:
+    - {term: околу, level: error, why: '"About" in the sense of "approximately" or "around".'}
+  precedents:
+    - {source: gnome, id: gucharmap:po/mk.po, mk: За, supports: true, era: before, date: '2012-01'}
+    - {source: aosp-settings, id: 'about_settings[product=device]', en: About device, mk: За уредот, supports: true, era: before, date: '2022-08'}
+    - {source: ghostty, id: About Ghostty, en: About Ghostty, mk: За Ghostty, supports: true, era: after}
+    - {source: chromium-desktop, id: IDS_MEDIA_ROUTER_ABOUT, mk: Информации, supports: false, era: before, date: '2020-02'}
+  examples:
+    - {en: About, mk: За апликацијата, where: menu item}
+    - {en: About Firefox, mk: За Firefox, where: menu item}
+  see: [help, info]
+  decided: null
+
+- id: feedback
+  en: feedback
+  pos: noun
+  definition: >-
+    Comments, praise or problem reports that the user sends to the makers of the app.
+  mk: повратни информации
+  forms: {gender: f, plural: повратни информации, definite: повратните информации}
+  context: >-
+    A friendly alternative for a full sentence is мислење - „Кажете ни го вашето мислење“.
+  status: proposed
+  confidence: high
+  reason: >-
+    Google and Microsoft agree, always in the plural. The singular повратна информација is one
+    reply. Фидбек is English in Cyrillic letters.
+  rejected:
+    - {term: фидбек, level: avoid, why: "Transcribed English with a full Macedonian equivalent."}
+    - {term: повратен одговор, level: avoid, why: "Means a reply to someone, not comments on a product."}
+  precedents:
+    - {source: microsoft-terminology, id: "31796_1623980_1868585", mk: Повратни информации, supports: true, era: before}
+    - {source: aosp-settings, id: time_feedback_category_title, mk: Повратни информации, supports: true, era: after}
+    - {source: moodle, id: "grades:feedback", mk: Повратен одговор, supports: false, era: unknown}
+  examples:
+    - {en: "Send feedback", mk: "Испрати повратни информации", where: button}
+  see: [help]
+  decided: null
+
+- id: status
+  en: status
+  pos: noun
+  definition: >-
+    Where an item or a process stands, shown as one of a few fixed values.
+  mk: статус
+  forms: {gender: m, plural: статуси, definite: статусот}
+  status: proposed
+  confidence: high
+  reason: >-
+    The label in 24 projects against 4 for состојба. Keeping статус for "status" leaves состојба
+    free for "state", so an app with both words stays clear.
+  rejected:
+    - {term: состојба, level: avoid, why: 'Correct in itself; reserved here for "state".'}
+  precedents:
+    - {source: chromium-desktop, id: IDS_SETTINGS_CERTIFICATE_MANAGER_PROVISIONING_STATUS, mk: Статус, supports: true, era: before, date: '2020-02'}
+    - {source: firefox, id: deviceManager.ftl:devinfo-status.label, mk: Статус, supports: true, era: before, date: '2022-11'}
+    - {source: microsoft-terminology, id: '15055_116265_1465451', mk: состојба, supports: false, note: Microsoft lists статус as well., era: before}
+  examples:
+    - {en: 'Status: active', mk: 'Статус: активен', where: message}
+  see: [state]
+  decided: null
+
+- id: state
+  en: state
+  pos: noun
+  definition: >-
+    The condition that something is in at a given moment.
+  mk: состојба
+  forms: {gender: f, plural: состојби, definite: состојбата}
+  context: >-
+    In an address form "State" is a part of a country. Use сојузна држава there.
+  status: proposed
+  confidence: high
+  reason: >-
+    Google, Firefox and KDE use it, and it separates "state" from "status".
+  rejected:
+    - {term: статус, level: avoid, why: "Reserved here for \"status\"."}
+  precedents:
+    - {source: microsoft-terminology, id: "15055_116264_1465451", mk: состојба, supports: true, era: before}
+    - {source: firefox, id: "aboutSupport.ftl:media-device-state", mk: Состојба, supports: true, era: before, date: '2022-11'}
+    - {source: nextcloud, id: "talk:State", mk: Статус, supports: false, era: after}
+  examples:
+    - {en: "Restore the previous state", mk: "Врати ја претходната состојба", where: button}
+  see: [status]
+  decided: null
+
+- id: active
+  en: active
+  pos: adjective
+  definition: >-
+    In use or working at this moment.
+  mk: активно
+  forms: {masc: активен, fem: активна, neut: активно, plural: активни, opposite: неактивно}
+  context: >-
+    Agree with the noun if the user can see it - „Корисникот е активен“, a column Статус - Активен.
+    With no visible noun use the neuter Активно. A filter over many items takes the plural Активни.
+  status: proposed
+  confidence: high
+  reason: >-
+    Only the form is open, not the word. As a bare label the sources split between neuter and
+    masculine, 10 projects against 10, because each translator imagined a different noun. The neuter
+    does not depend on a guess.
+  precedents:
+    - {source: aosp-framework-core, id: core/res:hearing_device_status_active, mk: Активно, supports: true, era: after}
+    - {source: microsoft-terminology, id: '1500_7883_441225', mk: активен, supports: true, era: before}
+    - {source: firefox, id: aboutSupport.ftl:gpu-active, mk: Активен, supports: false, note: 'Same word, other gender.', era: before, date: '2022-11'}
+  examples:
+    - {en: Active, mk: Активно, where: status label}
+    - {en: Active users, mk: Активни корисници, where: title}
+  see: [status, enabled]
+  decided: null
+
+- id: enabled
+  en: enabled
+  pos: adjective
+  definition: >-
+    Allowed to work; said of a feature or an account.
+  mk: овозможено
+  forms: {masc: овозможен, fem: овозможена, neut: овозможено, plural: овозможени, verb: овозможи}
+  context: >-
+    Neuter without a visible noun; otherwise agree - „Сметката е овозможена“.
+  status: proposed
+  confidence: high
+  reason: >-
+    Follows from enable = овозможи. The neuter is the label in 12 projects. Вклучено is kept for
+    "on", so the two states can appear together.
+  rejected:
+    - {term: вклучено, level: avoid, why: 'Means "on". Natural for a switch, but it hides the difference from "on".'}
+  precedents:
+    - {source: chromium-desktop, id: IDS_NTP_CUSTOMIZE_TOOLBAR_ENTERPRISE_ENABLED_LABEL, mk: Овозможено, supports: true, era: before, date: '2020-02'}
+    - {source: firefox, id: aboutdebugging.ftl:about-debugging-setup-usb-status-enabled, mk: Овозможено, supports: true, era: after}
+    - {source: signal-android, id: arrays__enabled, mk: Вклучено, supports: false, era: before, date: '2022-11'}
+  examples:
+    - {en: Enabled, mk: Овозможено, where: status label}
+    - {en: Two-step sign-in is enabled., mk: Најавата во два чекора е овозможена., where: message}
+  see: [disabled, on]
+  decided: null
+
+- id: disabled
+  en: disabled
+  pos: adjective
+  definition: >-
+    Not allowed to work, either by a setting or because a condition is missing.
+  mk: оневозможено
+  forms: {masc: оневозможен, fem: оневозможена, neut: оневозможено, plural: оневозможени, verb: оневозможи}
+  context: >-
+    Neuter without a visible noun; otherwise agree. Not for people - a user with a disability is
+    лице со попреченост.
+  status: proposed
+  confidence: high
+  reason: >-
+    Follows from disable = оневозможи; the neuter is the label in 16 projects.
+  rejected:
+    - {term: исклучено, level: avoid, why: 'Means "off".'}
+  precedents:
+    - {source: aosp-settings, id: zen_mode_disabled_by_user, mk: Оневозможено, supports: true, era: after}
+    - {source: firefox, id: deviceManager.ftl:devinfo-status-disabled.label, mk: Оневозможено, supports: true, era: before, date: '2022-11'}
+    - {source: microsoft-terminology, id: '48290_2730984_2733133', mk: Оневозможен, supports: true, note: 'Same word, masculine.', era: before}
+  examples:
+    - {en: This feature is disabled., mk: Оваа функција е оневозможена., where: message}
+  see: [enabled, off]
+  decided: null
+
+- id: on
+  en: on
+  pos: adjective
+  definition: >-
+    The state of a switch or a device that is working.
+  mk: вклучено
+  forms: {masc: вклучен, fem: вклучена, neut: вклучено, plural: вклучени, verb: вклучи}
+  context: >-
+    "On" before a date or a place is a preposition (на, во) - check the context. Many projects have
+    a wrong На where the English was a switch state.
+  status: proposed
+  confidence: high
+  reason: >-
+    The label in 12 projects. Turn on is вклучи.
+  rejected:
+    - {term: на, level: error, why: 'The preposition "on", not a state.'}
+  precedents:
+    - {source: aosp-settings, id: private_space_hide_on_summary, mk: Вклучено, supports: true, era: before, date: '2022-08'}
+    - {source: chromium-desktop, id: IDS_EXTENSIONS_ITEM_ON, mk: Вклучено, supports: true, era: before, date: '2020-02'}
+    - {source: thunderbird, id: mail/chrome/messenger/messenger.properties:titleNewsPreHost, mk: на, supports: false, note: Translates the preposition., era: before, date: '2022-11'}
+  examples:
+    - {en: 'Wi-Fi: On', mk: 'Wi-Fi: вклучено', where: status label}
+  see: [off, enabled, toggle.noun]
+  decided: null
+
+- id: off
+  en: off
+  pos: adjective
+  definition: >-
+    The state of a switch or a device that is not working.
+  mk: исклучено
+  forms: {masc: исклучен, fem: исклучена, neut: исклучено, plural: исклучени, verb: исклучи}
+  status: proposed
+  confidence: high
+  reason: >-
+    The pair of вклучено, the label in 16 projects.
+  rejected:
+    - {term: изгасено, level: avoid, why: 'Colloquial; said of a lamp, not of a setting.'}
+  precedents:
+    - {source: aosp-settings, id: 'autofill_logging_level_entries[0]', mk: Исклучено, supports: true, era: before, date: '2022-08'}
+    - {source: chromium-desktop, id: IDS_SETTINGS_PAGE_COLORS_OPTION_OFF, mk: Исклучено, supports: true, era: before, date: '2020-02'}
+  examples:
+    - {en: Turn off sync, mk: Исклучи синхронизација, where: button}
+  see: [on, disabled]
+  decided: null
+
+- id: pending
+  en: pending
+  pos: adjective
+  definition: >-
+    Not finished yet because something else must happen first.
+  mk: на чекање
+  forms: {invariable: true}
+  context: >-
+    When it says who must act, name the action - „Чека одобрување“ for "Pending approval".
+  status: proposed
+  confidence: medium
+  reason: >-
+    The projects are scattered over six renderings. На чекање is Microsoft's, needs no gender, and
+    fits before and after a noun (покани на чекање). Во очекување and во исчекување describe someone
+    who expects something.
+  rejected:
+    - {term: во очекување, level: avoid, why: Describes a person who expects; common in community text.}
+    - {term: во исчекување, level: avoid, why: 'Same problem, and bookish.'}
+    - {term: чека на ред, level: avoid, why: 'Means "queued"; use it only when there is a queue.'}
+  precedents:
+    - {source: microsoft-terminology, id: '16505_592354_2765712', mk: на чекање, supports: true, era: before}
+    - {source: signal-desktop, id: icu:AxoButton.Pending.messageformat, mk: На чекање, supports: true, era: before, date: '2022-11'}
+    - {source: chromium-desktop, id: IDS_POLICY_DM_STATUS_SERVICE_ACTIVATION_PENDING, en: Activation is pending on the server, mk: Активирањето чека на ред на серверот, supports: false, era: before, date: '2020-02'}
+    - {source: moodle, id: data:numnotapproved, mk: Во очекување, supports: false, era: before, date: '2012-10'}
+    - {source: home-assistant, id: alarm_control_panel:entity_component._.state.pending, mk: Во исчекување, supports: false, era: after}
+  examples:
+    - {en: Pending, mk: На чекање, where: status label}
+    - {en: Pending invitations, mk: Покани на чекање, where: title}
+  see: [status, processing]
+  decided: null
+
+- id: completed
+  en: completed
+  pos: adjective
+  definition: >-
+    Finished, with nothing left to do.
+  mk: завршено
+  forms: {masc: завршен, fem: завршена, neut: завршено, plural: завршени, verb: заврши}
+  context: >-
+    "Complete" as "with no part missing" is целосно.
+  status: proposed
+  confidence: high
+  reason: >-
+    The label in 7 projects. Комплетирано repeats the English word where a common Macedonian one
+    exists.
+  rejected:
+    - {term: комплетирано, level: avoid, why: Unneeded loanword; mainly Nextcloud and Moodle.}
+  precedents:
+    - {source: aosp-documentsui, id: job_progress_item_completed, mk: Завршено, supports: true, era: after}
+    - {source: firefox, id: downloads.ftl:downloads-state-completed, mk: Завршено, supports: true, era: before, date: '2022-11'}
+    - {source: nextcloud, id: deck:Completed, mk: Комплетирано, supports: false, era: after}
+  examples:
+    - {en: Completed, mk: Завршено, where: status label}
+    - {en: 3 tasks completed, mk: Завршени се 3 задачи, where: message}
+  see: [successful, pending]
+  decided: null
+
+- id: failed
+  en: failed
+  pos: adjective
+  definition: >-
+    The state of an action that ended without its result.
+  mk: неуспешно
+  forms: {masc: неуспешен, fem: неуспешна, neut: неуспешно, plural: неуспешни, sentence: не успеа}
+  context: >-
+    Use Неуспешно as a status label. In a sentence use the verb - „Преземањето не успеа“, „Не успеа
+    преземањето на датотеката“.
+  status: proposed
+  confidence: high
+  reason: >-
+    11 projects have Неуспешно as the bare label and 4 have Не успеа. A label describes a state, so
+    an adjective fits beside Завршено and На чекање; a sentence needs a verb.
+  rejected:
+    - {term: пропадна, level: avoid, why: 'Colloquial and too final; it also means "fell through" or "went to ruin".'}
+  precedents:
+    - {source: aosp-settings, id: abt_boot_state_failed_summary, mk: Неуспешно, supports: true, era: after}
+    - {source: firefox, id: downloads.ftl:downloads-state-failed, mk: Неуспешно, supports: true, era: before, date: '2022-11'}
+    - {source: chromium-android, id: IDS_DOWNLOAD_MANAGER_FAILED, mk: не успеа, supports: false, note: The sentence form., era: before, date: '2020-02'}
+  examples:
+    - {en: Failed, mk: Неуспешно, where: status label}
+    - {en: Download failed, mk: Преземањето не успеа, where: message}
+  see: [error, successful]
+  decided: null
+
+- id: successful
+  en: successful
+  pos: adjective
+  definition: >-
+    Finished with the wanted result.
+  mk: успешно
+  forms: {masc: успешен, fem: успешна, neut: успешно, plural: успешни}
+  context: >-
+    In messages the word is often not needed - „Датотеката е зачувана“ already reports success.
+  status: proposed
+  confidence: high
+  reason: >-
+    Успешно leads as the label for "Success" with 7 projects against 6 for успех. It works as an
+    adverb and as a neuter adjective, so it is never wrong next to a hidden noun.
+  rejected:
+    - {term: успех, level: avoid, why: 'A noun; reads as a wish („Успех!“ is "Good luck!").'}
+  precedents:
+    - {source: chromium-desktop, id: IDS_SETTINGS_CERTIFICATE_MANAGER_PROVISIONING_STATUS_SUCCESS, en: Success, mk: Успешно, supports: true, era: before, date: '2021-05'}
+    - {source: aosp-framework-core, id: core/res:serviceErased, en: Erasure was successful., mk: Бришењето беше успешно., supports: true, era: before, date: '2016-11'}
+    - {source: gnome, id: gnome-klotski:po/mk.po, en: Success, mk: Успех, supports: false, era: before, date: '2011-12'}
+  examples:
+    - {en: Import successful, mk: Увозот е успешен, where: message}
+  see: [failed, completed]
+  decided: null
+
+- id: loading
+  en: loading
+  pos: phrase
+  definition: >-
+    Data is being fetched and will appear soon.
+  mk: се вчитува
+  forms: {verb: вчитува, plural: се вчитуваат, noun: вчитување}
+  context: >-
+    Agree with a named object - „Се вчитуваат фотографиите…“. End with one ellipsis character.
+  status: proposed
+  confidence: high
+  reason: >-
+    The label in 8 projects, Google and Firefox among them; вчитувам is the label in 8. The first
+    uses the passive with се, which does not say who does the work. Вчитувам lets the program speak
+    in the first person, an older habit.
+  rejected:
+    - {term: вчитувам, level: avoid, why: First person; the app is not a speaker.}
+    - {term: вчитување, level: avoid, why: 'Correct as a noun; use it for titles, not for running progress.'}
+  precedents:
+    - {source: aosp-settings, id: location_settings_loading_app_permission_stats, mk: Се вчитува…, supports: true, era: before, date: '2022-08'}
+    - {source: chromium-desktop, id: IDS_SETTINGS_IMPORT_LOADING_PROFILES, mk: Се вчитува..., supports: true, era: before, date: '2020-02'}
+    - {source: gnome, id: yelp:po/mk.po, mk: Вчитувам, supports: false, era: before, date: '2012-01'}
+    - {source: home-assistant, id: frontend:ui.common.loading, mk: Вчитување, supports: false, era: after}
+  examples:
+    - {en: Loading…, mk: Се вчитува…, where: message}
+  see: [processing]
+  decided: null
+
+- id: processing
+  en: processing
+  pos: phrase
+  definition: >-
+    The app is working on data that it already has.
+  mk: се обработува
+  forms: {verb: обработува, plural: се обработуваат, noun: обработка}
+  status: proposed
+  confidence: high
+  reason: >-
+    Обработува is the settled verb for data, as in обработка на податоци. Процесира is also in the
+    dictionary, explained through обработува, so the plainer verb loses nothing.
+  rejected:
+    - {term: се процесира, level: avoid, why: "Correct loanword; found in older community text."}
+  precedents:
+    - {source: chromium-desktop, id: IDS_PAYMENTS_PROCESSING_MESSAGE, mk: Се обработува, supports: true, era: before, date: '2020-02'}
+    - {source: paperless-ngx, id: Processing, mk: Се обработува, supports: true, era: after}
+    - {source: gnome, id: "gnome-control-center:po/mk.po#print job", mk: Се процесира, supports: false, era: before, date: '2011-12'}
+  examples:
+    - {en: "Processing file…", mk: "Се обработува датотеката…", where: message}
+  see: [loading, pending]
+  decided: null
+
+- id: unknown
+  en: unknown
+  pos: adjective
+  definition: >-
+    The app has no value for this, or does not recognise it.
+  mk: непознато
+  forms: {masc: непознат, fem: непозната, neut: непознато, plural: непознати}
+  context: >-
+    Agree with a visible noun or field title - „Локација: непозната“. Otherwise Непознато.
+  status: proposed
+  confidence: high
+  reason: >-
+    The word is settled; the neuter leads as a bare label with 22 projects against 11 for the
+    masculine.
+  precedents:
+    - {source: aosp-settings, id: device_info_default, mk: Непознато, supports: true, era: before, date: '2022-08'}
+    - {source: firefox, id: pageInfo.ftl:image-size-unknown, mk: Непозната, supports: false, note: 'Feminine, for a noun that is not shown.', era: before, date: '2022-11'}
+    - {source: chromium-desktop, id: IDS_EXTENSIONS_ERROR_CONTEXT_UNKNOWN, mk: Непознат, supports: false, note: 'Masculine, for a noun that is not shown.', era: before, date: '2020-02'}
+  examples:
+    - {en: Unknown error, mk: Непозната грешка, where: message}
+    - {en: Unknown, mk: Непознато, where: status label}
+  see: [none]
+  decided: null
+
+- id: unavailable
+  en: unavailable
+  pos: adjective
+  definition: >-
+    Exists, but cannot be used now.
+  mk: недостапно
+  forms: {masc: недостапен, fem: недостапна, neut: недостапно, plural: недостапни, opposite: достапно}
+  status: proposed
+  confidence: high
+  reason: >-
+    Google and 21 projects in all use this adjective. Не е достапно is the same with a verb and
+    suits a full sentence. Не е на располагање is long and official.
+  precedents:
+    - {source: aosp-settings, id: battery_cycle_count_not_available, mk: Недостапно, supports: true, era: before, date: '2022-08'}
+    - {source: home-assistant, id: frontend:state.default.unavailable, mk: Недостапно, supports: true, era: after}
+    - {source: ghostty, id: Global keybind unavailable, en: Global keybind unavailable, mk: Глобалната кратенка на тастатурата е недостапна, supports: true, era: after}
+    - {source: aosp-settings, id: disabled_by_administrator_summary, en: Not available, mk: Не е достапно, supports: false, note: Same word in a sentence form., era: before, date: '2022-08'}
+  examples:
+    - {en: Preview unavailable, mk: Прегледот е недостапен, where: message}
+  see: [disabled]
+  decided: null
+
+- id: invalid
+  en: invalid
+  pos: adjective
+  definition: >-
+    Does not follow the rules for this kind of value, or is no longer accepted.
+  mk: неважечки
+  forms: {masc: неважечки, fem: неважечка, neut: неважечко, plural: неважечки}
+  context: >-
+    When you know what is wrong, say it - „Внесете број од 1 до 10“ helps more than any word for
+    "invalid".
+  status: disputed
+  confidence: medium
+  reason: >-
+    Sources split between two correct words. Google, Microsoft and Mozilla write неважечки, 302
+    strings from 20 projects before December 2022; most community projects write невалиден, 884
+    strings from 30 projects. The dictionary gives the two as synonyms. неважечки was chosen because
+    people already say it about a ticket or a document that is not accepted. For невалиден: it is
+    more frequent, and it pairs with валидација.
+  evidence:
+    counted: '2026-12-28'
+    by_kind:
+      - kind: official
+        finding: >-
+          The 2009 list: неважечко, погрешно.
+        sources: [mio-poimnik-2009]
+      - kind: software
+        finding: >-
+          неважечк- 302 strings in 20 projects, невалид- 884 strings in 30 projects.
+      - kind: web
+        finding: >-
+          In all senses: невалиден 27 documents on 27 sites, неважечки 11 on 11.
+        sources: [webcorpus]
+  rejected:
+    - {term: невалиден, level: avoid, why: A correct loanword and the more frequent form in community text.}
+  precedents:
+    - {source: microsoft-terminology, id: '10947_70460_441676', mk: неважечки, supports: true, era: before}
+    - {source: androidx, id: car/app/app-samples/showcase/common/src/main:invalid_password_error_msg, en: Invalid password, mk: Неважечка лозинка, supports: true, era: before, date: '2022-11'}
+    - {source: gnome, id: orca:po/mk.po, mk: Невалидно, supports: false, era: before, date: '2011-12'}
+  examples:
+    - {en: Invalid email address, mk: Неважечка адреса за е-пошта, where: error}
+  see: [required, error]
+  decided: null
+
+- id: none
+  en: none
+  pos: pronoun
+  definition: >-
+    Nothing is set, chosen or present.
+  mk: нема
+  forms: {masc: ниеден, fem: ниедна, neut: ниедно, thing: ништо}
+  context: >-
+    In a list of choices of one kind you can also agree with the noun - „Тема: ниедна“. For "nothing
+    selected" write „Нема избор“.
+  status: proposed
+  confidence: medium
+  reason: >-
+    Нема states that there is no value, needs no gender, and is a usual label (15 projects). Ништо
+    is more frequent as a label (22 projects), but means "nothing" and is odd after a field title
+    such as Албум or Корисник.
+  rejected:
+    - {term: ништо, level: avoid, why: 'Fine for things in general; wrong tone for people, places or named items.'}
+  precedents:
+    - {source: aosp-settings, id: 'vpn_proxy_settings[0]', mk: Нема, supports: true, era: before, date: '2022-08'}
+    - {source: androidx, id: compose/material3/material3/src/androidMain:m3c_date_picker_no_selection_description, mk: Нема, supports: true, era: before, date: '2022-11'}
+    - {source: firefox, id: printUI.ftl:printui-margins-none, mk: Ништо, supports: false, era: before, date: '2022-11'}
+    - {source: signal-android, id: preferences__none, mk: Ниедна, supports: false, note: 'Feminine, for a noun that is not shown.', era: before, date: '2022-11'}
+  examples:
+    - {en: 'Proxy: none', mk: 'Прокси: нема', where: field}
+  see: [all, unknown, empty]
+  decided: null
+
+- id: all
+  en: all
+  pos: pronoun
+  definition: >-
+    Every item in the list, with nothing left out.
+  mk: сите
+  forms: {countable: сите, mass: сѐ}
+  context: >-
+    For "everything" as one whole use сѐ, written with U+0450. „Избери сѐ“ and „Избери ги сите“ are
+    both correct; pick one per product.
+  status: proposed
+  confidence: high
+  reason: >-
+    A filter or a list counts separate items, so the plural сите fits. It is the label in 26
+    projects.
+  rejected:
+    - {term: сè, level: error, why: The same word typed with the Latin letter è (U+00E8). It looks right but breaks search.}
+    - {term: све, level: error, why: Serbian.}
+  precedents:
+    - {source: aosp-settings, id: status_bar_notification_icons_show_all, mk: Сите, supports: true, era: before, date: '2022-08'}
+    - {source: chromium-desktop, id: IDS_PRINT_PREVIEW_OPTION_ALL_PAGES, mk: Сите, supports: true, era: before, date: '2020-02'}
+    - {source: firefox, id: aboutTelemetry.ftl:about-telemetry-telemetry-ping-type-all, mk: сите, supports: true, era: before, date: '2022-11'}
+  examples:
+    - {en: All files, mk: Сите датотеки, where: filter}
+    - {en: Delete all, mk: Избриши ги сите, where: button}
+  see: [none, other]
+  decided: null
+
+- id: other
+  en: other
+  pos: adjective
+  definition: >-
+    What does not fit the listed groups.
+  mk: друго
+  forms: {masc: друг, fem: друга, neut: друго, plural: други}
+  context: >-
+    As the last choice in a list, Друго. As the title of a group of items, Други.
+  status: proposed
+  confidence: high
+  reason: >-
+    18 projects use the neuter label, against 8 with the plural. Останато means "the rest", what is
+    left after a count.
+  rejected:
+    - {term: останато, level: avoid, why: 'Means "the remaining part"; good for "remaining", not for "other".'}
+  precedents:
+    - {source: aosp-settings, id: notification_channels_other, mk: Друго, supports: true, era: before, date: '2022-08'}
+    - {source: chromium-desktop, id: IDS_MEDIA_ROUTER_FEEDBACK_TYPE_OTHER, mk: Друго, supports: true, era: before, date: '2020-02'}
+    - {source: nextcloud, id: assistant:Other, mk: Останато, supports: false, era: after}
+  examples:
+    - {en: Other, mk: Друго, where: option}
+    - {en: Other devices, mk: Други уреди, where: title}
+  see: [all, more]
+  decided: null
+
+- id: more
+  en: more
+  pos: adverb
+  definition: >-
+    A larger number or amount; also the label that opens further content.
+  mk: повеќе
+  forms: {invariable: true, opposite: помалку}
+  status: proposed
+  confidence: high
+  reason: >-
+    21 projects use it as the label. Уште means "additional" and fits when more items load below -
+    „Вчитај уште“.
+  precedents:
+    - {source: aosp-settings, id: security_settings_face_enroll_introduction_more, mk: Повеќе, supports: true, era: before, date: '2022-08'}
+    - {source: firefox, id: aiWindow.ftl:aiwindow-fullpage-more.label, mk: Повеќе, supports: true, era: before, date: '2022-11'}
+    - {source: gimp, id: gimp:po-libgimp/mk.po, mk: Уште..., supports: false, era: before, date: '2008-10'}
+  examples:
+    - {en: Show more, mk: Прикажи повеќе, where: button}
+    - {en: Learn more, mk: Дознајте повеќе, where: link}
+  see: [options, other]
+  decided: null
+
+- id: new
+  en: new
+  pos: adjective
+  definition: >-
+    Just made, or not seen before.
+  mk: ново
+  forms: {masc: нов, fem: нова, neut: ново, plural: нови}
+  context: >-
+    A button "New" should name the object when it can - „Нов албум“, „Нова папка“. A badge with no
+    noun is Ново.
+  status: proposed
+  confidence: high
+  reason: >-
+    The neuter is the label in 12 projects and the masculine in 10. The neuter stands for "something
+    new" and does not guess at a noun.
+  precedents:
+    - {source: chromium-desktop, id: IDS_COMPONENTS_SVC_STATUS_NEW, mk: Ново, supports: true, era: before, date: '2020-02'}
+    - {source: firefox, id: viewer.ftl:pdfjs-new-badge-content, mk: НОВО, supports: true, era: after}
+    - {source: gnome, id: seahorse:po/mk.po, mk: Нов, supports: false, note: 'Masculine, for документ, which is not shown.', era: before, date: '2012-01'}
+  examples:
+    - {en: New, mk: Ново, where: badge}
+    - {en: New folder, mk: Нова папка, where: button}
+  see: [default]
+  decided: null
+
+- id: default
+  en: default
+  pos: adjective
+  definition: >-
+    The value that applies until the user chooses another.
+  mk: стандардно
+  forms: {masc: стандарден, fem: стандардна, neut: стандардно, plural: стандардни}
+  context: >-
+    "Reset to default" is „Врати ги стандардните вредности“ or „Ресетирај на стандардно“.
+  status: proposed
+  confidence: medium
+  reason: >-
+    Google and Microsoft have it, and it is in 1,603 strings from 36 projects before December 2022,
+    against 79 from 7 for предефинирано and 27 from 7 for зададено. Academic works show no agreement
+    at all: five words in six works, two of them with стандарден. The word is not perfect, because
+    стандарден also means "normal", but every alternative is either rarer or less clear.
+  rejected:
+    - {term: основно, level: avoid, why: 'Means "basic"; the MediaWiki family and partly Firefox.'}
+    - {term: предефинирано, level: avoid, why: 'Calque of "predefined".'}
+    - {term: зададено, level: avoid, why: '"Given"; clear, but it can also be read as "set by the user".'}
+  precedents:
+    - {source: aosp-settings, id: 'captioning_edge_type_selector_titles[0]', mk: Стандардно, supports: true, era: before, date: '2016-11'}
+    - {source: microsoft-terminology, id: '3972_44091_1371454', mk: стандарден, supports: true, era: before}
+    - {source: mio-poimnik-2009, id: term, mk: 'стандардно, предодредено, по правило, подразбирливо', supports: true, era: before, date: '2009-09'}
+    - {source: firefox, id: aiWindow.ftl:aiwindow-input-model-select-default-badge.label, mk: Основен, supports: false, era: after}
+    - {source: mediawiki-core, id: default, mk: по основно, supports: false, era: before, date: '2022-11'}
+    - {source: academic, id: uklo:9088:p141:default, mk: стандарден, supports: true, note: 'Настески 2018, doctoral thesis, PDF p. 141', era: before, date: '2018'}
+    - {source: academic, id: ukim:16747:p60:default, mk: предефиниран, supports: false, note: 'Јакимовски 2019, doctoral thesis, PDF p. 60', era: before, date: '2019'}
+  examples:
+    - {en: Default, mk: Стандардно, where: option}
+    - {en: Default language, mk: Стандарден јазик, where: field}
+  see: [custom, settings]
+  decided: null
+
+- id: preset
+  en: preset
+  pos: noun
+  definition: >-
+    A saved group of settings that the user can apply in one step.
+  mk: предефинирана поставка
+  forms: {gender: f, plural: предефинирани поставки, definite: предефинираната поставка}
+  status: proposed
+  confidence: low
+  reason: >-
+    The older sources share no word: before December 2022 12 projects have the term and only 2 use
+    предефинир-. This is a judgement. The adjective says that the values were set before, and
+    поставка is our word for a setting. It must not be used for "default", which is стандардно.
+  rejected:
+    - {term: пресет, level: avoid, why: Transcribed English; in use among people who work with sound and images.}
+  precedents:
+    - {source: wordpress, id: Background Preset, mk: Предефинирано, supports: true, era: before, date: '2022-10-01'}
+    - {source: aosp-gallery2, id: filtershow_add_button_looks, mk: Пресет, supports: false, era: before, date: '2016-08-05'}
+  examples:
+    - {en: Choose a preset, mk: Изберете предефинирана поставка, where: label}
+  see: [settings, default, custom]
+  decided: null
+
+- id: custom
+  en: custom
+  pos: adjective
+  definition: >-
+    Set by the user instead of taken from the ready choices.
+  mk: приспособено
+  forms: {masc: приспособен, fem: приспособена, neut: приспособено, plural: приспособени, verb: приспособи}
+  context: >-
+    When the user makes the thing from scratch, сопствен ("one's own") is more exact - „Сопствена
+    слика“.
+  status: disputed
+  confidence: medium
+  reason: >-
+    Android and Chrome write приспособен, and so does the 2009 government list in its compounds.
+    прилагоден is more frequent in software and on the web, but the dictionary at drmj.eu marks
+    прилагоди as dialectal and sends the reader to приспособи, which is just as clear. Use the same verb
+    for "customize".
+  evidence:
+    counted: '2026-12-28'
+    by_kind:
+      - kind: norm
+        finding: >-
+          drmj.eu marks прилагоди as dialectal and refers to приспособи.
+        sources: [drmj]
+      - kind: official
+        finding: >-
+          The 2009 list: кориснички приспособена група and similar compounds.
+        sources: [mio-poimnik-2009]
+      - kind: software
+        finding: >-
+          With forms of customize: прилагод- 287 strings in 19 projects, приспособ- 139 strings in 11
+          projects.
+      - kind: web
+        finding: >-
+          In all senses: прилагодено 647 documents on 271 sites, приспособено 80 on 51.
+        sources: [webcorpus]
+  rejected:
+    - {term: прилагодено, level: avoid, why: 'The more frequent word, and understood by everybody. The dictionary marks the verb as dialectal and refers to приспособи.'}
+    - {term: кориснички, level: avoid, why: 'Means "of the user", so кориснички поставки are the user''s settings, not custom ones.'}
+  precedents:
+    - {source: androidx, id: pdf/pdf-viewer/src/main:combobox_custom_option, mk: Приспособено, supports: true, era: after}
+    - {source: chromium-desktop, id: IDS_SETTINGS_CUSTOM_WEB_ADDRESS, mk: Приспособено, supports: true, era: before, date: '2020-02'}
+    - {source: drmj, id: прилагоди, mk: приспособи, supports: true, note: The entry for прилагоди is marked as a dialectal word., era: before, date: '2014-03'}
+    - {source: firefox, id: font-inspector.ftl:font-inspector-custom-instance-name, mk: Прилагодено, supports: false, era: after}
+    - {source: gnome, id: gnome-chess:po/mk.po, mk: Сопствено, supports: false, era: before, date: '2011-12'}
+  examples:
+    - {en: Custom, mk: Приспособено, where: option}
+    - {en: Custom date range, mk: Приспособен период, where: field}
+  see: [default]
+  decided: null
+
+- id: required
+  en: required
+  pos: adjective
+  definition: >-
+    Must be filled in or present before the user can go on.
+  mk: задолжително
+  forms: {masc: задолжителен, fem: задолжителна, neut: задолжително, plural: задолжителни}
+  context: >-
+    For something the system lacks ("Password required") use потребен - „Потребна е лозинка“.
+  status: proposed
+  confidence: high
+  reason: >-
+    For a form field задолжително says that there is no choice, and it forms a pair with
+    незадолжително. Потребно is broader - needed for some purpose - so it leaves room for doubt.
+  rejected:
+    - {term: потребно, level: avoid, why: "\"Needed\"; right for conditions, too weak for a form field."}
+  precedents:
+    - {source: django, id: This field is required., en: This field is required., mk: Ова поле е задолжително., supports: true, era: before, date: '2022-11'}
+    - {source: home-assistant, id: "frontend:ui.common.error_required", mk: Задолжително, supports: true, era: after}
+    - {source: chromium-desktop, id: IDS_MEDIA_ROUTER_FEEDBACK_REQUIRED, mk: Потребно, supports: false, era: before, date: '2020-02'}
+  examples:
+    - {en: "Required field", mk: "Задолжително поле", where: label}
+  see: [optional, field]
+  decided: null
+
+- id: optional
+  en: optional
+  pos: adjective
+  definition: >-
+    May be left empty or skipped.
+  mk: незадолжително
+  forms: {masc: незадолжителен, fem: незадолжителна, neut: незадолжително, plural: незадолжителни}
+  context: >-
+    After a field name, in brackets and lower case - „Опис (незадолжително)“. In very narrow space
+    use опционално.
+  status: disputed
+  confidence: medium
+  reason: >-
+    It says exactly what the user needs to know, and is the visible opposite of задолжително. Before
+    December 2022 it is in 47 strings from 9 projects, опционално in 62 from 12, and four of five
+    academic works have опционален. Chrome writes изборно, but in the dictionary изборен is about
+    elections (изборна кампања). незадолжително was chosen for its clear meaning. Опционално is a
+    real word and shorter; it is the fallback when the text does not fit.
+  evidence:
+    counted: '2026-12-28'
+    by_kind:
+      - kind: official
+        finding: >-
+          The 2009 list has изборен, in optional hyphen.
+        sources: [mio-poimnik-2009]
+      - kind: academic
+        finding: >-
+          опционален 4 of 5 works.
+        sources: [academic]
+      - kind: software
+        finding: >-
+          опционал- 62 strings in 12 projects, незадолж- 47 strings in 9 projects.
+      - kind: web
+        finding: >-
+          In all senses: опционално 174 documents on 80 sites, незадолжително 9 on 9.
+        sources: [webcorpus]
+  rejected:
+    - {term: изборно, level: avoid, why: 'Google''s choice; the dictionary sense is "electoral".'}
+    - {term: опционално, level: avoid, why: Correct loanword; allowed when space is short.}
+  precedents:
+    - {source: aosp-settings, id: proxy_port_label, en: Proxy port (optional), mk: Порта за прокси (незадолжително), supports: true, era: after}
+    - {source: mediawiki-core, id: htmlform-optional-flag, en: (optional), mk: (незадолжително), supports: true, era: after}
+    - {source: drmj, id: незадолжителен, mk: незадолжителен, supports: true, note: Defined as not mandatory., era: unknown}
+    - {source: mediawiki-extensions, id: translate:tux-status-optional, mk: Незадолжително, supports: true, era: before, date: '2022-11-30'}
+    - {source: chromium-desktop, id: IDS_SETTINGS_CREDIT_CARD_CVC_PLACEHOLDER, mk: Изборно, supports: false, era: before, date: '2022-11'}
+    - {source: signal-android, id: CreateProfileActivity_last_name_optional, en: Last name (optional), mk: Презиме (опционално), supports: false, era: before, date: '2022-11'}
+    - {source: academic, id: ukim:17588:p64:optional, mk: незадолжителен, supports: true, note: 'Јовановска 2017, doctoral thesis, PDF p. 64', era: before, date: '2017'}
+    - {source: academic, id: ukim:16738:p20:optional, mk: опционален, supports: false, note: 'Панев 2020, doctoral thesis, PDF p. 20', era: before, date: '2020'}
+  examples:
+    - {en: Description (optional), mk: Опис (незадолжително), where: field}
+  see: [required, field]
+  decided: null
+
+- id: selected
+  en: selected
+  pos: adjective
+  definition: >-
+    Chosen by the user for the next action.
+  mk: избрано
+  forms: {masc: избран, fem: избрана, neut: избрано, plural: избрани, verb: избери}
+  context: >-
+    With a count put the verb first and let it agree - „Избрана е # датотека“, „Избрани се #
+    датотеки“.
+  status: proposed
+  confidence: high
+  reason: >-
+    Избери is the common verb for "select", so its participle follows. Означи is for marking text.
+    Селектирано is an unneeded loanword.
+  rejected:
+    - {term: селектирано, level: avoid, why: "Loanword; no professional source uses it."}
+    - {term: одбрано, level: avoid, why: "Correct but rarer; hints at a careful selection."}
+  precedents:
+    - {source: aosp-settings, id: battery_chart_slot_status_selected, mk: Избрано, supports: true, era: after}
+    - {source: chromium-desktop, id: IDS_READING_MODE_ITEM_SELECTED, mk: Избрано., supports: true, era: before, date: '2020-02'}
+    - {source: wordpress-dev, id: Selected, mk: одбрани, supports: false, era: after}
+  examples:
+    - {en: "Delete selected", mk: "Избриши ги избраните", where: button}
+  see: [all, checkbox]
+  decided: null
+
+- id: empty
+  en: empty
+  pos: adjective
+  definition: >-
+    Has nothing in it.
+  mk: празно
+  forms: {masc: празен, fem: празна, neut: празно, plural: празни}
+  context: >-
+    The verb "Empty" on a button is Испразни. For an empty screen a sentence with нема is more
+    natural - „Нема датотеки“.
+  status: proposed
+  confidence: high
+  reason: >-
+    35 of the 37 projects that have the word use it. Check first whether the English is an adjective
+    or a command, because the two look the same.
+  precedents:
+    - {source: aosp-framework-core, id: core/res:keyguard_accessibility_widget_empty_slot, mk: Празно, supports: true, era: before, date: '2016-11'}
+    - {source: firefox, id: memory.properties:heapview.empty, mk: Празно., supports: true, era: after}
+    - {source: roundcube, id: empty, mk: Испразни, supports: false, note: The verb., era: before, date: '2022-11'}
+  examples:
+    - {en: The folder is empty., mk: Папката е празна., where: message}
+  see: [none]
+  decided: null
+
+- id: date
+  en: date
+  pos: noun
+  definition: >-
+    Day, month and year.
+  mk: датум
+  forms: {gender: m, plural: датуми, definite: датумот}
+  status: proposed
+  confidence: high
+  reason: >-
+    Датум is the main word and the label in 24 projects, Google among them, against 7 for Дата. Дата
+    survives in some older projects, and the 2010 glossary of the free software teams already warned
+    against it.
+  rejected:
+    - {term: дата, level: avoid, why: 'The dictionary has it as a synonym, but it is rare in software and looks like English "data".'}
+  precedents:
+    - {source: drmj, id: дата, mk: дата, supports: false, note: Listed with датум as the synonym., era: before, date: '2014-12'}
+    - {source: aosp-settings, id: date_time_set_date_title, mk: Датум, supports: true, era: before, date: '2016-11'}
+    - {source: foss-glossary-2010, id: term, mk: 'датум (календарски, НЕ дата!!)', supports: true, era: before, date: '2010-08'}
+    - {source: roundcube, id: datetest, mk: Дата, supports: false, era: before, date: '2022-11'}
+  examples:
+    - {en: Date added, mk: Датум на додавање, where: column}
+    - {en: Sort by date, mk: Подреди по датум, where: menu item}
+  see: [time, day]
+  decided: null
+
+- id: time
+  en: time
+  pos: noun
+  definition: >-
+    The time of day, or an amount of time.
+  mk: време
+  forms: {gender: n, plural: времиња, definite: времето}
+  context: >-
+    "3 times" is 3 пати. The length of a video is времетраење. When the user must enter a clock
+    time, час is also clear - „Час на почеток“.
+  status: proposed
+  confidence: high
+  reason: >-
+    The general word, and the label in 18 projects.
+  rejected:
+    - {term: пат, level: error, why: '"One time, two times", a different sense.'}
+  precedents:
+    - {source: aosp-settings, id: date_time_set_time_title, mk: Време, supports: true, era: before, date: '2016-11'}
+    - {source: firefox, id: netmonitor.properties:netmonitor.ws.toolbar.time, mk: Време, supports: true, era: after}
+    - {source: home-assistant, id: frontend:ui.components.calendar.event.rrule.time, mk: пат, supports: false, note: Wrong sense., era: after}
+  examples:
+    - {en: Date and time, mk: Датум и време, where: title}
+  see: [date, hour]
+  decided: null
+
+- id: today
+  en: today
+  pos: adverb
+  definition: >-
+    On this day.
+  mk: денес
+  forms: {adjective: денешен, invariable: true}
+  status: proposed
+  confidence: high
+  reason: >-
+    The neutral form in CLDR, Google and Firefox, the label in 20 projects. Денеска is a normal
+    spoken variant.
+  rejected:
+    - {term: денеска, level: avoid, why: Correct but conversational.}
+  precedents:
+    - {source: cldr, id: today, mk: денес, supports: true, era: before, date: '2022-10'}
+    - {source: aosp-documentsui, id: search_last_modified_1_day, mk: Денес, supports: true, era: after}
+    - {source: django, id: Today, mk: Денеска, supports: false, era: before, date: '2022-11'}
+  examples:
+    - {en: Today at 14:30, mk: Денес во 14:30, where: message}
+  see: [yesterday, day]
+  decided: null
+
+- id: yesterday
+  en: yesterday
+  pos: adverb
+  definition: >-
+    On the day before today.
+  mk: вчера
+  forms: {adjective: вчерашен, invariable: true}
+  status: proposed
+  confidence: high
+  reason: >-
+    No alternative in the sources.
+  precedents:
+    - {source: cldr, id: yesterday, mk: вчера, supports: true, era: before, date: '2022-10'}
+    - {source: aosp-documentsui, id: search_last_modified_2_days, mk: Вчера, supports: true, era: after}
+  examples:
+    - {en: "Yesterday", mk: "Вчера", where: group title}
+  see: [today]
+  decided: null
+
+- id: hour
+  en: hour
+  pos: noun
+  definition: >-
+    Sixty minutes.
+  mk: час
+  forms: {gender: m, plural: часови, definite: часот, count: "# часа"}
+  context: >-
+    After a number use часа, not часови - 5 часа, but 1 час and 21 час.
+  status: proposed
+  confidence: high
+  reason: >-
+    Час is one of the few nouns where the counted plural in -а is always expected; CLDR and Google
+    follow it.
+  rejected:
+    - {term: саат, level: avoid, why: "Marked as colloquial in the dictionary; also means \"clock\"."}
+  precedents:
+    - {source: cldr, id: "{0} hours", mk: "{0} часа", supports: true, era: before, date: '2022-10'}
+    - {source: aosp-framework-core, id: "core/res:hours", en: hours, mk: часа, supports: true, era: before, date: '2016-11'}
+    - {source: antennapod, id: time_hours, en: hours, mk: саати, supports: false, era: after}
+  examples:
+    - {en: "{count} hours ago", mk: "Пред {count} часа", where: message}
+  see: [day, time]
+  decided: null
+
+- id: day
+  en: day
+  pos: noun
+  definition: >-
+    Twenty-four hours, or one date in the calendar.
+  mk: ден
+  forms: {gender: m, plural: денови, definite: денот, count: "# дена"}
+  context: >-
+    After a number use дена - 7 дена, but 1 ден and 21 ден. Without a number, денови - „Изберете
+    денови“.
+  status: proposed
+  confidence: high
+  reason: >-
+    The counted plural дена is what CLDR and Google write after a number.
+  precedents:
+    - {source: cldr, id: "{0} days", mk: "{0} дена", supports: true, era: before, date: '2022-10'}
+    - {source: aosp-framework-core, id: "core/res:days", en: days, mk: денови, supports: true, note: The plural without a number., era: before, date: '2016-11'}
+    - {source: signal-android, id: CustomExpireTimerSelectorView__days, en: days, mk: дена, supports: true, era: before, date: '2022-11'}
+  examples:
+    - {en: "Deleted after 30 days", mk: "Се брише по 30 дена", where: message}
+  see: [hour, week, today]
+  decided: null
+
+- id: week
+  en: week
+  pos: noun
+  definition: >-
+    Seven days in a row.
+  mk: седмица
+  forms: {gender: f, plural: седмици, definite: седмицата, count: '# седмици'}
+  status: disputed
+  confidence: medium
+  reason: >-
+    недела means both "week" and "Sunday", so in a calendar or a schedule „секоја недела“ has two
+    readings. седмица has one. Google and CLDR use it, which means that dates formatted by the system
+    already say „минатата седмица“ and the app should match. Against it: the dictionary at drmj.eu marks
+    седмица as dialectal, and nearly everybody writes недела. This is the one place where the rule on
+    dialectal words in STYLE.md (section 14) lets the marked word win, because the unmarked one can be
+    misread on the same screen. That is a judgement. In a text without days of the week, недела is just
+    as good.
+  evidence:
+    counted: '2026-12-28'
+    by_kind:
+      - kind: norm
+        finding: >-
+          drmj.eu marks the sense "week" of седмица as dialectal and points to недела. CLDR has седмица.
+        sources: [drmj, cldr]
+      - kind: academic
+        finding: >-
+          недела 20 works, седмица 2.
+        sources: [academic]
+      - kind: software
+        finding: >-
+          недела 194 strings in 19 projects, седмица 90 strings in 16 projects.
+      - kind: web
+        finding: >-
+          In all senses, Sunday included: недела 2,702 documents on 418 sites, седмица 133 on 89.
+        sources: [webcorpus]
+      - kind: translation
+        finding: >-
+          недела : седмица in lines is 3,204 : 8 in SETimes, 219 : 14 in TED, 451 : 26 in Global Voices and
+          1,426 : 102 on websites.
+        sources: [setimes, ted2020, globalvoices, macocu]
+  rejected:
+    - {term: недела, level: avoid, why: Standard and far more common; also means Sunday.}
+  precedents:
+    - {source: cldr, id: week, mk: седмица, supports: true, era: before, date: '2022-10'}
+    - {source: aosp-framework-core, id: core/res:week, mk: седмица, supports: true, era: before, date: '2016-11'}
+    - {source: wordpress-glossary, id: week (noun), mk: седмица, supports: true, era: before, date: '2020-11'}
+    - {source: drmj, id: седмица, mk: седмица, supports: false, note: 'The sense "week" is marked as dialectal, with недела as the synonym.', era: before, date: '2021-04'}
+    - {source: gnome, id: evolution:po/mk.po, mk: Недела, supports: false, era: before, date: '2011-12'}
+    - {source: academic, id: ukim:17582:p42:week, mk: седмица, supports: true, note: 'Станков 2021, doctoral thesis, PDF p. 42', era: before, date: '2021'}
+    - {source: academic, id: ugd:13870:p50:week, mk: недела, supports: false, note: 'Милевски 2015, master thesis, PDF p. 50', era: before, date: '2015'}
+  examples:
+    - {en: Last week, mk: Минатата седмица, where: group title}
+    - {en: Every week, mk: Секоја седмица, where: option}
+  see: [day, month]
+  decided: null
+
+- id: month
+  en: month
+  pos: noun
+  definition: >-
+    One of the twelve parts of the year.
+  mk: месец
+  forms: {gender: m, plural: месеци, definite: месецот, count: "# месеци"}
+  context: >-
+    Month names are written in lower case - 15 септември.
+  status: proposed
+  confidence: high
+  reason: >-
+    The only word. After a number the sources use месеци, not месеца.
+  precedents:
+    - {source: cldr, id: "{0} months", mk: "{0} месеци", supports: true, era: before, date: '2022-10'}
+    - {source: firefox, id: "datetimepicker.ftl:date-spinner-month.aria-label", mk: Месец, supports: true, era: before, date: '2022-11'}
+  examples:
+    - {en: "This month", mk: "Овој месец", where: option}
+  see: [week, year]
+  decided: null
+
+- id: year
+  en: year
+  pos: noun
+  definition: >-
+    Twelve months, or a calendar year.
+  mk: година
+  forms: {gender: f, plural: години, definite: годината, count: "# години"}
+  context: >-
+    In a full date the abbreviation is г. - 15 септември 2026 г.
+  status: proposed
+  confidence: high
+  reason: >-
+    The only word.
+  precedents:
+    - {source: cldr, id: "{0} years", mk: "{0} години", supports: true, era: before, date: '2022-10'}
+    - {source: firefox, id: "datetimepicker.ftl:date-spinner-year.aria-label", mk: Година, supports: true, era: before, date: '2022-11'}
+  examples:
+    - {en: "Last year", mk: "Минатата година", where: option}
+  see: [month, date]
+  decided: null
+
+- id: name
+  en: name
+  pos: noun
+  definition: >-
+    What an item or a person is called.
+  mk: име
+  forms: {gender: n, plural: имиња, definite: името}
+  context: >-
+    In a form for people, "First name" is име, "Last name" презиме and "Full name" име и презиме.
+  status: proposed
+  confidence: high
+  reason: >-
+    37 projects use име for the label. Назив fits institutions and products, but one word for the
+    field is simpler.
+  rejected:
+    - {term: назив, level: avoid, why: Correct for organisations and products; not needed as a second term.}
+  precedents:
+    - {source: aosp-settings, id: security_settings_fingerprint_enroll_dialog_name_label, mk: Име, supports: true, era: before, date: '2016-11'}
+    - {source: firefox, id: necko.properties:DirColName, mk: Име, supports: true, era: before, date: '2022-11'}
+    - {source: moodle, id: editor_tinymce:fullpage_dlg:name, mk: Назив, supports: false, era: unknown}
+  examples:
+    - {en: File name, mk: Име на датотеката, where: column}
+  see: [title]
+  decided: null
+
+- id: title
+  en: title
+  pos: noun
+  definition: >-
+    The heading of a text, page, song or picture.
+  mk: наслов
+  forms: {gender: m, plural: наслови, definite: насловот}
+  context: >-
+    "Title" in a form about a person (Dr, Mr) is титула.
+  status: proposed
+  confidence: high
+  reason: >-
+    The label in 25 projects against 4 for титула. Титула belongs to people.
+  rejected:
+    - {term: титула, level: error, why: 'A person''s title or rank, not a heading.'}
+  precedents:
+    - {source: aosp-settings, id: notification_log_details_title, mk: наслов, supports: true, era: before, date: '2016-11'}
+    - {source: wordpress, id: block keyword, mk: наслов, supports: true, era: before, date: '2022-10'}
+    - {source: libreoffice, id: 'sw/messages#SA_ADDRESS_HEADER', mk: Титула, supports: false, note: The person sense., era: before, date: '2022-11'}
+  examples:
+    - {en: Add a title, mk: Додај наслов, where: button}
+  see: [name, description]
+  decided: null
+
+- id: type
+  en: type
+  pos: noun
+  definition: >-
+    The kind that an item belongs to.
+  mk: тип
+  forms: {gender: m, plural: типови, definite: типот}
+  context: >-
+    The verb "type" (on a keyboard) is внесете or напишете, never тип.
+  status: proposed
+  confidence: medium
+  reason: >-
+    Both тип and вид are good. тип is the field name in 25 projects, Google among them, against 7
+    for вид. Вид also means "sight" and "appearance", so тип is the safer label.
+  rejected:
+    - {term: вид, level: avoid, why: Correct and purer; natural in running text („ваков вид датотека“).}
+  precedents:
+    - {source: aosp-settings, id: wifi_type_title, mk: Тип, supports: true, era: before, date: '2022-08'}
+    - {source: chromium-desktop, id: IDS_EXTENSIONS_ACTIVITY_LOG_TYPE_COLUMN, mk: Тип, supports: true, era: before, date: '2020-02'}
+    - {source: paperless-ngx, id: '8650499415827640724', mk: Вид, supports: false, era: after}
+    - {source: kde, id: kdeaccessibility/kttsd@4.4.5, mk: Внеси, supports: false, note: The verb., era: before, date: '2007-02'}
+  examples:
+    - {en: File type, mk: Тип датотека, where: column}
+  see: [category]
+  decided: null
+
+- id: order
+  en: order
+  pos: noun
+  definition: >-
+    The sequence in which items are arranged.
+  mk: редослед
+  forms: {gender: m, plural: редоследи, definite: редоследот}
+  context: >-
+    In a shop "order" is нарачка. "Sort order" is редослед на подредување, or simply Редослед.
+  status: proposed
+  confidence: high
+  reason: >-
+    Microsoft and 25 projects in all use it, and the dictionary defines it as exactly this.
+  rejected:
+    - {term: нарачка, level: error, why: A purchase order; right only in a shop.}
+    - {term: ред, level: avoid, why: 'Also "row" and "turn".'}
+  precedents:
+    - {source: microsoft-terminology, id: '6304_148697_2803891', en: sort order, mk: редослед, supports: true, era: before}
+    - {source: django, id: Order, mk: Редослед, supports: true, era: before, date: '2022-11'}
+    - {source: chromium-desktop, id: IDS_AUTOFILL_AI_ORDER_ENTITY_NAME, mk: Подредување, supports: false, era: after}
+  examples:
+    - {en: Change the order, mk: Смени го редоследот, where: button}
+  see: [ascending, descending]
+  decided: null
+
+- id: ascending
+  en: ascending
+  pos: adjective
+  definition: >-
+    From the lowest value to the highest, or from the first letter to the last.
+  mk: растечки
+  forms: {masc: растечки, fem: растечка, neut: растечко, plural: растечки}
+  context: >-
+    Masculine, because it stands for растечки редослед. For users, „Од А до Ш“ or „Прво најстарите“
+    is often clearer.
+  status: proposed
+  confidence: high
+  reason: >-
+    12 projects have Растечки as the label. It pairs with опаѓачки and is known from school
+    mathematics.
+  rejected:
+    - {term: растечко, level: avoid, why: Neuter; it does not match редослед.}
+  precedents:
+    - {source: nextcloud, id: memories:Ascending, mk: Растечки, supports: true, era: after}
+    - {source: gnome, id: evolution:po/mk.po, mk: Растечки, supports: true, era: before, date: '2011-12'}
+    - {source: aosp-documentsui, id: sort_direction_ascending, mk: Растечко, supports: false, era: before, date: '2017-08'}
+    - {source: microsoft-terminology, id: '6846_14902_3146182', en: ascending order, mk: Од А до Ш, supports: false, note: The plain-language form for text., era: after}
+  examples:
+    - {en: Ascending, mk: Растечки, where: option}
+  see: [descending, order]
+  decided: null
+
+- id: descending
+  en: descending
+  pos: adjective
+  definition: >-
+    From the highest value to the lowest, or from the last letter to the first.
+  mk: опаѓачки
+  forms: {masc: опаѓачки, fem: опаѓачка, neut: опаѓачко, plural: опаѓачки}
+  context: >-
+    Masculine, for опаѓачки редослед. For users, „Прво најновите“ is often clearer for dates.
+  status: proposed
+  confidence: high
+  reason: >-
+    10 projects have Опаѓачки as the label, and Microsoft has опаѓачки редослед.
+  rejected:
+    - {term: опаѓачко, level: avoid, why: Neuter; it does not match редослед.}
+  precedents:
+    - {source: microsoft-terminology, id: '29132_1506687_1523082', en: descending order, mk: опаѓачки редослед, supports: true, era: before}
+    - {source: nextcloud, id: memories:Descending, mk: Опаѓачки, supports: true, era: after}
+    - {source: aosp-documentsui, id: sort_direction_descending, mk: Опаѓачко, supports: false, era: before, date: '2017-08'}
+  examples:
+    - {en: Descending, mk: Опаѓачки, where: option}
+  see: [ascending, order]
+  decided: null
+
+- id: category
+  en: category
+  pos: noun
+  definition: >-
+    A named class into which items are sorted.
+  mk: категорија
+  forms: {gender: f, plural: категории, definite: категоријата}
+  status: proposed
+  confidence: high
+  reason: >-
+    19 of the 20 projects that have the word use it. Microsoft also lists област, which means an
+    area or field.
+  precedents:
+    - {source: microsoft-terminology, id: '12556_568110_1095889', mk: категорија, supports: true, era: before}
+    - {source: firefox, id: aboutTelemetry.ftl:about-telemetry-category-header, mk: категорија, supports: true, era: before, date: '2022-11'}
+  examples:
+    - {en: All categories, mk: Сите категории, where: filter}
+  see: [type, group.noun]
+  decided: null
+
+- id: group.noun
+  en: group
+  pos: noun
+  definition: >-
+    Several people or items that are handled together.
+  mk: група
+  forms: {gender: f, plural: групи, definite: групата, verb: групирај}
+  context: >-
+    "Group by" as a command is групирај по.
+  status: proposed
+  confidence: high
+  reason: >-
+    32 of the 33 projects that have the word use it.
+  precedents:
+    - {source: microsoft-terminology, id: '3517_59553_441612', mk: група, supports: true, era: before}
+    - {source: aosp-settings, id: notification_log_details_group, mk: група, supports: true, era: before, date: '2016-11'}
+  examples:
+    - {en: Create group, mk: Создај група, where: button}
+    - {en: Group by date, mk: Групирај по датум, where: menu item}
+  see: [category, group]
+  decided: null
+
+- id: count
+  en: count
+  pos: noun
+  definition: >-
+    How many items there are.
+  mk: број
+  forms: {gender: m, plural: броеви, definite: бројот}
+  context: >-
+    Name what is counted - Број на датотеки. For a sum use вкупно.
+  status: proposed
+  confidence: high
+  reason: >-
+    14 of the 25 projects that have the word use it, Google and KDE among them. In a column title
+    „Број“ alone can also mean "number" as an identifier, so add the noun.
+  precedents:
+    - {source: chromium-desktop, id: IDS_EXTENSIONS_ACTIVITY_LOG_COUNT_COLUMN, mk: Број, supports: true, era: before, date: '2020-02'}
+    - {source: nextcloud, id: forms:Count, mk: Број, supports: true, era: after}
+    - {source: wordpress, id: Number/count of items, mk: Вкупно, supports: false, era: before, date: '2022-10'}
+  examples:
+    - {en: File count, mk: Број на датотеки, where: column}
+  see: [total]
+  decided: null
+
+- id: total
+  en: total
+  pos: adverb
+  definition: >-
+    The sum of all parts.
+  mk: вкупно
+  forms: {adjective: вкупен, invariable: true}
+  context: >-
+    Before a noun use the adjective - Вкупна големина, Вкупен број.
+  status: proposed
+  confidence: high
+  reason: >-
+    13 projects have it as the label, and no rival was found.
+  rejected:
+    - {term: тотал, level: avoid, why: Loanword of informal speech.}
+  precedents:
+    - {source: aosp-settings, id: total_size_label, mk: Вкупно, supports: true, era: before, date: '2016-11'}
+    - {source: chromium-desktop, id: IDS_SECURE_PAYMENT_CONFIRMATION_TOTAL_LABEL, mk: Вкупно, supports: true, era: before, date: '2021-05'}
+  examples:
+    - {en: 'Total: {count} files', mk: 'Вкупно: {count} датотеки', where: message}
+    - {en: Total size, mk: Вкупна големина, where: field}
+  see: [count]
+  decided: null

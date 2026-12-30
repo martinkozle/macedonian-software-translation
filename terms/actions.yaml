@@ -1,0 +1,3126 @@
+# Verbs and commands found in almost every app.
+# mk is the singular imperative used on buttons; forms.user_form is the вие form for sentences.
+# forms.perfective is the form after "да" and in questions ("Да се избрише?"); forms.imperfective is
+# the form for progress ("Се брише…"). A missing form does not exist or is not used.
+# "Used by N sources" counts corpus sources in which the whole English label has exactly this Macedonian
+# text, as printed by: python3 -I scripts/lookup.py '<label>' --full  (run on 2026-12-28).
+# Related projects share strings (gnome and mate, kde and kde3, wordpress and wordpress-dev), so read
+# the counts as a tendency. precedents[].id is the key in the source; "en" is given when the English
+# string differs from the entry.
+
+# --- Starting, confirming and leaving a dialog ---
+
+- id: accept
+  en: accept
+  pos: verb
+  definition: >-
+    To agree to terms, an offer or a request made by someone else.
+  mk: прифати
+  forms: {imperative: прифати, user_form: прифатете, perfective: прифати, imperfective: прифаќа, noun: прифаќање, participle: прифатен}
+  status: proposed
+  confidence: high
+  reason: >-
+    No competing term on buttons: 14 projects use it. It is the natural opposite of одбиј.
+  rejected:
+    - {term: потврди, level: avoid, why: 'That is "confirm": the user repeats their own choice instead of agreeing to someone else''s.'}
+  precedents:
+    - {source: aosp-framework-core, id: core/res:accept, mk: Прифати, supports: true, era: before, date: '2016-11'}
+    - {source: microsoft-terminology, id: '49938_2825798_2828034', mk: прифати, supports: true, era: before}
+    - {source: gnome, id: evolution:po/mk.po, mk: Прифати, supports: true, era: before, date: '2011-12'}
+  examples:
+    - {en: Accept invitation, mk: Прифати покана, where: button}
+  see: [confirm, reject]
+  decided: null
+
+- id: apply
+  en: apply
+  pos: verb
+  definition: >-
+    To put chosen settings or changes into effect without closing the dialog.
+  mk: примени
+  forms: {imperative: примени, user_form: применете, perfective: примени, imperfective: применува, noun: примена, participle: применет}
+  status: proposed
+  confidence: high
+  reason: >-
+    On this button in 21 projects, Google and Microsoft among them; the 2009 government list has it
+    too.
+  rejected:
+    - {term: аплицирај, level: error, why: 'Means to apply for a job or a grant, not to put a change into effect.'}
+  precedents:
+    - {source: chromium-desktop, id: IDS_PRINT_PREVIEW_ADVANCED_SETTINGS_DIALOG_CONFIRM, mk: Примени, supports: true, era: before, date: '2020-02'}
+    - {source: microsoft-terminology, id: '1941_343631_443056', mk: примени, supports: true, era: before}
+    - {source: mio-poimnik-2009, id: apply, mk: примени, supports: true, era: before, date: '2009-09'}
+    - {source: moodle, id: enrol_classicpay:apply:submit, mk: Аплицирај, supports: false, era: unknown}
+  examples:
+    - {en: Apply to all, mk: Примени на сите, where: button}
+  see: [save, use]
+  decided: null
+
+- id: back
+  en: back
+  pos: adverb
+  definition: "To return to the previous screen or step."
+  mk: назад
+  status: proposed
+  confidence: high
+  reason: >-
+    An adverb is enough on a navigation button and stays short. Do not use врати here: it is
+    already undo and restore.
+  rejected:
+    - {term: врати се, level: avoid, why: "Correct in a sentence, but on a button it looks too much like Врати (undo, restore)."}
+  precedents:
+    - {source: aosp-framework-core, id: "core/res:input_method_nav_back_button_desc", mk: "Назад", supports: true, era: before, date: '2022-09'}
+    - {source: microsoft-terminology, id: "22823_1055132_1372679", mk: "Назад", supports: true, era: before}
+    - {source: firefox, id: "aiWindow.ftl:aiwindow-firstrun-back-button", mk: "Назад", supports: true, era: before, date: '2022-11'}
+  examples:
+    - {en: "Back", mk: "Назад", where: button}
+    - {en: "Back to settings", mk: "Назад кон поставките", where: link}
+  see: [undo, restore]
+  decided: null
+
+- id: next
+  en: next
+  pos: adjective
+  definition: >-
+    The button that leads to the following step, page or item.
+  mk: Следно
+  forms: {masc: следен, fem: следна, neut: следно, plural: следни}
+  context: >-
+    Beside a visible noun it agrees: Следна страница, Следен чекор. For a player: Следна нумера.
+  status: proposed
+  confidence: high
+  reason: >-
+    As a button without a noun the neuter is right (STYLE.md, 6.2), and it is the label in 42 strings in
+    24 projects; Google, Microsoft, Signal and WordPress agree. Напред is "forward" and belongs to a
+    browser's arrows.
+  evidence:
+    counted: '2026-12-28'
+    by_kind:
+      - kind: software
+        finding: >-
+          As a label: Следно 42 strings in 24 projects, Следна 12 strings in 9 projects, Напред 6 strings in 4
+          projects.
+      - kind: local
+        finding: >-
+          следно 35 voices, следна or следен 28.
+        sources: [site-interfaces-2022]
+      - kind: web
+        finding: >-
+          As a short label: следно on 36 sites, следна on 19, напред on 5.
+        sources: [webcorpus]
+  rejected:
+    - {term: Напред, level: avoid, why: Means "forward"; needed beside Назад in a browser.}
+  precedents:
+    - {source: aosp-framework-core, id: 'core/res:ime_action_next', en: Next, mk: Следно, supports: true, era: before, date: '2016-11-01'}
+    - {source: microsoft-terminology, id: '51939_2923259_2928930', en: Next, mk: Следно, supports: true, era: before}
+    - {source: signal-android, id: RegistrationActivity_next, en: Next, mk: Следно, supports: true, era: before, date: '2022-11-30'}
+    - {source: firefox, id: 'viewer.ftl:pdfjs-next-button-label', en: Next, mk: Следна, supports: false, era: before, date: '2022-11-23', note: The next page of a document.}
+  examples:
+    - {en: Next, mk: Следно, where: button}
+    - {en: Next page, mk: Следна страница, where: link}
+  see: [previous, back]
+  decided: null
+
+- id: previous
+  en: previous
+  pos: adjective
+  definition: >-
+    The button that leads to the step, page or item before this one.
+  mk: Претходно
+  forms: {masc: претходен, fem: претходна, neut: претходно, plural: претходни}
+  context: >-
+    Beside a visible noun it agrees: Претходна страница.
+  status: proposed
+  confidence: high
+  reason: >-
+    The pair of Следно, and the label in 24 strings in 17 projects. Назад is "back", which returns to
+    where the user came from; that is not always the item before this one.
+  evidence:
+    counted: '2026-12-28'
+    by_kind:
+      - kind: software
+        finding: >-
+          As a label: Претходно 24 strings in 17 projects, Претходна 9 strings in 6 projects.
+      - kind: local
+        finding: >-
+          претходно, -на and -ен 45 voices; врати се 44, назад 28, both also for "back".
+        sources: [site-interfaces-2022]
+  rejected:
+    - {term: Назад, level: avoid, why: That is "back".}
+  precedents:
+    - {source: aosp-systemui, id: 'packages/SystemUI:keyboard_key_media_previous', en: Previous, mk: Претходно, supports: true, era: before, date: '2016-11-01'}
+    - {source: chromium-desktop, id: IDS_FIND_IN_PAGE_PREVIOUS_TOOLTIP, en: Previous, mk: Претходно, supports: true, era: before, date: '2020-02-03'}
+    - {source: kde, id: kdebase/konsole@4.4.5, en: Previous, mk: Претходно, supports: true, era: before, date: '2010-01-29'}
+    - {source: firefox, id: 'viewer.ftl:pdfjs-previous-button-label', en: Previous, mk: Претходна, supports: false, era: before, date: '2022-11-23', note: The previous page of a document.}
+  examples:
+    - {en: Previous, mk: Претходно, where: button}
+  see: [next, back]
+  decided: null
+
+- id: read-more
+  en: read more
+  pos: phrase
+  definition: >-
+    The link from a short text to the whole one.
+  mk: Прочитај повеќе
+  forms: {user_form: прочитајте повеќе, short: Повеќе}
+  status: proposed
+  confidence: high
+  reason: >-
+    The label in 12 strings in 4 projects, with no other form in software, and the usual one with a verb
+    on Macedonian websites. Повеќе alone is more frequent there and good where space is short. "Learn
+    more", which leads to an explanation, is Дознајте повеќе.
+  evidence:
+    counted: '2026-12-28'
+    by_kind:
+      - kind: software
+        finding: >-
+          Прочитај повеќе 12 strings in 4 projects.
+      - kind: local
+        finding: >-
+          Повеќе 181 voices, Прочитај повеќе 142, Дознај повеќе 83.
+        sources: [site-interfaces-2022]
+      - kind: web
+        finding: >-
+          As a short label: повеќе on 515 sites, прочитај повеќе on 210, прочитајте повеќе on 60.
+        sources: [webcorpus]
+  precedents:
+    - {source: signal-android, id: SpanUtil__read_more, en: Read more, mk: Прочитај повеќе, supports: true, era: before, date: '2022-11-30'}
+    - {source: wordpress, id: Read more..., en: Read more..., mk: Прочитај повеќе..., supports: true, era: before, date: '2022-10-01'}
+    - {source: briar, id: read_more, mk: прочитај повеќе, supports: true, era: before, date: '2022-11-23'}
+  examples:
+    - {en: Read more, mk: Прочитај повеќе, where: link}
+  see: [show-more]
+  decided: null
+
+- id: show-more
+  en: show more
+  pos: phrase
+  definition: >-
+    The button that adds further items below those already shown.
+  mk: Прикажи повеќе
+  forms: {user_form: прикажете повеќе, opposite: Прикажи помалку}
+  status: proposed
+  confidence: high
+  reason: >-
+    The label in 8 strings in 4 projects, Android, Chrome and Nextcloud among them. Вчитај повеќе is
+    "load more", the same button seen from the program's side.
+  evidence:
+    counted: '2026-12-28'
+    by_kind:
+      - kind: software
+        finding: >-
+          Прикажи повеќе 8 strings in 4 projects.
+      - kind: local
+        finding: >-
+          Прикажи повеќе 23 voices, Вчитај повеќе 8.
+        sources: [site-interfaces-2022]
+  precedents:
+    - {source: aosp-settings, id: request_manage_credentials_more, en: Show more, mk: Прикажи повеќе, supports: true, era: before, date: '2022-08-29'}
+    - {source: chromium-desktop, id: IDS_SETTINGS_CLEAR_BROWSING_DATA_SHOW_MORE, en: Show more, mk: Прикажи повеќе, supports: true, era: before, date: '2020-02-03'}
+    - {source: nextcloud, id: 'workflowengine:Show more', en: Show more, mk: Прикажи повеќе, supports: true, era: before, date: '2022-11-30'}
+  examples:
+    - {en: Show more, mk: Прикажи повеќе, where: button}
+  see: [read-more]
+  decided: null
+
+- id: cancel
+  en: cancel
+  pos: verb
+  definition: >-
+    To stop an action before it is finished, or to leave a dialog without doing it.
+  mk: откажи
+  forms: {imperative: откажи, user_form: откажете, perfective: откаже, imperfective: откажува, noun: откажување, participle: откажан}
+  status: proposed
+  confidence: high
+  reason: >-
+    One of the most uniform commands in the corpus: on the button in 35 projects. Use it only for
+    giving up an action. A window with nothing to give up is closed (затвори), a message is
+    dismissed (отфрли), and an action already done is undone (врати).
+  rejected:
+    - {term: поништи, level: avoid, why: Means to annul something that already took effect. It is needed for clearing a selection and reverting changes.}
+    - {term: отповикај, level: avoid, why: 'Means to recall or revoke, for example a permission.'}
+  precedents:
+    - {source: aosp-framework-core, id: core/res:cancel, mk: Откажи, supports: true, era: before, date: '2016-11'}
+    - {source: chromium-desktop, id: IDS_TERMS_DIALOG_CANCEL, mk: Откажи, supports: true, era: before, date: '2020-02'}
+    - {source: microsoft-terminology, id: '20151_705248_2305457', mk: Откажи, supports: true, era: before}
+    - {source: firefox, id: downloads.ftl:downloads-cmd-cancel.tooltiptext, mk: Откажи, supports: true, era: before, date: '2022-11'}
+  examples:
+    - {en: Cancel upload, mk: Откажи го прикачувањето, where: button}
+    - {en: Upload canceled, mk: Прикачувањето е откажано, where: message}
+  see: [close, dismiss, undo, discard]
+  decided: null
+
+- id: close
+  en: close
+  pos: verb
+  definition: >-
+    To make a window, panel, tab or file go away; nothing is deleted.
+  mk: затвори
+  forms: {imperative: затвори, user_form: затворете, perfective: затвори, imperfective: затвора, noun: затворање, participle: затворен}
+  status: proposed
+  confidence: high
+  reason: >-
+    On the button in 34 projects. It says only that the window goes away. If closing also throws
+    work away, the button must say so with отфрли; if it stops a running action, use откажи.
+  rejected:
+    - {term: исклучи, level: error, why: Means to turn off. A closed window is not a disabled feature.}
+  precedents:
+    - {source: aosp-framework-core, id: core/res:aerr_close, mk: Затвори, supports: true, era: before, date: '2016-11'}
+    - {source: chromium-desktop, id: IDS_CLOSE_BUTTON, mk: Затвори, supports: true, era: before, date: '2020-02'}
+    - {source: microsoft-terminology, id: '13370_33049_441400', mk: затвори, supports: true, era: before}
+    - {source: firefox, id: protections.ftl:protections-close-button2.aria-label, mk: Затвори, supports: true, era: before, date: '2022-11'}
+  examples:
+    - {en: Close, mk: Затвори, where: button}
+    - {en: Close without saving, mk: Затвори без зачувување, where: button}
+  see: [cancel, dismiss, open]
+  decided: null
+
+- id: confirm
+  en: confirm
+  pos: verb
+  definition: >-
+    To state again that a choice or a value is right before the app acts on it.
+  mk: потврди
+  forms: {imperative: потврди, user_form: потврдете, perfective: потврди, imperfective: потврдува, noun: потврда, participle: потврден}
+  status: proposed
+  confidence: high
+  reason: >-
+    On the button in 17 projects. The noun is потврда. To examine whether something is right is
+    провери, not потврди.
+  rejected:
+    - {term: конфирмирај, level: error, why: Not used in software; the Macedonian word is complete and shorter.}
+  precedents:
+    - {source: aosp-settings, id: security_settings_remoteauth_enroll_enrolling_agree, mk: Потврди, supports: true, era: before, date: '2022-08'}
+    - {source: chromium-desktop, id: IDS_PASSWORD_MANAGER_UI_CONFIRM, mk: Потврди, supports: true, era: before, date: '2020-02'}
+    - {source: microsoft-terminology, id: '3980_37784_441441', mk: потврди, supports: true, era: before}
+    - {source: home-assistant, id: frontend:ui.dialogs.http_pending_config.confirm, mk: Потврди, supports: true, era: after}
+  examples:
+    - {en: Confirm password, mk: Потврди ја лозинката, where: label}
+  see: [accept, check, validate]
+  decided: null
+
+- id: continue
+  en: continue
+  pos: verb
+  definition: >-
+    To go on to the next step.
+  mk: продолжи
+  forms: {imperative: продолжи, user_form: продолжете, perfective: продолжи, imperfective: продолжува, noun: продолжување, participle: продолжен}
+  status: proposed
+  confidence: high
+  reason: >-
+    On the button in 21 projects. Before a noun it needs со: Продолжи со поставувањето.
+  rejected:
+    - {term: следно, level: avoid, why: 'That is the label "Next" in a wizard. Keep the two apart when both occur.'}
+  precedents:
+    - {source: aosp-framework-core, id: core/res:fp_power_button_bp_negative_button, mk: Продолжи, supports: true, era: before, date: '2022-09'}
+    - {source: chromium-desktop, id: IDS_TAILORED_SECURITY_UNCONSENTED_PROMOTION_MESSAGE_ACCEPT, mk: Продолжи, supports: true, era: before, date: '2020-02'}
+    - {source: firefox, id: wizard.ftl:wizard-macos-button-next.label, mk: Продолжи, supports: true, era: before, date: '2022-11'}
+  examples:
+    - {en: Continue anyway, mk: Сепак продолжи, where: button}
+  see: [resume, skip]
+  decided: null
+
+- id: dismiss
+  en: dismiss
+  pos: verb
+  definition: >-
+    To make a message, banner or suggestion go away without acting on it.
+  mk: отфрли
+  forms: {imperative: отфрли, user_form: отфрлете, perfective: отфрли, imperfective: отфрла, noun: отфрлање, participle: отфрлен}
+  status: proposed
+  confidence: medium
+  reason: >-
+    Google and Microsoft agree, and 9 projects have it on the button. The cost is that discard is
+    отфрли as well. Keep them apart by the object: discard always names what is lost (Отфрли ги
+    промените), while a bare Отфрли is allowed only on a message. If the same screen can lose data,
+    use Затвори for the message.
+  rejected:
+    - {term: откажи, level: avoid, why: Suggests that a running action stops. A banner has nothing to cancel.}
+    - {term: тргни, level: avoid, why: 'Clear and friendly, but in practice used only by the Wikipedia family of projects.'}
+    - {term: избриши, level: error, why: The message is hidden; nothing is deleted.}
+  precedents:
+    - {source: aosp-framework-core, id: core/res:review_notification_settings_dismiss, mk: Отфрли, supports: true, era: before, date: '2022-09'}
+    - {source: chromium-desktop, id: IDS_LENS_OVERLAY_TOAST_DISMISS_MESSAGE, mk: Отфрли, supports: true, era: before, date: '2020-02'}
+    - {source: microsoft-terminology, id: '21894_780443_1832200', mk: отфрли, supports: true, era: before}
+    - {source: firefox, id: appMenuNotifications.ftl:appmenu-update-unsupported2.secondarybuttonlabel, mk: Откажи, supports: false, era: before, date: '2022-11'}
+    - {source: mediawiki-core, id: ooui-dialog-process-dismiss, mk: Тргни, supports: false, era: before, date: '2022-11'}
+  examples:
+    - {en: Dismiss all, mk: Отфрли ги сите, where: button}
+    - {en: Dismiss warning, mk: Отфрли го предупредувањето, where: button}
+  see: [discard, close, cancel]
+  decided: null
+
+- id: done
+  en: done
+  pos: adjective
+  definition: >-
+    Button or state saying that the user or the app has finished.
+  mk: готово
+  status: proposed
+  confidence: high
+  reason: >-
+    The button in 12 projects against 7 for завршено. It works both as a button and as a result, and
+    needs no gender.
+  rejected:
+    - {term: завршено, level: avoid, why: 'Good as the status of a task (Задачата е завршена), but stiff as a button.'}
+    - {term: направено, level: error, why: 'Word-for-word translation of "done".'}
+  precedents:
+    - {source: aosp-framework-core, id: core/res:sim_done_button, mk: Готово, supports: true, era: before, date: '2016-11'}
+    - {source: chromium-desktop, id: IDS_ACTOR_TASK_LIST_BUBBLE_ROW_COMPLETED_TASK_SUBTITLE, mk: Готово, supports: true, era: before, date: '2020-02'}
+    - {source: firefox, id: aiWindow.ftl:ai-smart-form-fill-accept-tab-select-button.label, mk: Готово, supports: true, era: before, date: '2022-11'}
+    - {source: gnome, id: evolution:po/mk.po, mk: Завршено, supports: false, era: before, date: '2011-12'}
+  examples:
+    - {en: Done, mk: Готово, where: button}
+  see: [finish]
+  decided: null
+
+- id: finish
+  en: finish
+  pos: verb
+  definition: "To complete the last step of a wizard or a longer task."
+  mk: заврши
+  forms: {imperative: заврши, user_form: завршете, perfective: заврши, imperfective: завршува, noun: завршување, participle: завршен}
+  status: proposed
+  confidence: medium
+  reason: >-
+    A command, like the other wizard buttons Продолжи and Прескокни. Microsoft writes the noun
+    Крај, which announces the end instead of asking for it.
+  rejected:
+    - {term: крај, level: avoid, why: "Usual in older installers, but it is a noun: \"end\"."}
+  precedents:
+    - {source: chromium-android, id: "IDS_PRIVACY_GUIDE_FINISH_BUTTON", mk: "Заврши", supports: true, era: before, date: '2020-02'}
+    - {source: chromium-desktop, id: "IDS_IWA_INSTALLER_SUCCESS_FINISH", mk: "Заврши", supports: true, era: before, date: '2020-02'}
+    - {source: debian-installer, id: "packages/po/sublevel3/mk.po", mk: "Заврши", supports: true, era: before, date: '2022-11'}
+    - {source: microsoft-terminology, id: "17311_640433_1977264", mk: "Крај", supports: false, era: before}
+  examples:
+    - {en: "Finish setup", mk: "Заврши го поставувањето", where: button}
+  see: [done, stop]
+  decided: null
+
+- id: skip
+  en: skip
+  pos: verb
+  definition: >-
+    To go past a step or an item without doing it.
+  mk: прескокни
+  forms: {imperative: прескокни, user_form: прескокнете, perfective: прескокне, imperfective: прескокнува, noun: прескокнување, participle: прескокнат}
+  status: proposed
+  confidence: high
+  reason: >-
+    On the button in 13 projects with no serious rival.
+  rejected:
+    - {term: скокни, level: error, why: Means to jump; the prefix пре- carries the sense of leaving something out.}
+    - {term: пропушти, level: avoid, why: 'Means to miss something, usually by accident.'}
+  precedents:
+    - {source: aosp-framework-core, id: core/res:skip_button_label, mk: Прескокни, supports: true, era: before, date: '2016-11'}
+    - {source: chromium-desktop, id: IDS_PROFILE_CUSTOMIZATION_SKIP_BUTTON_LABEL, mk: Прескокни, supports: true, era: before, date: '2020-02'}
+    - {source: firefox, id: onboarding.ftl:onboarding-live-language-skip-button-label, mk: Прескокни, supports: true, era: before, date: '2022-11'}
+  examples:
+    - {en: Skip for now, mk: Прескокни засега, where: button}
+    - {en: 3 files skipped, mk: Прескокнати се 3 датотеки, where: message}
+  see: [ignore, continue]
+  decided: null
+
+- id: submit
+  en: submit
+  pos: verb
+  definition: >-
+    To hand in a form, report or request for processing.
+  mk: поднеси
+  forms: {imperative: поднеси, user_form: поднесете, perfective: поднесе, imperfective: поднесува, noun: поднесување, participle: поднесен}
+  status: disputed
+  confidence: medium
+  reason: >-
+    Sources split. Google writes Испрати, which is also "send"; Microsoft writes поднеси. On the
+    button Испрати leads, 8 projects against 4; in all text the two are close, 63 strings against
+    30. The two actions differ: a message is sent to a person, a form is submitted to a system.
+    Macedonian already says поднеси барање and поднеси пријава, so the distinction costs nothing. A
+    job is neither: "submit a job" is испрати за извршување.
+  rejected:
+    - {term: испрати, level: avoid, why: Correct and frequent. Acceptable on a feedback form; avoid it where the app also sends messages.}
+  precedents:
+    - {source: microsoft-terminology, id: '8095_117241_1868010', mk: поднеси, supports: true, era: before}
+    - {source: firefox, id: aiWindow.ftl:aiwindow-feedback-submit, mk: Поднеси, supports: true, era: after}
+    - {source: aosp-framework-core, id: core/res:submit, mk: Испрати, supports: false, era: before, date: '2022-09'}
+    - {source: chromium-desktop, id: IDS_ACCESS_CODE_CAST_SUBMIT, mk: Испрати, supports: false, era: before, date: '2020-02'}
+  examples:
+    - {en: Submit report, mk: Поднеси пријава, where: button}
+    - {en: Failed to submit job, mk: Не успеа испраќањето на задачата за извршување, where: error}
+  see: [send]
+  decided: null
+
+# --- Creating and changing ---
+
+- id: comment.verb
+  en: comment
+  pos: verb
+  definition: >-
+    To write a remark under a post, a photo or a document.
+  mk: коментирај
+  forms: {imperative: коментирај, user_form: коментирајте, perfective: коментира, imperfective: коментира, noun: коментирање}
+  status: proposed
+  confidence: medium
+  reason: >-
+    The regular verb of коментар. Few programs have a bare button "Comment" (4 strings in 3 projects
+    have the verb); Додај коментар says the same and is just as good.
+  precedents:
+    - {source: openstreetmap-website, id: helpers.submit.diary_comment.create, en: Comment, mk: Коментирај, supports: true, era: before, date: '2022-11-30'}
+  examples:
+    - {en: Comment, mk: Коментирај, where: button}
+    - {en: Add a comment, mk: Додај коментар, where: button}
+  see: [comment.noun, reply.verb]
+  decided: null
+
+- id: reply.verb
+  en: reply
+  pos: verb
+  definition: >-
+    To answer a message or a comment.
+  mk: одговори
+  forms: {imperative: одговори, user_form: одговорете, perfective: одговори, imperfective: одговара, noun: одговарање}
+  status: proposed
+  confidence: high
+  reason: >-
+    The button in 18 strings in 11 projects, Google, Microsoft, Signal and WordPress among them.
+    Одговори is also the plural of the noun, so a heading over several answers can look like the button;
+    there the number helps: 3 одговори.
+  rejected:
+    - {term: одговор, level: avoid, why: 'The noun, "an answer". Some programs have it on the button.'}
+  precedents:
+    - {source: aosp-framework-core, id: 'core/res:notification_compact_heads_up_reply', en: Reply, mk: Одговори, supports: true, era: before, date: '2022-09-25'}
+    - {source: microsoft-terminology, id: '20059_694304_2462859', mk: одговори, supports: true, era: before}
+    - {source: signal-android, id: MessageNotifier_reply, en: Reply, mk: Одговори, supports: true, era: before, date: '2022-11-30'}
+    - {source: nextcloud, id: 'deck:Reply', en: Reply, mk: Одговор, supports: false, era: before, date: '2022-11-30'}
+  examples:
+    - {en: Reply, mk: Одговори, where: button}
+  see: [reply.noun, comment.verb]
+  decided: null
+
+- id: add
+  en: add
+  pos: verb
+  definition: >-
+    To put an existing item into a list, collection or place.
+  mk: додај
+  forms: {imperative: додај, user_form: додајте, perfective: додаде, imperfective: додава, noun: додавање, participle: додаден}
+  status: reviewed
+  confidence: high
+  reason: >-
+    Додаде follows даде: дај, додај. The Digital Dictionary of the Macedonian Language prints додај,
+    додајте, and Google's buttons have only that. Додади is common in volunteer translations (15
+    projects have it on the button, against 22 with додај), but no dictionary or grammar we checked
+    lists it.
+  rejected:
+    - {term: додади, level: error, why: 'Non-standard imperative. It can be found automatically; the да form is a different word, да додаде.'}
+  precedents:
+    - {source: chromium-desktop, id: IDS_PROFILE_PICKER_ADD_SPACE_BUTTON, mk: Додај, supports: true, era: before, date: '2020-02'}
+    - {source: aosp-settings, id: user_dict_settings_add_menu_title, mk: Додај, supports: true, era: before, date: '2016-11'}
+    - {source: firefox, id: addonNotifications.ftl:addon-install-accept-button.label, mk: Додај, supports: true, era: before, date: '2022-11'}
+    - {source: gnome, id: balsa:po/mk.po, mk: Додади, supports: false, era: before, date: '2003-06'}
+  examples:
+    - {en: Add photos, mk: Додај фотографии, where: button}
+    - {en: You can add more people later., mk: Подоцна може да додадете уште луѓе., where: message}
+  see: [create, insert, remove]
+  decided: {by: Martin, "on": 2026-12-28}
+
+- id: create
+  en: create
+  pos: verb
+  definition: >-
+    To make something new that did not exist before.
+  mk: создај
+  forms: {imperative: создај, user_form: создајте, perfective: создаде, imperfective: создава, noun: создавање, participle: создаден}
+  status: reviewed
+  confidence: high
+  reason: >-
+    Создаде is a native verb and gives a clear participle and noun. The imperative follows дај:
+    создај, not создади. Креирај is older and leads on buttons in text from before December 2022 (14
+    projects against 7), but Google's buttons say Создај.
+  rejected:
+    - {term: создади, level: error, why: 'Non-standard imperative, like додади.'}
+    - {term: креирај, level: avoid, why: 'Understood by everyone, but a loanword that adds no meaning.'}
+  precedents:
+    - {source: chromium-desktop, id: IDS_CREATE_SHORTCUTS_BUTTON_LABEL, mk: Создај, supports: true, era: before, date: '2020-02'}
+    - {source: aosp-settings, id: create, mk: Создај, supports: true, era: before, date: '2016-11'}
+    - {source: firefox, id: aboutConfig.ftl:config-new-pref-create-button, mk: Создај, supports: true, era: after}
+    - {source: gnome, id: gnome-terminal:po/mk.po, mk: Креирај, supports: false, era: before, date: '2012-01'}
+  examples:
+    - {en: Create album, mk: Создај албум, where: button}
+    - {en: Album created, mk: Албумот е создаден, where: message}
+  see: [add, generate]
+  decided: {by: Martin, "on": 2026-12-28}
+
+- id: edit
+  en: edit
+  pos: verb
+  definition: >-
+    To open something in order to work on its content or details.
+  mk: уреди
+  forms: {imperative: уреди, user_form: уредете, perfective: уреди, imperfective: уредува, noun: уредување, participle: уреден}
+  status: disputed
+  confidence: medium
+  reason: >-
+    Professional sources split: Microsoft and the 2009 government list have уреди, while Google
+    prefers измени and изменете. Community projects are firmly on the side of уреди, the button in
+    30 projects against 3 for измени. The linguist Мицкоски 2021 gives уреди too. It also gives
+    уредувач (editor) and leaves измени free for "modify". Уреди looks the same as the noun
+    "devices", so add an object when the button could be read that way.
+  rejected:
+    - {term: измени, level: avoid, why: 'Google''s choice and correct. Here it means "modify", a single change to a value.'}
+    - {term: едитирај, level: error, why: Unnecessary loanword.}
+  precedents:
+    - {source: microsoft-terminology, id: '8509_49225_441544', mk: уреди, supports: true, era: before}
+    - {source: mio-poimnik-2009, id: edit, mk: уреди!, supports: true, era: before, date: '2009-09'}
+    - {source: firefox, id: aboutLogins.ftl:login-item-edit-button, mk: Уреди, supports: true, era: before, date: '2022-11'}
+    - {source: aosp-camera2, id: edit, mk: Измени, supports: false, era: before, date: '2022-05'}
+    - {source: aosp-framework-core, id: core/res:whichEditApplicationLabel, mk: Изменете, supports: false, era: after}
+    - {source: academic, id: ugd:13870:p15:edit, mk: уредување, supports: true, note: 'Милевски 2015, master thesis, PDF p. 15', era: before, date: '2015'}
+  examples:
+    - {en: Edit album, mk: Уреди го албумот, where: button}
+    - {en: Edit, mk: Уреди, where: button}
+  see: [change, modify]
+  decided: null
+
+- id: change
+  en: change
+  pos: verb
+  definition: >-
+    To replace one value, option or state with another.
+  mk: промени
+  forms: {imperative: промени, user_form: променете, perfective: промени, imperfective: менува, noun: промена, participle: променет}
+  status: disputed
+  confidence: medium
+  reason: >-
+    Use it when one value takes the place of another: password, language, name. Edit (уреди) opens
+    content to work on; modify (измени) alters part of something and keeps the rest. Google has
+    mostly промени, Microsoft измени; 13 projects use промени on the button, against 5 with измени
+    and 2 with смени.
+  rejected:
+    - {term: смени, level: avoid, why: 'Correct, slightly more colloquial. Промени gives the noun промена, needed for "changes".'}
+    - {term: измени, level: avoid, why: 'Microsoft''s choice. Kept here for "modify".'}
+  precedents:
+    - {source: aosp-permissioncontroller, id: PermissionController:default_app_confirmation_positive_button, mk: Промени, supports: true, era: after}
+    - {source: chromium-desktop, id: IDS_APP_MANAGEMENT_INTENT_OVERLAP_CHANGE_BUTTON, mk: Промени, supports: true, era: before, date: '2020-02'}
+    - {source: firefox, id: aboutConfig.ftl:config-new-pref-change-button, mk: Промени, supports: true, era: after}
+    - {source: microsoft-terminology, id: '2081_30138_1372305', mk: измени, supports: false, era: before}
+  examples:
+    - {en: Change password, mk: Промени ја лозинката, where: button}
+    - {en: Unsaved changes, mk: Незачувани промени, where: title}
+  see: [edit, modify, replace]
+  decided: null
+
+- id: modify
+  en: modify
+  pos: verb
+  definition: "To alter part of something that stays otherwise the same."
+  mk: измени
+  forms: {imperative: измени, user_form: изменете, perfective: измени, imperfective: изменува, noun: измена, participle: изменет}
+  status: proposed
+  confidence: medium
+  reason: >-
+    Rare on buttons, common in labels such as "Date modified" and in permissions. Измени keeps
+    it apart from промени (change one value for another) and уреди (open to work on). Where the
+    English text uses "modify" only as a synonym of "edit", follow that entry instead.
+  rejected:
+    - {term: модифицирај, level: avoid, why: "Loanword that adds nothing in ordinary text."}
+  precedents:
+    - {source: kde, id: "kdemultimedia/juk@4.4.5", mk: "Измени", supports: true, era: before, date: '2007-11'}
+    - {source: aosp-settings, id: "wifi_modify", mk: "Изменете", supports: true, era: after}
+    - {source: aosp-documentsui, id: "sort_dimension_date", en: "Modified", mk: "Изменето", supports: true, era: before, date: '2017-08'}
+    - {source: gnome, id: "dia:po/mk.po", mk: "Промени", supports: false, era: before, date: '2003-06'}
+  examples:
+    - {en: "Date modified", mk: "Датум на измена", where: label}
+  see: [edit, change]
+  decided: null
+
+- id: rename
+  en: rename
+  pos: verb
+  definition: >-
+    To give an existing item a new name.
+  mk: преименувај
+  forms: {imperative: преименувај, user_form: преименувајте, perfective: преименува, imperfective: преименува, noun: преименување, participle: преименуван}
+  status: proposed
+  confidence: high
+  reason: >-
+    On the button in 17 projects. Perfective and imperfective are the same.
+  rejected:
+    - {term: реименувај, level: error, why: 'Half-translated "re-"; the Macedonian prefix is пре-.'}
+  precedents:
+    - {source: aosp-documentsui, id: menu_rename, mk: Преименувај, supports: true, era: before, date: '2017-08'}
+    - {source: chromium-desktop, id: IDS_BOOKMARK_MANAGER_MENU_RENAME, mk: Преименувај, supports: true, era: before, date: '2020-02'}
+    - {source: firefox, id: aboutProfiles.ftl:profiles-rename, mk: Преименувај, supports: true, era: before, date: '2022-11'}
+    - {source: gthumb, id: gthumb:po/mk.po, mk: Реименувај, supports: false, era: before, date: '2006-08'}
+  examples:
+    - {en: Rename folder, mk: Преименувај ја папката, where: button}
+  see: [change]
+  decided: null
+
+- id: replace
+  en: replace
+  pos: verb
+  definition: >-
+    To put one item in the place of another, which is then gone.
+  mk: замени
+  forms: {imperative: замени, user_form: заменете, perfective: замени, imperfective: заменува, noun: замена, participle: заменет}
+  status: proposed
+  confidence: high
+  reason: >-
+    On the button in 17 projects. The new item is introduced with со: Замени ја датотеката со нова.
+    It is also the clearest button when a file would be overwritten.
+  rejected:
+    - {term: преклопи, level: error, why: Means to fold or overlap.}
+  precedents:
+    - {source: aosp-documentsui, id: overwrite_file_confirmation_positive_button, mk: Замени, supports: true, era: after}
+    - {source: microsoft-terminology, id: '10450_102839_1372414', mk: замени, supports: true, era: before}
+    - {source: chromium-desktop, id: IDS_PASSWORD_MANAGER_UI_IMPORT_REPLACE, mk: Замени, supports: true, era: before, date: '2020-02'}
+    - {source: nextcloud, id: text:Replace, mk: Преклопи, supports: false, era: after}
+  examples:
+    - {en: 'Replace file?', mk: 'Да се замени датотеката?', where: title}
+  see: [swap, change]
+  decided: null
+
+- id: swap
+  en: swap
+  pos: verb
+  definition: >-
+    To make two items take each other's place.
+  mk: размени
+  forms: {imperative: размени, user_form: разменете, perfective: размени, imperfective: разменува, noun: размена, participle: разменет}
+  status: proposed
+  confidence: low
+  reason: >-
+    Both items stay, so замени (replace, one item disappears) is misleading. Microsoft has Размена
+    на екрани for "Swap Displays", but заменува for the bare verb, and Chrome writes замени.
+    Evidence is thin, so this is a judgement. If размени could be read as trading with someone,
+    write Замени ги местата.
+  rejected:
+    - {term: замени, level: avoid, why: 'Used by Google and Microsoft, but it is "replace" and suggests that one item is lost.'}
+  precedents:
+    - {source: microsoft-terminology, id: '32996_1736384_1868789', en: Swap Displays, mk: Размена на екрани, supports: true, era: before}
+    - {source: kde, id: kdesdk/kompare@4.4.5, en: Swap Source with Destination, mk: Размени извор со одредиште, supports: true, era: before, date: '2006-01'}
+    - {source: microsoft-terminology, id: '6977_340130_2754084', mk: заменува, supports: false, era: before}
+    - {source: chromium-desktop, id: IDS_SPLIT_TAB_SWAP_TOP_VIEW, en: Swap with top view, mk: Замени со приказот горе, supports: false, era: after}
+  examples:
+    - {en: Swap width and height, mk: Размени ширина и висина, where: button}
+  see: [replace, switch]
+  decided: null
+
+- id: insert
+  en: insert
+  pos: verb
+  definition: >-
+    To place something at a chosen point inside content.
+  mk: вметни
+  forms: {imperative: вметни, user_form: вметнете, perfective: вметне, imperfective: вметнува, noun: вметнување, participle: вметнат}
+  status: proposed
+  confidence: high
+  reason: >-
+    On the button in 10 projects. Older GNOME, KDE and WordPress also use вметни for "paste"; keep
+    it for insert and use залепи for paste.
+  rejected:
+    - {term: внеси, level: avoid, why: Means to enter or type in a value.}
+  precedents:
+    - {source: aosp-systemui, id: packages/SystemUI:keyboard_key_insert, mk: Вметни, supports: true, era: before, date: '2016-11'}
+    - {source: microsoft-terminology, id: '5127_340084_443053', mk: вметни, supports: true, era: before}
+    - {source: mio-poimnik-2009, id: insert, mk: вметни, supports: true, era: before, date: '2009-09'}
+    - {source: gnome, id: gedit:po/mk.po, mk: Внеси, supports: false, era: before, date: '2012-01'}
+  examples:
+    - {en: Insert image, mk: Вметни слика, where: button}
+  see: [paste, add]
+  decided: null
+
+- id: duplicate
+  en: duplicate
+  pos: verb
+  definition: >-
+    To make a second, identical item next to the original.
+  mk: направи дупликат
+  forms: {imperative: направи дупликат, user_form: направете дупликат, perfective: направи дупликат, imperfective: прави дупликат, noun: правење дупликат}
+  status: proposed
+  confidence: low
+  reason: >-
+    Chrome's wording, and it uses the noun that apps need anyway: дупликат, дупликати. Дуплирај is
+    shorter and more frequent, on the button in 6 projects against Chrome alone, but it also means
+    to double a quantity, and its participle (дуплиран) is unclear for "duplicated item".
+  rejected:
+    - {term: дуплирај, level: avoid, why: Common in volunteer projects; acceptable where space is short.}
+    - {term: дуплицирај, level: avoid, why: A rarer variant of the same loanword.}
+    - {term: копирај, level: error, why: 'That is "copy", which only fills the clipboard until the user pastes.'}
+  precedents:
+    - {source: chromium-android, id: IDS_DUPLICATE_TAB_MENU_ITEM, mk: Направи дупликат, supports: true, era: before, date: '2020-02'}
+    - {source: chromium-desktop, id: IDS_DUPLICATE_TAB_MAC, en: Duplicate Tab, mk: Направи дупликат од картичката, supports: true, era: before, date: '2020-02'}
+    - {source: gnome, id: nautilus:po/mk.po, mk: Дуплирај, supports: false, era: before, date: '2012-01'}
+    - {source: nextcloud, id: calendar:Duplicate, mk: Дуплирај, supports: false, era: before, date: '2022-11'}
+  examples:
+    - {en: Duplicate album, mk: Направи дупликат од албумот, where: button}
+  see: [copy]
+  decided: null
+
+- id: copy
+  en: copy
+  pos: verb
+  definition: >-
+    To place a copy of the selection on the clipboard or in another location.
+  mk: копирај
+  forms: {imperative: копирај, user_form: копирајте, perfective: копира, imperfective: копира, noun: копирање, participle: копиран}
+  status: proposed
+  confidence: high
+  reason: >-
+    On the button in 27 projects; no rival.
+  rejected:
+    - {term: умножи, level: avoid, why: Means to make many copies on paper.}
+  precedents:
+    - {source: aosp-framework-core, id: core/res:copy, mk: Копирај, supports: true, era: before, date: '2016-11'}
+    - {source: microsoft-terminology, id: '11991_39848_441460', mk: копирај, supports: true, era: before}
+    - {source: firefox, id: aiWindowContent.ftl:aiwindow-copy-message.tooltiptext, mk: Копирај, supports: true, era: before, date: '2022-11'}
+  examples:
+    - {en: Copy link, mk: Копирај линк, where: button}
+    - {en: Link copied, mk: Линкот е копиран, where: message}
+  see: [cut, paste, duplicate]
+  decided: null
+
+- id: cut
+  en: cut
+  pos: verb
+  definition: >-
+    To remove the selection and place it on the clipboard.
+  mk: исечи
+  forms: {imperative: исечи, user_form: исечете, perfective: исече, imperfective: сече, noun: сечење, participle: исечен}
+  status: disputed
+  confidence: medium
+  reason: >-
+    Google has исечи, Microsoft and the 2009 government list отсечи. Исечи is on the button in 8
+    projects, against 4 for отсечи, and отсечи suggests chopping a piece off. The same verb serves
+    "crop" in image editors; if both appear on one screen, name the object there: Исечи ја сликата.
+  rejected:
+    - {term: отсечи, level: avoid, why: 'Microsoft''s choice; correct, but closer to "cut off".'}
+  precedents:
+    - {source: aosp-documentsui, id: menu_cut_to_clipboard, mk: Исечи, supports: true, era: before, date: '2017-08'}
+    - {source: chromium-desktop, id: IDS_BOOKMARK_MANAGER_MENU_CUT, mk: Исечи, supports: true, era: before, date: '2020-02'}
+    - {source: firefox, id: browser.ftl:toolbar-button-cut.label, mk: Исечи, supports: true, era: after}
+    - {source: microsoft-terminology, id: '1735_41913_441472', mk: отсечи, supports: false, era: before}
+    - {source: mio-poimnik-2009, id: cut, mk: отсечи!, supports: false, era: before, date: '2009-09'}
+  examples:
+    - {en: Cut, mk: Исечи, where: menu}
+  see: [copy, paste]
+  decided: null
+
+- id: paste
+  en: paste
+  pos: verb
+  definition: "To put the clipboard contents at the current position."
+  mk: залепи
+  forms: {imperative: залепи, user_form: залепете, perfective: залепи, imperfective: лепи, noun: лепење, participle: залепен}
+  status: proposed
+  confidence: high
+  reason: >-
+    Google, Microsoft and the government list agree. Older GNOME and KDE used вметни, which then
+    leaves no word for "insert".
+  rejected:
+    - {term: вметни, level: avoid, why: "Needed for \"insert\"."}
+  precedents:
+    - {source: aosp-framework-core, id: "core/res:paste", mk: "Залепи", supports: true, era: before, date: '2016-11'}
+    - {source: microsoft-terminology, id: "11068_91030_441833", mk: "залепи", supports: true, era: before}
+    - {source: mio-poimnik-2009, id: "paste", mk: "залепи!", supports: true, era: before, date: '2009-09'}
+    - {source: gnome, id: "gnome-terminal:po/mk.po", mk: "Вметни", supports: false, era: before, date: '2012-01'}
+  examples:
+    - {en: "Paste", mk: "Залепи", where: menu}
+  see: [copy, cut, insert]
+  decided: null
+
+- id: merge
+  en: merge
+  pos: verb
+  definition: "To join two or more items into one."
+  mk: спој
+  forms: {imperative: спој, user_form: спојте, perfective: спои, imperfective: спојува, noun: спојување, participle: споен}
+  status: proposed
+  confidence: high
+  reason: >-
+    Clear and short. The imperative ends in ј (спој); спои is the form after да: да се спојат,
+    да го спои.
+  rejected:
+    - {term: спои, level: avoid, why: "Often seen on buttons, but it is the да form, not the imperative."}
+    - {term: соедини, level: avoid, why: "Correct, more formal; used for cells and countries."}
+    - {term: претвори, level: error, why: "Means to convert."}
+  precedents:
+    - {source: microsoft-terminology, id: "32775_1703349_2354689", mk: "спој", supports: true, era: before}
+    - {source: shotwell, id: "shotwell:po/mk.po", mk: "Спој", supports: true, era: before, date: '2013-09'}
+    - {source: libreoffice, id: "officecfg/registry/data/org/openoffice/Office/UI#GenericCommands.xcu ..GenericCommands.UserInterface.Commands..uno:Merge Label va", mk: "Спој", supports: true, era: before, date: '2022-11'}
+    - {source: gnome, id: "nautilus:po/mk.po", mk: "Спои", supports: false, era: before, date: '2012-01'}
+    - {source: mio-poimnik-2009, id: "merge", mk: "соединување", supports: false, era: before, date: '2009-09'}
+  examples:
+    - {en: "Merge people", mk: "Спој личности", where: button}
+    - {en: "Merge duplicates?", mk: "Да се спојат дупликатите?", where: title}
+  see: [group]
+  decided: null
+
+- id: group
+  en: group
+  pos: verb
+  definition: "To put items together so that they are shown or handled as a set."
+  mk: групирај
+  forms: {imperative: групирај, user_form: групирајте, perfective: групира, imperfective: групира, noun: групирање, participle: групиран}
+  status: proposed
+  confidence: high
+  reason: >-
+    The verb is групирај; the English label "Group" is more often the noun група, so check which
+    one is meant. In "Group by" use Групирај според.
+  rejected:
+    - {term: група, level: avoid, why: "The noun. Wrong only when the button is a command."}
+  precedents:
+    - {source: microsoft-terminology, id: "3279_59527_2418211", mk: "групирај", supports: true, era: before}
+    - {source: libreoffice, id: "officecfg/registry/data/org/openoffice/Office/UI#GenericCommands.xcu ..GenericCommands.UserInterface.Commands..uno:FormatGroup La", mk: "Групирај", supports: true, era: before, date: '2022-11'}
+    - {source: chromium-android, id: "IDS_TAB_GROUP_SUGGESTION_ACTION_CHIP_LABEL", en: "Group tabs", mk: "Групирај картички", supports: true, era: before, date: '2020-02'}
+  examples:
+    - {en: "Group by date", mk: "Групирај според датум", where: menu}
+  see: [ungroup, merge, sort]
+  decided: null
+
+- id: ungroup
+  en: ungroup
+  pos: verb
+  definition: "To split a group back into separate items."
+  mk: одгрупирај
+  forms: {imperative: одгрупирај, user_form: одгрупирајте, perfective: одгрупира, imperfective: одгрупира, noun: одгрупирање, participle: одгрупиран}
+  status: disputed
+  confidence: medium
+  reason: >-
+    Google and most volunteer projects write од-, the same prefix as in отклучи and откачи;
+    Microsoft writes раз-. Both are understandable.
+  rejected:
+    - {term: разгрупирај, level: avoid, why: "Microsoft's choice; correct."}
+  precedents:
+    - {source: chromium-android, id: "IDS_UNGROUP_TAB_GROUP_ACTION", mk: "Одгрупирајте", supports: true, era: before, date: '2020-02'}
+    - {source: chromium-android, id: "IDS_TAB_SELECTION_EDITOR_UNGROUP_TABS#=1", en: "Ungroup tab", mk: "Одгрупирај ја картичката", supports: true, era: before, date: '2022-11'}
+    - {source: libreoffice, id: "officecfg/registry/data/org/openoffice/Office/UI#GenericCommands.xcu ..GenericCommands.UserInterface.Commands..uno:FormatUngroup ", mk: "Одгрупирај", supports: true, era: before, date: '2022-11'}
+    - {source: microsoft-terminology, id: "19526_660055_2418336", mk: "разгрупирај", supports: false, era: before}
+  examples:
+    - {en: "Ungroup", mk: "Одгрупирај", where: button}
+  see: [group]
+  decided: null
+
+- id: generate
+  en: generate
+  pos: verb
+  definition: >-
+    To have the app produce content, a file or a code automatically.
+  mk: генерирај
+  forms: {imperative: генерирај, user_form: генерирајте, perfective: генерира, imperfective: генерира, noun: генерирање, participle: генериран}
+  status: proposed
+  confidence: high
+  reason: >-
+    Says that the machine does the work, unlike создај, where the user makes something. On the
+    button in 5 projects, against 0 with создај.
+  rejected:
+    - {term: создај, level: avoid, why: 'Loses the sense "automatically"; fine when the difference does not matter.'}
+  precedents:
+    - {source: chromium-chromeos, id: IDS_ONC_VPN_WIREGUARD_KEY_GENERATE_NEW, en: Generate random keypair, mk: Генерирај случаен пар клучеви, supports: true, era: before, date: '2022-11'}
+    - {source: microsoft-terminology, id: '55354_3137240_3137758', mk: генерира, supports: true, era: after}
+    - {source: gnome, id: gnome-system-tools:po/mk.po, mk: Генерирај, supports: true, era: before, date: '2008-02'}
+  examples:
+    - {en: Generate thumbnails, mk: Генерирај сликички, where: button}
+  see: [create]
+  decided: null
+
+- id: assign
+  en: assign
+  pos: verb
+  definition: "To give a task, role or label to a person or item."
+  mk: додели
+  forms: {imperative: додели, user_form: доделете, perfective: додели, imperfective: доделува, noun: доделување, participle: доделен}
+  status: proposed
+  confidence: medium
+  reason: >-
+    Fits roles, tasks and labels alike, with на for the receiver: Додели му улога на корисникот.
+    "Unassigned" is недоделен.
+  rejected:
+    - {term: назначи, level: avoid, why: "Good for appointing a person to a post; odd for labels and files."}
+    - {term: задај, level: avoid, why: "Means to set a task or a parameter."}
+  precedents:
+    - {source: microsoft-terminology, id: "2346_15363_2740612", mk: "доделува", supports: true, era: before}
+    - {source: gimp, id: "gimp:po-plug-ins/mk.po", mk: "Додели", supports: true, era: before, date: '2008-10'}
+    - {source: moodle, id: "enrol_elediacohortgreeting:assign", mk: "Додели", supports: true, era: unknown}
+    - {source: chromium-chromeos, id: "IDS_SETTINGS_SWITCH_ACCESS_ACTION_ASSIGNMENT_ASSIGNED_ICON_LABEL", en: "Assigned", mk: "Назначено", supports: false, era: before, date: '2021-05'}
+  examples:
+    - {en: "Assign role", mk: "Додели улога", where: button}
+  see: [set]
+  decided: null
+
+- id: reassign
+  en: reassign
+  pos: verb
+  definition: >-
+    To move something from one person or owner to another.
+  mk: префрли на
+  forms: {imperative: префрли на, user_form: префрлете на, imperfective: префрла на, noun: префрлање на, participle: префрлен на}
+  status: proposed
+  confidence: low
+  reason: >-
+    A judgement: no older precedent has this phrase. Before December 2022 6 projects have the word,
+    and they differ: GNOME and WordPress write додели (пак), KDE преповрзи, Chrome and OpenStreetMap
+    преназначи. префрли на says that the thing leaves one owner and goes to another, and always
+    names the receiver.
+  rejected:
+    - {term: додели пак, level: avoid, why: 'Means to give the same thing once more, perhaps to the same person.'}
+    - {term: преназначи, level: avoid, why: Understandable; formed by copying the English prefix.}
+  precedents:
+    - {source: gnome, id: gnome-control-center:po/mk.po, mk: Додели пак, supports: false, era: before, date: '2011-12-10'}
+    - {source: openstreetmap-website, id: issue_comments.create.issue_reassigned, en: Your comment was created and the issue was reassigned, mk: Вашиот коментар беше создаден и проблемот беше преназначен, supports: false, era: before, date: '2022-11-30'}
+  examples:
+    - {en: Reassign to another person, mk: Префрли на друга личност, where: button}
+  see: [assign, switch]
+  decided: null
+
+- id: fix
+  en: fix
+  pos: verb
+  definition: >-
+    To correct an error or repair something that does not work.
+  mk: поправи
+  forms: {imperative: поправи, user_form: поправете, perfective: поправи, imperfective: поправа, noun: поправање, participle: поправен}
+  status: proposed
+  confidence: high
+  reason: >-
+    17 of the 26 projects that have the word use поправи.
+  rejected:
+    - {term: среди, level: avoid, why: Too colloquial.}
+    - {term: фиксирај, level: error, why: Means to fix in place.}
+  precedents:
+    - {source: chromium-android, id: IDS_IDENTITY_ERROR_CARD_BUTTON_DEVICE_MANAGEMENT_ERROR, en: Fix now, mk: Поправи сега, supports: true, era: before, date: '2020-02'}
+    - {source: chromium-desktop, id: 'IDS_PERFORMANCE_INTERVENTION_DEACTIVATE_TABS_BUTTON_UPDATED_V1#=1', en: Fix this tab, mk: Поправи ја картичкава, supports: true, era: after}
+    - {source: home-assistant, id: frontend:ui.panel.config.automation.editor.conditions.type.trigger.duplicate_ids_fix, mk: Поправи, supports: true, era: after}
+  examples:
+    - {en: Fix, mk: Поправи, where: button}
+  see: [restore]
+  decided: null
+
+# --- Deleting, removing, undoing ---
+
+- id: resolve
+  en: resolve
+  pos: verb
+  definition: >-
+    To settle a conflict, a duplicate or a reported problem so that nothing is left to decide.
+  mk: реши
+  forms: {imperative: реши, user_form: решете, imperfective: решава, noun: решавање, participle: решен}
+  context: >-
+    Not for "resolve a host name", which is разреши in network texts.
+  status: disputed
+  confidence: medium
+  reason: >-
+    The everyday verb: a problem or a dispute се решава. Before December 2022 the two verbs are
+    close. реши is in 36 strings from 7 projects (OpenStreetMap, Wikimedia, Chrome), разреши in 36
+    strings from 10 (KDE, GNOME, LibreOffice), which includes host names. For conflicts between
+    files разреши is the more frequent of the two. реши was chosen because it is the plain word and
+    leaves разреши to the network sense.
+  rejected:
+    - {term: разреши, level: avoid, why: 'Correct, and the usual word for conflicts in KDE and for host names. The strongest rival.'}
+  precedents:
+    - {source: openstreetmap-website, id: issues.show.resolve, mk: Реши, supports: true, era: before, date: '2022-11-30'}
+    - {source: nextcloud-android, id: upload_list_resolve_conflict, en: Resolve conflict, mk: Реши проблем, supports: true, era: before, date: '2022-11-30'}
+    - {source: nextcloud-desktop, id: OCC::SyncEngine, en: Unresolved conflict., mk: Неразрешен конфликт., supports: false, era: before, date: '2022-11-30'}
+  examples:
+    - {en: Resolve duplicates, mk: Реши ги дупликатите, where: button}
+    - {en: Issue resolved, mk: Проблемот е решен, where: status}
+  see: [fix, duplicate.noun, merge]
+  decided: null
+
+- id: delete
+  en: delete
+  pos: verb
+  definition: >-
+    To destroy an item, at once or by way of the trash.
+  mk: избриши
+  forms: {imperative: избриши, user_form: избришете, perfective: избрише, imperfective: брише, noun: бришење, participle: избришан}
+  status: reviewed
+  confidence: high
+  reason: >-
+    The item itself ceases to exist. On the button in 36 projects. Never use it for taking an item
+    out of a list (отстрани) or emptying a field (исчисти), because users treat избриши as a
+    warning.
+  rejected:
+    - {term: отстрани, level: error, why: 'That is "remove": the item survives elsewhere.'}
+    - {term: бриши, level: avoid, why: Imperfective; a single action needs избриши.}
+  precedents:
+    - {source: aosp-framework-core, id: core/res:delete, mk: Избриши, supports: true, era: before, date: '2016-11'}
+    - {source: chromium-desktop, id: IDS_PROFILE_PICKER_PROFILE_MENU_REMOVE_TEXT, mk: Избриши, supports: true, era: before, date: '2020-02'}
+    - {source: microsoft-terminology, id: '5738_44359_441488', mk: избриши, supports: true, era: before}
+    - {source: mio-poimnik-2009, id: delete, mk: избриши!, supports: true, era: before, date: '2009-09'}
+  examples:
+    - {en: 'Delete album?', mk: 'Да се избрише албумот?', where: title}
+    - {en: Delete permanently, mk: Избриши трајно, where: button}
+  see: [remove, clear, discard]
+  decided: {by: Martin, "on": 2026-12-28}
+
+- id: remove
+  en: remove
+  pos: verb
+  definition: >-
+    To take an item out of a list, group or place; the item itself is not destroyed.
+  mk: отстрани
+  forms: {imperative: отстрани, user_form: отстранете, perfective: отстрани, imperfective: отстранува, noun: отстранување, participle: отстранет}
+  status: reviewed
+  confidence: high
+  reason: >-
+    On the button in 28 projects, against 5 with избриши. Add the place with од (Отстрани од
+    албумот), so that nobody fears for the item. If the English text says "remove" but the item is
+    really destroyed, translate what happens: избриши.
+  rejected:
+    - {term: избриши, level: error, why: Tells the user the item is destroyed.}
+    - {term: одстрани, level: error, why: 'Misspelling: од- becomes от- before a voiceless consonant.'}
+    - {term: тргни, level: avoid, why: Colloquial.}
+  precedents:
+    - {source: aosp-framework-core, id: core/res:kg_reordering_delete_drop_target_text, mk: Отстрани, supports: true, era: before, date: '2016-11'}
+    - {source: chromium-desktop, id: IDS_AUTOFILL_VIRTUAL_CARD_UNENROLL_DIALOG_CONFIRM_BUTTON_LABEL, mk: Отстрани, supports: true, era: before, date: '2020-02'}
+    - {source: microsoft-terminology, id: '17167_639982_1372479', mk: отстрани, supports: true, era: before}
+    - {source: newpipe, id: play_queue_remove, mk: Одстрани, supports: false, era: before, date: '2022-11'}
+  examples:
+    - {en: Remove from album, mk: Отстрани од албумот, where: button}
+  see: [delete, clear, add]
+  decided: {by: Martin, "on": 2026-12-28}
+
+- id: clear
+  en: clear
+  pos: verb
+  definition: >-
+    To empty a field, list, cache or filter; the container stays.
+  mk: исчисти
+  forms: {imperative: исчисти, user_form: исчистете, perfective: исчисти, imperfective: чисти, noun: чистење, participle: исчистен}
+  status: proposed
+  confidence: medium
+  reason: >-
+    On the button in 19 projects, Microsoft among them. Android often writes избриши for clearing
+    history and notifications, which hides the difference from delete. The object of исчисти is the
+    container (кешот, полето, листата), the object of избриши is the content.
+  rejected:
+    - {term: избриши, level: avoid, why: 'Correct when the object is the content itself: Избриши ја историјата.'}
+    - {term: расчисти, level: error, why: Means to tidy up or clear away rubble.}
+  precedents:
+    - {source: aosp-documentsui, id: button_clear, mk: Исчисти, supports: true, era: before, date: '2022-08'}
+    - {source: microsoft-terminology, id: '8163_32059_441394', mk: исчисти, supports: true, era: before}
+    - {source: mio-poimnik-2009, id: clear, mk: исчисти!, supports: true, era: before, date: '2009-09'}
+    - {source: firefox, id: clearSiteData.ftl:clear-site-data-dialog.buttonlabelaccept, mk: Исчисти, supports: true, era: before, date: '2022-11'}
+    - {source: aosp-launcher3, id: modules/widgetpicker/ui_components:widget_search_bar_clear_button_label, mk: Избриши, supports: false, era: after}
+  examples:
+    - {en: Clear cache, mk: Исчисти го кешот, where: button}
+    - {en: Clear search, mk: Исчисти го пребарувањето, where: tooltip}
+  see: [delete, remove, deselect, reset]
+  decided: null
+
+- id: discard
+  en: discard
+  pos: verb
+  definition: >-
+    To give up unsaved work so that it is lost.
+  mk: отфрли
+  forms: {imperative: отфрли, user_form: отфрлете, perfective: отфрли, imperfective: отфрла, noun: отфрлање, participle: отфрлен}
+  status: reviewed
+  confidence: high
+  reason: >-
+    On the button in 11 projects, Google and Microsoft among them. Always name what is lost: Отфрли
+    ги промените. Откажи would only leave the dialog, избриши is for saved items, and врати brings
+    something back.
+  rejected:
+    - {term: откажи, level: avoid, why: 'That is "cancel". Next to a Cancel button the two would be identical.'}
+    - {term: занемари, level: avoid, why: Means to disregard or neglect.}
+  precedents:
+    - {source: chromium-desktop, id: IDS_DISCARD_DOWNLOAD, mk: Отфрли, supports: true, era: before, date: '2020-02'}
+    - {source: microsoft-terminology, id: '3590_46490_1953724', mk: отфрли, supports: true, era: before}
+    - {source: chromium-ios, id: IDS_IOS_SETTINGS_SWIPE_DOWN_DISCARD, en: Discard changes, mk: Отфрли ги промените, supports: true, era: before, date: '2022-11'}
+    - {source: signal-android, id: AddGroupDetailsFragment__discard, mk: Откажи, supports: false, era: before, date: '2022-11'}
+  examples:
+    - {en: 'Discard changes?', mk: 'Да се отфрлат промените?', where: title}
+    - {en: Discard changes, mk: Отфрли ги промените, where: button}
+  see: [dismiss, cancel, delete, revert]
+  decided: {by: Martin, "on": 2026-12-28}
+
+- id: undo
+  en: undo
+  pos: verb
+  definition: >-
+    To take back the last action.
+  mk: врати
+  forms: {imperative: врати, user_form: вратете, perfective: врати, imperfective: враќа, noun: враќање, participle: вратен}
+  status: reviewed
+  confidence: high
+  reason: >-
+    On the button in 20 projects, Google and Microsoft included. Restore is врати too; the place
+    tells them apart. Undo is a bare Врати right after an action, or takes the action as its object
+    (Врати го бришењето). Restore names the item that comes back (Врати ја датотеката). For "cannot
+    be undone" write Ова дејство е неповратно, which avoids the clash.
+  rejected:
+    - {term: поништи, level: avoid, why: 'Exact in meaning and useful in running text (Поништи ја измената), but almost no app has it as the Undo button.'}
+    - {term: отповикај, level: avoid, why: Older KDE and Windows wording; now means to revoke.}
+    - {term: откажи, level: error, why: 'That is "cancel": the action has not happened yet.'}
+  precedents:
+    - {source: aosp-framework-core, id: core/res:undo, mk: Врати, supports: true, era: before, date: '2016-11'}
+    - {source: chromium-desktop, id: IDS_SETTINGS_SAFETY_CHECK_TOAST_UNDO_BUTTON_LABEL, mk: Врати, supports: true, era: before, date: '2020-02'}
+    - {source: microsoft-terminology, id: '5274_168784_1371507', mk: врати, supports: true, era: before}
+    - {source: mio-poimnik-2009, id: undo, mk: врати!, supports: true, era: before, date: '2009-09'}
+    - {source: libreoffice, id: 'helpcontent2/source/text/shared/01#02010000.xhp tit help.text', mk: Отповикај, supports: false, era: before, date: '2022-11'}
+    - {source: signal-android, id: ImageEditorUndoRedoButtons__undo_edit, en: Undo edit, mk: Поништи ја измената, supports: false, era: after}
+  examples:
+    - {en: Photo deleted. Undo, mk: Фотографијата е избришана. Врати, where: message}
+    - {en: This action cannot be undone., mk: Ова дејство е неповратно., where: message}
+  see: [redo, restore, revert, reset]
+  decided: {by: Martin, "on": 2026-12-28}
+
+- id: redo
+  en: redo
+  pos: verb
+  definition: >-
+    To carry out again an action that was just undone.
+  mk: повтори
+  forms: {imperative: повтори, user_form: повторете, perfective: повтори, imperfective: повторува, noun: повторување, participle: повторен}
+  status: proposed
+  confidence: high
+  reason: >-
+    The fixed partner of Врати, on the button in 13 projects.
+  rejected:
+    - {term: напред, level: error, why: 'A direction, the opposite of назад.'}
+  precedents:
+    - {source: aosp-framework-core, id: core/res:redo, mk: Повтори, supports: true, era: before, date: '2016-11'}
+    - {source: chromium-desktop, id: IDS_SKILLS_DIALOG_REDO_TOOLTIP, mk: Повтори, supports: true, era: before, date: '2020-02'}
+    - {source: microsoft-terminology, id: '10268_169412_442274', mk: повтори, supports: true, era: before}
+    - {source: firefox, id: textActions.ftl:text-action-redo.label, mk: Повтори, supports: true, era: before, date: '2022-11'}
+  examples:
+    - {en: Redo, mk: Повтори, where: button}
+  see: [undo, retry]
+  decided: null
+
+- id: restore
+  en: restore
+  pos: verb
+  definition: >-
+    To bring back something deleted, or data from a backup.
+  mk: врати
+  forms: {imperative: врати, user_form: вратете, perfective: врати, imperfective: враќа, noun: враќање, participle: вратен}
+  status: reviewed
+  confidence: high
+  reason: >-
+    On the button in 13 projects against 6 for обнови. Academic writing is mixed: враќање in Ачкоски
+    2012, обновување in Ѓеоргиевски 2015. Name what comes back: Врати ја датотеката, Врати од
+    резервна копија. It returns an item or data, while undo takes back an action, revert returns to
+    an earlier state, and reset returns to the initial values.
+  rejected:
+    - {term: обнови, level: avoid, why: 'Microsoft''s and the government list''s choice. Means to renew, so users may take it for "refresh" or "renew".'}
+    - {term: поврати, level: avoid, why: 'Correct in the sense "regain", but it is also the everyday word for vomiting.'}
+    - {term: ресторирај, level: error, why: Unnecessary loanword.}
+  precedents:
+    - {source: aosp-documentsui, id: menu_restore_from_trash, mk: Врати, supports: true, era: after}
+    - {source: firefox, id: aboutSessionRestore.ftl:restore-page-restore-header.label, mk: Врати, supports: true, era: before, date: '2022-11'}
+    - {source: microsoft-terminology, id: '15335_104365_441901', mk: обнови, supports: false, era: before}
+    - {source: mio-poimnik-2009, id: restore, mk: обнови, supports: false, era: before, date: '2009-09'}
+  examples:
+    - {en: Restore from backup, mk: Врати од резервна копија, where: button}
+    - {en: Item restored, mk: Ставката е вратена, where: message}
+  see: [undo, revert, reset, delete]
+  decided: {by: Martin, "on": 2026-12-28}
+
+- id: revert
+  en: revert
+  pos: verb
+  definition: "To go back to an earlier saved version or state, giving up later changes."
+  mk: врати на
+  forms: {imperative: врати на, user_form: вратете на, perfective: врати на, imperfective: враќа на, noun: враќање на, participle: вратен на}
+  status: proposed
+  confidence: low
+  reason: >-
+    The state must be named: Врати на претходната верзија. Without it, Врати ги промените says
+    the opposite of "Revert changes", because it can mean "bring the changes back". For that
+    string write Поништи ги промените.
+  rejected:
+    - {term: врати ги промените, level: error, why: "Ambiguous to the point of being wrong for \"Revert changes\"."}
+    - {term: отповикај, level: avoid, why: "Used by MediaWiki; elsewhere it means to revoke."}
+  precedents:
+    - {source: roundcube, id: "revertto", en: "Revert to", mk: "Врати на", supports: true, era: before, date: '2022-11'}
+    - {source: mediawiki-core, id: "filehist-revert", mk: "врати", supports: true, era: before, date: '2022-11'}
+    - {source: gnome, id: "gedit:po/mk.po", mk: "Врати", supports: true, era: before, date: '2012-01'}
+    - {source: mediawiki-core, id: "logentry-contentmodel-change-revertlink", mk: "отповикај", supports: false, era: before, date: '2022-11'}
+    - {source: moodle, id: "tool_xmldb:revert_changes", en: "Revert changes", mk: "Врати ги промените", supports: false, era: unknown}
+  examples:
+    - {en: "Revert to original", mk: "Врати на оригиналот", where: button}
+    - {en: "Revert changes", mk: "Поништи ги промените", where: button}
+  see: [undo, restore, reset, discard]
+  decided: null
+
+- id: reset
+  en: reset
+  pos: verb
+  definition: >-
+    To return settings or values to their initial state.
+  mk: ресетирај
+  forms: {imperative: ресетирај, user_form: ресетирајте, perfective: ресетира, imperfective: ресетира, noun: ресетирање, participle: ресетиран}
+  status: reviewed
+  confidence: high
+  reason: >-
+    On the button in 16 projects. The loanword is worth keeping: врати already covers undo, restore
+    and revert, and only ресетирај says "back to the initial values".
+  rejected:
+    - {term: врати, level: avoid, why: Too broad; the user cannot tell what comes back.}
+    - {term: избриши, level: error, why: The setting stays; only its value changes.}
+  precedents:
+    - {source: aosp-framework-core, id: core/res:reset, mk: Ресетирај, supports: true, era: before, date: '2016-11'}
+    - {source: chromium-desktop, id: IDS_SETTINGS_SITE_SETTINGS_SITE_RESET_ALL, mk: Ресетирај, supports: true, era: before, date: '2020-02'}
+    - {source: microsoft-terminology, id: '17184_640166_1883683', mk: ресетирај, supports: true, era: before}
+    - {source: firefox, id: pippki.ftl:reset-password-button-label.label, mk: Ресетирај, supports: true, era: before, date: '2022-11'}
+  examples:
+    - {en: Reset to default, mk: Ресетирај на стандардно, where: button}
+  see: [restore, revert, clear, restart]
+  decided: {by: Martin, "on": 2026-12-28}
+
+# --- Switching features on and off ---
+
+- id: enable
+  en: enable
+  pos: verb
+  definition: >-
+    To make a feature available, or to let it run.
+  mk: овозможи
+  forms: {imperative: овозможи, user_form: овозможете, perfective: овозможи, imperfective: овозможува, noun: овозможување, participle: овозможен}
+  status: reviewed
+  confidence: high
+  reason: >-
+    On the button in 13 projects. Follow the English: enable is овозможи, turn on is вклучи. Enable
+    is about permission or availability (the feature can be used); turn on is about the present
+    state (it is running). Where one switch has both texts, use вклучи for both.
+  rejected:
+    - {term: вклучи, level: avoid, why: 'That is "turn on". Not wrong for a plain switch, but it hides the difference where the app has both.'}
+    - {term: активирај, level: avoid, why: 'Keep for "activate", for example a licence or an account.'}
+  precedents:
+    - {source: chromium-desktop, id: IDS_HIGHCONTRAST_ENABLE, mk: Овозможи, supports: true, era: before, date: '2020-02'}
+    - {source: aosp-settings, id: enable_text, mk: Овозможи, supports: true, era: before, date: '2016-11'}
+    - {source: microsoft-terminology, id: '12958_50552_1688039', mk: овозможи, supports: true, era: before}
+    - {source: firefox, id: addonNotifications.ftl:xpinstall-disabled-button.label, mk: Овозможи, supports: true, era: before, date: '2022-11'}
+    - {source: microsoft-terminology, id: '12958_50552_1520118', mk: вклучи, supports: false, era: before}
+  examples:
+    - {en: Enable notifications, mk: Овозможи известувања, where: setting}
+  see: [disable, turn-on, allow]
+  decided: {by: Martin, "on": 2026-12-28}
+
+- id: prefer
+  en: prefer
+  pos: verb
+  definition: >-
+    To like or choose one thing before others; in settings, to let the app use one option first when
+    it can.
+  mk: претпочита
+  forms: {imperative: претпочитај, user_form: претпочитајте, noun: претпочитање, participle: претпочитан}
+  status: disputed
+  confidence: medium
+  reason: >-
+    Both verbs are in the Macedonian dictionary, which explains преферира through претпочита. Before
+    December 2022 претпочита is in 156 strings from 10 projects, Android, Chrome, Microsoft and KDE
+    among them; преферира is in 35 strings from 9, led by GNOME. The number of projects is almost
+    equal, so the choice rests on the larger publishers and on the native verb. For преферира: it is
+    shorter to say and common in speech.
+  evidence:
+    counted: '2026-12-28'
+    by_kind:
+      - kind: norm
+        finding: >-
+          drmj.eu has both and explains преферира through претпочита.
+        sources: [drmj]
+      - kind: linguist
+        finding: >-
+          Митковска (2024) treats преферира as an adopted loanword and does not mention претпочита.
+        sources: [mitkovska-2024]
+      - kind: software
+        finding: >-
+          претпочит- 156 strings in 10 projects, преферир- 35 strings in 9 projects.
+      - kind: web
+        finding: >-
+          преферира 773 documents on 230 sites, претпочита 501 on 223.
+        sources: [webcorpus]
+      - kind: translation
+        finding: >-
+          претпочита : преферира in lines is 88 : 13 in SETimes, 12 : 24 in Global Voices, 5 : 12 in TED and
+          55 : 46 on websites.
+        sources: [setimes, globalvoices, ted2020, macocu]
+  rejected:
+    - {term: преферира, level: avoid, why: 'A correct dictionary word and a synonym. GNOME, Mozilla and Moodle have it.'}
+  precedents:
+    - {source: aosp-settings, id: calls_sms_preferred, en: preferred, mk: претпочитано, supports: true, era: before, date: '2022-08-29'}
+    - {source: microsoft-terminology, id: '48756_2757095_2761344', en: preferred data location, mk: претпочитана локација на податоци, supports: true, era: before}
+    - {source: kde3, id: kdelibs/kdelibs, en: Preferred, mk: Претпочитан, supports: true, era: before, date: '2007-08-05'}
+    - {source: moodle, id: survey:ipreferthat, en: I prefer that, mk: Преферирам, supports: false, era: before, date: '2012-10-15'}
+    - {source: firefox, id: custom.ftl:options-summary, en: 'Choose the type of setup you prefer, then click Next.', mk: 'Изберете го типот на инсталација што го преферирате, па потоа кликнете на Напред.', supports: false, era: before, date: '2022-11-23'}
+  examples:
+    - {en: Prefer external player, mk: Претпочитај надворешен плеер, where: setting}
+    - {en: Preferred language, mk: Претпочитан јазик, where: label}
+  see: [preferences, default]
+  decided: null
+
+- id: disable
+  en: disable
+  pos: verb
+  definition: >-
+    To make a feature unavailable, or to stop it from running.
+  mk: оневозможи
+  forms: {imperative: оневозможи, user_form: оневозможете, perfective: оневозможи, imperfective: оневозможува, noun: оневозможување, participle: оневозможен}
+  status: reviewed
+  confidence: high
+  reason: >-
+    The pair of овозможи, on the button in 9 projects against 5 for исклучи. Исклучи is needed for
+    "turn off".
+  rejected:
+    - {term: исклучи, level: avoid, why: 'That is "turn off"; some projects also use it for "exclude", so it carries too much already.'}
+    - {term: деактивирај, level: avoid, why: 'Keep for "deactivate", for example an account.'}
+  precedents:
+    - {source: chromium-desktop, id: IDS_DISABLE, mk: Оневозможи, supports: true, era: before, date: '2020-02'}
+    - {source: aosp-settings, id: disable_text, mk: Оневозможи, supports: true, era: before, date: '2016-11'}
+    - {source: firefox, id: aboutAddons.ftl:disable-addon-button, mk: Оневозможи, supports: true, era: before, date: '2022-11'}
+    - {source: microsoft-terminology, id: '1914_46388_441514', mk: исклучи, supports: false, era: before}
+  examples:
+    - {en: Disabled, mk: Оневозможено, where: label}
+  see: [enable, turn-off, exclude]
+  decided: {by: Martin, "on": 2026-12-28}
+
+- id: turn-on
+  en: turn on
+  pos: verb
+  definition: >-
+    To start a device or feature, usually with a switch.
+  mk: вклучи
+  forms: {imperative: вклучи, user_form: вклучете, perfective: вклучи, imperfective: вклучува, noun: вклучување, participle: вклучен}
+  status: proposed
+  confidence: high
+  reason: >-
+    On the button in 6 projects. The states On and Off are Вклучено and Исклучено. Do not use вклучи
+    for "include": Вклучи локација reads as "turn on location".
+  rejected:
+    - {term: уклучи, level: error, why: Serbian form.}
+    - {term: овозможи, level: avoid, why: 'That is "enable".'}
+    - {term: пушти, level: avoid, why: 'Colloquial for devices; here it means "play".'}
+  precedents:
+    - {source: aosp-settings, id: confirmation_turn_on, mk: Вклучи, supports: true, era: before, date: '2022-08'}
+    - {source: chromium-desktop, id: IDS_PROFILE_MENU_SYNC_PROMO_BUTTON_LABEL, mk: Вклучи, supports: true, era: before, date: '2020-02'}
+    - {source: microsoft-terminology, id: '12958_1060966_1520118', mk: вклучи, supports: true, era: before}
+    - {source: lineageos, id: LineageParts:profile_action_enable, mk: Уклучи, supports: false, era: before, date: '2022-11'}
+  examples:
+    - {en: Turn on dark theme, mk: Вклучи темна тема, where: setting}
+  see: [turn-off, enable, include]
+  decided: null
+
+- id: turn-off
+  en: turn off
+  pos: verb
+  definition: >-
+    To stop a device or feature, usually with a switch.
+  mk: исклучи
+  forms: {imperative: исклучи, user_form: исклучете, perfective: исклучи, imperfective: исклучува, noun: исклучување, participle: исклучен}
+  status: proposed
+  confidence: high
+  reason: >-
+    On the button in 7 projects. Many projects also use исклучи for "exclude" and "disconnect"; both
+    have clearer words here (изземи, прекини ја врската), so that исклучи always means off.
+  rejected:
+    - {term: оневозможи, level: avoid, why: 'That is "disable".'}
+    - {term: изгаси, level: avoid, why: Colloquial; fits a lamp or a computer.}
+  precedents:
+    - {source: aosp-framework-core, id: core/res:fp_power_button_enrollment_button_text, mk: Исклучи, supports: true, era: before, date: '2022-09'}
+    - {source: chromium-desktop, id: IDS_SETTINGS_SAFEBROWSING_DISABLE_DIALOG_CONFIRM, mk: Исклучи, supports: true, era: before, date: '2020-02'}
+    - {source: microsoft-terminology, id: '1914_1060965_441514', mk: исклучи, supports: true, era: before}
+  examples:
+    - {en: Turn off, mk: Исклучи, where: button}
+  see: [turn-on, disable, exclude, stop]
+  decided: null
+
+- id: exclude
+  en: exclude
+  pos: verb
+  definition: >-
+    To leave an item out of a set, scan or operation on purpose.
+  mk: изземи
+  forms: {imperative: изземи, user_form: изземете, perfective: изземе, imperfective: иззема, noun: изземање, participle: изземен}
+  status: reviewed
+  confidence: low
+  reason: >-
+    Исклучи is far more common (15 projects against 2) but it also means "turn off": Исклучи ги
+    апликациите can be read as switching the apps off. Изземи has only the meaning wanted here.
+    Wikimedia and LibreOffice had it before December 2022, and Android's VPN settings use it now.
+    Chosen for clarity, against the count.
+  rejected:
+    - {term: исклучи, level: avoid, why: 'Ambiguous with "turn off" and "disable".'}
+    - {term: изостави, level: avoid, why: 'Chrome''s choice; correct, but suggests an omission more than a rule.'}
+  precedents:
+    - {source: aosp-settings, id: vpn_app_exclusion, en: Exclude selected apps, mk: Изземање на избрани апликации, supports: true, era: after}
+    - {source: mediawiki-core, id: rcfilters-exclude-button-off, en: Exclude selected, mk: Изземи избрано, supports: true, era: before, date: '2022-11'}
+    - {source: chromium-desktop, id: IDS_MEMORY_SAVER_DIALOG_BUTTON_ADD_TO_EXCLUSION_LIST, en: Exclude site, mk: Изостави го сајтот, supports: false, era: after}
+    - {source: microsoft-terminology, id: '29135_1506695_1943279', en: excluded item, mk: исклучена ставка, supports: false, era: before}
+    - {source: moodle, id: gradereport_singleview:exclude, mk: Исклучи, supports: false, era: unknown}
+  examples:
+    - {en: Exclude folder, mk: Изземи папка, where: button}
+    - {en: Excluded folders, mk: Изземени папки, where: title}
+  see: [include, turn-off, disable, remove]
+  decided: {by: Martin, "on": 2026-12-28}
+
+- id: include
+  en: include
+  pos: verb
+  definition: >-
+    To make an item part of a set, report or operation.
+  mk: опфати
+  forms: {imperative: опфати, user_form: опфатете, perfective: опфати, imperfective: опфаќа, noun: опфаќање, participle: опфатен}
+  status: proposed
+  confidence: medium
+  reason: >-
+    Google uses both опфати and вклучи here. In older text вклучи is far more common, 30 projects
+    against 3. Вклучи also means "turn on", so Вклучи локација may be read as switching location on;
+    Опфати ја локацијата cannot. It is also the natural pair of изземи.
+  rejected:
+    - {term: вклучи, level: avoid, why: 'More common, also as a bare label (6 projects). Acceptable when nothing in the object can be switched on.'}
+  precedents:
+    - {source: aosp-systemui, id: packages/SystemUI:backlinks_include_link, en: Include link, mk: Опфати линк, supports: true, era: after}
+    - {source: aosp-settings, id: include_app_data_title, en: Include app data, mk: Опфати податоци за апликација, supports: true, era: before, date: '2016-11'}
+    - {source: chromium-desktop, id: IDS_REPORT_UNSAFE_SITE_DIALOG_INCLUDE_SCREENSHOT_CHECKBOX_LABEL, en: Include screenshot, mk: Опфати слика на екран, supports: true, era: after}
+    - {source: chromium-android, id: IDS_CONTEXTUAL_SEARCH_INCLUDE_BUTTON, mk: Вклучи, supports: false, era: before, date: '2020-02'}
+    - {source: home-assistant, id: frontend:ui.panel.marketplace.dialog.include_pre_releases.confirm, mk: Вклучи, supports: false, era: after}
+  examples:
+    - {en: Include subfolders, mk: Опфати ги и потпапките, where: setting}
+  see: [exclude, turn-on, add]
+  decided: null
+
+- id: allow
+  en: allow
+  pos: verb
+  definition: >-
+    To give permission for an action or access.
+  mk: дозволи
+  forms: {imperative: дозволи, user_form: дозволете, perfective: дозволи, imperfective: дозволува, noun: дозволување, participle: дозволен}
+  status: proposed
+  confidence: high
+  reason: >-
+    On the button in 14 projects. "Don't allow" is Не дозволувај, with the imperfective verb, as in
+    Google's permission dialogs.
+  rejected:
+    - {term: овозможи, level: avoid, why: 'That is "enable": it makes something possible, it does not grant permission.'}
+  precedents:
+    - {source: aosp-framework-core, id: core/res:sms_control_yes, mk: Дозволи, supports: true, era: before, date: '2016-11'}
+    - {source: chromium-desktop, id: IDS_SETTINGS_SITE_SETTINGS_ALLOW, mk: Дозволи, supports: true, era: before, date: '2020-02'}
+    - {source: microsoft-terminology, id: '22781_1054938_1519921', mk: дозволи, supports: true, era: before}
+    - {source: mio-poimnik-2009, id: allow, mk: дозволи, supports: true, era: before, date: '2009-09'}
+  examples:
+    - {en: Allow access, mk: Дозволи пристап, where: button}
+    - {en: 'Don''t allow', mk: Не дозволувај, where: button}
+  see: [deny, enable, approve]
+  decided: null
+
+- id: deny
+  en: deny
+  pos: verb
+  definition: >-
+    To refuse a permission or a request for access.
+  mk: одбиј
+  forms: {imperative: одбиј, user_form: одбијте, perfective: одбие, imperfective: одбива, noun: одбивање, participle: одбиен}
+  status: proposed
+  confidence: high
+  reason: >-
+    On the button in 10 projects. Deny, reject and decline are one word in Macedonian, and no app
+    needs to tell them apart.
+  rejected:
+    - {term: забрани, level: avoid, why: 'Means to forbid from now on, stronger than refusing one request.'}
+    - {term: негирај, level: error, why: Means to deny a claim.}
+  precedents:
+    - {source: aosp-framework-core, id: core/res:sms_control_no, mk: Одбиј, supports: true, era: before, date: '2016-11'}
+    - {source: chromium-desktop, id: IDS_DEV_TOOLS_CONFIRM_DENY_BUTTON, mk: Одбиј, supports: true, era: before, date: '2020-02'}
+    - {source: firefox, id: extensions.ftl:webext-perms-optional-perms-deny.label, mk: Одбиј, supports: true, era: before, date: '2022-11'}
+    - {source: nextcloud, id: groupfolders:Deny, mk: Забрани, supports: false, era: before, date: '2022-11'}
+  examples:
+    - {en: Deny, mk: Одбиј, where: button}
+  see: [allow, reject]
+  decided: null
+
+- id: approve
+  en: approve
+  pos: verb
+  definition: "To accept a request or a submitted item with authority to do so."
+  mk: одобри
+  forms: {imperative: одобри, user_form: одобрете, perfective: одобри, imperfective: одобрува, noun: одобрување, participle: одобрен}
+  status: proposed
+  confidence: high
+  reason: >-
+    Says that someone in charge decides; дозволи is for permissions of apps and devices.
+  rejected:
+    - {term: дозволи, level: avoid, why: "That is \"allow\"."}
+  precedents:
+    - {source: chromium-android, id: "IDS_PARENT_WEBSITE_APPROVAL_APPROVE_BUTTON", mk: "Одобри", supports: true, era: before, date: '2021-05'}
+    - {source: chromium-ios, id: "IDS_IOS_GEMINI_CONFIRMATION_CARD_APPROVE_PLAN_BUTTON", en: "Approve plan", mk: "Одобри го планот", supports: true, era: after}
+    - {source: moodle, id: "moodle:approve", mk: "Одобри", supports: true, era: unknown}
+  examples:
+    - {en: "Approve request", mk: "Одобри го барањето", where: button}
+  see: [reject, allow, accept]
+  decided: null
+
+- id: reject
+  en: reject
+  pos: verb
+  definition: >-
+    To turn down a request, offer or submitted item. Also "decline".
+  mk: одбиј
+  forms: {imperative: одбиј, user_form: одбијте, perfective: одбие, imperfective: одбива, noun: одбивање, participle: одбиен}
+  status: proposed
+  confidence: high
+  reason: >-
+    The opposite of both прифати and одобри, on the button in 9 projects. Отфрли would collide with
+    discard and dismiss.
+  rejected:
+    - {term: отфрли, level: avoid, why: 'Correct for ideas and proposals, but it is taken by "discard" and "dismiss".'}
+  precedents:
+    - {source: androidx, id: car/app/app-samples/showcase/common/src/main:reject_action_title, mk: Одбиј, supports: true, era: before, date: '2022-11'}
+    - {source: gnome, id: gnome-bluetooth:po/mk.po, mk: Одбиј, supports: true, era: before, date: '2012-01'}
+    - {source: androidx, id: core/core/src/main:call_notification_decline_action, en: Decline, mk: Одбиј, supports: true, era: after}
+    - {source: chromium-chromeos, id: IDS_ASH_STATUS_TRAY_BLUETOOTH_REJECT, mk: Отфрли, supports: false, era: before, date: '2020-02'}
+  examples:
+    - {en: Reject invitation, mk: Одбиј ја поканата, where: button}
+  see: [accept, approve, deny, discard]
+  decided: null
+
+- id: mute
+  en: mute
+  pos: verb
+  definition: >-
+    To silence sound; for a conversation, to silence its notifications.
+  mk: исклучи звук
+  forms: {imperative: исклучи звук, user_form: исклучете го звукот, perfective: го исклучи звукот, imperfective: го исклучува звукот, noun: исклучување на звукот}
+  status: proposed
+  confidence: medium
+  reason: >-
+    Google and Microsoft agree. Community projects are divided: занеми is in 32 strings from 7
+    projects, Mozilla, KDE and Wikimedia among them, against 57 from 7 with исклучи звук. The
+    dictionary has занеми for a person or a sound that falls silent, so Занеми го звукот turns it
+    into something the user does to the sound. The opposite is Вклучи звук. For a chat or an album,
+    where no sound is playing, say what is silenced: Исклучи известувања. The state is Со исклучен
+    звук.
+  rejected:
+    - {term: занеми, level: avoid, why: 'Short and used by several community projects, but the verb means to fall silent oneself.'}
+    - {term: стиши, level: avoid, why: Means to turn the volume down.}
+  precedents:
+    - {source: aosp-framework-core, id: core/res:bg_user_sound_notification_button_mute, mk: Исклучи звук, supports: true, era: before, date: '2022-09'}
+    - {source: chromium-desktop, id: IDS_SETTINGS_SITE_SETTINGS_MUTE_MENU, mk: Исклучи звук, supports: true, era: before, date: '2020-02'}
+    - {source: microsoft-terminology, id: '8180_319923_442967', mk: исклучи звук, supports: true, era: before}
+    - {source: microsoft-terminology, id: '35769_2068032_2081434', mk: исклучи ги известувањата, supports: true, era: before}
+    - {source: firefox, id: browserContext.ftl:main-context-menu-media-mute.label, mk: Занеми, supports: false, era: before, date: '2022-11'}
+  examples:
+    - {en: Mute, mk: Исклучи звук, where: button}
+    - {en: Unmute, mk: Вклучи звук, where: button}
+  see: [turn-off]
+  decided: null
+
+# --- Finding, choosing, viewing ---
+
+- id: search
+  en: search
+  pos: verb
+  definition: >-
+    To look through content for whatever matches a query.
+  mk: пребарај
+  forms: {imperative: пребарај, user_form: пребарајте, perfective: пребара, imperfective: пребарува, noun: пребарување, participle: пребаран}
+  status: proposed
+  confidence: high
+  reason: >-
+    Search goes through the whole (пребарај ги фотографиите); find arrives at one thing (најди ја
+    фотографијата). Барај is more common on buttons (21 projects against 15), but means "look for"
+    or "ask for", and its noun барање is "request". The search field and page title take the noun:
+    Пребарување.
+  rejected:
+    - {term: барај, level: avoid, why: 'Its noun барање already means "request".'}
+    - {term: најди, level: avoid, why: 'That is "find".'}
+  precedents:
+    - {source: aosp-framework-core, id: core/res:search_go, mk: Пребарај, supports: true, era: before, date: '2016-11'}
+    - {source: microsoft-terminology, id: '13988_108570_441916', mk: пребарај, supports: true, era: before}
+    - {source: firefox, id: search.ftl:searchbar-input.placeholder, mk: Пребарај, supports: true, era: before, date: '2022-11'}
+    - {source: chromium-desktop, id: IDS_TASK_MANAGER_SEARCH_PLACEHOLDER, mk: Барај, supports: false, era: before, date: '2020-02'}
+  examples:
+    - {en: Search photos, mk: Пребарај фотографии, where: placeholder}
+    - {en: Search results, mk: Резултати од пребарувањето, where: title}
+  see: [find, filter, browse]
+  decided: null
+
+- id: find
+  en: find
+  pos: verb
+  definition: >-
+    To locate a particular item or the next match in a text.
+  mk: најди
+  forms: {imperative: најди, user_form: најдете, perfective: најде, imperfective: наоѓа, noun: наоѓање, participle: најден}
+  status: proposed
+  confidence: medium
+  reason: >-
+    Shorter than пронајди and about as frequent (on the button in 10 and 8 projects). Search
+    (пребарај) goes through content, find gives the result. The result message uses the same verb:
+    Не е најдено ништо.
+  rejected:
+    - {term: пронајди, level: avoid, why: Correct; also means to invent or discover.}
+    - {term: пребарај, level: avoid, why: 'That is "search".'}
+  precedents:
+    - {source: chromium-desktop, id: IDS_TOOLTIP_FIND, mk: Најди, supports: true, era: before, date: '2020-02'}
+    - {source: chromium-ios, id: IDS_IOS_KEYBOARD_FIND, mk: Најди, supports: true, era: before, date: '2020-02'}
+    - {source: microsoft-terminology, id: '20740_746541_1519933', mk: најди, supports: true, era: before}
+    - {source: aosp-framework-core, id: core/res:find, mk: Пронајди, supports: false, era: before, date: '2016-11'}
+  examples:
+    - {en: Find next, mk: Најди следно, where: button}
+    - {en: Find in page, mk: Најди на страницата, where: menu}
+  see: [search]
+  decided: null
+
+- id: browse
+  en: browse
+  pos: verb
+  definition: "To move through content without looking for one particular item."
+  mk: прелистувај
+  forms: {imperative: прелистувај, user_form: прелистувајте, perfective: прелиста, imperfective: прелистува, noun: прелистување, participle: прелистан}
+  status: disputed
+  confidence: medium
+  reason: >-
+    Google's verb, which also gives прелистувач (browser). The activity has no fixed end, so the
+    imperfective imperative is right. Microsoft and the government list have прегледај, which
+    here means "review". A "Browse…" button that opens a file dialog is better translated by its
+    result: Избери датотека.
+  rejected:
+    - {term: прегледај, level: avoid, why: "Microsoft's choice; kept here for \"review\" and \"preview\"."}
+    - {term: пребарај, level: error, why: "That is \"search\"."}
+  precedents:
+    - {source: aosp-documentsui, id: "menu_browse", mk: "Прелистувај", supports: true, era: after}
+    - {source: chromium-desktop, id: "IDS_EXTENSIONS_PACK_DIALOG_BROWSE_BUTTON", mk: "Прелистувај", supports: true, era: before, date: '2020-02'}
+    - {source: microsoft-terminology, id: "11246_24169_441329", mk: "прегледај", supports: false, era: before}
+    - {source: mio-poimnik-2009, id: "browse", mk: "прегледај/прегледување", supports: false, era: before, date: '2009-09'}
+    - {source: firefox, id: "deviceManager.ftl:load-device-browse.label", mk: "Разгледај…", supports: false, era: before, date: '2022-11'}
+  examples:
+    - {en: "Browse albums", mk: "Прелистувај албуми", where: link}
+  see: [search, select, review]
+  decided: null
+
+- id: filter
+  en: filter
+  pos: verb
+  definition: >-
+    To show only the items that meet a condition.
+  mk: филтрирај
+  forms: {imperative: филтрирај, user_form: филтрирајте, perfective: филтрира, imperfective: филтрира, noun: филтрирање, participle: филтриран}
+  status: proposed
+  confidence: high
+  reason: >-
+    The English label is usually the noun, филтер (plural филтри), used by 18 projects. The verb is
+    филтрирај, with според before the condition.
+  rejected:
+    - {term: филтер, level: avoid, why: 'The noun; right for a label, wrong for a command.'}
+  precedents:
+    - {source: aosp-permissioncontroller, id: PermissionController:filter_by_title, en: Filter by, mk: Филтрирај според, supports: true, era: before, date: '2022-08'}
+    - {source: gnome, id: gnumeric:po/mk.po, mk: Филтрирај, supports: true, era: before, date: '2006-06'}
+    - {source: microsoft-terminology, id: '12685_233028_1953728', mk: филтер, supports: true, era: before}
+  examples:
+    - {en: Filter by date, mk: Филтрирај според датум, where: menu}
+  see: [search, sort]
+  decided: null
+
+- id: sort
+  en: sort
+  pos: verb
+  definition: >-
+    To arrange items by a property such as name or date.
+  mk: подреди
+  forms: {imperative: подреди, user_form: подредете, perfective: подреди, imperfective: подредува, noun: подредување, participle: подреден}
+  status: disputed
+  confidence: medium
+  reason: >-
+    Google writes Подреди по or Подреди според, and 7 projects have подреди on the bare label
+    against 3 with сортирај, Microsoft among these. Academic works write сортирање for algorithms
+    (19 works) and подредување for putting things in order (22). A native verb that everyone
+    understands. For moving items by hand ("reorder") use прередете, so that подреди stays
+    automatic. "Sort by" is Подреди според; по is equally correct.
+  evidence:
+    counted: '2026-12-28'
+    by_kind:
+      - kind: software
+        finding: >-
+          As a label: подреди 15 strings in 7 projects, сортирај 4 strings in 3 projects.
+      - kind: local
+        finding: >-
+          подреди 10 voices, сортирај 6.
+        sources: [site-interfaces-2022]
+      - kind: web
+        finding: >-
+          In all senses: подреди 119 documents on 60 sites, сортирај 105 on 71.
+        sources: [webcorpus]
+  rejected:
+    - {term: сортирај, level: avoid, why: 'Microsoft''s and Nextcloud''s choice; correct loanword.'}
+  precedents:
+    - {source: aosp-documentsui, id: sort_dimension_dialog_title, en: Sort by, mk: Подреди според, supports: true, era: before, date: '2022-08'}
+    - {source: chromium-desktop, id: IDS_SETTINGS_SITE_SETTINGS_ALL_SITES_SORT, en: Sort by, mk: Подреди по, supports: true, era: before, date: '2020-02'}
+    - {source: gnome, id: gedit:po/mk.po, mk: Подреди, supports: true, era: before, date: '2012-01'}
+    - {source: microsoft-terminology, id: '280_114555_441944', mk: сортирај, supports: false, era: before}
+    - {source: nextcloud, id: tables:Sort, mk: Сортирај, supports: false, era: after}
+    - {source: academic, id: ukim:17576:p118:sort, mk: сортирање, supports: false, note: 'Котеска 2018, doctoral thesis, PDF p. 118; sorting algorithms', era: before, date: '2018'}
+  examples:
+    - {en: Sort by name, mk: Подреди според име, where: menu}
+  see: [filter, group]
+  decided: null
+
+- id: select
+  en: select
+  pos: verb
+  definition: >-
+    To mark one or more items for an action, or to pick an option. Also "choose".
+  mk: избери
+  forms: {imperative: избери, user_form: изберете, perfective: избере, imperfective: избира, noun: избирање, participle: избран}
+  status: proposed
+  confidence: high
+  reason: >-
+    On the button in 19 projects; "choose" is the same word. Macedonian needs no separate verb for
+    the two. The state is избран: Избрани се 3 ставки.
+  rejected:
+    - {term: одбери, level: avoid, why: Correct synonym; mixing the two looks like two different actions.}
+    - {term: селектирај, level: avoid, why: 'Loanword; in the dictionary, and common in older community text.'}
+    - {term: означи, level: avoid, why: 'That is "mark"; fits selecting text.'}
+  precedents:
+    - {source: aosp-documentsui, id: menu_select, mk: Избери, supports: true, era: before, date: '2017-08'}
+    - {source: chromium-desktop, id: IDS_SETTINGS_AUTOFILL_DROPDOWN_NO_OPTION_SELECTED, mk: Избери, supports: true, era: before, date: '2020-02'}
+    - {source: microsoft-terminology, id: '14733_31389_441392', en: choose, mk: избери, supports: true, era: before}
+    - {source: firefox, id: accessible.properties:select, mk: Избери, supports: true, era: before, date: '2022-11'}
+    - {source: gnome, id: gnumeric:po/mk.po, mk: Одбери, supports: false, era: before, date: '2006-06'}
+  examples:
+    - {en: Select all, mk: Избери сѐ, where: button}
+    - {en: Choose a folder, mk: Избери папка, where: button}
+  see: [deselect, check-box, mark]
+  decided: null
+
+- id: deselect
+  en: deselect
+  pos: verb
+  definition: "To take items out of the current selection. Also \"unselect\"."
+  mk: поништи го изборот
+  forms: {imperative: поништи го изборот, user_form: поништете го изборот, perfective: го поништи изборот, imperfective: го поништува изборот, noun: поништување на изборот}
+  status: proposed
+  confidence: medium
+  reason: >-
+    Google and Microsoft both paraphrase, because Macedonian has no accepted verb for this. If
+    the button is too long, Поништи избор is enough. "Deselect all" is Поништи го изборот на
+    сите.
+  rejected:
+    - {term: одизбери, level: avoid, why: "Short and logical, but a coined word found only in older KDE and Wikipedia."}
+    - {term: отселектирај, level: error, why: "A loanword with a home-made prefix."}
+    - {term: откажи избор, level: avoid, why: "Sounds like cancelling a dialog."}
+  precedents:
+    - {source: aosp-mediaprovider, id: "photopicker:photopicker_deselect_action_description", mk: "Поништи го изборот", supports: true, era: before, date: '2022-07'}
+    - {source: microsoft-terminology, id: "3257_44722_2612136", mk: "поништи избор", supports: true, era: before}
+    - {source: chromium-desktop, id: "IDS_AX_UNCHECK_ACTION_VERB", en: "uncheck", mk: "поништи избор", supports: true, era: before, date: '2020-02'}
+    - {source: kde, id: "kdelibs/kdelibs4@4.4.5#@action", mk: "Одизбери", supports: false, era: before, date: '2010-01'}
+  examples:
+    - {en: "Deselect all", mk: "Поништи го изборот на сите", where: button}
+  see: [select, clear]
+  decided: null
+
+- id: check-box
+  en: check
+  pos: verb
+  definition: "To put a tick in a box."
+  mk: штиклирај
+  forms: {imperative: штиклирај, user_form: штиклирајте, perfective: штиклира, imperfective: штиклира, noun: штиклирање, participle: штиклиран}
+  status: proposed
+  confidence: medium
+  reason: >-
+    The only verb that says exactly this. Android announces the states as Штиклирано and
+    Отштиклирано, and the government list explains "check" as избор со штиклирање. The opposite
+    is отштиклирај. In instructions, naming the option is often enough: Избери „Запомни ме“.
+  rejected:
+    - {term: означи, level: avoid, why: "Used once by Chrome; it is \"mark\" and does not say how."}
+    - {term: чекирај, level: error, why: "Colloquial loanword; also used for airport check-in."}
+  precedents:
+    - {source: androidx, id: "car/app/app-samples/showcase/common/src/main:checked_action_title", en: "Checked", mk: "Штиклирано", supports: true, era: before, date: '2022-11'}
+    - {source: mio-poimnik-2009, id: "check", mk: "1. проверка; 2. избор со штиклирање", supports: true, era: before, date: '2009-09'}
+    - {source: chromium-ios, id: "IDS_IOS_READING_LIST_SELECT_ALL_BUTTON", en: "Select All", mk: "Штиклирај ги сите", supports: true, era: after}
+    - {source: chromium-desktop, id: "IDS_AX_CHECK_ACTION_VERB", mk: "означи", supports: false, era: before, date: '2020-02'}
+  examples:
+    - {en: "Check the box to continue.", mk: "Штиклирајте го полето за да продолжите.", where: message}
+  see: [check, select, mark]
+  decided: null
+
+- id: check
+  en: check
+  pos: verb
+  definition: "To look whether something is right, present or available."
+  mk: провери
+  forms: {imperative: провери, user_form: проверете, perfective: провери, imperfective: проверува, noun: проверка, participle: проверен}
+  status: proposed
+  confidence: high
+  reason: >-
+    The noun is проверка. Confirm is потврди; ticking a box is штиклирај.
+  rejected:
+    - {term: чекирај, level: error, why: "Colloquial loanword."}
+  precedents:
+    - {source: aosp-settings, id: "battery_tips_card_action_button_check", mk: "Провери", supports: true, era: after}
+    - {source: microsoft-terminology, id: "4233_30878_1372333", mk: "провери", supports: true, era: before}
+    - {source: firefox, id: "accessible.properties:check", mk: "Провери", supports: true, era: before, date: '2022-11'}
+  examples:
+    - {en: "Check for updates", mk: "Провери дали има ажурирања", where: button}
+  see: [check-box, validate, confirm, review]
+  decided: null
+
+- id: validate
+  en: validate
+  pos: verb
+  definition: "To check automatically that data or a setting is acceptable."
+  mk: провери
+  forms: {imperative: провери, user_form: проверете, perfective: провери, imperfective: проверува, noun: проверка, participle: проверен}
+  status: proposed
+  confidence: low
+  reason: >-
+    Microsoft has both провери and потврди for this verb, but its noun for "validation" is
+    проверка. That fits what happens: the app checks, the user confirms. Add an object, or say
+    Провери ја исправноста, when a plain "check" stands next to it.
+  rejected:
+    - {term: валидирај, level: avoid, why: "Understood by developers; acceptable in developer tools."}
+    - {term: потврди, level: avoid, why: "That is \"confirm\", which the user does, not the app."}
+  precedents:
+    - {source: microsoft-terminology, id: "16577_592433_1465456", mk: "провери", supports: true, era: before}
+    - {source: microsoft-terminology, id: "25695_1179897_1953770", en: "validation", mk: "проверка", supports: true, era: before}
+    - {source: gnome, id: "gnumeric:po/mk.po", mk: "Провери исправност...", supports: true, era: before, date: '2006-06'}
+    - {source: microsoft-terminology, id: "41916_2372270_2372841", mk: "потврди", supports: false, era: before}
+    - {source: kde, id: "kdesdk/katexmlcheck@4.4.5", en: "Validate XML", mk: "Валидирај XML", supports: false, era: before, date: '2006-05'}
+  examples:
+    - {en: "Validate settings", mk: "Провери ги поставките", where: button}
+  see: [check, confirm]
+  decided: null
+
+- id: review
+  en: review
+  pos: verb
+  definition: "To look through something in order to judge it or decide."
+  mk: прегледај
+  forms: {imperative: прегледај, user_form: прегледајте, perfective: прегледа, imperfective: прегледува, noun: преглед, participle: прегледан}
+  status: proposed
+  confidence: high
+  reason: >-
+    Google and Microsoft agree. A written opinion about an app or a book is a different noun:
+    рецензија.
+  rejected:
+    - {term: рецензирај, level: avoid, why: "Only for writing a review."}
+    - {term: ревидирај, level: error, why: "Means to revise or audit."}
+  precedents:
+    - {source: microsoft-terminology, id: "37275_2114075_2785764", mk: "прегледај", supports: true, era: before}
+    - {source: chromium-desktop, id: "IDS_GLIC_BUTTON_STATUS_REVIEW", mk: "Прегледајте", supports: true, era: before, date: '2020-02'}
+    - {source: aosp-permissioncontroller, id: "SafetyCenter/Resources:overall_severity_level_ok_review_title", en: "Review settings", mk: "Прегледајте ги поставките", supports: true, era: after}
+  examples:
+    - {en: "Review changes", mk: "Прегледај ги промените", where: button}
+  see: [preview, view, check]
+  decided: null
+
+- id: preview
+  en: preview
+  pos: verb
+  definition: >-
+    To see how something will look before opening, saving or sending it.
+  mk: прегледај
+  forms: {imperative: прегледај, user_form: прегледајте, perfective: прегледа, imperfective: прегледува, noun: преглед, participle: прегледан}
+  status: proposed
+  confidence: medium
+  reason: >-
+    On a button or tab the noun Преглед is usual (16 projects). Review is прегледај too; the
+    difference is clear from the object and the place. When both occur together, write Прикажи
+    преглед for this one.
+  rejected:
+    - {term: претпреглед, level: error, why: 'Word-for-word calque of "preview".'}
+    - {term: увид, level: avoid, why: An older Windows label; means insight or access to documents.}
+  precedents:
+    - {source: microsoft-terminology, id: '42205_2389315_2390259', mk: прегледај, supports: true, era: before}
+    - {source: aosp-documentsui, id: menu_preview, mk: Преглед, supports: true, era: after}
+    - {source: chromium-chromeos, id: IDS_ASH_HOLDING_SPACE_CONTEXT_MENU_SHOW_PREVIEWS, en: Show previews, mk: Прикажи ги прегледите, supports: true, era: before, date: '2021-05'}
+    - {source: aosp-mediaprovider, id: photopicker:photopicker_preview_button_label, mk: Прикажи, supports: false, era: after}
+  examples:
+    - {en: Preview, mk: Преглед, where: button}
+    - {en: No preview available, mk: Нема достапен преглед, where: message}
+  see: [review, view]
+  decided: null
+
+- id: view
+  en: view
+  pos: verb
+  definition: "To open something in order to look at it."
+  mk: прикажи
+  forms: {imperative: прикажи, user_form: прикажете, perfective: прикаже, imperfective: прикажува, noun: прикажување, participle: прикажан}
+  status: proposed
+  confidence: medium
+  reason: >-
+    As a command the app is told to show the item, so it is the same verb as "show". The English
+    label is often the noun (a view, the View menu), which is приказ.
+  rejected:
+    - {term: види, level: avoid, why: "Short and common on the web; says what the user does, not what the app should do."}
+    - {term: поглед, level: error, why: "Means a look or a scenic view; older GNOME menus have it."}
+  precedents:
+    - {source: aosp-systemui, id: "packages/SystemUI:label_view", mk: "Прикажи", supports: true, era: before, date: '2016-11'}
+    - {source: microsoft-terminology, id: "10627_129129_442028", mk: "прикажи", supports: true, era: before}
+    - {source: aosp-framework-core, id: "core/res:app_lock_permission_review_expand_app_list_button", en: "View all", mk: "Прикажи ги сите", supports: true, era: before, date: '2022-09'}
+    - {source: gnome, id: "gnome-system-monitor:po/mk.po", mk: "Поглед", supports: false, era: before, date: '2012-01'}
+    - {source: nextcloud, id: "memories:View all", en: "View all", mk: "Види ги сите", supports: false, era: after}
+  examples:
+    - {en: "View details", mk: "Прикажи ги деталите", where: button}
+  see: [show, preview, open]
+  decided: null
+
+- id: show
+  en: show
+  pos: verb
+  definition: >-
+    To make something visible that was hidden or collapsed.
+  mk: прикажи
+  forms: {imperative: прикажи, user_form: прикажете, perfective: прикаже, imperfective: прикажува, noun: прикажување, participle: прикажан}
+  status: proposed
+  confidence: high
+  reason: >-
+    On the button in 16 projects against 7 for покажи. "Unhide" is Прикажи повторно or simply
+    Прикажи. "Don't show again" is Не прикажувај повторно, with the imperfective verb.
+  rejected:
+    - {term: покажи, level: avoid, why: Means to point at or show in person.}
+  precedents:
+    - {source: chromium-desktop, id: 'IDS_NOTIFICATION_MUTED_ACTION_SHOW#=1', mk: Прикажи, supports: true, era: before, date: '2020-02'}
+    - {source: microsoft-terminology, id: '19508_660023_1372515', mk: прикажи, supports: true, era: before}
+    - {source: aosp-framework-core, id: core/res:page_size_compat_never_show, en: 'Don''t show again', mk: Не прикажувај повторно, supports: true, era: before, date: '2022-09'}
+    - {source: gnome, id: gnome-control-center:po/mk.po, mk: Покажи, supports: false, era: before, date: '2011-12'}
+  examples:
+    - {en: Show more, mk: Прикажи повеќе, where: button}
+  see: [hide, view, expand]
+  decided: null
+
+- id: hide
+  en: hide
+  pos: verb
+  definition: >-
+    To make something invisible without deleting it.
+  mk: скриј
+  forms: {imperative: скриј, user_form: скријте, perfective: скрие, imperfective: крие, noun: криење, participle: скриен}
+  status: disputed
+  confidence: medium
+  reason: >-
+    Скриј and сокриј are both standard and equally frequent: on the button in 9 and 10 projects
+    before December 2022. Google and Microsoft wrote сокриј then; Google's newer buttons have скриј.
+    Скриј was chosen because it is shorter and matches скриен, the usual word for "hidden". Pick one
+    and keep it.
+  evidence:
+    counted: '2026-12-28'
+    by_kind:
+      - kind: software
+        finding: >-
+          As a label: скриј 14 strings in 9 projects, сокриј 15 strings in 10 projects.
+      - kind: web
+        finding: >-
+          In all senses: скриј 443 documents on 173 sites, сокриј 111 on 66.
+        sources: [webcorpus]
+  rejected:
+    - {term: сокриј, level: avoid, why: 'Correct; the older form of Google and Microsoft, and common in the community.'}
+    - {term: криј, level: avoid, why: 'Imperfective: "keep hiding".'}
+  precedents:
+    - {source: aosp-settings, id: private_space_category_hide, mk: Скриј, supports: true, era: after}
+    - {source: chromium-desktop, id: IDS_MEDIA_SCREEN_CAPTURE_NOTIFICATION_HIDE, mk: Скриј, supports: true, era: after}
+    - {source: firefox, id: highlighters.ftl:remote-node-picker-notice-hide-button, mk: Скриј, supports: true, era: before, date: '2022-11'}
+    - {source: microsoft-terminology, id: '20202_719546_2765710', mk: сокрива, supports: false, era: before}
+    - {source: nextcloud, id: settings:Hide, mk: Сокриј, supports: false, era: before, date: '2022-11'}
+  examples:
+    - {en: Hide password, mk: Скриј ја лозинката, where: button}
+  see: [show, collapse]
+  decided: null
+
+- id: expand
+  en: expand
+  pos: verb
+  definition: >-
+    To open a section, list or menu so that all of it is visible.
+  mk: прошири
+  forms: {imperative: прошири, user_form: проширете, perfective: прошири, imperfective: проширува, noun: проширување, participle: проширен}
+  status: proposed
+  confidence: high
+  reason: >-
+    On the button in 9 projects and the fixed opposite of собери.
+  rejected:
+    - {term: зголеми, level: avoid, why: 'That is "zoom in" or "enlarge".'}
+  precedents:
+    - {source: chromium-desktop, id: IDS_ORGANIZER_PANEL_EXPAND, mk: Прошири, supports: true, era: before, date: '2020-02'}
+    - {source: microsoft-terminology, id: '965_317875_442873', mk: прошири, supports: true, era: before}
+    - {source: firefox, id: accessible.properties:expand, mk: Прошири, supports: true, era: before, date: '2022-11'}
+    - {source: gnome, id: gnome-panel:po/mk.po, mk: Зголеми, supports: false, era: before, date: '2012-01'}
+  examples:
+    - {en: Expand all, mk: Прошири ги сите, where: button}
+  see: [collapse, show]
+  decided: null
+
+- id: collapse
+  en: collapse
+  pos: verb
+  definition: >-
+    To fold a section, list or menu so that only its heading is visible.
+  mk: собери
+  forms: {imperative: собери, user_form: соберете, perfective: собере, imperfective: собира, noun: собирање, participle: собран}
+  status: reviewed
+  confidence: high
+  reason: >-
+    On the button in 5 projects, Google and Mozilla among them. The content is folded, not removed
+    from view for good, so it is neither затвори nor скриј.
+  rejected:
+    - {term: колапсирај, level: error, why: In Macedonian колапс is a breakdown or a traffic jam.}
+    - {term: скриј, level: avoid, why: 'Microsoft''s choice; that is "hide".'}
+    - {term: затвори, level: avoid, why: 'That is "close".'}
+  precedents:
+    - {source: aosp-framework-core, id: core/res:toolbar_collapse_description, mk: Собери, supports: true, era: before, date: '2016-11'}
+    - {source: chromium-desktop, id: IDS_ORGANIZER_PANEL_COLLAPSE, mk: Собери, supports: true, era: before, date: '2020-02'}
+    - {source: firefox, id: accessible.properties:collapse, mk: Собери, supports: true, era: before, date: '2022-11'}
+    - {source: microsoft-terminology, id: '4733_34105_1371484', mk: скриј, supports: false, era: before}
+  examples:
+    - {en: Collapse all, mk: Собери ги сите, where: button}
+  see: [expand, hide, close]
+  decided: {by: Martin, "on": 2026-12-28}
+
+- id: learn-more
+  en: learn more
+  pos: verb
+  definition: >-
+    Link to an explanation or help page.
+  mk: дознајте повеќе
+  forms: {imperative: дознајте повеќе, user_form: дознајте повеќе, perfective: дознае повеќе, imperfective: дознава повеќе}
+  status: proposed
+  confidence: medium
+  reason: >-
+    A command tells the app what to do and takes the singular. Here the app invites the reader, so
+    the polite plural fits, as in the sentence around the link. Google does the same: 7 projects
+    have it as the label against 2 with the singular.
+  rejected:
+    - {term: дознај повеќе, level: avoid, why: 'Consistent with the other buttons; a project may choose it, but then everywhere.'}
+    - {term: научи повеќе, level: error, why: Word-for-word translation; научи is to study or master.}
+  precedents:
+    - {source: aosp-framework-core, id: core/res:scNullCipherIssueActionLearnMore, mk: Дознајте повеќе, supports: true, era: before, date: '2022-09'}
+    - {source: firefox, id: appmenu.ftl:profiler-popup-learn-more-button.label, mk: Дознајте повеќе, supports: true, era: before, date: '2022-11'}
+    - {source: chromium-desktop, id: IDS_DEV_TOOLS_SHARED_PROCESS_INFOBAR_LEARN_MORE, mk: Дознај повеќе, supports: false, era: before, date: '2020-02'}
+    - {source: mastodon, id: compose_form.direct_message_warning_learn_more, mk: Научи повеќе, supports: false, era: before, date: '2022-11'}
+  examples:
+    - {en: Learn more, mk: Дознајте повеќе, where: link}
+  decided: null
+
+# --- Organising ---
+
+- id: archive
+  en: archive
+  pos: verb
+  definition: "To move an item out of the main view while keeping it."
+  mk: архивирај
+  forms: {imperative: архивирај, user_form: архивирајте, perfective: архивира, imperfective: архивира, noun: архивирање, participle: архивиран}
+  status: proposed
+  confidence: high
+  reason: >-
+    The noun is архива (feminine, plural архиви). The English label "Archive" can be either, so
+    check whether it is a place or a command. The opposite, "unarchive", is Извади од архива;
+    WordPress and Odoo have одархивирај.
+  rejected:
+    - {term: архива, level: avoid, why: "The noun; right for a page, wrong for a command."}
+  precedents:
+    - {source: microsoft-terminology, id: "13474_14239_2411154", mk: "архивирај", supports: true, era: before}
+    - {source: aosp-frameworks-other, id: "packages/PackageInstaller:archive", mk: "Архивирај", supports: true, era: after}
+    - {source: signal-desktop, id: "icu:moveConversationToInbox.messageformat", en: "Unarchive", mk: "Извади од архива", supports: true, era: before, date: '2022-11'}
+  examples:
+    - {en: "Archive photo", mk: "Архивирај ја фотографијата", where: button}
+    - {en: "Unarchive", mk: "Извади од архива", where: button}
+  see: [delete, hide]
+  decided: null
+
+- id: move
+  en: move
+  pos: verb
+  definition: >-
+    To take an item from one place and put it in another.
+  mk: премести
+  forms: {imperative: премести, user_form: преместете, perfective: премести, imperfective: преместува, noun: преместување, participle: преместен}
+  status: proposed
+  confidence: high
+  reason: >-
+    On the button in 17 projects against 5 for помести. Помести is a small shift in the same place,
+    so it fits "move up" in a list or dragging an object on a canvas.
+  rejected:
+    - {term: помести, level: avoid, why: Correct for a shift by a step or a few pixels.}
+    - {term: придвижи, level: error, why: Means to set in motion.}
+  precedents:
+    - {source: aosp-documentsui, id: button_move, mk: Премести, supports: true, era: before, date: '2017-08'}
+    - {source: chromium-desktop, id: IDS_PASSWORD_MANAGER_UI_MOVE_PASSWORDS_BUTTON, mk: Премести, supports: true, era: before, date: '2020-02'}
+    - {source: microsoft-terminology, id: '4705_81898_1372341', mk: премести, supports: true, era: before}
+    - {source: gimp, id: gimp:po-plug-ins/mk.po, mk: Помести, supports: false, era: before, date: '2008-10'}
+  examples:
+    - {en: Move to folder, mk: Премести во папка, where: button}
+  see: [copy]
+  decided: null
+
+- id: mark
+  en: mark
+  pos: verb
+  definition: >-
+    To give an item a sign or a state.
+  mk: означи
+  forms: {imperative: означи, user_form: означете, perfective: означи, imperfective: означува, noun: означување, participle: означен}
+  status: proposed
+  confidence: medium
+  reason: >-
+    Usual in "Mark as read": означи is in 9 of the 10 projects that have the phrase. The participle
+    follows the noun: пораката е прочитана.
+  rejected:
+    - {term: обележи, level: avoid, why: Correct synonym; rarer.}
+    - {term: маркирај, level: avoid, why: Suggests highlighting with a marker.}
+  precedents:
+    - {source: chromium-ios, id: IDS_IOS_READING_LIST_MARK_BUTTON, mk: Означи…, supports: true, era: before, date: '2020-02'}
+    - {source: chromium-desktop, id: IDS_READ_LATER_MENU_TOOLTIP_MARK_AS_READ, en: Mark as read, mk: Означи како прочитано, supports: true, era: before, date: '2021-05'}
+    - {source: roundcube, id: mark, mk: Означи, supports: true, era: before, date: '2022-11'}
+  examples:
+    - {en: Mark all as read, mk: Означи ги сите како прочитани, where: button}
+  see: [select, check-box]
+  decided: null
+
+- id: pin
+  en: pin
+  pos: verb
+  definition: >-
+    To fix an item in place so that it stays visible or on top.
+  mk: закачи
+  forms: {imperative: закачи, user_form: закачете, perfective: закачи, imperfective: закачува, noun: закачување, participle: закачен}
+  status: disputed
+  confidence: medium
+  reason: >-
+    Прикачи is the usual word for "upload" and "attach", so a pinned item needs another. Sources
+    split: before December 2022 закачи is in 25 strings from 4 projects (Android and ChromeOS),
+    прикачи in 20 from 6 (Chrome's tab menus, Microsoft and Mozilla). The opposite is откачи for
+    both.
+  rejected:
+    - {term: прикачи, level: avoid, why: 'Collides with "upload" and "attach".'}
+    - {term: пинувај, level: error, why: Loanword; also confusing next to PIN.}
+  precedents:
+    - {source: aosp-framework-core, id: core/res:pin_target, mk: Закачи, supports: true, era: before, date: '2022-09'}
+    - {source: aosp-launcher3, id: quickstep:recent_task_option_pin, mk: Закачи, supports: true, era: before, date: '2022-08'}
+    - {source: microsoft-terminology, id: '20724_746483_1883678', mk: прикачи, supports: false, era: before}
+    - {source: chromium-desktop, id: IDS_PIN_TAB_MAC, en: Pin Tab, mk: Прикачи картичка, supports: false, era: before, date: '2020-02'}
+    - {source: chromium-android, id: IDS_CONTEXTMENU_UNPIN, en: Unpin, mk: Откачи, supports: true, era: before, date: '2020-02'}
+  examples:
+    - {en: Pin, mk: Закачи, where: button}
+    - {en: Unpin, mk: Откачи, where: button}
+  decided: null
+
+- id: follow
+  en: follow
+  pos: verb
+  definition: >-
+    To receive news about a person, topic or item.
+  mk: следи
+  forms: {imperative: следи, user_form: следете, imperfective: следи, noun: следење, participle: следен}
+  status: proposed
+  confidence: high
+  reason: >-
+    18 of the 19 projects that have the word use it. Only the imperfective exists in this sense.
+    "Unfollow" is Престани да следиш on a button and Престанете да следите in a sentence.
+  rejected:
+    - {term: одследи, level: error, why: Coined word.}
+  precedents:
+    - {source: microsoft-terminology, id: '30900_1567772_1868546', mk: следи, supports: true, era: before}
+    - {source: mastodon, id: account.follow, mk: Следи, supports: true, era: before, date: '2022-11'}
+    - {source: openstreetmap-website, id: users.show.follow, mk: Следи, supports: true, era: after}
+  examples:
+    - {en: Follow, mk: Следи, where: button}
+  decided: null
+
+- id: ignore
+  en: ignore
+  pos: verb
+  definition: >-
+    To take no notice of a message, error or item.
+  mk: игнорирај
+  forms: {imperative: игнорирај, user_form: игнорирајте, perfective: игнорира, imperfective: игнорира, noun: игнорирање, participle: игнориран}
+  status: proposed
+  confidence: high
+  reason: >-
+    On the button in 15 projects; a loanword that is part of everyday speech.
+  rejected:
+    - {term: занемари, level: avoid, why: 'Correct, but can suggest neglect.'}
+  precedents:
+    - {source: chromium-desktop, id: IDS_WEBAPP_UPDATE_REVIEW_IGNORE_BUTTON, mk: Игнорирај, supports: true, era: before, date: '2020-02'}
+    - {source: microsoft-terminology, id: '20087_694562_1832248', mk: игнорира, supports: true, era: before}
+    - {source: gnome, id: gnome-settings-daemon:po/mk.po, mk: Игнорирај, supports: true, era: before, date: '2012-01'}
+    - {source: openstreetmap-website, id: issues.show.ignore, mk: Занемари, supports: false, era: before, date: '2022-11'}
+  examples:
+    - {en: Ignore warning, mk: Игнорирај го предупредувањето, where: button}
+  see: [skip, dismiss]
+  decided: null
+
+- id: keep
+  en: keep
+  pos: verb
+  definition: >-
+    To leave an item as it is instead of deleting or replacing it.
+  mk: задржи
+  forms: {imperative: задржи, user_form: задржете, perfective: задржи, imperfective: задржува, noun: задржување, participle: задржан}
+  status: proposed
+  confidence: high
+  reason: >-
+    The answer to "delete or keep?", so it is one decision and takes the perfective. On the button
+    in 6 projects.
+  rejected:
+    - {term: чувај, level: avoid, why: 'Imperfective: "look after, go on storing". Chrome uses it for downloads.'}
+    - {term: зачувај, level: error, why: 'That is "save".'}
+  precedents:
+    - {source: aosp-settings, id: contextual_card_dismiss_keep, mk: Задржи, supports: true, era: before, date: '2022-08'}
+    - {source: chromium-chromeos, id: IDS_FILE_BROWSER_CONFLICT_DIALOG_KEEP_BOTH, en: Keep both, mk: Задржи ги двете, supports: true, era: before, date: '2020-02'}
+    - {source: nextcloud, id: talk:Keep, mk: Задржи, supports: true, era: after}
+    - {source: chromium-desktop, id: IDS_CONFIRM_DOWNLOAD, mk: Чувај, supports: false, era: before, date: '2020-02'}
+  examples:
+    - {en: Keep both, mk: Задржи ги двете, where: button}
+  see: [save, delete, replace]
+  decided: null
+
+- id: link
+  en: link
+  pos: verb
+  definition: "To connect two items or accounts to each other."
+  mk: поврзи
+  forms: {imperative: поврзи, user_form: поврзете, perfective: поврзе, imperfective: поврзува, noun: поврзување, participle: поврзан}
+  status: proposed
+  confidence: medium
+  reason: >-
+    The verb only. The noun is a separate matter: "Add link" is Додај линк and "Insert link"
+    Вметни линк. "Unlink" is Прекини ја врската.
+  rejected:
+    - {term: линкувај, level: error, why: "Loanword built on the noun."}
+  precedents:
+    - {source: microsoft-terminology, id: "53808_3062092_3062523", mk: "поврзи", supports: true, era: before}
+    - {source: chromium-desktop, id: "IDS_PIX_ACCOUNT_LINKING_PROMPT_LINK_ACCOUNT", en: "Link your account", mk: "Поврзете ја сметката", supports: true, era: after}
+    - {source: microsoft-terminology, id: "2518_180243_1832416", en: "unlink", mk: "прекини ја врската", supports: true, era: before}
+  examples:
+    - {en: "Link account", mk: "Поврзи сметка", where: button}
+  see: [connect]
+  decided: null
+
+- id: set
+  en: set
+  pos: verb
+  definition: >-
+    To give a setting or property a value.
+  mk: постави
+  forms: {imperative: постави, user_form: поставете, perfective: постави, imperfective: поставува, noun: поставување, participle: поставен}
+  status: proposed
+  confidence: high
+  reason: >-
+    On the button in 7 projects. "Set as" is Постави како. Some translations use постави for
+    "upload" as well; avoid that.
+  rejected:
+    - {term: сетирај, level: avoid, why: Colloquial loanword found in a few older projects.}
+    - {term: намести, level: avoid, why: Colloquial; means to adjust or arrange.}
+  precedents:
+    - {source: aosp-framework-core, id: core/res:date_time_set, mk: Постави, supports: true, era: before, date: '2016-11'}
+    - {source: chromium-android, id: IDS_COLOR_PICKER_BUTTON_SET, mk: Постави, supports: true, era: before, date: '2020-02'}
+    - {source: kde, id: kdebase/kfindpart@4.4.5, mk: Постави, supports: true, era: before, date: '2009-06'}
+  examples:
+    - {en: Set as default, mk: Постави како стандардно, where: button}
+  see: [set-up, assign]
+  decided: null
+
+- id: set-up
+  en: set up
+  pos: verb
+  definition: "To prepare a device, account or feature for first use."
+  mk: постави
+  forms: {imperative: постави, user_form: поставете, perfective: постави, imperfective: поставува, noun: поставување, participle: поставен}
+  status: proposed
+  confidence: medium
+  reason: >-
+    Google uses the same verb as for "set". They are told apart by the object: a value is set, a
+    device or service is set up. The noun поставување is "setup"; the page with options is
+    поставки.
+  rejected:
+    - {term: подготви, level: avoid, why: "Clear, but \"prepare\" does not say that something must be configured."}
+    - {term: инсталирај, level: error, why: "That is \"install\"."}
+  precedents:
+    - {source: aosp-framework-core, id: "core/res:ext_media_init_action", mk: "Постави", supports: true, era: before, date: '2016-11'}
+    - {source: aosp-systemui, id: "packages/SystemUI:dream_setup_button_setup", mk: "Поставете", supports: true, era: after}
+    - {source: nextcloud, id: "serverinfo:Set up", mk: "Постави", supports: true, era: after}
+    - {source: microsoft-terminology, id: "5783_111533_2488530", mk: "подготовка", supports: false, era: before}
+  examples:
+    - {en: "Set up later", mk: "Постави подоцна", where: button}
+  see: [set, install]
+  decided: null
+
+- id: manage
+  en: manage
+  pos: verb
+  definition: "To open the place where items are viewed, changed and removed."
+  mk: управувај со
+  forms: {imperative: управувај со, user_form: управувајте со, imperfective: управува со, noun: управување со, participle: управуван}
+  status: proposed
+  confidence: high
+  reason: >-
+    Always followed by со: Управувај со сметките. Without an object the button is just
+    Управувај. A long button may use the noun as a title: Управување со сметки.
+  rejected:
+    - {term: менаџирај, level: error, why: "Colloquial loanword."}
+    - {term: уреди, level: avoid, why: "That is \"edit\"."}
+  precedents:
+    - {source: chromium-desktop, id: "IDS_DICE_MIGRATION_CONFIRMATION_TOAST_BUTTON", mk: "Управувај", supports: true, era: before, date: '2020-02'}
+    - {source: chromium-android, id: "IDS_TAB_GRID_MANAGE_BUTTON_TEXT", mk: "Управувај", supports: true, era: before, date: '2020-02'}
+    - {source: microsoft-terminology, id: "23876_1091339_1485329", mk: "управува", supports: true, era: before}
+    - {source: kde, id: "kdebase/konqueror@4.4.5", mk: "Менаџирај...", supports: false, era: before, date: '2010-01'}
+  examples:
+    - {en: "Manage accounts", mk: "Управувај со сметките", where: button}
+  see: [edit]
+  decided: null
+
+# --- Files, output and connections ---
+
+- id: save
+  en: save
+  pos: verb
+  definition: >-
+    To store data or changes so that they are kept.
+  mk: зачувај
+  forms: {imperative: зачувај, user_form: зачувајте, perfective: зачува, imperfective: зачувува, noun: зачувување, participle: зачуван}
+  status: proposed
+  confidence: high
+  reason: >-
+    On the button in 25 projects against 6 for сними, which today means to record video or sound.
+  rejected:
+    - {term: сними, level: avoid, why: 'Older habit; now "record".'}
+    - {term: сочувај, level: avoid, why: Means to preserve.}
+  precedents:
+    - {source: aosp-framework-core, id: core/res:autofill_save_yes, mk: Зачувај, supports: true, era: before, date: '2022-09'}
+    - {source: chromium-desktop, id: IDS_SETTINGS_SECURITY_KEYS_SET_PIN_CONFIRM, mk: Зачувај, supports: true, era: before, date: '2020-02'}
+    - {source: microsoft-terminology, id: '5297_107243_1371509', mk: зачувај, supports: true, era: before}
+    - {source: nextcloud, id: bruteforce:Save, mk: Сними, supports: false, era: after}
+  examples:
+    - {en: Save changes, mk: Зачувај ги промените, where: button}
+    - {en: Saved, mk: Зачувано, where: message}
+  see: [keep, apply]
+  decided: null
+
+- id: open
+  en: open
+  pos: verb
+  definition: >-
+    To show the content of a file, folder or page, or to start an app.
+  mk: отвори
+  forms: {imperative: отвори, user_form: отворете, perfective: отвори, imperfective: отвора, noun: отворање, participle: отворен}
+  status: proposed
+  confidence: high
+  reason: >-
+    On the button in 21 projects; no rival.
+  rejected:
+    - {term: отвори се, level: error, why: Reflexive; the user opens something.}
+  precedents:
+    - {source: aosp-framework-core, id: core/res:whichViewApplicationLabel, mk: Отвори, supports: true, era: before, date: '2016-11'}
+    - {source: chromium-desktop, id: IDS_BOOKMARK_MANAGER_OPEN_DIALOG_CONFIRM, mk: Отвори, supports: true, era: before, date: '2020-02'}
+    - {source: microsoft-terminology, id: '21128_766863_1372586', mk: отвори, supports: true, era: before}
+  examples:
+    - {en: Open in new tab, mk: Отвори во ново јазиче, where: menu}
+  see: [close, view]
+  decided: null
+
+- id: import
+  en: import
+  pos: verb
+  definition: >-
+    To bring data from another app or file into this one.
+  mk: увези
+  forms: {imperative: увези, user_form: увезете, perfective: увезе, imperfective: увезува, noun: увоз, participle: увезен}
+  status: proposed
+  confidence: high
+  reason: >-
+    On the button in 15 projects against 6 for внеси. Its pair is извези. The noun is увоз.
+  rejected:
+    - {term: внеси, level: avoid, why: Older KDE and WordPress choice; means to enter or type in.}
+    - {term: импортирај, level: avoid, why: Loanword without need.}
+  precedents:
+    - {source: chromium-desktop, id: IDS_SETTINGS_IMPORT_COMMIT, mk: Увези, supports: true, era: before, date: '2020-02'}
+    - {source: microsoft-terminology, id: '2467_65001_441646', mk: увези, supports: true, era: before}
+    - {source: mio-poimnik-2009, id: import, mk: 'увоз, увези!', supports: true, era: before, date: '2009-09'}
+    - {source: firefox, id: certManager.ftl:certmgr-restore.label, mk: Увези, supports: true, era: before, date: '2022-11'}
+    - {source: kde, id: kdebase/keditbookmarks@4.4.5, mk: Внеси, supports: false, era: before, date: '2009-06'}
+  examples:
+    - {en: Import contacts, mk: Увези контакти, where: button}
+  see: [export, insert]
+  decided: null
+
+- id: export
+  en: export
+  pos: verb
+  definition: >-
+    To write data out in a form that another app can read.
+  mk: извези
+  forms: {imperative: извези, user_form: извезете, perfective: извезе, imperfective: извезува, noun: извоз, participle: извезен}
+  status: proposed
+  confidence: high
+  reason: >-
+    On the button in 10 projects against 3 for изнеси. The noun is извоз.
+  rejected:
+    - {term: изнеси, level: avoid, why: Older KDE choice; means to carry out.}
+    - {term: експортирај, level: avoid, why: Loanword without need; common in older community text.}
+  precedents:
+    - {source: chromium-desktop, id: IDS_SETTINGS_CERTIFICATE_MANAGER_V2_EXPORT_BUTTON_LABEL, mk: Извези, supports: true, era: before, date: '2020-02'}
+    - {source: microsoft-terminology, id: '7948_52504_2785762', mk: извези, supports: true, era: before}
+    - {source: firefox, id: certManager.ftl:certmgr-export.label, mk: Извези, supports: true, era: before, date: '2022-11'}
+    - {source: kde, id: kdelibs/kcmcrypto@4.4.5, mk: Изнеси, supports: false, era: before, date: '2007-11'}
+  examples:
+    - {en: Export as PDF, mk: Извези како PDF, where: menu}
+  see: [import, save]
+  decided: null
+
+- id: print
+  en: print
+  pos: verb
+  definition: >-
+    To produce a copy on paper.
+  mk: печати
+  forms: {imperative: печати, user_form: печатете, perfective: испечати, imperfective: печати, noun: печатење, participle: испечатен}
+  status: proposed
+  confidence: high
+  reason: >-
+    On the button in 16 projects. The button is imperfective by long habit; sentences about the
+    result use испечати.
+  rejected:
+    - {term: испечати, level: avoid, why: 'Correct, but unusual on the button.'}
+    - {term: принтај, level: error, why: Colloquial.}
+  precedents:
+    - {source: chromium-desktop, id: IDS_PRINT_PREVIEW_TITLE, mk: Печати, supports: true, era: before, date: '2020-02'}
+    - {source: aosp-frameworks-other, id: packages/PrintSpooler:print_button, mk: Печати, supports: true, era: before, date: '2016-11'}
+    - {source: firefox, id: browser.ftl:navbar-print.label, mk: Печати, supports: true, era: before, date: '2022-11'}
+    - {source: odoo, id: Print, mk: Испечати, supports: false, era: before, date: '2016-07'}
+  examples:
+    - {en: Print, mk: Печати, where: button}
+  decided: null
+
+- id: scan
+  en: scan
+  pos: verb
+  definition: "To go through files, a code or a paper with a scanner or program."
+  mk: скенирај
+  forms: {imperative: скенирај, user_form: скенирајте, perfective: скенира, imperfective: скенира, noun: скенирање, participle: скениран}
+  status: proposed
+  confidence: high
+  reason: >-
+    The same verb serves scanning a QR code, a document and a folder.
+  rejected:
+    - {term: скенувај, level: error, why: "Wrong formation; the verb is скенира."}
+  precedents:
+    - {source: chromium-chromeos, id: "IDS_SCANNING_DLC_NOTIFICATION_DISPLAY_SOURCE", mk: "Скенирај", supports: true, era: before, date: '2020-02'}
+    - {source: chromium-desktop, id: "IDS_DOWNLOAD_BUBBLE_SCAN", mk: "Скенирај", supports: true, era: before, date: '2020-02'}
+    - {source: microsoft-terminology, id: "13863_107546_441908", mk: "скенирај", supports: true, era: before}
+  examples:
+    - {en: "Scan QR code", mk: "Скенирај QR-код", where: button}
+  see: [search]
+  decided: null
+
+- id: send
+  en: send
+  pos: verb
+  definition: >-
+    To transmit a message or item to a person or service.
+  mk: испрати
+  forms: {imperative: испрати, user_form: испратете, perfective: испрати, imperfective: испраќа, noun: испраќање, participle: испратен}
+  status: proposed
+  confidence: high
+  reason: >-
+    On the button in 17 projects. Reserve it for messages and items; a form is поднеси.
+  rejected:
+    - {term: прати, level: avoid, why: Colloquial; also means to follow.}
+  precedents:
+    - {source: aosp-framework-core, id: core/res:whichSendToApplicationLabel, mk: Испрати, supports: true, era: before, date: '2016-11'}
+    - {source: chromium-desktop, id: IDS_GLIC_SELECTION_SUBMIT_PROMPT, mk: Испрати, supports: true, era: before, date: '2020-02'}
+    - {source: microsoft-terminology, id: '32213_1638658_1643998', mk: испрати, supports: true, era: before}
+    - {source: nextcloud, id: mail:Send, mk: Прати, supports: false, era: before, date: '2022-11'}
+  examples:
+    - {en: Send message, mk: Испрати порака, where: button}
+  see: [submit]
+  decided: null
+
+- id: connect
+  en: connect
+  pos: verb
+  definition: "To establish a link to a device, network or service."
+  mk: поврзи се
+  forms: {imperative: поврзи се, user_form: поврзете се, perfective: се поврзе, imperfective: се поврзува, noun: поврзување, participle: поврзан}
+  status: proposed
+  confidence: high
+  reason: >-
+    With се when the user or this device connects (Поврзи се со серверот), without се when
+    something else is connected (Поврзи уред).
+  rejected:
+    - {term: конектирај се, level: error, why: "Colloquial loanword."}
+    - {term: приклучи, level: avoid, why: "Means to plug in."}
+  precedents:
+    - {source: aosp-settings, id: "bluetooth_device_context_connect", mk: "Поврзи се", supports: true, era: before, date: '2016-11'}
+    - {source: microsoft-terminology, id: "15795_160318_442254", mk: "поврзи", supports: true, era: before}
+    - {source: chromium-desktop, id: "IDS_SERIAL_PORT_CHOOSER_CONNECT_BUTTON_TEXT", mk: "Поврзи", supports: true, era: before, date: '2020-02'}
+    - {source: gnome, id: "gftp:po/mk.po", mk: "Поврзи", supports: true, era: before, date: '2007-06'}
+  examples:
+    - {en: "Connect to server", mk: "Поврзи се со серверот", where: button}
+  see: [disconnect, link]
+  decided: null
+
+- id: disconnect
+  en: disconnect
+  pos: verb
+  definition: >-
+    To end the link to a device, network or service.
+  mk: прекини ја врската
+  forms: {imperative: прекини ја врската, user_form: прекинете ја врската, perfective: ја прекине врската, imperfective: ја прекинува врската, noun: прекинување на врската}
+  status: proposed
+  confidence: medium
+  reason: >-
+    Google's choice; Прекини врска is the shorter variant. Исклучи would say that the device is
+    turned off, and одврзи means to untie.
+  rejected:
+    - {term: исклучи, level: avoid, why: 'That is "turn off".'}
+    - {term: дисконектирај, level: avoid, why: Colloquial loanword found in a few older projects.}
+    - {term: одврзи се, level: error, why: Means to untie oneself.}
+  precedents:
+    - {source: aosp-systemui, id: packages/SystemUI:quick_settings_cast_disconnect, mk: Прекини ја врската, supports: true, era: after}
+    - {source: aosp-framework-core, id: core/res:media_route_controller_disconnect, mk: Прекини врска, supports: true, era: before, date: '2022-09'}
+    - {source: chromium-desktop, id: IDS_DISCONNECT_MYSELF_BUTTON, mk: Прекини врска, supports: true, era: before, date: '2021-05'}
+    - {source: gnome, id: nautilus:po/mk.po, mk: Исклучи, supports: false, era: before, date: '2012-01'}
+  examples:
+    - {en: Disconnected, mk: Врската е прекината, where: message}
+  see: [connect, turn-off]
+  decided: null
+
+- id: sync
+  en: sync
+  pos: verb
+  definition: "To make data the same in two or more places."
+  mk: синхронизирај
+  forms: {imperative: синхронизирај, user_form: синхронизирајте, perfective: синхронизира, imperfective: синхронизира, noun: синхронизирање, participle: синхронизиран}
+  status: proposed
+  confidence: high
+  reason: >-
+    The verb is undisputed. For the noun, the label of a feature is Синхронизација; the process
+    in progress is Се синхронизира….
+  rejected:
+    - {term: синхронизација, level: avoid, why: "The noun; right for a settings page, wrong for a command."}
+    - {term: усогласи, level: avoid, why: "Means to harmonise or agree."}
+  precedents:
+    - {source: aosp-framework-core, id: "core/res:contentServiceSync", mk: "Синхронизирај", supports: true, era: before, date: '2016-11'}
+    - {source: microsoft-terminology, id: "522_150129_442205", mk: "синхронизирај", supports: true, era: before}
+    - {source: aosp-settings, id: "sync_menu_sync_now", en: "Sync now", mk: "Синхронизирај сега", supports: true, era: before, date: '2016-11'}
+  examples:
+    - {en: "Sync now", mk: "Синхронизирај сега", where: button}
+  see: [refresh, update]
+  decided: null
+
+- id: install
+  en: install
+  pos: verb
+  definition: >-
+    To put an app or component on a device.
+  mk: инсталирај
+  forms: {imperative: инсталирај, user_form: инсталирајте, perfective: инсталира, imperfective: инсталира, noun: инсталирање, participle: инсталиран}
+  status: proposed
+  confidence: high
+  reason: >-
+    On the button in 15 projects; no native rival.
+  rejected:
+    - {term: воспостави, level: error, why: Means to establish.}
+  precedents:
+    - {source: chromium-desktop, id: IDS_OMNIBOX_PWA_INSTALL_ICON_LABEL, mk: Инсталирај, supports: true, era: before, date: '2020-02'}
+    - {source: microsoft-terminology, id: '1898_67709_441659', mk: инсталирај, supports: true, era: before}
+    - {source: firefox, id: override.ftl:nsis-install-btn, mk: Инсталирај, supports: true, era: before, date: '2022-11'}
+  examples:
+    - {en: Install update, mk: Инсталирај го ажурирањето, where: button}
+  see: [uninstall, set-up]
+  decided: null
+
+- id: uninstall
+  en: uninstall
+  pos: verb
+  definition: >-
+    To take an app or component off a device.
+  mk: деинсталирај
+  forms: {imperative: деинсталирај, user_form: деинсталирајте, perfective: деинсталира, imperfective: деинсталира, noun: деинсталирање, participle: деинсталиран}
+  status: proposed
+  confidence: high
+  reason: >-
+    On the button in 10 projects, among them Google and Microsoft.
+  rejected:
+    - {term: одинсталирај, level: avoid, why: Older KDE form.}
+    - {term: избриши, level: error, why: 'That is "delete"; uninstalling may leave the user''s data.'}
+  precedents:
+    - {source: chromium-desktop, id: IDS_UNINSTALL_BUTTON_TEXT, mk: Деинсталирај, supports: true, era: before, date: '2020-02'}
+    - {source: microsoft-terminology, id: '10261_125604_442013', mk: деинсталирај, supports: true, era: before}
+    - {source: mio-poimnik-2009, id: uninstall, mk: деинсталирај!, supports: true, era: before, date: '2009-09'}
+    - {source: kde, id: kdelibs/kdelibs4@4.4.5, mk: Одинсталирај, supports: false, era: before, date: '2010-01'}
+  examples:
+    - {en: Uninstall app, mk: Деинсталирај ја апликацијата, where: button}
+  see: [install, remove]
+  decided: null
+
+- id: register
+  en: register
+  pos: verb
+  definition: "To enter a device, app or person in a system."
+  mk: регистрирај
+  forms: {imperative: регистрирај, user_form: регистрирајте, perfective: регистрира, imperfective: регистрира, noun: регистрирање, participle: регистриран}
+  status: proposed
+  confidence: high
+  reason: >-
+    With се when users register themselves: Регистрирај се. The noun is регистрација.
+  rejected:
+    - {term: зачлени се, level: avoid, why: "Means to become a member of a club."}
+    - {term: пријави се, level: error, why: "Read as signing in or applying."}
+  precedents:
+    - {source: microsoft-terminology, id: "2596_335540_2775306", mk: "регистрирај", supports: true, era: before}
+    - {source: kde, id: "kdenetwork/kopete@4.4.5", mk: "Регистрирај", supports: true, era: before, date: '2007-02'}
+    - {source: wordpress-dev, id: "Register", mk: "Регистрирај се", supports: true, era: before, date: '2022-10'}
+  examples:
+    - {en: "Register device", mk: "Регистрирај уред", where: button}
+  decided: null
+
+- id: lock
+  en: lock
+  pos: verb
+  definition: >-
+    To block access or changes until a key, code or permission is given.
+  mk: заклучи
+  forms: {imperative: заклучи, user_form: заклучете, perfective: заклучи, imperfective: заклучува, noun: заклучување, participle: заклучен}
+  status: proposed
+  confidence: high
+  reason: >-
+    On the button in 5 projects. The noun (the padlock icon) is катанец or брава.
+  rejected:
+    - {term: блокирај, level: avoid, why: Means to block a person or an action.}
+  precedents:
+    - {source: aosp-framework-core, id: core/res:global_action_unrestricted_lock, mk: Заклучи, supports: true, era: after}
+    - {source: aosp-launcher3, id: ps_container_lock_title, mk: Заклучи, supports: true, era: after}
+    - {source: gnome, id: seahorse:po/mk.po, mk: Заклучи, supports: true, era: before, date: '2012-01'}
+  examples:
+    - {en: Lock now, mk: Заклучи сега, where: button}
+  see: [unlock]
+  decided: null
+
+- id: unlock
+  en: unlock
+  pos: verb
+  definition: >-
+    To give access again to something locked.
+  mk: отклучи
+  forms: {imperative: отклучи, user_form: отклучете, perfective: отклучи, imperfective: отклучува, noun: отклучување, participle: отклучен}
+  status: proposed
+  confidence: high
+  reason: >-
+    On the button in 8 projects.
+  rejected:
+    - {term: одклучи, level: error, why: 'Misspelling: од- becomes от- before к.'}
+    - {term: одблокирај, level: avoid, why: 'That is "unblock".'}
+  precedents:
+    - {source: aosp-framework-core, id: core/res:lockscreen_unlock_label, mk: Отклучи, supports: true, era: before, date: '2016-11'}
+    - {source: chromium-desktop, id: IDS_CRYPTO_MODULE_AUTH_DIALOG_OK_BUTTON_LABEL, mk: Отклучи, supports: true, era: before, date: '2020-02'}
+    - {source: microsoft-terminology, id: '22613_1050742_1832419', mk: отклучи, supports: true, era: before}
+  examples:
+    - {en: Unlock with PIN, mk: Отклучи со PIN-код, where: button}
+  see: [lock]
+  decided: null
+
+# --- Running, playing and updating ---
+
+- id: start
+  en: start
+  pos: verb
+  definition: "To begin an action or process."
+  mk: започни
+  forms: {imperative: започни, user_form: започнете, perfective: започне, imperfective: започнува, noun: започнување, participle: започнат}
+  status: proposed
+  confidence: medium
+  reason: >-
+    Google's verb. The English label is often a noun: the start of a range is Почеток. For a
+    program, service or server, Стартувај is the better verb.
+  rejected:
+    - {term: старт, level: avoid, why: "A noun; Microsoft's name for the Start menu."}
+    - {term: почни, level: avoid, why: "Correct, slightly more colloquial."}
+    - {term: стартувај, level: avoid, why: "Good for programs and services, odd for a conversation or a trial."}
+  precedents:
+    - {source: aosp-settings, id: "security_settings_face_enroll_education_start", mk: "Започни", supports: true, era: before, date: '2022-08'}
+    - {source: chromium-chromeos, id: "IDS_ASH_STATUS_TRAY_FOCUS_MODE_TOGGLE_START_BUTTON", mk: "Започни", supports: true, era: before, date: '2020-02'}
+    - {source: chromium-desktop, id: "IDS_GLIC_FRE_DIALOG_ACCEPT", en: "Start chat", mk: "Започни разговор", supports: true, era: after}
+    - {source: gnome, id: "gnome-disk-utility:po/mk.po", mk: "Стартувај", supports: false, era: before, date: '2011-12'}
+  examples:
+    - {en: "Start scan", mk: "Започни скенирање", where: button}
+  see: [stop, run, restart]
+  decided: null
+
+- id: stop
+  en: stop
+  pos: verb
+  definition: >-
+    To end a running action or process for good.
+  mk: запри
+  forms: {imperative: запри, user_form: запрете, perfective: запре, imperfective: запира, noun: запирање, participle: запрен}
+  status: proposed
+  confidence: medium
+  reason: >-
+    Google's most frequent form on the bare button. Android settings use сопри, a full synonym.
+    Three forms compete on the button: стоп in 7 projects, запри in 6 and стопирај in 6. Паузирај
+    keeps the place, откажи gives up before the end, исклучи turns a feature off.
+  rejected:
+    - {term: сопри, level: avoid, why: Correct; choose one of the two and keep it.}
+    - {term: стопирај, level: avoid, why: Loanword that several older projects have; запри says the same.}
+    - {term: стоп, level: avoid, why: 'A sign, not a verb.'}
+  precedents:
+    - {source: aosp-framework-core, id: core/res:lockscreen_transport_stop_description, mk: Запри, supports: true, era: before, date: '2016-11'}
+    - {source: chromium-desktop, id: IDS_SIDE_PANEL_ACTOR_TASK_CONTROL_STOP, mk: Запри, supports: true, era: before, date: '2020-02'}
+    - {source: kde, id: kdelibs/kio4@4.4.5, mk: Запри, supports: true, era: before, date: '2010-01'}
+    - {source: aosp-settings, id: service_stop, mk: Сопри, supports: false, era: before, date: '2022-08'}
+    - {source: microsoft-terminology, id: '1565_116540_441961', mk: престани, supports: false, era: before}
+  examples:
+    - {en: Stop scan, mk: Запри го скенирањето, where: button}
+  see: [start, pause, cancel, turn-off]
+  decided: null
+
+- id: pause
+  en: pause
+  pos: verb
+  definition: >-
+    To stop for a while so that the action can go on from the same place.
+  mk: паузирај
+  forms: {imperative: паузирај, user_form: паузирајте, perfective: паузира, imperfective: паузира, noun: паузирање, participle: паузиран}
+  status: proposed
+  confidence: medium
+  reason: >-
+    The bare label is more often the noun Пауза (18 projects against 6), and that is fine on a
+    player. As a command, and whenever an object follows, use Паузирај.
+  rejected:
+    - {term: пауза, level: avoid, why: The noun; acceptable on the button of a media player.}
+    - {term: запри, level: avoid, why: 'That is "stop".'}
+  precedents:
+    - {source: aosp-framework-core, id: core/res:accessibility_autoclick_pause, mk: Паузирај, supports: true, era: before, date: '2022-09'}
+    - {source: aosp-systemui, id: packages/SystemUI:screen_record_pause, mk: Паузирај, supports: true, era: before, date: '2022-09'}
+    - {source: firefox, id: downloads.ftl:downloads-cmd-pause.label, mk: Паузирај, supports: true, era: before, date: '2022-11'}
+    - {source: microsoft-terminology, id: '4932_91151_441836', mk: пауза, supports: false, era: before}
+  examples:
+    - {en: Pause upload, mk: Паузирај го прикачувањето, where: button}
+  see: [resume, stop, play]
+  decided: null
+
+- id: resume
+  en: resume
+  pos: verb
+  definition: >-
+    To go on with something that was paused.
+  mk: продолжи
+  forms: {imperative: продолжи, user_form: продолжете, perfective: продолжи, imperfective: продолжува, noun: продолжување, participle: продолжен}
+  status: proposed
+  confidence: high
+  reason: >-
+    On the button in 17 projects. Same word as "continue"; the pause before it makes the meaning
+    clear.
+  rejected:
+    - {term: отпаузирај, level: error, why: 'Coined word, found once in Chrome for iOS.'}
+  precedents:
+    - {source: aosp-framework-core, id: core/res:accessibility_autoclick_resume, mk: Продолжи, supports: true, era: before, date: '2022-09'}
+    - {source: microsoft-terminology, id: '17168_639983_1832342', mk: продолжи, supports: true, era: before}
+    - {source: mio-poimnik-2009, id: resume, mk: продолжи, supports: true, era: before, date: '2009-09'}
+    - {source: chromium-ios, id: IDS_IOS_ACTOR_WORKLOG_RESUME_TASK_BUTTON, en: Resume task, mk: Отпаузирај ја задачата, supports: false, era: after}
+  examples:
+    - {en: Resume upload, mk: Продолжи со прикачувањето, where: button}
+  see: [pause, continue, restart]
+  decided: null
+
+- id: play
+  en: play
+  pos: verb
+  definition: >-
+    To start sound, video or a slideshow.
+  mk: пушти
+  forms: {imperative: пушти, user_form: пуштете, perfective: пушти, imperfective: пушта, noun: пуштање, participle: пуштен}
+  status: proposed
+  confidence: medium
+  reason: >-
+    On the button in 13 projects, Microsoft and Android among them. Everyone says пушти музика.
+    Chrome often writes репродуцирај, which is long and formal; the noun репродукција remains useful
+    for "playback".
+  rejected:
+    - {term: репродуцирај, level: avoid, why: 'Correct, but heavy on a button.'}
+    - {term: свири, level: error, why: Means to play an instrument.}
+    - {term: играј, level: error, why: Means to play a game.}
+  precedents:
+    - {source: androidx, id: leanback/leanback/src/main:lb_playback_controls_play, mk: Пушти, supports: true, era: before, date: '2022-11'}
+    - {source: microsoft-terminology, id: '7108_318737_442928', mk: пушти, supports: true, era: before}
+    - {source: firefox, id: browserContext.ftl:main-context-menu-media-play.label, mk: Пушти, supports: true, era: before, date: '2022-11'}
+    - {source: chromium-desktop, id: IDS_READING_MODE_PREVIEW_TOOLTIP, mk: Репродуцирај, supports: false, era: before, date: '2020-02'}
+  examples:
+    - {en: Play video, mk: Пушти видео, where: button}
+  see: [pause, stop]
+  decided: null
+
+- id: run
+  en: run
+  pos: verb
+  definition: >-
+    To carry out a program, command, job or test.
+  mk: изврши
+  forms: {imperative: изврши, user_form: извршете, perfective: изврши, imperfective: извршува, noun: извршување, participle: извршен}
+  status: proposed
+  confidence: high
+  reason: >-
+    On the button in 8 projects. "Running" as a state is Се извршува. For a service that keeps
+    working, Стартувај and Работи are more natural.
+  rejected:
+    - {term: трчај, level: error, why: 'Literal: to run on foot.'}
+    - {term: стартувај, level: avoid, why: 'Good for programs and services, less so for a test or a query.'}
+  precedents:
+    - {source: chromium-chromeos, id: IDS_NETWORK_DIAGNOSTICS_RUN, mk: Изврши, supports: true, era: before, date: '2021-05'}
+    - {source: microsoft-terminology, id: '20099_694715_1372523', mk: изврши, supports: true, era: before}
+    - {source: gnome, id: gnome-panel:po/mk.po, mk: Изврши, supports: true, era: before, date: '2012-01'}
+    - {source: home-assistant, id: frontend:ui.panel.config.voice_assistants.debug.run, mk: Стартувај, supports: false, era: after}
+  examples:
+    - {en: Run now, mk: Изврши сега, where: button}
+  see: [start, schedule]
+  decided: null
+
+- id: schedule
+  en: schedule
+  pos: verb
+  definition: "To fix a time at which something will happen."
+  mk: закажи
+  forms: {imperative: закажи, user_form: закажете, perfective: закаже, imperfective: закажува, noun: закажување, participle: закажан}
+  status: proposed
+  confidence: medium
+  reason: >-
+    The English label is often the noun, распоред (a timetable). As a command it is Закажи, as
+    in Microsoft and WordPress.
+  rejected:
+    - {term: распореди, level: error, why: "Means to distribute or arrange in space."}
+    - {term: распоред, level: avoid, why: "The noun; right for a page or a field."}
+  precedents:
+    - {source: microsoft-terminology, id: "40081_2329246_2340034", mk: "закажи", supports: true, era: before}
+    - {source: chromium-desktop, id: "IDS_SCHEDULED_RESTART_SUBMENU_ITEM", en: "Schedule for later", mk: "Закажи за подоцна", supports: true, era: after}
+    - {source: wordpress-dev, id: "customizer changeset action/button label", mk: "Закажи", supports: true, era: before, date: '2022-10'}
+    - {source: kde, id: "kdebase/kdmgreet@4.4.5#@action:inmenu verb", mk: "Распореди...", supports: false, era: before, date: '2008-12'}
+  examples:
+    - {en: "Schedule backup", mk: "Закажи резервна копија", where: button}
+  see: [run]
+  decided: null
+
+- id: restart
+  en: restart
+  pos: verb
+  definition: >-
+    To stop a program or device and start it again.
+  mk: рестартирај
+  forms: {imperative: рестартирај, user_form: рестартирајте, perfective: рестартира, imperfective: рестартира, noun: рестартирање, participle: рестартиран}
+  status: proposed
+  confidence: high
+  reason: >-
+    On the button in 7 projects. To begin a task from the beginning is Започни одново, and to return
+    settings to their initial values is Ресетирај.
+  rejected:
+    - {term: престартирај, level: avoid, why: 'Older variant with a native prefix, in Microsoft and the government list.'}
+    - {term: рестартувај, level: error, why: Wrong formation.}
+  precedents:
+    - {source: aosp-framework-core, id: core/res:global_action_restart, mk: Рестартирај, supports: true, era: before, date: '2022-09'}
+    - {source: chromium-desktop, id: IDS_RELAUNCH_AND_UPDATE, mk: Рестартирај, supports: true, era: before, date: '2020-02'}
+    - {source: microsoft-terminology, id: '15294_99514_441887', mk: рестартирај, supports: true, era: before}
+    - {source: microsoft-terminology, id: '15294_99514_2785763', mk: престартирај, supports: false, era: before}
+  examples:
+    - {en: Restart now, mk: Рестартирај сега, where: button}
+  see: [reset, start, retry]
+  decided: null
+
+- id: retry
+  en: retry
+  pos: verb
+  definition: "To attempt a failed action once more. Also \"try again\"."
+  mk: обиди се повторно
+  forms: {imperative: обиди се повторно, user_form: обидете се повторно, perfective: се обиде повторно, imperfective: се обидува повторно, noun: повторен обид}
+  status: proposed
+  confidence: high
+  reason: >-
+    On a button the user tells the app to try, so the singular is right. In an error message the
+    app speaks to the user: Обидете се повторно.
+  rejected:
+    - {term: пробај пак, level: avoid, why: "Colloquial; used by Firefox and the Wikipedia projects."}
+    - {term: повтори, level: error, why: "That is \"redo\"."}
+  precedents:
+    - {source: androidx, id: "navigation/navigation-dynamic-features-fragment/src/main:retry", mk: "Обиди се повторно", supports: true, era: before, date: '2022-11'}
+    - {source: chromium-desktop, id: "IDS_SETTINGS_RETRY", mk: "Обиди се повторно", supports: true, era: before, date: '2020-02'}
+    - {source: aosp-framework-core, id: "core/res:lockscreen_pattern_wrong", en: "Try again", mk: "Обидете се повторно", supports: true, era: before, date: '2016-11'}
+    - {source: firefox, id: "downloads.ftl:downloads-cmd-retry.tooltiptext", mk: "Пробај пак", supports: false, era: before, date: '2022-11'}
+  examples:
+    - {en: "Retry", mk: "Обиди се повторно", where: button}
+    - {en: "Upload failed. Try again.", mk: "Прикачувањето не успеа. Обидете се повторно.", where: message}
+  see: [redo, restart]
+  decided: null
+
+- id: load
+  en: load
+  pos: verb
+  definition: >-
+    To bring data from storage or the network into the app.
+  mk: вчитај
+  forms: {imperative: вчитај, user_form: вчитајте, perfective: вчита, imperfective: вчитува, noun: вчитување, participle: вчитан}
+  status: proposed
+  confidence: high
+  reason: >-
+    On the button in 7 projects. Progress is Се вчитува…. The noun "load" (system load) is a
+    different word: оптовареност.
+  rejected:
+    - {term: товари, level: error, why: Means to load cargo.}
+  precedents:
+    - {source: microsoft-terminology, id: '15635_75737_1372468', mk: вчитај, supports: true, era: before}
+    - {source: chromium-desktop, id: IDS_HISTORY_CLUSTERS_LOAD_MORE_BUTTON_LABEL, en: Load more, mk: Вчитај повеќе, supports: true, era: before, date: '2022-11'}
+    - {source: firefox, id: deviceManager.ftl:devmgr-button-load.label, mk: Вчитај, supports: true, era: before, date: '2022-11'}
+  examples:
+    - {en: Loading…, mk: Се вчитува…, where: message}
+  see: [refresh, open]
+  decided: null
+
+- id: refresh
+  en: refresh
+  pos: verb
+  definition: >-
+    To show the current state of what is already on screen. Also "reload".
+  mk: освежи
+  forms: {imperative: освежи, user_form: освежете, perfective: освежи, imperfective: освежува, noun: освежување, participle: освежен}
+  status: proposed
+  confidence: high
+  reason: >-
+    On the button in 22 projects. Only the display is brought up to date; new data for an item or a
+    new version is ажурирај. For "reload" (loading the whole page again) use Повторно вчитај.
+  rejected:
+    - {term: ажурирај, level: error, why: 'That is "update".'}
+    - {term: обнови, level: avoid, why: Means to renew or restore.}
+    - {term: рефреширај, level: error, why: Colloquial loanword.}
+  precedents:
+    - {source: chromium-desktop, id: IDS_SETTINGS_CERTIFICATE_MANAGER_PROVISIONING_REFRESH, mk: Освежи, supports: true, era: before, date: '2020-02'}
+    - {source: aosp-documentsui, id: menu_refresh, mk: Освежи, supports: true, era: after}
+    - {source: microsoft-terminology, id: '10128_100700_441893', mk: освежи, supports: true, era: before}
+    - {source: firefox, id: dom.properties:dom.refresh, mk: Освежи, supports: true, era: before, date: '2022-11'}
+    - {source: chromium-desktop, id: IDS_EXTENSIONS_RELOAD_TERMINATED, en: Reload, mk: Повторно вчитај, supports: true, era: before, date: '2020-02'}
+  examples:
+    - {en: Refresh, mk: Освежи, where: button}
+  see: [update, sync, load]
+  decided: null
+
+- id: update
+  en: update
+  pos: verb
+  definition: >-
+    To bring data or software up to its current state.
+  mk: ажурирај
+  forms: {imperative: ажурирај, user_form: ажурирајте, perfective: ажурира, imperfective: ажурира, noun: ажурирање, participle: ажуриран}
+  status: proposed
+  confidence: high
+  reason: >-
+    On the button in 11 projects, for data and for software. Upgrade (надгради) moves to a higher
+    version or plan; refresh (освежи) only redraws what is shown.
+  rejected:
+    - {term: обнови, level: avoid, why: Means to renew or restore.}
+    - {term: освежи, level: error, why: 'That is "refresh".'}
+    - {term: поднови, level: avoid, why: Used by the Wikipedia projects; means to renew.}
+    - {term: надгради, level: avoid, why: 'Means "upgrade", a step to a higher version. The press and many websites use it for every update, so readers understand it.'}
+  precedents:
+    - {source: aosp-framework-core, id: core/res:autofill_update_yes, mk: Ажурирај, supports: true, era: before, date: '2022-09'}
+    - {source: chromium-desktop, id: IDS_EXTENSIONS_TOOLBAR_UPDATE_NOW, mk: Ажурирај, supports: true, era: before, date: '2020-02'}
+    - {source: microsoft-terminology, id: '14472_126262_442016', mk: ажурирај, supports: true, era: before}
+    - {source: mio-poimnik-2009, id: update, mk: 'ажурирање, ажурирај!', supports: true, era: before, date: '2009-09'}
+    - {source: mediawiki-core, id: botpasswords-label-update, mk: Поднови, supports: false, era: before, date: '2022-11'}
+  examples:
+    - {en: Update available, mk: Достапно е ажурирање, where: message}
+  see: [upgrade, refresh, sync]
+  decided: null
+
+- id: upgrade
+  en: upgrade
+  pos: verb
+  definition: >-
+    To move to a higher version, edition or plan.
+  mk: надгради
+  forms: {imperative: надгради, user_form: надградете, perfective: надгради, imperfective: надградува, noun: надградба, participle: надграден}
+  status: proposed
+  confidence: medium
+  reason: >-
+    The noun надградба is well established: the 2009 government list and Firefox have it as the
+    label. The verb is rarer but regular. Use it only for a step to a higher level; ordinary new
+    versions are ажурирање.
+  rejected:
+    - {term: ажурирај, level: avoid, why: 'That is "update".'}
+    - {term: унапреди, level: avoid, why: Means to improve or promote.}
+    - {term: апгрејдирај, level: error, why: Colloquial loanword.}
+  precedents:
+    - {source: mio-poimnik-2009, id: upgrade, mk: надградба, supports: true, era: before, date: '2009-09'}
+    - {source: microsoft-terminology, id: '9067_3665_441192', mk: софтверска надградба, supports: true, era: before}
+    - {source: wordpress-glossary, id: upgrade (noun), mk: надградба, supports: true, era: after}
+    - {source: aosp-settings, id: keywords_system_update_settings, en: 'upgrade, android', mk: 'надгради, Android', supports: true, era: before, date: '2022-08'}
+    - {source: kde3, id: kdeadmin/kpackage, mk: Надгради, supports: true, era: before, date: '2007-02'}
+  examples:
+    - {en: Upgrade to version 3, mk: Надгради на верзија 3, where: button}
+  see: [update, refresh]
+  decided: null
+
+- id: switch
+  en: switch
+  pos: verb
+  definition: "To go over to another account, mode or view."
+  mk: префрли се
+  forms: {imperative: префрли се, user_form: префрлете се, perfective: се префрли, imperfective: се префрла, noun: префрлање, participle: префрлен}
+  status: proposed
+  confidence: medium
+  reason: >-
+    With се and на when the user moves (Префрли се на друга сметка), without се when a thing is
+    moved (Префрли на PIN-код). The noun "switch" (the control) is прекинувач.
+  rejected:
+    - {term: смени, level: avoid, why: "That is \"change\"; fine as Смени сметка."}
+    - {term: премини, level: avoid, why: "Correct, but more formal."}
+  precedents:
+    - {source: aosp-settingslib, id: "packages/SettingsLib:user_switch_to_user", en: "Switch to %s", mk: "Префрли се на %s", supports: true, era: after}
+    - {source: chromium-desktop, id: "IDS_PROFILE_PICKER_PROFILE_SWITCH_SWITCH_BUTTON_LABEL", mk: "Префрли", supports: true, era: before, date: '2020-02'}
+    - {source: aosp-mediaprovider, id: "photopicker:photopicker_profile_banner_switch_button_label", mk: "Префрли", supports: true, era: after}
+    - {source: firefox, id: "accessible.properties:switch", mk: "Смени", supports: false, era: before, date: '2022-11'}
+  examples:
+    - {en: "Switch account", mk: "Префрли се на друга сметка", where: button}
+  see: [change, swap]
+  decided: null
+
+- id: use
+  en: use
+  pos: verb
+  definition: "To choose something for the task at hand."
+  mk: користи
+  forms: {imperative: користи, user_form: користете, imperfective: користи, noun: користење, participle: користен}
+  status: proposed
+  confidence: medium
+  reason: >-
+    Google writes Користи for a setting that stays in force and sometimes Употреби for one
+    occasion. Користи covers both. A single use may be made explicit: Употреби еднаш.
+  rejected:
+    - {term: употреби, level: avoid, why: "Correct; stresses a single use."}
+    - {term: искористи, level: avoid, why: "Means to use up or take advantage of."}
+  precedents:
+    - {source: aosp-settings, id: "nfc_main_switch_title", en: "Use NFC", mk: "Користи NFC", supports: true, era: before, date: '2022-08'}
+    - {source: androidx, id: "biometric/biometric/src/main:use_face_label", en: "Use face", mk: "Користи лик", supports: true, era: before, date: '2022-11'}
+    - {source: kde, id: "kdenetwork/kopete@4.4.5", mk: "Користи", supports: true, era: before, date: '2007-02'}
+    - {source: chromium-ios, id: "IDS_IOS_CREDENTIAL_PROVIDER_USE", mk: "Употреби", supports: false, era: before, date: '2022-11'}
+  examples:
+    - {en: "Use current location", mk: "Користи ја тековната локација", where: button}
+  see: [apply]
+  decided: null
+
+- id: tap
+  en: tap
+  pos: verb
+  definition: "To touch the screen briefly with a finger."
+  mk: допри
+  forms: {imperative: допри, user_form: допрете, perfective: допре, imperfective: допира, noun: допирање, participle: допрен}
+  status: proposed
+  confidence: high
+  reason: >-
+    Mostly in instructions, so usually Допрете. Click, with a mouse, is кликнете. If the same
+    text is shown on phones and computers, avoid both: Изберете „Зачувај“.
+  rejected:
+    - {term: тапни, level: error, why: "Colloquial; тапка is something else."}
+    - {term: кликни, level: avoid, why: "That is \"click\"."}
+    - {term: притисни, level: avoid, why: "That is \"press\", for keys and hardware buttons."}
+  precedents:
+    - {source: microsoft-terminology, id: "17513_648724_1644092", mk: "допри", supports: true, era: before}
+    - {source: aosp-systemui, id: "packages/SystemUI:tap_again", en: "Tap again", mk: "Допрете повторно", supports: true, era: before, date: '2022-09'}
+    - {source: chromium-android, id: "IDS_TIPS_PROMO_BOTTOM_SHEET_THIRD_STEP_PASSWORD_AUTOFILL", en: "Tap save", mk: "Допрете „Зачувај“", supports: true, era: after}
+  examples:
+    - {en: "Tap to open", mk: "Допрете за да отворите", where: message}
+  see: [select]
+  decided: null

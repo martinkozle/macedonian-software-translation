@@ -1,0 +1,1313 @@
+# Every source that an entry may cite. The key is the value of "source" in terms/*.yaml.
+# origin: professional = published by a company, institution or norm-setting body
+#         community    = volunteer translation
+#         unknown      = cannot be told, or machine help is probable; weak evidence
+# corpus: the files of the working corpus that hold the source, when their name is not the key itself
+# era: when the Macedonian text was written, seen from December 2022, when LLM translation became common:
+#      before, after, mixed (each precedent carries its own era) or unknown. Only "before" is independent evidence.
+# Data taken from the corpus on 2026-12-28. Licences are those recorded there; check the project
+# before you reuse more than single terms.
+
+# --- Norms and references ---
+
+pravopis-2017:
+  title: "Правопис на македонскиот јазик, 2nd edition (2017)"
+  publisher: "Institute for the Macedonian Language"
+  url: "https://web.archive.org/web/20190414161902id_/https://pravopis.mk/sites/default/files/Pravopis-2017.PDF"
+  licence: "Free for non-commercial use only; paraphrase, do not quote at length"
+  origin: professional
+  era: before
+  kind: norm
+  note: "The official orthography."
+
+drmj:
+  title: "Digital dictionary of the Macedonian language"
+  publisher: "drmj.eu (also makedonski.info)"
+  url: "http://drmj.eu/"
+  licence: "Not stated"
+  origin: professional
+  era: before
+  kind: dictionary
+  note: "Its official status is not stated on the site. Name the headword in id."
+
+friedman:
+  title: "V. Friedman, Macedonian (grammar chapter)"
+  publisher: "V. Friedman"
+  url: "https://www.coli.uni-saarland.de/%7Etania/Slavic/topics%20selection/Macedonian.pdf"
+  licence: "Copyrighted; cite only"
+  origin: professional
+  era: before
+  kind: grammar
+
+makedonskijazik-mk:
+  title: "makedonskijazik.mk, school grammar notes"
+  publisher: "makedonskijazik.mk"
+  url: "https://makedonskijazik.mk/2018/11/%D0%B2%D0%B8%D0%B4%D0%BE%D0%B2%D0%B8-%D0%BC%D0%BD%D0%BE%D0%B6%D0%B8%D0%BD%D0%B0-%D0%BA%D0%B0%D1%98-%D0%B8%D0%BC%D0%B5%D0%BD%D0%BA%D0%B8%D1%82%D0%B5.html"
+  licence: "Not stated"
+  origin: unknown
+  era: before
+  kind: grammar
+
+cldr:
+  title: "Unicode CLDR, Macedonian locale data"
+  publisher: "Unicode Consortium"
+  url: "https://github.com/unicode-org/cldr/blob/main/common/main/mk.xml"
+  licence: "Unicode License v3"
+  origin: professional
+  era: mixed
+  kind: locale data
+  note: "Dates, numbers and plural rules used by operating systems and browsers."
+
+microsoft-style-guide:
+  title: "Microsoft Macedonian Style Guide (2017)"
+  publisher: "Microsoft"
+  url: "https://aka.ms/macedonian-styleguide"
+  licence: "Copyrighted; cite only"
+  origin: professional
+  era: before
+  kind: style guide
+
+mozilla-style-guide:
+  title: "Mozilla style guide for Macedonian"
+  publisher: "Mozilla Macedonian team"
+  url: "https://github.com/mozilla-l10n/styleguides/blob/master/docs/mk/README.md"
+  licence: "CC BY 4.0"
+  origin: community
+  era: unknown
+  kind: style guide
+
+foss-rules-2004:
+  title: "Правила за локализација"
+  publisher: "Free Software Macedonia"
+  url: "https://web.archive.org/web/20210517184751/https://wiki.spodeli.org/%D0%9F%D1%80%D0%B0%D0%B2%D0%B8%D0%BB%D0%B0_%D0%B7%D0%B0_%D0%BB%D0%BE%D0%BA%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%98%D0%B0"
+  licence: "GNU FDL, as stated for the wiki in 2007"
+  origin: community
+  era: before
+  kind: style guide
+  note: "First written in 2004. Archived copy."
+
+gnome-common-mistakes:
+  title: "Чести грешки при превод на GNOME"
+  publisher: "Free Software Macedonia"
+  url: "https://wiki.spodeli.org/%D0%A7%D0%B5%D1%81%D1%82%D0%B8_%D0%B3%D1%80%D0%B5%D1%88%D0%BA%D0%B8_%D0%BF%D1%80%D0%B8_%D0%BF%D1%80%D0%B5%D0%B2%D0%BE%D0%B4_%D0%BD%D0%B0_GNOME.html"
+  licence: "GNU FDL, as stated for the wiki in 2007"
+  origin: community
+  era: unknown
+  kind: style guide
+
+# --- Corpus sources ---
+
+academic:
+  title: "Macedonian academic works, 1998 to 2021"
+  publisher: "Universities in Skopje, Štip and Bitola"
+  url: "https://repository.ukim.mk"
+  licence: "All rights with the authors; short quotations only"
+  origin: professional
+  era: before
+  kind: academic
+  corpus: [academic, finki-citable, src-official-terms]
+  note: "Theses, papers and course descriptions written in Macedonian, not translated. The id of a precedent names the work: ukim:N is https://repository.ukim.mk/handle/20.500.12188/N, ugd:N is https://eprints.ugd.edu.mk/N/, uklo:N is https://eprints.uklo.edu.mk/id/eprint/N/, F18… is a course at https://finki.ukim.mk/subject/F18…/. thesis:ugN and thesis:ukN are student theses in the first two of these repositories; book:, mickoski… and nkz2015 are textbooks, articles and a state classification, linked in GLOSSARY.md. The note gives author, year and page."
+
+androidx:
+  title: "AndroidX"
+  publisher: "Google"
+  url: "https://github.com/androidx/androidx"
+  licence: "Apache-2.0"
+  origin: professional
+  era: mixed
+  kind: translation
+
+ankidroid:
+  title: "AnkiDroid"
+  publisher: "AnkiDroid community (Crowdin)"
+  url: "https://github.com/ankidroid/Anki-Android"
+  licence: "GPL-3.0"
+  origin: community
+  era: before
+  kind: translation
+
+antennapod:
+  title: "AntennaPod"
+  publisher: "AntennaPod community"
+  url: "https://github.com/AntennaPod/AntennaPod/blob/HEAD/ui/i18n/src/main/res/values-mk/strings.xml"
+  licence: "GPL-3.0"
+  origin: community
+  era: after
+  kind: translation
+
+aosp-camera2:
+  title: "Android Camera2"
+  publisher: "Google"
+  url: "https://android.googlesource.com/platform/packages/apps/Camera2/+/refs/heads/android17-qpr2-release/res/values-mk/strings.xml"
+  licence: "Apache-2.0"
+  origin: professional
+  era: before
+  kind: translation
+
+aosp-documentsui:
+  title: "Android DocumentsUI (Files)"
+  publisher: "Google"
+  url: "https://android.googlesource.com/platform/packages/apps/DocumentsUI/"
+  licence: "Apache-2.0"
+  origin: professional
+  era: mixed
+  kind: translation
+
+aosp-downloadprovider:
+  title: "Android DownloadProvider"
+  publisher: "Google"
+  url: "https://android.googlesource.com/platform/packages/providers/DownloadProvider/"
+  licence: "Apache-2.0"
+  origin: professional
+  era: before
+  kind: translation
+
+aosp-framework-core:
+  title: "Android framework, core strings"
+  publisher: "Google"
+  url: "https://android.googlesource.com/platform/frameworks/base/+/refs/heads/android17-qpr2-release/core/res/res/values-mk/strings.xml"
+  licence: "Apache-2.0"
+  origin: professional
+  era: mixed
+  kind: translation
+
+aosp-frameworks-other:
+  title: "Android framework, other packages"
+  publisher: "Google"
+  url: "https://android.googlesource.com/platform/frameworks/base/"
+  licence: "Apache-2.0"
+  origin: professional
+  era: mixed
+  kind: translation
+
+aosp-gallery2:
+  title: "Android Gallery2 (photo editor)"
+  publisher: "Google"
+  url: "https://android.googlesource.com/platform/packages/apps/Gallery2/+/refs/heads/android17-qpr2-release/res/values-mk/filtershow_strings.xml"
+  licence: "Apache-2.0"
+  origin: professional
+  era: before
+  kind: translation
+  note: "Only the photo editor strings exist in Macedonian."
+
+aosp-launcher3:
+  title: "Android Launcher3"
+  publisher: "Google"
+  url: "https://android.googlesource.com/platform/packages/apps/Launcher3/"
+  licence: "Apache-2.0"
+  origin: professional
+  era: mixed
+  kind: translation
+
+aosp-mediaprovider:
+  title: "Android MediaProvider and photo picker"
+  publisher: "Google"
+  url: "https://android.googlesource.com/platform/packages/providers/MediaProvider/"
+  licence: "Apache-2.0"
+  origin: professional
+  era: mixed
+  kind: translation
+
+aosp-permissioncontroller:
+  title: "Android PermissionController"
+  publisher: "Google"
+  url: "https://android.googlesource.com/platform/packages/modules/Permission/"
+  licence: "Apache-2.0"
+  origin: professional
+  era: mixed
+  kind: translation
+
+aosp-settings:
+  title: "Android Settings"
+  publisher: "Google"
+  url: "https://android.googlesource.com/platform/packages/apps/Settings/"
+  licence: "Apache-2.0"
+  origin: professional
+  era: mixed
+  kind: translation
+
+aosp-settingslib:
+  title: "Android SettingsLib"
+  publisher: "Google"
+  url: "https://android.googlesource.com/platform/frameworks/base/+/refs/heads/android17-qpr2-release/packages/SettingsLib/"
+  licence: "Apache-2.0"
+  origin: professional
+  era: mixed
+  kind: translation
+
+aosp-systemui:
+  title: "Android SystemUI"
+  publisher: "Google"
+  url: "https://android.googlesource.com/platform/frameworks/base/+/refs/heads/android17-qpr2-release/packages/SystemUI/"
+  licence: "Apache-2.0"
+  origin: professional
+  era: mixed
+  kind: translation
+
+appstream:
+  title: "AppStream"
+  publisher: "AppStream community"
+  url: "https://i18n.debian.org/material/po/unstable/main/a/appstream/po/appstream_1.2.4-1_mk.po.gz"
+  licence: "LGPL-2.1"
+  origin: community
+  era: after
+  kind: translation
+
+audacity:
+  title: "Audacity"
+  publisher: "Audacity"
+  url: "https://github.com/audacity/audacity/blob/audacity3/locale/mk.po"
+  licence: "GPL-3.0"
+  origin: community
+  era: before
+  kind: translation
+  note: "About 4 % translated."
+
+blueman:
+  title: "Blueman"
+  publisher: "Blueman community"
+  url: "https://i18n.debian.org/material/po/unstable/main/b/blueman/po/blueman_2.4.4-1_mk.po.gz"
+  licence: "GPL-3.0"
+  origin: community
+  era: mixed
+  kind: translation
+
+briar:
+  title: "Briar"
+  publisher: "Briar community (Transifex)"
+  url: "https://github.com/briar/briar/blob/HEAD/briar-android/src/main/res/values-mk/strings.xml"
+  licence: "GPL-3.0"
+  origin: community
+  era: before
+  kind: translation
+
+chromium-android:
+  title: "Chrome for Android"
+  publisher: "Google"
+  url: "https://github.com/chromium/chromium"
+  licence: "BSD-3-Clause"
+  origin: professional
+  era: mixed
+  kind: translation
+
+chromium-chromeos:
+  title: "ChromeOS"
+  publisher: "Google"
+  url: "https://github.com/chromium/chromium"
+  licence: "BSD-3-Clause"
+  origin: professional
+  era: mixed
+  kind: translation
+
+chromium-desktop:
+  title: "Chromium, desktop and shared components"
+  publisher: "Google"
+  url: "https://github.com/chromium/chromium"
+  licence: "BSD-3-Clause"
+  origin: professional
+  era: mixed
+  kind: translation
+
+chromium-ios:
+  title: "Chrome for iOS"
+  publisher: "Google"
+  url: "https://github.com/chromium/chromium"
+  licence: "BSD-3-Clause"
+  origin: professional
+  era: mixed
+  kind: translation
+
+commons-android:
+  title: "Wikimedia Commons for Android"
+  publisher: "Wikimedia / translatewiki.net"
+  url: "https://github.com/commons-app/apps-android-commons"
+  licence: "Apache-2.0"
+  origin: community
+  era: mixed
+  kind: translation
+  note: "translatewiki.net; one shared vocabulary with the MediaWiki sources."
+
+debian-installer:
+  title: "Debian Installer"
+  publisher: "Debian"
+  url: "https://salsa.debian.org/installer-team/d-i/-/tree/master/packages/po"
+  licence: "GPL-2.0"
+  origin: community
+  era: mixed
+  kind: translation
+  note: "Mixes text from 2004 to 2026."
+
+deluge:
+  title: "Deluge"
+  publisher: "Deluge community"
+  url: "https://i18n.debian.org/material/po/unstable/main/d/deluge/deluge/i18n/deluge_2.2.1~dev0+20261122-2_mk.po.gz"
+  licence: "GPL-3.0"
+  origin: community
+  era: before
+  kind: translation
+
+django:
+  title: "Django"
+  publisher: "Django community (Transifex)"
+  url: "https://github.com/django/django"
+  licence: "BSD-3-Clause"
+  origin: community
+  era: mixed
+  kind: translation
+
+drupal:
+  title: "Drupal"
+  publisher: "Drupal community"
+  url: "https://ftp.drupal.org/files/translations/all/drupal/drupal-11.5.1.mk.po"
+  licence: "GPL-2.0"
+  origin: community
+  era: mixed
+  kind: translation
+
+fdroid:
+  title: "F-Droid"
+  publisher: "F-Droid community (Weblate)"
+  url: "https://github.com/f-droid/fdroidclient/blob/HEAD/app/src/main/res/values-mk/strings.xml"
+  licence: "GPL-3.0"
+  origin: community
+  era: mixed
+  kind: translation
+
+firefox:
+  title: "Firefox"
+  publisher: "Mozilla mk l10n team (Pontoon)"
+  url: "https://github.com/mozilla-l10n/firefox-l10n/tree/main/mk"
+  licence: "MPL-2.0"
+  origin: community
+  era: mixed
+  kind: translation
+
+foss-glossary-2010:
+  title: "Glossary of the KDE, GNOME and Mozilla teams (2010)"
+  publisher: "KDE/GNOME/Mozilla Macedonian teams"
+  url: "https://web.archive.org/web/20101101102556/http://wiki.lugola.net/Речник_на_термини"
+  licence: "GFDL-1.2"
+  origin: community
+  era: before
+  kind: glossary
+  note: "Marks which project used which word. Archived copy."
+
+freedombox:
+  title: "FreedomBox"
+  publisher: "FreedomBox community (Weblate)"
+  url: "https://github.com/freedombox/FreedomBox/blob/HEAD/freedombox/locale/mk/LC_MESSAGES/django.po"
+  licence: "AGPL-3.0"
+  origin: unknown
+  era: after
+  kind: translation
+  note: "Nearly all of it was entered within two days in November 2026, so machine help is probable. Do not count it as a precedent."
+
+ghostty:
+  title: "Ghostty"
+  publisher: "Ghostty community"
+  url: "https://github.com/ghostty-org/ghostty/blob/main/po/mk.po"
+  licence: "MIT"
+  origin: community
+  era: after
+  kind: translation
+  note: "Translated by native speakers; small but recent."
+
+gimagereader:
+  title: "gImageReader"
+  publisher: "gImageReader community"
+  url: "https://i18n.debian.org/material/po/unstable/main/g/gimagereader/po/gimagereader_3.4.5-1_mk.po.gz"
+  licence: "GPL-3.0"
+  origin: community
+  era: before
+  kind: translation
+
+gimp:
+  title: "GIMP"
+  publisher: "GIMP"
+  url: "https://i18n.debian.org/material/po/unstable/main/g/gimp/"
+  licence: "GPL-3.0"
+  origin: community
+  era: before
+  kind: translation
+
+gnome:
+  title: "GNOME"
+  publisher: "GNOME"
+  url: "https://www.debian.org/international/l10n/po/mk"
+  licence: "GPL or LGPL, see each package"
+  origin: community
+  era: before
+  kind: translation
+  note: "Many packages; no Macedonian work after January 2012."
+
+gnucash:
+  title: "GnuCash"
+  publisher: "GnuCash community"
+  url: "https://i18n.debian.org/material/po/unstable/main/g/gnucash/"
+  licence: "GPL-2.0"
+  origin: community
+  era: after
+  kind: translation
+
+gparted:
+  title: "GParted"
+  publisher: "GParted community"
+  url: "https://i18n.debian.org/material/po/unstable/main/g/gparted/po/gparted_1.8.0-1_mk.po.gz"
+  licence: "GPL-2.0"
+  origin: community
+  era: before
+  kind: translation
+
+gramps:
+  title: "Gramps"
+  publisher: "Gramps community (Weblate)"
+  url: "https://github.com/gramps-project/gramps/blob/HEAD/po/mk.po"
+  licence: "GPL-2.0"
+  origin: community
+  era: mixed
+  kind: translation
+
+gthumb:
+  title: "gThumb"
+  publisher: "gThumb"
+  url: "https://i18n.debian.org/material/po/unstable/main/g/gthumb/po/gthumb_3%3a3.12.12-1_mk.po.gz"
+  licence: "GPL-2.0"
+  origin: community
+  era: before
+  kind: translation
+  note: "Text from 2006."
+
+hexchat:
+  title: "HexChat"
+  publisher: "HexChat community"
+  url: "https://i18n.debian.org/material/po/unstable/main/z/zoitechat/po/zoitechat_2.19.1-1_mk.po.gz"
+  licence: "GPL-2.0"
+  origin: community
+  era: before
+  kind: translation
+
+home-assistant:
+  title: "Home Assistant"
+  publisher: "Home Assistant community (Lokalise)"
+  url: "https://pypi.org/project/home-assistant-frontend/20261223.0/"
+  licence: "Apache-2.0"
+  origin: community
+  era: after
+  kind: translation
+  note: "The share of machine translation cannot be told from the package."
+
+horde-imp:
+  title: "Horde IMP"
+  publisher: "Horde IMP community"
+  url: "https://i18n.debian.org/material/po/unstable/main/p/php-horde-imp/imp-6.2.27/locale/mk/LC_MESSAGES/php-horde-imp_6.2.27-3.1_imp.po.gz"
+  licence: "GPL-2.0"
+  origin: community
+  era: before
+  kind: translation
+  note: "Text from 2003."
+
+jellyfin:
+  title: "Jellyfin"
+  publisher: "Jellyfin community (Weblate)"
+  url: "https://github.com/jellyfin/jellyfin-web"
+  licence: "GPL-2.0"
+  origin: community
+  era: mixed
+  kind: translation
+
+jellyfin-android:
+  title: "Jellyfin for Android"
+  publisher: "Jellyfin community (Weblate)"
+  url: "https://github.com/jellyfin/jellyfin-android/blob/HEAD/app/src/main/res/values-mk/strings.xml"
+  licence: "GPL-2.0"
+  origin: community
+  era: after
+  kind: translation
+
+joomla:
+  title: "Joomla installer"
+  publisher: "Joomla community"
+  url: "https://github.com/joomla/joomla-cms"
+  licence: "GPL-2.0"
+  origin: community
+  era: after
+  kind: translation
+
+kde:
+  title: "KDE"
+  publisher: "KDE"
+  url: "https://download.kde.org/Attic/4.4.5/src/kde-l10n/kde-l10n-mk-4.4.5.tar.bz2"
+  licence: "GPL or LGPL, see each package"
+  origin: community
+  era: before
+  kind: translation
+  note: "Text from 2000 to 2010."
+
+kde3:
+  title: "KDE 3.5"
+  publisher: "KDE"
+  url: "https://download.kde.org/Attic/3.5.10/src/kde-i18n/kde-i18n-mk-3.5.10.tar.bz2"
+  licence: "GPL or LGPL, see each package"
+  origin: community
+  era: before
+  kind: translation
+  note: "Mostly the same strings as kde; not independent evidence."
+
+keepassdx:
+  title: "KeePassDX"
+  publisher: "KeePassDX community (Weblate)"
+  url: "https://github.com/Kunzisoft/KeePassDX/blob/HEAD/app/src/main/res/values-mk/strings.xml"
+  licence: "GPL-3.0"
+  origin: community
+  era: after
+  kind: translation
+
+kodi:
+  title: "Kodi"
+  publisher: "Kodi community (Weblate)"
+  url: "https://mirrors.kodi.tv/addons/omega/resource.language.mk_mk/"
+  licence: "GPL-2.0"
+  origin: community
+  era: before
+  kind: translation
+
+libreoffice:
+  title: "LibreOffice"
+  publisher: "The Document Foundation"
+  url: "https://github.com/LibreOffice/translations/tree/master/source/mk"
+  licence: "MPL-2.0"
+  origin: community
+  era: mixed
+  kind: translation
+  note: "Much of the wording is older than the dates in the files."
+
+libvirt:
+  title: "libvirt"
+  publisher: "libvirt community"
+  url: "https://i18n.debian.org/material/po/unstable/main/libv/libvirt/po/libvirt_12.10.0-2_mk.po.gz"
+  licence: "LGPL-2.1"
+  origin: community
+  era: before
+  kind: translation
+  note: "About 2 % translated."
+
+libzypp:
+  title: "libzypp"
+  publisher: "libzypp community"
+  url: "https://i18n.debian.org/material/po/unstable/main/libz/libzypp/po/libzypp_17.38.16-1_mk.po.gz"
+  licence: "GPL-2.0"
+  origin: community
+  era: mixed
+  kind: translation
+
+lineageos:
+  title: "LineageOS LineageParts"
+  publisher: "LineageOS (Crowdin community)"
+  url: "https://github.com/LineageOS/android_packages_apps_LineageParts"
+  licence: "Apache-2.0"
+  origin: community
+  era: mixed
+  kind: translation
+
+linux-misc:
+  title: "Other Linux packages"
+  publisher: "Many small projects, named in each corpus line"
+  url: "https://www.debian.org/international/l10n/po/mk"
+  licence: "See each package"
+  origin: community
+  era: mixed
+  kind: translation
+  note: "A collection of small catalogues, not one voice."
+
+mastodon:
+  title: "Mastodon"
+  publisher: "Mastodon community (Crowdin)"
+  url: "https://github.com/mastodon/mastodon/blob/HEAD/app/javascript/mastodon/locales/mk.json"
+  licence: "AGPL-3.0"
+  origin: community
+  era: mixed
+  kind: translation
+
+mate:
+  title: "MATE"
+  publisher: "MATE"
+  url: "https://www.debian.org/international/l10n/po/mk"
+  licence: "GPL or LGPL, see each package"
+  origin: community
+  era: before
+  kind: translation
+  note: "A fork of GNOME 2 with many inherited strings; not independent evidence."
+
+material-components-android:
+  title: "Material Components for Android"
+  publisher: "Google"
+  url: "https://github.com/material-components/material-components-android"
+  licence: "Apache-2.0"
+  origin: professional
+  era: mixed
+  kind: translation
+
+mediawiki-core:
+  title: "MediaWiki"
+  publisher: "Wikimedia / translatewiki.net"
+  url: "https://github.com/wikimedia/mediawiki"
+  licence: "GPL-2.0-or-later"
+  origin: community
+  era: mixed
+  kind: translation
+  note: "translatewiki.net; treat all Wikimedia sources as one voice."
+
+mediawiki-extensions:
+  title: "MediaWiki extensions"
+  publisher: "Wikimedia / translatewiki.net"
+  url: "https://github.com/wikimedia"
+  licence: "GPL-2.0-or-later"
+  origin: community
+  era: mixed
+  kind: translation
+  note: "translatewiki.net; one shared vocabulary with mediawiki-core."
+
+microsoft-terminology:
+  title: "Microsoft Terminology Collection"
+  publisher: "Microsoft"
+  url: "https://download.microsoft.com/download/b/2/d/b2db7a7c-8d33-47f3-b2c1-ee5e6445cf45/MicrosoftTermCollection.zip"
+  licence: "Microsoft terms of use; not an open licence"
+  origin: professional
+  era: mixed
+  kind: glossary
+  note: "Cite single terms only. Do not copy definitions or whole lists."
+
+mio-poimnik-2009:
+  title: "Поимник на македонски зборови од областа на информатичката технологија (2009)"
+  publisher: "Ministry of Information Society"
+  url: "https://web.archive.org/web/20180324132810/http://www.mio.gov.mk:80/files/pdf/POIMNIK.pdf"
+  licence: "Not stated"
+  origin: professional
+  era: before
+  kind: glossary
+  note: "Government dictionary, by a working group of linguists and engineers. The ministry's own copy is gone; the finance ministry still has one at http://arhiva.finance.gov.mk/wp-content/uploads/2009/09/POIMNIK.pdf (read 2026-12-28)."
+
+moodle:
+  title: "Moodle"
+  publisher: "Moodle community (AMOS)"
+  url: "https://download.moodle.org/langpack/5.0/"
+  licence: "GPL-3.0"
+  origin: community
+  era: mixed
+  kind: translation
+  note: "Many hands and ages; the least consistent large source."
+
+mozilla-terminology:
+  title: "Mozilla terminology for Macedonian"
+  publisher: "Mozilla mk l10n team, Pontoon term base"
+  url: "https://pontoon.mozilla.org/terminology/mk.tbx"
+  licence: "MPL-2.0 as recorded in the corpus; the file states none"
+  origin: community
+  era: mixed
+  kind: glossary
+
+newpipe:
+  title: "NewPipe"
+  publisher: "NewPipe community (Weblate)"
+  url: "https://github.com/TeamNewPipe/NewPipe"
+  licence: "GPL-3.0"
+  origin: community
+  era: mixed
+  kind: translation
+
+nextcloud:
+  title: "Nextcloud server and apps"
+  publisher: "Nextcloud community (Transifex)"
+  url: "https://github.com/nextcloud"
+  licence: "AGPL-3.0"
+  origin: community
+  era: mixed
+  kind: translation
+  note: "Several translators; mixes forms of address."
+
+nextcloud-android:
+  title: "Nextcloud for Android"
+  publisher: "Nextcloud community (Transifex)"
+  url: "https://github.com/nextcloud/android/blob/HEAD/app/src/main/res/values-mk/strings.xml"
+  licence: "AGPL-3.0/GPL-2.0"
+  origin: community
+  era: mixed
+  kind: translation
+
+nextcloud-deck-android:
+  title: "Nextcloud Deck for Android"
+  publisher: "Nextcloud community (Transifex)"
+  url: "https://github.com/stefan-niedermann/nextcloud-deck/blob/HEAD/app/src/main/res/values-mk/strings.xml"
+  licence: "GPL-3.0"
+  origin: community
+  era: mixed
+  kind: translation
+
+nextcloud-desktop:
+  title: "Nextcloud desktop client"
+  publisher: "Nextcloud community (Transifex)"
+  url: "https://github.com/nextcloud/desktop/blob/HEAD/translations/client_mk.ts"
+  licence: "GPL-2.0"
+  origin: community
+  era: mixed
+  kind: translation
+
+nextcloud-ios:
+  title: "Nextcloud for iOS"
+  publisher: "Nextcloud community (Transifex)"
+  url: "https://github.com/nextcloud/ios"
+  licence: "GPL-3.0"
+  origin: community
+  era: mixed
+  kind: translation
+
+nextcloud-music:
+  title: "Nextcloud Music"
+  publisher: "ownCloud/Nextcloud Music community"
+  url: "https://github.com/owncloud/music/blob/HEAD/l10n/mk/music.po"
+  licence: "AGPL-3.0"
+  origin: community
+  era: before
+  kind: translation
+
+nextcloud-notes-android:
+  title: "Nextcloud Notes for Android"
+  publisher: "Nextcloud community (Transifex)"
+  url: "https://github.com/nextcloud/notes-android/blob/HEAD/app/src/main/res/values-mk/strings.xml"
+  licence: "GPL-3.0"
+  origin: community
+  era: after
+  kind: translation
+
+odoo:
+  title: "Odoo"
+  publisher: "Odoo community (Transifex/Weblate)"
+  url: "https://github.com/odoo/odoo"
+  licence: "LGPL-3.0"
+  origin: community
+  era: before
+  kind: translation
+  note: "About 5 % translated."
+
+openstreetmap-website:
+  title: "OpenStreetMap website"
+  publisher: "OpenStreetMap / translatewiki.net"
+  url: "https://github.com/openstreetmap/openstreetmap-website/blob/HEAD/config/locales/mk.yml"
+  licence: "GPL-2.0"
+  origin: community
+  era: mixed
+  kind: translation
+  note: "translatewiki.net; one shared vocabulary with the MediaWiki sources."
+
+osm-id-editor:
+  title: "iD, the OpenStreetMap editor"
+  publisher: "OpenStreetMap iD (Transifex)"
+  url: "https://github.com/openstreetmap/iD/blob/HEAD/dist/locales/mk.min.json"
+  licence: "ISC"
+  origin: community
+  era: mixed
+  kind: translation
+
+osmand:
+  title: "OsmAnd"
+  publisher: "OsmAnd community (Weblate)"
+  url: "https://github.com/osmandapp/OsmAnd"
+  licence: "GPL-3.0"
+  origin: community
+  era: mixed
+  kind: translation
+
+owncloud:
+  title: "ownCloud"
+  publisher: "ownCloud community (Transifex)"
+  url: "https://github.com/owncloud/core"
+  licence: "AGPL-3.0"
+  origin: community
+  era: before
+  kind: translation
+  note: "Older layer of the Nextcloud vocabulary."
+
+owncloud-android:
+  title: "ownCloud for Android"
+  publisher: "ownCloud community (Transifex)"
+  url: "https://github.com/owncloud/android/blob/HEAD/owncloudApp/src/main/res/values-mk/strings.xml"
+  licence: "GPL-2.0"
+  origin: community
+  era: before
+  kind: translation
+
+paperless-ngx:
+  title: "Paperless-ngx"
+  publisher: "Paperless-ngx community (Crowdin)"
+  url: "https://github.com/paperless-ngx/paperless-ngx"
+  licence: "GPL-3.0"
+  origin: community
+  era: after
+  kind: translation
+  note: "Recent and consistent. Machine help is possible but not provable."
+
+phpmyadmin:
+  title: "phpMyAdmin"
+  publisher: "phpMyAdmin community (Weblate)"
+  url: "https://github.com/phpmyadmin/phpmyadmin/blob/HEAD/resources/po/mk.po"
+  licence: "GPL-2.0"
+  origin: community
+  era: mixed
+  kind: translation
+
+pidgin:
+  title: "Pidgin"
+  publisher: "Pidgin community"
+  url: "https://i18n.debian.org/material/po/unstable/main/p/pidgin/po/pidgin_2.14.14-1_mk.po.gz"
+  licence: "GPL-2.0"
+  origin: community
+  era: before
+  kind: translation
+
+piwigo:
+  title: "Piwigo"
+  publisher: "Piwigo community"
+  url: "https://github.com/Piwigo/Piwigo"
+  licence: "GPL-2.0"
+  origin: community
+  era: before
+  kind: translation
+
+roundcube:
+  title: "Roundcube"
+  publisher: "Roundcube community"
+  url: "https://github.com/roundcube/roundcubemail"
+  licence: "GPL-3.0"
+  origin: community
+  era: before
+  kind: translation
+
+shotwell:
+  title: "Shotwell"
+  publisher: "Shotwell community"
+  url: "https://i18n.debian.org/material/po/unstable/main/s/shotwell/po/shotwell_0.32.15-1.1_mk.po.gz"
+  licence: "LGPL-2.1"
+  origin: community
+  era: before
+  kind: translation
+
+signal-android:
+  title: "Signal for Android"
+  publisher: "Signal"
+  url: "https://github.com/signalapp/Signal-Android"
+  licence: "AGPL-3.0"
+  origin: unknown
+  era: mixed
+  kind: translation
+  note: "Who translates is not stated."
+
+signal-desktop:
+  title: "Signal desktop"
+  publisher: "Signal"
+  url: "https://github.com/signalapp/Signal-Desktop"
+  licence: "AGPL-3.0"
+  origin: unknown
+  era: mixed
+  kind: translation
+  note: "Who translates is not stated."
+
+smplayer:
+  title: "SMPlayer"
+  publisher: "SMPlayer"
+  url: "https://github.com/smplayer-dev/smplayer/blob/master/src/translations/smplayer_mk.ts"
+  licence: "GPL-2.0"
+  origin: community
+  era: before
+  kind: translation
+
+supertuxkart:
+  title: "SuperTuxKart"
+  publisher: "SuperTuxKart community"
+  url: "https://i18n.debian.org/material/po/unstable/main/s/supertuxkart/data/po/supertuxkart_1.5-3_mk.po.gz"
+  licence: "GPL-3.0"
+  origin: community
+  era: before
+  kind: translation
+
+synaptic:
+  title: "Synaptic"
+  publisher: "Synaptic community"
+  url: "https://i18n.debian.org/material/po/unstable/main/s/synaptic/po/synaptic_0.92_mk.po.gz"
+  licence: "GPL-2.0"
+  origin: community
+  era: before
+  kind: translation
+
+thunderbird:
+  title: "Thunderbird"
+  publisher: "Thunderbird"
+  url: "https://github.com/thunderbird/thunderbird-l10n/tree/main/mk"
+  licence: "MPL-2.0"
+  origin: community
+  era: mixed
+  kind: translation
+
+timeshift:
+  title: "Timeshift"
+  publisher: "Timeshift community"
+  url: "https://i18n.debian.org/material/po/unstable/main/t/timeshift/po/timeshift_26.11.1-1_mk.po.gz"
+  licence: "GPL-3.0"
+  origin: community
+  era: after
+  kind: translation
+
+transmission:
+  title: "Transmission"
+  publisher: "Transmission community"
+  url: "https://github.com/transmission/transmission/blob/HEAD/po/mk.po"
+  licence: "GPL-2.0"
+  origin: community
+  era: before
+  kind: translation
+
+uptime-kuma:
+  title: "Uptime Kuma"
+  publisher: "Uptime Kuma community (Weblate)"
+  url: "https://github.com/louislam/uptime-kuma/blob/HEAD/src/lang/mk.json"
+  licence: "MIT"
+  origin: community
+  era: after
+  kind: translation
+
+vlc:
+  title: "VLC"
+  publisher: "VideoLAN"
+  url: "https://code.videolan.org/videolan/vlc/-/blob/master/po/mk.po"
+  licence: "GPL-2.0"
+  origin: community
+  era: before
+  kind: translation
+  note: "About 2 % translated."
+
+wikipedia-android:
+  title: "Wikipedia for Android"
+  publisher: "Wikimedia / translatewiki.net"
+  url: "https://github.com/wikimedia/apps-android-wikipedia"
+  licence: "Apache-2.0"
+  origin: community
+  era: mixed
+  kind: translation
+  note: "translatewiki.net."
+
+wikipedia-ios:
+  title: "Wikipedia for iOS"
+  publisher: "Wikimedia / translatewiki.net"
+  url: "https://github.com/wikimedia/wikipedia-ios/blob/HEAD/Wikipedia/Localizations/mk.lproj/Localizable.strings"
+  licence: "MIT"
+  origin: community
+  era: mixed
+  kind: translation
+  note: "translatewiki.net."
+
+wordpress:
+  title: "WordPress 6.0"
+  publisher: "WordPress Macedonian team"
+  url: "https://downloads.wordpress.org/translation/core/6.0.19/mk_MK.zip"
+  licence: "GPL-2.0"
+  origin: community
+  era: before
+  kind: translation
+
+wordpress-dev:
+  title: "WordPress, development version"
+  publisher: "WordPress Macedonian team"
+  url: "https://translate.wordpress.org/locale/mk/default/wp/dev/"
+  licence: "GPL-2.0"
+  origin: community
+  era: mixed
+  kind: translation
+  note: "Contains most of wordpress. A bulk import of November 2026, probably machine-assisted, is marked unknown in the corpus and must not be cited."
+
+wordpress-glossary:
+  title: "WordPress glossary for Macedonian"
+  publisher: "WordPress Macedonian team"
+  url: "https://translate.wordpress.org/locale/mk/default/glossary/"
+  licence: "not stated on the glossary page"
+  origin: community
+  era: mixed
+  kind: glossary
+  note: "Names rejected words, with comments."
+
+znuny:
+  title: "Znuny"
+  publisher: "Znuny community"
+  url: "https://i18n.debian.org/material/po/unstable/non-free/z/znuny/i18n/Znuny/znuny_6.5.27-1_Znuny.mk.po.gz"
+  licence: "GPL-3.0"
+  origin: community
+  era: before
+  kind: translation
+
+
+# --- Language experts and lists for editors ---
+# From here on: date = when the text was written or crawled; grade = A to D, explained in STYLE.md under "Grades".
+
+makedonski-gov:
+  title: "Official digital dictionary of the Macedonian language"
+  publisher: "Institute for the Macedonian Language"
+  url: "https://makedonski.gov.mk"
+  licence: "All rights reserved; facts only"
+  origin: professional
+  era: unknown
+  date: "undated; the text goes back to the printed dictionary"
+  grade: D
+  kind: dictionary
+  note: "Read only as extracts shown by a search engine, not on the site itself."
+
+murgoski:
+  title: "Мургоски, large English-Macedonian dictionary"
+  publisher: "Зозе Мургоски"
+  url: "https://zoze.mk/"
+  licence: "All rights reserved; facts only, no copied entries"
+  origin: professional
+  era: unknown
+  date: "undated online text of a published dictionary"
+  grade: D
+  kind: dictionary
+  note: "Five words were looked up by hand on 2026-12-28: map, background, hash, list, tab."
+
+mickoski-2024:
+  title: "Мицкоски, „Неологизми на македонските ИКТ-форуми“, Новоречје 11, pp. 44–51"
+  publisher: "Новоречје"
+  url: "https://www.reci.org.rs/wp-content/uploads/2024/12/mickoski-11-44.pdf"
+  licence: "All rights reserved; short quotations"
+  origin: professional
+  era: after
+  date: "2024"
+  grade: D
+  kind: expert
+  corpus: src-debates
+  note: "Expert opinion. The author also took part in the 2009 government list, coordinated the Macedonian Windows 7 and wrote the 2021 thesis ukim:16223: one voice, not four."
+
+mitkovska-2024:
+  title: "Митковска, Linguistic Interactions: The Influence of English on Macedonian, Balkan Research Journal 1(1)"
+  publisher: "International Balkan University"
+  url: "https://brj.ibupress.com/uploads/2024/11/ibu_journal_BRJ_1.pdf"
+  licence: "All rights reserved; short quotations"
+  origin: professional
+  era: after
+  date: "2024-11"
+  grade: D
+  kind: expert
+  corpus: src-debates
+  note: "Expert opinion of a linguist, with counts from her own press corpus of 2016."
+
+geroski-2009:
+  title: "Героски, „Научи да пишуваш“, handbook for journalists"
+  publisher: "Бранко Героски"
+  url: "https://plusinfo.mk/nauchi-da-pishuvash-2-na-pochetokot-beshe-zborot-kako-da-go-izberam-vistinskiot/"
+  licence: "All rights reserved; short quotations"
+  origin: professional
+  era: before
+  date: "2009; on the web since 2020-04"
+  grade: C
+  kind: expert
+  corpus: src-debates
+  note: "An editor and journalist, not a linguist."
+
+culture-ministry-2012:
+  title: "Ministry of Culture, word list for editors of translated literature"
+  publisher: "Ministry of Culture"
+  url: "https://off.net.mk/files/statija/2014/12/10/glosar.pdf"
+  licence: "Not stated; short quotations"
+  origin: professional
+  era: before
+  date: "file made in 2012-05, public since 2014-12"
+  grade: B
+  kind: norm
+  corpus: src-debates
+  note: "Criticised in public when it appeared, though not for the words cited here."
+
+wikipedia-mk-debates:
+  title: "Discussions of the Macedonian Wikipedia about words"
+  publisher: "Editors of the Macedonian Wikipedia"
+  url: "https://mk.wikipedia.org/"
+  licence: "CC BY-SA 4.0"
+  origin: community
+  era: mixed
+  date: "2009 and 2010"
+  grade: C
+  kind: discussion
+  corpus: src-debates
+  note: "Editors are cited by role only."
+
+# --- What people read and write in Macedonian ---
+# Counted, not translated software. The numbers stand in the evidence of an entry.
+
+school-books:
+  title: "Computing textbooks and programmes for Macedonian schools"
+  publisher: "Ministry of Education and Bureau for the Development of Education"
+  url: "https://www.e-ucebnici.mon.gov.mk/"
+  licence: "All rights reserved, personal use only; author, title and page, no quotations"
+  origin: professional
+  era: before
+  date: "2001 to 2022"
+  grade: A
+  kind: school
+  note: "Counted in voices: one team of authors is one voice, and the state programmes together are one."
+
+handbooks:
+  title: "Public handbooks and training texts on computing and online safety"
+  publisher: "Universities, agencies of the state and training projects"
+  url: "https://eprints.ugd.edu.mk/7304/"
+  licence: "All rights with the authors; short quotations"
+  origin: professional
+  era: before
+  date: "to 2022"
+  grade: B
+  kind: handbook
+  note: "The address is one of them, Гелев 2009. Counted in voices."
+
+film-textbook-2024:
+  title: "Митрикески, „Филмот како уметност – од снимање до премиера“, part 3"
+  publisher: "Ss. Cyril and Methodius University, Faculty of Dramatic Arts"
+  url: "https://archive.ukim.edu.mk/e-izdanija/FDU/Filmot-kako-umetnost-od-snimanje-do-premiera-tret-del.pdf"
+  licence: "All rights with the author; short quotations"
+  origin: professional
+  era: after
+  date: "2024"
+  grade: D
+  kind: academic
+  corpus: src-photo-devices
+  note: "Later than the cut-off, but an original textbook by a teacher of film."
+
+device-manuals:
+  title: "Macedonian manuals of cameras, printers and phones"
+  publisher: "Epson, Nokia, Sony"
+  url: "https://helpguide.sony.net/ilc/1930/v1/mk/print.pdf"
+  licence: "All rights with the manufacturers; short quotations"
+  origin: professional
+  era: before
+  date: "Epson 2007 to 2009, Nokia 2010, Sony 2020"
+  grade: B
+  kind: manual
+  corpus: src-photo-devices
+  note: "The address is one of them. One manufacturer is one voice."
+
+finki-teaching:
+  title: "Teaching material and thesis titles of the Faculty of Computer Science and Engineering (FINKI), Skopje"
+  publisher: "Ss. Cyril and Methodius University, Skopje"
+  url: "https://finki.ukim.mk/"
+  licence: "Course material is not public: counts only"
+  origin: professional
+  era: before
+  date: "to 2022-11"
+  grade: A
+  kind: academic
+  note: "Counted in teachers. Titles and summaries of 2,477 theses are public and were counted separately."
+
+public-services:
+  title: "Macedonian sites and guides of the state, banks and telecoms"
+  publisher: "Several"
+  url: "https://uslugi.gov.mk/"
+  licence: "All rights with the publishers; short quotations"
+  origin: professional
+  era: mixed
+  date: "to 2026; only text to 2022-11 is counted"
+  grade: C
+  kind: usage
+  note: "Counted in institutions."
+
+site-interfaces-2022:
+  title: "Buttons and menus of Macedonian websites, autumn 2022"
+  publisher: "Read from Common Crawl CC-MAIN-2022-40"
+  url: "https://data.commoncrawl.org/crawl-data/CC-MAIN-2022-40/index.html"
+  licence: "Rights with each site; counts only"
+  origin: unknown
+  era: before
+  date: "2022-09-24 to 2022-10-07"
+  grade: C
+  kind: usage
+  note: "889 sites, most of them a random draw, by 833 voices: sites of one owner or with the same text are one voice. Much of the wording comes from WordPress."
+
+it-media:
+  title: "Macedonian news sites and blogs about technology"
+  publisher: "it.mk, smartportal.mk and others"
+  url: "https://it.mk/"
+  licence: "All rights with the publishers; short quotations"
+  origin: professional
+  era: before
+  date: "2007 to 2022"
+  grade: C
+  kind: usage
+  note: "Counted in sites."
+
+webcorpus:
+  title: "Macedonian web pages about computing, from FineWeb-2 and HPLT v2.0"
+  publisher: "Hugging Face; HPLT project"
+  url: "https://huggingface.co/datasets/HuggingFaceFW/fineweb-2"
+  licence: "ODC-By 1.0 and CC0 for the collections; the texts belong to the sites"
+  origin: unknown
+  era: before
+  date: "crawled 2013-05 to 2022-11"
+  grade: C
+  kind: usage
+  corpus: src-webcorpus
+  note: "237,590 documents on 4,074 sites after removing copies and pages that looked machine-translated. Counted in documents and sites."
+
+macedonian-forums:
+  title: "Macedonian forums about computers and everyday life"
+  publisher: "forum.it.mk, forum.kajgana.com, forum.femina.mk, forum.carclub.mk, ringeraja.mk and others"
+  url: "https://forum.it.mk/"
+  licence: "Rights with the authors of the posts; counts only"
+  origin: community
+  era: before
+  date: "to 2022-11"
+  grade: C
+  kind: usage
+  note: "Counted in writers. Two samples are kept apart: about 2,787 writers on it.mk, kajgana and femina, about 524 on the others."
+
+# --- Translated texts that are not software ---
+
+setimes:
+  title: "SETimes, news of the Southeast European Times"
+  publisher: "OPUS"
+  url: "https://opus.nlpl.eu/SETIMES"
+  licence: "CC BY-SA"
+  origin: professional
+  era: before
+  date: "2002 to 2013"
+  grade: B
+  kind: translation
+  corpus: src-parallel
+
+ted2020:
+  title: "TED talks, reviewed volunteer subtitles"
+  publisher: "OPUS"
+  url: "https://opus.nlpl.eu/TED2020"
+  licence: "TED Talks Usage Policy; counts only"
+  origin: community
+  era: before
+  date: "to 2020"
+  grade: B
+  kind: translation
+  corpus: src-parallel
+
+globalvoices:
+  title: "Global Voices, volunteer news translation"
+  publisher: "OPUS"
+  url: "https://opus.nlpl.eu/GlobalVoices"
+  licence: "CC BY 3.0"
+  origin: community
+  era: before
+  date: "2007 to 2018"
+  grade: B
+  kind: translation
+  corpus: src-parallel
+
+macocu:
+  title: "MaCoCu, sentence pairs from Macedonian websites"
+  publisher: "OPUS"
+  url: "https://opus.nlpl.eu/MaCoCu"
+  licence: "CC0 for the collection; the texts belong to the sites; counts only"
+  origin: unknown
+  era: before
+  date: "crawled in 2021"
+  grade: C
+  kind: translation
+  corpus: src-parallel
+  note: "Lines without an address. Some were translated by machine."

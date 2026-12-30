@@ -1,0 +1,617 @@
+entry	scope	from	english	macedonian	projects	strings
+STYLE	text	professional	^(delete|remove|discard|clear|erase|empty)\b[^.]*\?$		3	51
+STYLE	text	professional	^(delete|remove|discard|clear|erase|empty)\b[^.]*\?$	Да се	2	45
+STYLE	text	all	\bare you sure	Дали сте сигурни	29	311
+STYLE	text	all	\bare you sure	(Дали )?сигурно сакате	10	69
+STYLE	text	google	\bare you sure	Дали сте сигурни	2	16
+STYLE	text	google	\bare you sure	(Дали )?сигурно сакате	2	18
+STYLE	text	professional	^(cannot|can't|could not|couldn't|unable to)\b		3	296
+STYLE	text	professional	^(cannot|can't|could not|couldn't|unable to)\b	не може да се	3	232
+STYLE	text	all	^(cannot|can't|could not|couldn't|unable to)\b	не можам	25	2036
+STYLE	text	all	\berror (has )?occurr	настана	13	124
+STYLE	text	all	\berror (has )?occurr	се појави	18	121
+STYLE	text	professional	\berror (has )?occurr	настана	2	24
+STYLE	text	professional	\berror (has )?occurr	се појави	1	4
+STYLE	text	professional	^always (show|use|allow|ask|open|display|hide|keep|save|play|start|run|enable|download|translate)\b		4	67
+STYLE	text	professional	^always (show|use|allow|ask|open|display|hide|keep|save|play|start|run|enable|download|translate)\b	секогаш (прикажувај|користи|употребувај|дозволувај|прашувај|отворај|кри|чувај|зачувувај|пуштај|започнувај|извршувај|овозможувај|преземај|преведувај)	3	53
+STYLE	text	professional	^always (show|use|allow|ask|open|display|hide|keep|save|play|start|run|enable|download|translate)\b	секогаш (прикажи|употреби|дозволи|прашај|отвори|скриј|сокриј|зачувај|пушти|започни|изврши|овозможи|преземи|преведи)	3	6
+STYLE	label	all	(enabled|disabled)		25	80
+STYLE	label	all	(enabled|disabled)	.*но	21	54
+STYLE	label	all	unknown		28	73
+STYLE	label	all	unknown	непознато	22	43
+STYLE	text	professional	\bplease\b		3	393
+STYLE	text	professional	\bplease\b	(ве )?молиме?	2	7
+STYLE	text	all	.	неможе	14	326
+STYLE	text	professional	.	неможе	1	2
+tab.page	text	all	\btabs?\b(?! key)	ливч	4	332
+tab.page	text	all	\btabs?\b(?! key)	таб(?!л|ул)	12	52
+slideshow	text	all	\bslide\W?shows?\b	презентаци	4	24
+account	label	all	account	сметка	14	27
+account	text	all	\baccount(s|es|ed|ing)?\b	сметк	27	1646
+account	text	all	\baccount(s|es|ed|ing)?\b		31	1816
+username	text	all	\busernam(e|es|s|ed|ing)?\b	корисничк\w* им	30	553
+username	text	all	\busernam(e|es|s|ed|ing)?\b		30	625
+display-name	label	all	display name	име за приказ	4	4
+administrator	text	all	\badministrator(s|es|ed|ing)?\b	администратор	23	660
+administrator	text	all	\badministrator(s|es|ed|ing)?\b		25	676
+role	text	all	\brole(s|es|ed|ing)?\b	улог	14	242
+role	text	all	\brole(s|es|ed|ing)?\b		14	257
+sign-in.verb	text	all	\blog ?in\b|\bsign ?in\b	најав	28	859
+sign-in.verb	text	all	\blog ?in\b|\bsign ?in\b	пријав	12	46
+sign-in.noun	label	all	log ?in	најава	10	29
+sign-in.noun	label	all	log ?in	пријавување	2	3
+sign-up.verb	text	all	\bsign\W*up(s|es|ed|ing)?\b	зачлен	3	13
+sign-up.verb	text	all	\bsign\W*up(s|es|ed|ing)?\b	запиш	1	1
+password	text	all	\bpassword(s|es|ed|ing)?\b	лозинк	39	2618
+password	text	all	\bpassword(s|es|ed|ing)?\b		40	2660
+passphrase	text	all	\bpassphras(e|es|s|ed|ing)?\b	лозинк	9	100
+passphrase	text	all	\bpassphras(e|es|s|ed|ing)?\b	тајн\w* фраз	3	81
+passphrase	text	all	\bpassphras(e|es|s|ed|ing)?\b	пристапн\w* фраз	1	5
+passkey	text	all	\bpasskey(s|es|ed|ing)?\b	криптографск	1	33
+two-factor-authentication	text	all	\btwo\W*factor\W*authentication(s|es|ed|ing)?\b	двофакторн	2	17
+authentication	text	all	\bauthentication(s|es|ed|ing)?\b	автентикац	16	155
+authentication	text	all	\bauthentication(s|es|ed|ing)?\b	автентификац	4	18
+authorization	text	all	\bauthorization(s|es|ed|ing)?\b	авторизац	13	83
+verify	text	all	\bverify(s|es|ed|ing)?\b	потврд	13	150
+verify	text	all	\bverify(s|es|ed|ing)?\b	провер	16	99
+recovery	text	all	\brecover(y|ed|ing)?\b	вра[тќ]	10	46
+recovery	text	all	\brecover(y|ed|ing)?\b	обнов	9	32
+session	text	all	\bsession(s|es|ed|ing)?\b	сеси[ји]	29	678
+session	text	all	\bsession(s|es|ed|ing)?\b		31	726
+encryption	text	all	\bencryption(s|es|ed|ing)?\b	енкрипц	12	110
+encryption	text	all	\bencryption(s|es|ed|ing)?\b	криптир	4	181
+encryption	text	all	\bencryption(s|es|ed|ing)?\b	шифрир	8	58
+encrypt	text	all	\bencrypt(s|es|ed|ing)?\b	енкрипт	9	103
+encrypt	text	all	\bencrypt(s|es|ed|ing)?\b	шифрир	7	64
+privacy	text	all	\bprivacy(s|es|ed|ing)?\b	приватност	26	302
+privacy	text	all	\bprivacy(s|es|ed|ing)?\b		27	327
+privacy-policy	text	all	\bprivacy\W*policy(s|es|ed|ing)?\b	политик	7	42
+security	label	all	security	безбедност	13	23
+revoke	text	all	\brevok(e|es|s|ed|ing)?\b	отповик	11	49
+revoke	text	all	\brevok(e|es|s|ed|ing)?\b	повлеч	7	26
+hidden	text	all	\bhidden(s|es|ed|ing)?\b	скри	23	297
+hidden	text	all	\bhidden(s|es|ed|ing)?\b	сокри	9	30
+visibility	text	all	\bvisibility(s|es|ed|ing)?\b	видливост	13	102
+visibility	text	all	\bvisibility(s|es|ed|ing)?\b		14	257
+device	text	all	\bdevic(e|es|s|ed|ing)?\b	уред	32	2640
+device	text	all	\bdevic(e|es|s|ed|ing)?\b		32	2775
+license	text	all	\blicens(e|es|s|ed|ing)?\b	лиценц	24	242
+license	text	all	\blicens(e|es|s|ed|ing)?\b		25	263
+email-address	text	all	\bemail\W*address(s|es|ed|ing)?\b	адрес\w* за е-пошт	10	152
+email-address	text	all	\bemail\W*address(s|es|ed|ing)?\b	адрес\w* на е-пошт	10	48
+avatar	text	all	\bavatar(s|es|ed|ing)?\b	аватар	9	67
+avatar	text	all	\bavatar(s|es|ed|ing)?\b		10	70
+accept	label	all	accept	прифати	14	20
+apply	label	all	apply	примени	21	28
+cancel	label	all	cancel	откажи	35	67
+close	label	all	close	затвори	34	61
+confirm	label	all	confirm	потврди	17	28
+continue	label	all	continue	продолжи	21	41
+dismiss	label	all	dismiss	отфрли	9	26
+done	label	all	done	готово	12	34
+done	label	all	done	завршено	7	12
+skip	label	all	skip	прескокни	13	23
+submit	label	all	submit	испрати	8	13
+submit	label	all	submit	поднеси	4	7
+submit	text	all	\bsubmit(s|es|ed|ing)?\b	испрат	13	63
+submit	text	all	\bsubmit(s|es|ed|ing)?\b	поднес	9	30
+add	label	all	add	додади	15	23
+add	label	all	add	додај	22	41
+create	label	all	create	креирај	14	20
+create	label	all	create	создај	7	11
+edit	label	all	edit	уреди	30	53
+edit	label	all	edit	измени	3	3
+change	label	all	change	промени	13	20
+change	label	all	change	измени	5	9
+change	label	all	change	смени	2	5
+rename	label	all	rename	преименувај	17	38
+replace	label	all	replace	замени	17	30
+insert	label	all	insert	вметни	10	16
+duplicate	label	all	duplicate	дуплирај	6	9
+copy	label	all	copy	копирај	27	46
+cut	label	all	cut	исечи	8	14
+cut	label	all	cut	отсечи	4	6
+generate	label	all	generate	генерирај	5	6
+generate	label	all	generate	создај	0	0
+reassign	text	all	\breassign		6	21
+fix	text	all	\bfix(s|es|ed|ing)?\b	поправ	17	158
+fix	text	all	\bfix(s|es|ed|ing)?\b		26	369
+resolve	text	all	\bresolv(e|es|ed|ing)\b	реш	7	36
+resolve	text	all	\bresolv(e|es|ed|ing)\b	разреш	10	36
+delete	label	all	delete	избриши	36	72
+remove	label	all	remove	отстрани	28	50
+remove	label	all	remove	избриши	5	6
+clear	label	all	clear	исчисти	19	28
+discard	label	all	discard	отфрли	11	15
+undo	label	all	undo	врати	20	38
+redo	label	all	redo	повтори	13	25
+restore	label	all	restore	врати	13	18
+restore	label	all	restore	обнови	6	7
+reset	label	all	reset	ресетирај	16	28
+enable	label	all	enable	овозможи	13	18
+prefer	text	all	\bprefer(s|red|ring)?\b	претпочит	10	156
+prefer	text	all	\bprefer(s|red|ring)?\b	преферир	9	35
+disable	label	all	disable	оневозможи	9	16
+disable	label	all	disable	исклучи	5	5
+turn-on	label	all	turn on	вклучи	6	15
+turn-off	label	all	turn off	исклучи	7	16
+exclude	text	all	\bexclu	исклуч	15	72
+exclude	text	all	\bexclu	изз?ем	2	8
+include	text	all	\binclud(e|es|s|ed|ing)?\b	вклуч	30	520
+include	text	all	\binclud(e|es|s|ed|ing)?\b	опфа[тќ]	3	20
+include	label	all	include	вклучи	6	6
+allow	label	all	allow	дозволи	14	27
+deny	label	all	deny	одбиј	10	17
+reject	label	all	reject	одбиј	9	10
+mute	text	all	\bmuted?\b	занем	7	32
+mute	text	all	\bmuted?\b	исклуч\w* (го )?звук|звук\w* .*исклуч	7	57
+search	label	all	search	барај	21	38
+search	label	all	search	пребарај	15	28
+find	label	all	find	најди	10	23
+find	label	all	find	пронајди	8	18
+filter	label	all	filter	филтер	18	28
+sort	label	all	sort	подреди	7	15
+sort	label	all	sort	сортирај	3	4
+select	label	all	select	избери	19	32
+preview	label	all	preview	преглед	16	33
+show	label	all	show	прикажи	16	28
+show	label	all	show	покажи	7	8
+hide	label	all	hide	скриј	9	14
+hide	label	all	hide	сокриј	10	15
+expand	label	all	expand	прошири	9	17
+collapse	label	all	collapse	собери	5	15
+learn-more	label	all	learn more	дознајте повеќе	7	30
+learn-more	label	all	learn more	дознај повеќе	2	9
+move	label	all	move	премести	17	29
+move	label	all	move	помести	5	9
+mark	text	all	\bmark (all )?as read	означ	9	23
+mark	text	all	\bmark (all )?as read		10	26
+pin	text	all	\bpin(ned)?\b	закач	4	25
+pin	text	all	\bpin(ned)?\b	прикач	6	20
+follow	text	all	\b(un)?follow(ed|ers?)?\b(?! (the|these|this|link))	след	18	78
+follow	text	all	\b(un)?follow(ed|ers?)?\b(?! (the|these|this|link))		19	128
+ignore	label	all	ignore	игнорирај	15	18
+keep	label	all	keep	задржи	6	8
+set	label	all	set	постави	7	12
+save	label	all	save	зачувај	25	61
+save	label	all	save	сними	6	9
+open	label	all	open	отвори	21	42
+import	label	all	import	увези	15	22
+import	label	all	import	внеси	6	10
+export	label	all	export	извези	10	16
+export	label	all	export	изнеси	3	8
+print	label	all	print	печати	16	35
+send	label	all	send	испрати	17	26
+install	label	all	install	инсталирај	15	31
+uninstall	label	all	uninstall	деинсталирај	10	17
+lock	label	all	lock	заклучи	5	8
+unlock	label	all	unlock	отклучи	8	11
+stop	label	all	stop	стоп	7	12
+stop	label	all	stop	запри	6	13
+stop	label	all	stop	стопирај	6	6
+pause	label	all	pause	пауза	18	25
+pause	label	all	pause	паузирај	6	10
+resume	label	all	resume	продолжи	17	26
+play	label	all	play	пушти	13	21
+run	label	all	run	изврши	8	10
+restart	label	all	restart	рестартирај	7	14
+load	label	all	load	вчитај	7	11
+refresh	label	all	refresh	освежи	22	33
+update	label	all	update	ажурирај	11	21
+file	text	all	\bfile(s|es|ed|ing)?\b	датотек	40	8607
+file	text	all	\bfile(s|es|ed|ing)?\b	фајл	15	68
+folder	text	all	\bfolder(s|es|ed|ing)?\b	папк	32	2885
+folder	text	all	\bfolder(s|es|ed|ing)?\b		34	3085
+directory	text	all	\bdirectory(s|es|ed|ing)?\b	директориум	27	541
+directory	text	all	\bdirectory(s|es|ed|ing)?\b	именик	9	134
+download.verb	text	all	\bdownload(s|es|ed|ing)?\b	преземи|преземањ	28	431
+download.verb	text	all	\bdownload(s|es|ed|ing)?\b	симн	17	247
+upload.verb	text	all	\bupload(s|es|ed|ing)?\b	прикач	10	301
+upload.verb	text	all	\bupload(s|es|ed|ing)?\b	подиг	9	324
+upload.verb	text	all	\bupload(s|es|ed|ing)?\b	постав	10	93
+share.verb	text	all	\bshar(e|es|s|ed|ing)?\b	сподел	27	1014
+share.verb	text	all	\bshar(e|es|s|ed|ing)?\b		28	1659
+public-link	text	all	\bpublic\W*link(s|es|ed|ing)?\b	јав\w* линк	1	39
+public-link	text	all	\bpublic\W*link(s|es|ed|ing)?\b		1	40
+link.noun	text	all	\blink(s|es|ed|ing)?\b	врск	27	1138
+link.noun	text	all	\blink(s|es|ed|ing)?\b	линк	19	463
+attachment	text	all	\battachment(s|es|ed|ing)?\b	прилог	12	171
+backup.noun	text	all	\bbackup(s|es|ed|ing)?\b	резервн\w* копи	14	88
+backup.noun	text	all	\bbackup(s|es|ed|ing)?\b	бекап	6	57
+sync.verb	text	all	\bsync(s|es|ed|ing)?\b	синхрон	16	423
+sync.verb	text	all	\bsync(s|es|ed|ing)?\b		18	492
+storage.place	text	all	\bstorages?\b	склад(?!ишт|ир)	9	57
+storage.place	text	all	\bstorages?\b	складишт	8	48
+storage.activity	text	all	\bstorages?\b	складир	14	86
+disk	text	all	\bdisk(s|es|ed|ing)?\b	диск	23	591
+disk	text	all	\bdisk(s|es|ed|ing)?\b		23	630
+drive	text	all	\bdriv(e|es|s|ed|ing)?\b	диск	10	127
+drive	text	all	\bdriv(e|es|s|ed|ing)?\b	податочн\w* единиц	3	7
+external	text	all	\bexternal(s|es|ed|ing)?\b	надвореш	24	272
+external	text	all	\bexternal(s|es|ed|ing)?\b	екстерн	3	7
+remote	text	all	\bremot(e|es|s|ed|ing)?\b	оддалеч	15	239
+remote	text	all	\bremot(e|es|s|ed|ing)?\b	далечинск	13	157
+offline	text	google	\bofflin(e|es|s|ed|ing)?\b	офлајн	1	41
+offline	text	google	\bofflin(e|es|s|ed|ing)?\b		2	55
+trash.noun	text	all	\btrash(s|es|ed|ing)?\b	корп	8	150
+trash.noun	text	all	\btrash(s|es|ed|ing)?\b	ѓубре	10	273
+trash.noun	text	all	\btrash(s|es|ed|ing)?\b	отпад	8	119
+trash.noun	text	all	\btrash(s|es|ed|ing)?\b	\bкант	4	16
+recent	text	all	\brecent(s|es|ed|ing)?\b	неодамн	14	119
+recent	text	all	\brecent(s|es|ed|ing)?\b	скорешн	14	134
+favorites	text	all	\bfavorites(s|es|ed|ing)?\b	омилен	13	52
+favorites	text	all	\bfavorites(s|es|ed|ing)?\b		14	70
+item	text	all	\bitem(s|es|ed|ing)?\b	ставк	22	467
+item	text	all	\bitem(s|es|ed|ing)?\b	елемент	14	435
+item	text	all	\bitem(s|es|ed|ing)?\b	предмет	25	347
+asset	text	all	\bitems?\b	ставк	22	467
+asset	text	all	\basset(s|es|ed|ing)?\b	средств	5	37
+list	text	google	\blist(s|es|ed|ing)?\b	список	2	143
+list	text	microsoft	\blist(s|es|ed|ing)?\b	список	1	114
+list	text	all	\blist(s|es|ed|ing)?\b	\bлист	41	2495
+library	text	all	\blibrary(s|es|ed|ing)?\b	библиотек	25	315
+library	text	all	\blibrary(s|es|ed|ing)?\b		25	340
+collection	text	all	\bcollection(s|es|ed|ing)?\b	колекци	12	110
+collection	text	all	\bcollection(s|es|ed|ing)?\b	збирк	6	25
+import.verb	text	all	\bimport(s|es|ed|ing)?\b	увез|увоз	30	508
+size	text	all	\bsize(s|es|ed|ing)?\b	големин	38	1374
+size	text	all	\bsize(s|es|ed|ing)?\b		40	1535
+hash	text	all	\bhash(s|es|ed|ing)?\b	хаш	8	20
+hash	text	all	\bhash(s|es|ed|ing)?\b	хеш	8	15
+duplicate.noun	text	all	\bduplicat(e|es|s|ed|ing)?\b	дупликат	17	121
+compress	text	all	\bcompress(s|es|ed|ing)?\b	компресир	6	77
+compress	text	all	\bcompress(s|es|ed|ing)?\b	компримир	4	9
+button	text	all	\bbutton(s|es|ed|ing)?\b	копче	32	1379
+button	text	all	\bbutton(s|es|ed|ing)?\b		34	1764
+window	text	all	\bwindow(s|es|ed|ing)?\b	прозорец|прозорц	33	2641
+ok	label	all	ok(ay)?	во ред	18	42
+ok	label	all	ok(ay)?	о\W?к\.?|ok	9	13
+tab.page	text	all	\btabs?\b(?! key)	картич	6	502
+tab.page	text	all	\btabs?\b(?! key)	јазич	15	437
+sidebar	label	all	sidebar	странична лента	7	11
+sidebar	label	all	sidebar		9	13
+toolbar	text	all	\btoolbar(s|es|ed|ing)?\b	алатни[кц]	14	281
+toolbar	text	all	\btoolbar(s|es|ed|ing)?\b	лент\w* со алатки	12	110
+field	text	all	\bfield(s|es|ed|ing)?\b	\bпол[еињ]	29	1219
+field	text	all	\bfield(s|es|ed|ing)?\b		29	1271
+toggle.noun	text	all	\btoggl(e|es|s|ed|ing)?\b	прекинувач	2	4
+toggle.verb	text	all	\btoggl(e|es|s|ed|ing)?\b	вклучи\W*исклучи	10	39
+grid	text	all	\bgrid(s|es|ed|ing)?\b	мреж	13	179
+grid	text	all	\bgrid(s|es|ed|ing)?\b		14	210
+icon	text	all	\bicon(s|es|ed|ing)?\b	икон	31	1228
+icon	text	all	\bicon(s|es|ed|ing)?\b		32	1260
+clipboard	label	all	clipboard	табла со исечоци	6	10
+clipboard	label	all	clipboard	привремена меморија	2	2
+drag-and-drop	text	all	\bdrag\W*and\W*drop(s|es|ed|ing)?\b	спушт	5	8
+drag-and-drop	text	all	\bdrag\W*and\W*drop(s|es|ed|ing)?\b	\bпу[шс]т	7	64
+home	label	all	home	дома	16	24
+home	label	all	home	почетна	4	5
+home	label	all	home	почетна страница	3	3
+page	text	all	\bpage(s|es|ed|ing)?\b	страниц	30	3527
+page	text	all	\bpage(s|es|ed|ing)?\b		33	3925
+settings	label	all	settings	поставки	13	39
+settings	label	all	settings	подесувања	8	8
+settings	label	all	settings	поставувања	6	11
+settings	label	all	settings	параметри	2	6
+preferences	text	all	\bpreferences(s|es|ed|ing)?\b	преференц	9	139
+preferences	text	all	\bpreferences(s|es|ed|ing)?\b	поставк	9	66
+options	label	all	options	опции	22	39
+general	label	all	general	општо	20	32
+advanced	label	all	advanced	напредно	20	26
+advanced	label	all	advanced	напредни	4	9
+appearance	text	all	\bappearanc(e|es|s|ed|ing)?\b	изглед	17	80
+appearance	text	all	\bappearanc(e|es|s|ed|ing)?\b		18	97
+theme	label	all	theme	тема	17	31
+dark-theme	text	all	\bdark\W*them(e|es|s|ed|ing)?\b	темна тема	3	21
+alert	text	all	\balert(s|es|ed|ing)?\b	предупред	8	53
+warning	label	all	warning	предупредување	20	31
+error	label	all	error	грешка	30	60
+error	label	all	error		30	60
+info	label	all	info	информации	9	13
+info	label	all	info	инфо	8	12
+details	label	all	details	детали	20	49
+details	label	all	details	подробно	2	4
+help	label	all	help	помош	38	57
+help	label	all	help		38	57
+about	label	all	about	за	15	22
+about	label	all	about	за апликацијата	1	1
+status	label	all	status	статус	24	44
+status	label	all	status	состојба	4	6
+active	label	all	active	активно	10	14
+active	label	all	active	активен	10	12
+enabled	label	all	enabled	овозможено	12	18
+disabled	label	all	disabled	оневозможено	16	23
+on	label	all	on	вклучено	12	29
+off	label	all	off	исклучено	16	36
+completed	label	all	completed	завршено	7	11
+failed	label	all	failed	неуспешно	11	13
+failed	label	all	failed	не успеа	4	7
+successful	label	all	success(ful)?	успешно	7	9
+successful	label	all	success(ful)?	успех	6	10
+loading	label	all	loading	се вчитува	8	32
+loading	label	all	loading	вчитувам	8	18
+unknown	label	all	unknown	непознато	22	43
+unknown	label	all	unknown	непознат	11	17
+unavailable	text	all	\bunavailabl(e|es|s|ed|ing)?\b	недостап	21	109
+invalid	text	all	\binvalid(s|es|ed|ing)?\b	неважечк	20	302
+invalid	text	all	\binvalid(s|es|ed|ing)?\b	невалид	30	884
+none	label	all	none	нема	15	34
+none	label	all	none	ништо	22	38
+all	label	all	all	сите	26	44
+other	label	all	other	друго	18	34
+other	label	all	other	други	8	14
+more	label	all	more	повеќе	21	56
+new	label	all	new	ново	12	22
+new	label	all	new	нов	10	20
+default	text	all	\bdefault(s|es|ed|ing)?\b	стандард	36	1603
+default	text	all	\bdefault(s|es|ed|ing)?\b	предефинир	7	79
+default	text	all	\bdefault(s|es|ed|ing)?\b	зададен	7	27
+preset	text	all	\bpresets?\b		12	53
+preset	text	all	\bpresets?\b	предефинир	2	8
+custom	text	all	\bcustom(s|es|ed|ing)?\b	прилагод	15	118
+custom	text	all	\bcustom(s|es|ed|ing)?\b	приспособ	8	63
+optional	text	all	\boptional(s|es|ed|ing)?\b	незадолж	9	47
+optional	text	all	\boptional(s|es|ed|ing)?\b	опционал	12	62
+empty	text	all	\bempty(s|es|ed|ing)?\b	праз[нe]	35	472
+empty	text	all	\bempty(s|es|ed|ing)?\b		37	727
+date	label	all	date	датум	24	47
+date	label	all	date	дата	7	9
+time	label	all	time	време	18	34
+today	label	all	today	денес	20	40
+week	text	all	\bweek(s|es|ed|ing)?\b	недел	19	182
+week	text	all	\bweek(s|es|ed|ing)?\b	седмиц	16	86
+name	label	all	name	име	37	72
+title	label	all	title	наслов	25	51
+title	label	all	title	титула	4	7
+type	label	all	type	тип	25	43
+type	label	all	type	вид	7	11
+order	text	all	\border(s|es|ed|ing)?\b	редослед	25	237
+ascending	label	all	ascending	растечки	12	16
+descending	label	all	descending	опаѓачки	10	13
+category	text	all	\bcategory(s|es|ed|ing)?\b	категори	19	388
+category	text	all	\bcategory(s|es|ed|ing)?\b		20	401
+group.noun	text	all	\bgroup(s|es|ed|ing)?\b	груп	32	2076
+group.noun	text	all	\bgroup(s|es|ed|ing)?\b		33	2118
+count	text	all	\bcount(s|es|ed|ing)?\b	број	14	161
+count	text	all	\bcount(s|es|ed|ing)?\b		25	547
+total	label	all	total	вкупно	13	21
+photo	text	google	\bphoto(s|es|ed|ing)?\b	фотограф	2	132
+photo	text	google	\bphoto(s|es|ed|ing)?\b		2	140
+photo	text	all	\bphoto(s|es|ed|ing)?\b	фотограф	20	493
+photo	text	all	\bphoto(s|es|ed|ing)?\b	\bслик	16	105
+image	text	all	\bimag(e|es|s|ed|ing)?\b	слик	34	2856
+image	text	all	\bimag(e|es|s|ed|ing)?\b		35	3034
+video	text	all	\bvideo(s|es|ed|ing)?\b	видео	29	570
+video	text	all	\bvideo(s|es|ed|ing)?\b		29	772
+cover	text	all	\bcover(s|es|ed|ing)?\b	насловн	3	13
+thumbnail	text	all	\bthumbnail(s|es|ed|ing)?\b	сликичк	17	129
+preview.noun	text	all	\bpreview(s|es|ed|ing)?\b	преглед	29	698
+gallery	text	all	\bgallery(s|es|ed|ing)?\b	галериј	14	148
+gallery	text	all	\bgallery(s|es|ed|ing)?\b		14	162
+slideshow	text	all	\bslide\W?shows?\b	слајд\W?шоу	6	74
+slideshow	text	all	\bslide\W?shows?\b	при?каз\w* на слајдови	3	12
+timeline	text	all	\btimelin(e|es|s|ed|ing)?\b	временск\w* линиј	4	6
+timeline	text	all	\btimelin(e|es|s|ed|ing)?\b	времеплов	3	4
+camera	text	all	\bcamera(s|es|ed|ing)?\b	камер	20	404
+camera	text	all	\bcamera(s|es|ed|ing)?\b		21	467
+lens	text	all	\blens(s|es|ed|ing)?\b	леќ	3	21
+resolution	text	all	\bresolution(s|es|ed|ing)?\b	резолуциј	17	136
+resolution	text	all	\bresolution(s|es|ed|ing)?\b		19	175
+aspect-ratio	text	all	\baspect\W*ratio(s|es|ed|ing)?\b	соодн	4	5
+aspect-ratio	text	all	\baspect\W*ratio(s|es|ed|ing)?\b	пропорц	6	14
+brightness	text	all	\bbrightness(s|es|ed|ing)?\b	осветленост	9	49
+bitrate	text	all	\bbitrat(e|es|s|ed|ing)?\b	брзин\w* на бит	3	72
+codec	text	all	\bcodec(s|es|ed|ing)?\b	кодек	11	29
+codec	text	all	\bcodec(s|es|ed|ing)?\b		11	37
+playback	text	all	\bplayback(s|es|ed|ing)?\b	репродук	9	25
+subtitles	text	all	\bsubtitles(s|es|ed|ing)?\b	титл	4	12
+subtitles	text	all	\bsubtitles(s|es|ed|ing)?\b	превод	6	45
+caption	text	all	\bcaption(s|es|ed|ing)?\b	опис	4	48
+caption	text	all	\bcaption(s|es|ed|ing)?\b	објаснув	3	10
+description	text	all	\bdescription(s|es|ed|ing)?\b	опис	27	562
+description	text	all	\bdescription(s|es|ed|ing)?\b		28	589
+screenshot	text	all	\bscreenshot(s|es|ed|ing)?\b	слик\w* (од|на) екран	16	125
+media	text	all	\bmedia(s|es|ed|ing)?\b	медиумск\w* (датотек|содржин)	7	16
+media	text	all	\bmedia(s|es|ed|ing)?\b	медиуми	16	88
+tag.noun	text	all	\btag(s|es|ed|ing)?\b	ознак	18	626
+tag.noun	text	all	\btag(s|es|ed|ing)?\b	етикет	11	76
+tag.noun	text	all	\btag(s|es|ed|ing)?\b	\bтаг	13	82
+tag.verb	text	all	\btag(s|es|ed|ing)?\b	означ	10	21
+label	text	all	\blabel(s|es|ed|ing)?\b	етикет	8	36
+label	text	all	\blabel(s|es|ed|ing)?\b	ознак	20	187
+label	text	all	\blabel(s|es|ed|ing)?\b	натпис	10	100
+rating	text	all	\brating(s|es|ed|ing)?\b	оцен	13	38
+rating	text	all	\brating(s|es|ed|ing)?\b	рејтинг	12	58
+face	text	all	\bface(s|es|ed|ing)?\b	\bлик	4	96
+person	text	all	\bperson(s|es|ed|ing)?\b	личност	14	123
+person	text	all	\bperson(s|es|ed|ing)?\b	\bлиц	13	131
+people	text	all	\bpeopl(e|es|s|ed|ing)?\b	луѓе	20	190
+people	text	all	\bpeopl(e|es|s|ed|ing)?\b		25	352
+ocr	text	all	\bOCR(s|es|ed|ing)?\b	OCR	2	5
+map	text	all	\bmap(s|es|ed|ing)?\b	мап[аи](та|те)?\b	17	174
+map	text	all	\bmap(s|es|ed|ing)?\b	карт[аи](та|те)?\b	7	129
+location	text	all	\blocation(s|es|ed|ing)?\b	локациј	29	966
+location	text	all	\blocation(s|es|ed|ing)?\b		33	1228
+cast.verb	text	all	\bcast(s|es|ed|ing)?\b	емитува	4	56
+fullscreen	text	all	\bfull\W*screen(s|es|ed|ing)?\b	цел(иот)? екран	23	193
+fullscreen	text	all	\bfull\W*screen(s|es|ed|ing)?\b		25	204
+server	text	all	\bserver(s|es|ed|ing)?\b	сервер	32	2338
+server	text	all	\bserver(s|es|ed|ing)?\b		34	2497
+host	text	all	\bhost(s|es|ed|ing)?\b	хост	14	182
+host	text	all	\bhost(s|es|ed|ing)?\b	домаќин	14	67
+port	text	all	\bport(s|es|ed|ing)?\b	порт[аи]	25	350
+port	text	all	\bport(s|es|ed|ing)?\b		28	484
+endpoint	text	all	\bendpoint(s|es|ed|ing)?\b	крајн\w* точк	8	20
+api	text	all	\bAPI(s|es|ed|ing)?\b	API	15	102
+api	text	all	\bAPI(s|es|ed|ing)?\b		15	153
+database	text	all	\bdatabas(e|es|s|ed|ing)?\b	баз\w* на податоци	24	621
+database	text	all	\bdatabas(e|es|s|ed|ing)?\b		29	930
+task	text	all	\btask(s|es|ed|ing)?\b	задач	21	554
+task	text	all	\btask(s|es|ed|ing)?\b		22	582
+background.picture	text	all	\bbackgrounds?\b	позадин	21	460
+background.picture	text	all	\bbackgrounds?\b	заднин	11	196
+worker	text	all	\bworker(s|es|ed|ing)?\b	работни[кц]	2	11
+thread	text	all	\bthread(s|es|ed|ing)?\b	нишк	12	141
+service	text	all	\bservic(e|es|s|ed|ing)?\b	сервис	22	515
+service	text	all	\bservic(e|es|s|ed|ing)?\b	услуг	15	373
+log	text	all	\blog(s|es|ed|ing)?\b	дневни[кц]	17	286
+log	text	all	\blog(s|es|ed|ing)?\b	\bлог(?!ир|о)	11	61
+logging	text	all	\blogging\b(?! (in|out|on|off))	евидент	6	18
+stack-trace	text	all	\bbacktraces?\b	\bтраг	1	24
+event	text	all	\bevent(s|es|ed|ing)?\b	настан	27	738
+event	text	all	\bevent(s|es|ed|ing)?\b		29	781
+action	text	all	\baction(s|es|ed|ing)?\b	дејств	24	657
+action	text	all	\baction(s|es|ed|ing)?\b	акциј	26	300
+cron	text	all	\bcron(s|es|ed|ing)?\b	cron	5	28
+cron	text	all	\bcron(s|es|ed|ing)?\b		5	33
+timeout	text	all	\btimeout(s|es|ed|ing)?\b	истек\w* на време	8	75
+limit	text	all	\blimit(s|es|ed|ing)?\b	огранич	26	341
+limit	text	all	\blimit(s|es|ed|ing)?\b	лимит	13	107
+configure	text	all	\bconfigur(e|es|s|ed|ing)?\b	конфигур	29	933
+configure	text	all	\bconfigur(e|es|s|ed|ing)?\b		33	1016
+environment-variable	text	all	\benvironment\W*variabl(e|es|s|ed|ing)?\b	променлив\w* на околин	4	48
+template	text	all	\btemplat(e|es|s|ed|ing)?\b	шаблон	16	330
+pattern	text	all	\bpattern(s|es|ed|ing)?\b	шем	14	182
+variable	text	all	\bvariabl(e|es|s|ed|ing)?\b	променлив	20	278
+variable	text	all	\bvariabl(e|es|s|ed|ing)?\b		20	607
+extension	text	all	\bextension(s|es|ed|ing)?\b	екстенз	11	233
+release	text	all	\breleas(e|es|s|ed|ing)?\b	издани	15	67
+update.verb	text	all	\bupdat(e|es|s|ed|ing)?\b	ажурир	33	1613
+update.verb	text	all	\bupdat(e|es|s|ed|ing)?\b		39	2318
+maintenance	text	all	\bmaintenanc(e|es|s|ed|ing)?\b	одржув	13	82
+maintenance	text	all	\bmaintenanc(e|es|s|ed|ing)?\b		15	98
+maintenance-mode	text	all	\bmaintenance\W*mode(s|es|ed|ing)?\b	режим	3	12
+maintenance-mode	text	all	\bmaintenance\W*mode(s|es|ed|ing)?\b	\bмод\b	1	7
+memory	text	all	\bmemory(s|es|ed|ing)?\b	мемориј	18	452
+memory	text	all	\bmemory(s|es|ed|ing)?\b		20	490
+open-source	text	all	\bopen\W*sourc(e|es|s|ed|ing)?\b	отворен код	6	17
+source-code	text	all	\bsource\W*code(s|es|ed|ing)?\b	извор	10	30
+source-code	text	all	\bsource\W*code(s|es|ed|ing)?\b		10	32
+repository	text	all	\brepository(s|es|ed|ing)?\b	складишт	9	63
+command-line	text	all	\bcommand\W*line(s|es|ed|ing)?\b	командн	13	135
+command	text	all	\bcommands?\b	команд	20	1013
+command	text	all	\bcommands?\b	наредб	14	300
+background.picture	text	all	\bbackground (colou?r|image|picture|pattern|photo|wallpaper|style|gradient)s?\b	позадин	14	183
+background.picture	text	all	\bbackground (colou?r|image|picture|pattern|photo|wallpaper|style|gradient)s?\b	подлог	2	119
+background.picture	text	all	\bbackground (colou?r|image|picture|pattern|photo|wallpaper|style|gradient)s?\b	заднин	6	10
+background.process	text	all	\b(in|to) (the )?background\b|\bbackground (task|process|job|service|activit|app|work|data|sync|usage|restrict|location|play|run|upload|download|thread|update)|\b(run|work|play|start)\w* in (the )?background	заднин	6	92
+background.process	text	all	\b(in|to) (the )?background\b|\bbackground (task|process|job|service|activit|app|work|data|sync|usage|restrict|location|play|run|upload|download|thread|update)|\b(run|work|play|start)\w* in (the )?background	позадин	12	53
+list	text	all	\blist(s|es|ed|ing)?\b	списо[кц]	17	731
+frame	text	all	\b(frame ?rate|frames? per second|fps|key ?frames?)\b	рамк	5	21
+frame	text	all	\b(frame ?rate|frames? per second|fps|key ?frames?)\b	кад(ар|р)	2	8
+frame	text	all	\b(frame ?rate|frames? per second|fps|key ?frames?)\b	слик	3	5
+frame-rate	text	all	\bframe ?rates?\b	.*рамк	3	6
+frame-rate	text	all	\bframe ?rates?\b	.*слик	2	3
+frame-rate	text	all	\bframe ?rates?\b	.*кад(ар|р)	1	2
+bitrate	text	all	\bbit ?rates?\b	проток	3	4
+tab.browser	text	all	\b(new|open|close|browser|background|pinned|switch|reopen|duplicate|restore|current|other|this)\b[^.]*\btabs?\b(?! key)|\btabs?\b[^.]*\b(browser|window|web ?page|link)s?\b	јазич	11	268
+tab.browser	text	all	\b(new|open|close|browser|background|pinned|switch|reopen|duplicate|restore|current|other|this)\b[^.]*\btabs?\b(?! key)|\btabs?\b[^.]*\b(browser|window|web ?page|link)s?\b	картич	3	228
+tab.browser	text	all	\b(new|open|close|browser|background|pinned|switch|reopen|duplicate|restore|current|other|this)\b[^.]*\btabs?\b(?! key)|\btabs?\b[^.]*\b(browser|window|web ?page|link)s?\b	ливч	2	144
+tab.browser	text	all	\b(new|open|close|browser|background|pinned|switch|reopen|duplicate|restore|current|other|this)\b[^.]*\btabs?\b(?! key)|\btabs?\b[^.]*\b(browser|window|web ?page|link)s?\b	таб(?!л|ул)	5	9
+plugin	text	all	\bplug-?ins?\b	додат	13	728
+plugin	text	all	\bplug-?ins?\b	приклуч	16	451
+plugin	text	all	\bplug-?ins?\b	дополнителн	5	16
+plugin	text	all	\bplug-?ins?\b	плагин	5	11
+query.database	text	all	\bquer(y|ies)\b	барањ	15	131
+query.database	text	all	\bquer(y|ies)\b	прашалн	6	66
+query.database	text	all	\bquer(y|ies)\b	прашањ	5	82
+query.database	text	all	\bquer(y|ies)\b	упит	1	10
+query.search	text	all	\bsearch quer(y|ies)\b	барањ	3	7
+query.search	text	all	\bsearch quer(y|ies)\b	пребарувањ	3	6
+aperture	text	all	\baperture\b	отвор	4	5
+aperture	text	all	\baperture\b	апертур	3	5
+aperture	text	all	\baperture\b	бленд	3	6
+shutter-speed	text	all	\bshutter speed|exposure time	.*експозициј	4	8
+shutter-speed	text	all	\bshutter speed|exposure time	.*бленд	2	3
+shutter-speed	text	all	\bshutter speed|exposure time	.*затворач	1	2
+focal-length	text	all	\bfocal length\b	фокусн\w* должин	6	6
+focal-length	text	all	\bfocal length\b	фокусн\w* растојани	3	4
+crop	label	all	crop	исечи	4	5
+crop	label	all	crop	отсечи	2	2
+update.noun	text	all	\bupdat(e|es|ed|ing)\b	ажурир	33	1613
+update.noun	text	all	\bupdat(e|es|ed|ing)\b	надгра	18	385
+debug	text	all	\bdebug	дебаг	15	92
+debug	text	all	\bdebug	отстран\w* (на )?греш	7	74
+compress	text	all	\bcompress(es|ed|ing|ion)?\b	компресира	6	78
+compress	text	all	\bcompress(es|ed|ing|ion)?\b	компримира	6	11
+week	text	all	\bweek(s|ly)?\b	недел	19	194
+week	text	all	\bweek(s|ly)?\b	седми[цч]	16	90
+settings	text	all	\bsettings?\b	поставк	29	940
+settings	text	all	\bsettings?\b	подесувањ	21	196
+custom	text	all	\bcustom(i[sz]e[sd]?|i[sz]ing|i[sz]ation)?\b	прилагод	19	287
+custom	text	all	\bcustom(i[sz]e[sd]?|i[sz]ing|i[sz]ation)?\b	приспособ	11	139
+show-password	label	all	show (the )?passwords?	прикажи( ја)? лозинка(та)?	5	11
+forgot-password	label	all	(lost|forgot|forgotten)( your| my| the)? ?password\??	ја заборавивте( вашата)? лозинката\??	4	8
+forgot-password	label	all	(lost|forgot|forgotten)( your| my| the)? ?password\??	заборавена лозинка\??	3	3
+remember-me	label	all	remember me	запомни ме	2	3
+one-time-code	text	all	\bone[- ]time\b	еднократ	6	18
+cookie	text	all	\bcookies?\b	колачињ	11	174
+cookie	text	all	\bcookies?\b	колаче	8	52
+firewall	text	all	\bfirewalls?\b	заштит\w* ѕид	5	42
+firewall	text	all	\bfirewalls?\b	огне?н\w* ѕид	3	9
+next	label	all	next	следно	24	42
+next	label	all	next	следна	9	12
+next	label	all	next	напред	4	6
+previous	label	all	previous	претходно	17	24
+previous	label	all	previous	претходна	6	9
+read-more	label	all	read more	прочитај повеќе	4	12
+show-more	label	all	show more	прикажи повеќе	4	8
+comment.verb	label	all	(add )?comment	коментирај	3	4
+reply.verb	label	all	reply	одговори	11	18
+comment.noun	label	all	comments?	коментари?	24	66
+faq	label	all	faq|frequently asked questions?	често поставувани прашања	3	3
+faq	label	all	faq|frequently asked questions?	чпп	5	7
+search-results	label	all	search results?	резултати? од пребарувањето	10	16
+search-results	label	all	search results?	резултати? од барањето	2	2
+skip-to-content	label	all	skip to (main )?content		3	6
+interface	text	all	\binterfaces?\b	интерфејс	27	282
+interface	text	all	\binterfaces?\b	посредник	2	21
+post	text	all	\bposts?\b	објав	15	176
+post	text	all	\bposts?\b	напис	2	550
+post	text	all	\bposts?\b	пост(от|ов|ови|ови?те)?\b	7	71
+hashtag	text	all	\bhash ?tags?\b	хаштаг	2	2
+newsletter	text	all	\bnewsletters?\b	билтен	5	6
+contact	text	all	\bcontacts?\b	контакт	26	1246
+browser	text	all	\bbrowsers?\b	(веб-?)?прелистувач	25	509
+browser	text	all	\bbrowsers?\b	(веб-?)?пребарувач	15	42
+browser	text	all	\bbrowsers?\b	(веб-?)?прегледувач	8	32
+website	text	all	\bweb ?sites?\b	веб[- ]?сајт	12	171
+website	text	all	\bweb ?sites?\b	веб[- ]?страни	12	97
+website	text	all	\bweb ?sites?\b	веб[- ]?страна	10	24
+website	text	all	\bweb ?sites?\b	(веб[- ]?локаци|мрежн\w* мест)	8	73
+web-page	text	all	\bweb ?pages?\b	веб[- ]?страни	11	149
+cloud	text	all	\bcloud\b	облак	11	77
+router	text	all	\brouters?\b	рутер	5	10
+developer	text	all	\bdevelopers?\b	програмер	11	55
+developer	text	all	\bdevelopers?\b	развивач	11	191
+exception	text	all	\bexceptions?\b	исклучо[кц]	13	76
+monitoring	text	all	\bmonitoring\b	следење	5	7
+monitoring	text	all	\bmonitoring\b	надзор	3	6
+monitoring	text	all	\bmonitoring\b	надгледув	2	8
+monitoring	text	all	\bmonitoring\b	мониторинг	1	2
+extension	text	all	\bextension(s|es|ed|ing)?\b	проширув	9	57
+extension	text	all	\bextension(s|es|ed|ing)?\b	наставк	14	214
+monitoring	text	all	\bmonitoring\b	мониторир	2	2
+GUIDE	text	all	.	(додади|создади)(те)?\b	29	522
+GUIDE	text	all	.	(додај|создај)(те)?\b	36	1479
+GUIDE	text	all	.	превзе[мд]	15	132
+GUIDE	text	all	.	презе[мд]	31	1116
+GUIDE	text	all	.	по(држ|дрш)	19	135
+GUIDE	text	all	.	под(држ|дрш)	31	1496
+GUIDE	text	all	.	немож(е|ам|ат|еш|ете|еме|еше)\b|неуспеа(в|вме|вте|ја)?\b	16	404
+GUIDE	text	all	.	не мож(е|ам|ат|еш|ете|еме|еше)\b	41	6069
+GUIDE	text	all	.	се ?уште\b	22	134
+GUIDE	text	all	.	сѐ уште\b	13	187
+GUIDE	text	all	.	било (кој|која|кое|кои|каков|каква|какво|какви|што|каде|кога|кого|чиј)\b	26	287
+GUIDE	text	all	.	(кој|која|кое|кои|каков|каква|какво|какви|што|каде|кога|кого|чиј) било\b	13	209
+GUIDE	text	all	.	(?<=во )предвид\b	9	24
+GUIDE	text	all	.	(?<!во )предвид\b	8	44
+GUIDE	text	all	.	(?<=[}\d#] )(денови|часови)\b|%\w (денови|часови)\b	10	20
+GUIDE	text	all	.	(?<=[}\d#] )(дена|часа)\b|%\w (дена|часа)\b	19	308
+GUIDE	text	all	.	(?-i:[A-Z]{2,5})-(от|то|та)\b	19	162
+GUIDE	text	all	.	(PIN|URL|IP|QR|SIM|USB|XML|PDF|HTML|CD) (код|адреса|датотека|картичка|уред|документ)	26	252
+GUIDE	text	all	.	(PIN|URL|IP|QR|SIM|USB|XML|PDF|HTML|CD)-(код|адреса|датотека|картичка|уред|документ)	14	496
+GUIDE	text	all	.	сè\b	19	201
+GUIDE	text	all	.	"[^"]+"	34	4062
+GUIDE	text	all	.	„[^“]+“	31	5745
+GUIDE	text	all	.	[а-ш]*(?-i:[а-шѓѕјљњќџ][aeopcxyj][а-шѓѕјљњќџ]|[а-шѓѕјљњќџ]{3}[aeopcxyj](?![\w{]))	25	213

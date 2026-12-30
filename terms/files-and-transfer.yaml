@@ -1,0 +1,1718 @@
+# Files, storage and transfer. English to Macedonian.
+# "Professional sources" are Google (AOSP, AndroidX, Chromium), Microsoft and the 2009 government dictionary.
+# Counts are English strings that match the term, taken from the precedent corpus on 2026-12-28.
+# In precedents, "supports: false" marks a source that uses another word. "on" is quoted because YAML 1.1 reads it as true.
+
+- id: file
+  en: file
+  pos: noun
+  definition: >-
+    A named unit of data stored on a device or server.
+  mk: датотека
+  forms: {gender: f, plural: датотеки, definite: датотеката}
+  status: reviewed
+  confidence: high
+  reason: >-
+    The word used by Google, Microsoft and the government dictionary (8,607 strings from 40
+    projects), and listed among IT terms in the 2017 orthography. The plain word фајл is understood
+    but is in 68 strings, none of them from Google or Microsoft. Academic works have both.
+  rejected:
+    - {term: фајл, level: avoid, why: 'A real loanword, used in speech and in parts of Moodle. Informal beside датотека.'}
+    - {term: податотека, level: avoid, why: 'The Wikimedia projects use it. Correct, but rare elsewhere.'}
+    - {term: документ, level: error, why: A document is one kind of file.}
+  precedents:
+    - {source: mio-poimnik-2009, id: term, en: file, mk: датотека, supports: true, era: before, date: '2009-09'}
+    - {source: microsoft-terminology, id: '3340_53845_441578', en: file, mk: датотека, supports: true, era: before}
+    - {source: chromium-desktop, id: IDS_DOWNLOAD_INTERRUPTED_STATUS_NO_FILE, en: No file, mk: Нема датотека, supports: true, era: before, date: '2020-02'}
+    - {source: mediawiki-core, id: nstab-image, en: File, mk: Податотека, supports: false, era: before, date: '2022-11'}
+  examples:
+    - {en: Delete file, mk: Избриши ја датотеката, where: button}
+    - {en: No files, mk: Нема датотеки, where: empty state}
+  see: [folder, filename, file-type]
+  decided: {by: Martin, "on": 2026-12-28}
+
+- id: folder
+  en: folder
+  pos: noun
+  definition: >-
+    A named container for files and other folders.
+  mk: папка
+  forms: {gender: f, plural: папки, definite: папката}
+  status: proposed
+  confidence: high
+  reason: >-
+    32 of the 34 projects that have the word use it, Google, Microsoft and Mozilla among them.
+  rejected:
+    - {term: фолдер, level: avoid, why: Loanword that adds nothing over папка.}
+  precedents:
+    - {source: mio-poimnik-2009, id: term, en: folder, mk: папка, supports: true, era: before, date: '2009-09'}
+    - {source: microsoft-terminology, id: '11470_55264_441587', en: folder, mk: папка, supports: true, era: before}
+    - {source: aosp-documentsui, id: menu_create_dir, en: New folder, mk: Нова папка, supports: true, era: before, date: '2017-08'}
+  examples:
+    - {en: New folder, mk: Нова папка, where: button}
+    - {en: Choose a folder, mk: Избери папка, where: button}
+  see: [directory, file]
+  decided: null
+
+- id: directory
+  en: directory
+  pos: noun
+  definition: >-
+    The file system term for a folder, used in paths, server settings and command lines.
+  mk: директориум
+  forms: {gender: m, plural: директориуми, definite: директориумот, count: директориума}
+  status: proposed
+  confidence: medium
+  reason: >-
+    Keeps the technical register of the English word: 541 strings from 27 projects have it, against
+    134 from 9 with именик. Where the English uses "directory" and "folder" for the same thing, use
+    папка for both.
+  rejected:
+    - {term: именик, level: avoid, why: 'Listed first in the government dictionary, but it also means an address book or phone directory.'}
+    - {term: папка, level: avoid, why: Not wrong. Prefer it when the text is not about paths or servers.}
+  precedents:
+    - {source: mio-poimnik-2009, id: term, en: directory, mk: 'именик, директориум', supports: true, era: before, date: '2009-09'}
+    - {source: microsoft-terminology, id: '1446_46257_1371389', en: directory, mk: директориум, supports: true, era: before}
+    - {source: microsoft-terminology, id: '1446_46257_441513', en: directory, mk: именик, supports: false, era: before}
+  examples:
+    - {en: Directory not found, mk: Директориумот не е пронајден, where: error}
+  see: [folder, path]
+  decided: null
+
+- id: path
+  en: path
+  pos: noun
+  definition: >-
+    The text that gives the position of a file or folder in a file system.
+  mk: патека
+  forms: {gender: f, plural: патеки, definite: патеката}
+  status: proposed
+  confidence: high
+  reason: >-
+    Microsoft, the government dictionary and the 2010 community glossary all have патека, and no
+    source with weight uses another word.
+  rejected:
+    - {term: пат, level: avoid, why: "Means road or way; seen once, in old KDE."}
+  precedents:
+    - {source: mio-poimnik-2009, id: "term", en: path, mk: патека, supports: true, era: before, date: '2009-09'}
+    - {source: microsoft-terminology, id: "13147_91099_441834", en: path, mk: патека, supports: true, era: before}
+    - {source: foss-glossary-2010, id: "term", en: path, mk: патека, supports: true, era: before, date: '2010-08'}
+  examples:
+    - {en: File path, mk: Патека на датотеката, where: label}
+    - {en: Invalid path, mk: Неважечка патека, where: error}
+  see: [directory, filename]
+  decided: null
+
+- id: filename
+  en: filename
+  pos: noun
+  definition: >-
+    The name of a file, usually with its extension.
+  mk: име на датотека
+  forms: {gender: n, plural: имиња на датотеки, definite: името на датотеката}
+  status: proposed
+  confidence: high
+  reason: >-
+    A direct phrase that every reader understands and that follows from датотека. Use the
+    definite form when one known file is meant.
+  rejected:
+    - {term: именадатотека, level: error, why: "Three words run together. Macedonian does not form this compound."}
+  precedents:
+    - {source: chromium-chromeos, id: "IDS_PRINT_MANAGEMENT_FILE_NAME_COLUMN", en: File name, mk: Име на датотека, supports: true, era: before, date: '2020-02'}
+    - {source: aosp-documentsui, id: "file_name_hint", en: File name, mk: Име на датотека, supports: true, era: after}
+  examples:
+    - {en: File name, mk: Име на датотека, where: label}
+    - {en: Original file name, mk: Оригинално име на датотеката, where: label}
+  see: [file, file-extension]
+  decided: null
+
+- id: file-extension
+  en: file extension
+  pos: noun
+  definition: >-
+    The last part of a file name, after the point, that shows its format.
+  mk: наставка
+  forms: {gender: f, plural: наставки, definite: наставката}
+  status: proposed
+  confidence: medium
+  reason: >-
+    Microsoft, the government dictionary and the 2010 glossary (for Linux) agree on наставка for
+    this sense. It also keeps file extensions apart from browser extensions, where Microsoft and
+    Firefox say проширување.
+  rejected:
+    - {term: екстензија, level: avoid, why: "Common in speech, and Chromium uses it for browser add-ons, so it blurs two meanings."}
+    - {term: проширување, level: error, why: "The established word for a browser or app extension, not for part of a file name."}
+  precedents:
+    - {source: mio-poimnik-2009, id: "term", en: extension, mk: наставка, supports: true, era: before, date: '2009-09'}
+    - {source: microsoft-terminology, id: "3914_335561_1371452", en: extension, mk: наставка, supports: true, era: before}
+    - {source: microsoft-terminology, id: "3914_335561_441579", en: extension, mk: датотечна наставка, supports: true, era: before}
+    - {source: foss-glossary-2010, id: "term", en: extension, mk: "наставка(Linux), екстензија(Windows), се мисли на последниот дел од име на датотека", supports: true, era: before, date: '2010-08'}
+  examples:
+    - {en: Unsupported file extension, mk: Неподдржана наставка на датотеката, where: error}
+  see: [filename, file-type]
+  decided: null
+
+- id: file-type
+  en: file type
+  pos: noun
+  definition: >-
+    The kind of file, such as an image, a document or an archive.
+  mk: тип датотека
+  forms: {gender: m, plural: типови датотеки, definite: типот датотека}
+  status: proposed
+  confidence: high
+  reason: >-
+    Google, Microsoft and the government dictionary all leave out the preposition, as Macedonian
+    does after words of kind (вид, тип). The form тип на датотека is correct too and is common
+    in community projects.
+  rejected:
+    - {term: тип на датотека, level: avoid, why: "Correct, only longer and not what the professional sources chose."}
+  precedents:
+    - {source: mio-poimnik-2009, id: "term", en: file type, mk: тип датотека, supports: true, era: before, date: '2009-09'}
+    - {source: microsoft-terminology, id: "4470_54362_1371470", en: file type, mk: тип датотека, supports: true, era: before}
+    - {source: chromium-desktop, id: "IDS_APP_MANAGEMENT_FILE_HANDLING_OVERFLOW_DIALOG_TITLE", en: Supported file types, mk: Поддржани типови датотеки, supports: true, era: before, date: '2022-11'}
+    - {source: paperless-ngx, id: "7408932238599462499", en: File type, mk: Тип на датотека, supports: false, era: after}
+  examples:
+    - {en: Supported file types, mk: Поддржани типови датотеки, where: label}
+  see: [file, file-extension]
+  decided: null
+
+- id: archive.file
+  en: archive
+  pos: noun
+  definition: >-
+    One file that packs several files together, for example a ZIP.
+  mk: архива
+  forms: {gender: f, plural: архиви, definite: архивата}
+  status: proposed
+  confidence: high
+  reason: >-
+    All sources agree. With a format name write a hyphen: ZIP-архива.
+  rejected:
+    - {term: архив, level: avoid, why: "In Macedonian usage it points to an institution or its holdings."}
+  precedents:
+    - {source: mio-poimnik-2009, id: "term", en: archive, mk: архива, supports: true, era: before, date: '2009-09'}
+    - {source: microsoft-terminology, id: "38629_2244901_2263371", en: Archive, mk: Архива, supports: true, era: before}
+    - {source: chromium-desktop, id: "IDS_CONTENT_SUGGESTION_DESCRIPTION_ZIP_FILE", en: ZIP Archive, mk: ZIP-архива, supports: true, era: after}
+  examples:
+    - {en: Download as a ZIP archive, mk: Преземи како ZIP-архива, where: button}
+  see: [archive.place, compress]
+  decided: null
+
+- id: archive.place
+  en: archive
+  pos: noun
+  definition: >-
+    The place where items go when the user wants them out of the main view but not deleted.
+  mk: архива
+  forms: {gender: f, plural: архиви, definite: архивата}
+  status: proposed
+  confidence: high
+  reason: >-
+    Same word as the packed file; the context separates them. As a menu name it stands alone:
+    Архива.
+  precedents:
+    - {source: microsoft-terminology, id: "38629_2244901_2263371", en: Archive, mk: Архива, supports: true, era: before}
+  examples:
+    - {en: Archive, mk: Архива, where: menu}
+    - {en: Moved to archive, mk: Преместено во архивата, where: message}
+  see: [archive, unarchive.verb]
+  decided: null
+
+- id: unarchive.verb
+  en: unarchive
+  pos: verb
+  definition: >-
+    To take an item out of the archive and back into the main view.
+  mk: извади од архива
+  forms: {imperfective: вади од архива, user_form: извадете од архива, noun: вадење од архива, participle: изваден од архива}
+  status: proposed
+  confidence: low
+  reason: >-
+    No professional source has the word, and the few older community strings use four different
+    ones, so this is a judgement. Извади од архива says what happens in ordinary Macedonian, and
+    Google builds the same phrase for the trash ("Moving photo out of trash…" = Се вади
+    фотографијата од корпата…).
+  rejected:
+    - {term: одархивирај, level: avoid, why: 'WordPress and Odoo. Understandable, but a made-up verb copied from English.'}
+    - {term: деархивирај, level: avoid, why: Signal for Android. Same objection.}
+    - {term: врати од архива, level: avoid, why: Nextcloud. Good Macedonian; not chosen because врати already covers restore and undo.}
+  precedents:
+    - {source: signal-desktop, id: icu:moveConversationToInbox.messageformat, en: Unarchive, mk: Извади од архива, supports: true, era: before, date: '2022-11'}
+    - {source: nextcloud, id: memories:Unarchive, en: Unarchive, mk: Врати од архива, supports: false, era: after}
+    - {source: wordpress, id: Unarchive, en: Unarchive, mk: Одархивирај, supports: false, era: before, date: '2022-10'}
+    - {source: signal-android, id: ConversationListFragment_unarchive, en: Unarchive, mk: Деархивирај, supports: false, era: before, date: '2022-11'}
+  examples:
+    - {en: Unarchive, mk: Извади од архива, where: button}
+  see: [archive, trash.verb]
+  decided: null
+
+- id: download.verb
+  en: download
+  pos: verb
+  definition: >-
+    To copy a file from a server or another device to this device.
+  mk: преземи
+  forms: {imperfective: презема, user_form: преземете, noun: преземање, participle: преземен}
+  status: reviewed
+  confidence: high
+  reason: >-
+    Used by Google, Microsoft, Firefox and the government dictionary: 431 strings in 28 projects,
+    against 247 in 17 for симни. Мицкоски 2021 also gives преземање. The 2017 orthography says that
+    в is neither written nor pronounced in преземе.
+  rejected:
+    - {term: превземи, level: error, why: 'Misspelling with an extra в. Frequent in Kodi and older community work, so check for it automatically.'}
+    - {term: симни, level: avoid, why: 'Correct Macedonian, mostly older KDE and speech.'}
+    - {term: спушти, level: avoid, why: Means to lower something.}
+  precedents:
+    - {source: mio-poimnik-2009, id: term, en: download, mk: преземи!, supports: true, era: before, date: '2009-09'}
+    - {source: microsoft-terminology, id: '4092_817_441130', en: download, mk: преземи, supports: true, era: before}
+    - {source: chromium-desktop, id: IDS_ABOUT_BROWSER_SWITCH_INTERNALS_XML_SITELIST_DOWNLOAD_BUTTON, en: Download now, mk: Преземи сега, supports: true, era: before, date: '2022-11'}
+    - {source: kde, id: kdelibs/kdelibs4@4.4.5, en: Download, mk: Симни, supports: false, era: before, date: '2010-01'}
+  examples:
+    - {en: Download, mk: Преземи, where: button}
+    - {en: Downloading…, mk: Се презема…, where: progress}
+  see: [download.noun, upload.verb]
+  decided: {by: Martin, "on": 2026-12-28}
+
+- id: download.noun
+  en: download
+  pos: noun
+  definition: >-
+    The act of downloading, or a file that was downloaded.
+  mk: преземање
+  forms: {gender: n, plural: преземања, definite: преземањето}
+  status: reviewed
+  confidence: high
+  reason: >-
+    The verbal noun of преземи. The plural Преземања is the usual name of the downloads list or
+    folder.
+  rejected:
+    - {term: превземање, level: error, why: "Same misspelling; the WordPress glossary rejects it by name."}
+    - {term: даунлоуд, level: error, why: "Slang."}
+  precedents:
+    - {source: microsoft-terminology, id: "24245_1117153_1519930", en: download, mk: преземање, supports: true, era: before}
+    - {source: microsoft-terminology, id: "25820_1217812_1373940", en: Downloads, mk: Преземања, supports: true, era: before}
+    - {source: wordpress-glossary, id: "download (noun)", en: download, mk: преземање, supports: true, era: after}
+  examples:
+    - {en: Downloads, mk: Преземања, where: menu}
+    - {en: Download failed, mk: Преземањето не успеа, where: error}
+  see: [download.verb]
+  decided: {by: Martin, "on": 2026-12-28}
+
+- id: upload.verb
+  en: upload
+  pos: verb
+  definition: >-
+    To copy a file from this device to a server.
+  mk: прикачи
+  forms: {imperfective: прикачува, user_form: прикачете, noun: прикачување, participle: прикачен}
+  status: reviewed
+  confidence: medium
+  reason: >-
+    Sources split. Before December 2022 прикачи is in 301 strings in 10 projects, Google, Nextcloud and
+    WordPress among them; подигни is in 324 strings in 9 projects, nearly all Wikimedia; постави in 93
+    strings in 10 projects, with Microsoft and the government list. прикачи was chosen because постави
+    is also needed for "set" and "place", so Постави слика can mean "set the picture". The objection:
+    Мицкоски (2021, 2024) calls прикачи unsuitable and asks for постави. His argument is about "attach",
+    where приложи gives the noun прилог and прикачи gives none; for that sense we follow him (attachment
+    = прилог). For "upload" the verbal noun прикачување is regular and in use.
+  evidence:
+    counted: '2026-12-28'
+    by_kind:
+      - kind: linguist
+        finding: >-
+          Мицкоски (2021, p. 158, and 2024; the same voice as the 2009 list): постави.
+        sources: [academic, mickoski-2024]
+      - kind: official
+        finding: >-
+          The 2009 list: постави!, стави!, испрати!. Public services: прикачи 4, постави 1.
+        sources: [mio-poimnik-2009, public-services]
+      - kind: software
+        finding: >-
+          прикачи 301 strings in 10 projects, подигни 324 strings in 9 projects, постави 93 strings in 10
+          projects.
+      - kind: media
+        finding: >-
+          прикачи on 4 sites, постави on 3.
+        sources: [it-media]
+      - kind: web
+        finding: >-
+          прикачи 707 documents on 292 sites, аплоад 134 on 62, постави 58 on 46.
+        sources: [webcorpus]
+      - kind: forums
+        finding: >-
+          аплоад 52 writers, стави 41, прикачи 36.
+        sources: [macedonian-forums]
+      - kind: translation
+        finding: >-
+          Global Voices: постави 57 lines, прикачи 37.
+        sources: [globalvoices]
+  rejected:
+    - {term: постави, level: avoid, why: 'Microsoft uses it. Valid, but collides with "set".'}
+    - {term: подигни, level: avoid, why: 'Wikimedia uses it. Literally to lift; understood, less common in apps.'}
+    - {term: качи, level: avoid, why: Everyday speech; informal on a button.}
+  precedents:
+    - {source: wordpress-glossary, id: upload (verb), en: upload, mk: прикачи, supports: true, era: before, date: '2020-11'}
+    - {source: chromium-desktop, id: IDS_POLICY_SKYVAULT_MIGRATION_DIALOG_UPLOAD_NOW_BUTTON, en: Upload now, mk: Прикачи сега, supports: true, era: after}
+    - {source: microsoft-terminology, id: '9466_3739_1371631', en: upload, mk: постави, supports: false, era: before}
+    - {source: mio-poimnik-2009, id: term, en: upload, mk: 'постави!, стави!, испрати!', supports: false, era: before, date: '2009-09'}
+    - {source: chromium-chromeos, id: IDS_FILE_BROWSER_UPLOAD_LABEL, mk: Постави, supports: false, era: before, date: '2020-02-03'}
+  examples:
+    - {en: Upload, mk: Прикачи, where: button}
+    - {en: Uploading…, mk: Се прикачува…, where: progress}
+  see: [upload.noun, download.verb, attachment]
+  decided: {by: Martin, "on": 2026-12-28}
+
+- id: upload.noun
+  en: upload
+  pos: noun
+  definition: >-
+    The act of uploading, or a file that was uploaded.
+  mk: прикачување
+  forms: {gender: n, plural: прикачувања, definite: прикачувањето}
+  status: reviewed
+  confidence: medium
+  reason: >-
+    The verbal noun of прикачи, and found in two academic works; the sources are split in the same
+    way as for the verb. For the files themselves, прикачени датотеки is clearer than the plural
+    noun.
+  rejected:
+    - {term: поставување, level: avoid, why: Microsoft uses it. It also means setup and installation.}
+  precedents:
+    - {source: wordpress-glossary, id: upload (noun), en: upload, mk: прикачување, supports: true, era: after}
+    - {source: microsoft-terminology, id: '5432_126334_1832421', en: upload, mk: поставување, supports: false, era: before}
+    - {source: academic, id: ugd:13870:p28:upload, mk: прикачување, supports: true, note: 'Милевски 2015, master thesis, PDF p. 28', era: before, date: '2015'}
+  examples:
+    - {en: Upload failed, mk: Прикачувањето не успеа, where: error}
+    - {en: Uploads, mk: Прикачени датотеки, where: title}
+  see: [upload.verb]
+  decided: {by: Martin, "on": 2026-12-28}
+
+- id: transfer.noun
+  en: transfer
+  pos: noun
+  definition: >-
+    The movement of data from one place to another, in either direction.
+  mk: пренос
+  forms: {gender: m, plural: преноси, definite: преносот, count: преноса}
+  status: proposed
+  confidence: high
+  reason: >-
+    Microsoft, the government dictionary and the 2010 glossary agree, and Google writes Пренос
+    на датотека.
+  rejected:
+    - {term: трансфер, level: avoid, why: "Correct loanword, used in GNOME and Nextcloud; reads as banking or sport."}
+  precedents:
+    - {source: mio-poimnik-2009, id: "term", en: transfer, mk: пренос, supports: true, era: before, date: '2009-09'}
+    - {source: microsoft-terminology, id: "4369_122951_442006", en: transfer, mk: пренос, supports: true, era: before}
+    - {source: aosp-settingslib, id: "packages/SettingsLib:bluetooth_profile_opp", en: File transfer, mk: Пренос на датотека, supports: true, era: before, date: '2016-11'}
+  examples:
+    - {en: File transfer, mk: Пренос на датотеки, where: title}
+  see: [transfer.verb]
+  decided: null
+
+- id: transfer.verb
+  en: transfer
+  pos: verb
+  definition: >-
+    To move data, or the right to it, from one place or owner to another.
+  mk: пренеси
+  forms: {imperfective: пренесува, user_form: пренесете, noun: пренесување, participle: пренесен}
+  status: proposed
+  confidence: medium
+  reason: >-
+    Microsoft has пренеси, and it forms a pair with the noun пренос. Keep премести for moving an
+    item inside one app.
+  rejected:
+    - {term: префрли, level: avoid, why: "Fine in speech; also used for \"switch\"."}
+  precedents:
+    - {source: microsoft-terminology, id: "4369_122951_2528570", en: transfer, mk: пренеси, supports: true, era: before}
+  examples:
+    - {en: Transfer ownership, mk: Пренеси ја сопственоста, where: button}
+  see: [transfer.noun]
+  decided: null
+
+- id: share.verb
+  en: share
+  pos: verb
+  definition: >-
+    To give other people access to an item, or to send it to another app.
+  mk: сподели
+  forms: {imperfective: споделува, user_form: споделете, noun: споделување, participle: споделен}
+  status: proposed
+  confidence: high
+  reason: >-
+    Close to unanimous: 27 of the 28 projects that have the word use it. The noun is споделување,
+    the adjective споделен.
+  rejected:
+    - {term: дели, level: avoid, why: Older KDE. It first means to divide.}
+    - {term: шерни, level: error, why: Slang.}
+  precedents:
+    - {source: mio-poimnik-2009, id: term, en: share, mk: сподели!, supports: true, era: before, date: '2009-09'}
+    - {source: microsoft-terminology, id: '1801_111907_441928', en: share, mk: сподели, supports: true, era: before}
+    - {source: aosp-systemui, id: packages/SystemUI:screen_share_permission_dialog_option_text_entire_screen_for_display, en: Share %s, mk: Сподели %s, supports: true, era: after}
+  examples:
+    - {en: Share, mk: Сподели, where: button}
+    - {en: Shared with me, mk: Споделено со мене, where: menu}
+  see: [shared-link]
+  decided: null
+
+- id: shared-link
+  en: shared link
+  pos: noun
+  definition: >-
+    A link that gives whoever opens it access to an item.
+  mk: линк за споделување
+  forms: {gender: m, plural: линкови за споделување, definite: линкот за споделување}
+  status: proposed
+  confidence: low
+  reason: >-
+    The link is the means of sharing; it is not itself what was shared. This is a judgement: the
+    only older string found is споделен линк in Nextcloud. Later Nextcloud text has линк за
+    споделување, and the short form also avoids reading Сподели линк as a noun.
+  rejected:
+    - {term: споделен линк, level: avoid, why: 'Literal. Reads as a link that somebody shared, for example in a chat.'}
+    - {term: врска за споделување, level: avoid, why: Correct. Follows from the choice of линк over врска.}
+  precedents:
+    - {source: paperless-ngx, id: share links, en: share links, mk: врски за споделување, supports: true, note: 'Same structure, with врска.', era: after}
+    - {source: nextcloud, id: memories:Shared Link, en: Shared Link, mk: Споделен линк, supports: false, era: after}
+    - {source: nextcloud, id: files_sharing:Shared link, mk: Споделен линк, supports: false, era: before, date: '2022-11-30'}
+  examples:
+    - {en: Create shared link, mk: Создај линк за споделување, where: button}
+    - {en: Shared links, mk: Линкови за споделување, where: menu}
+  see: [share.verb, public-link, link.noun]
+  decided: null
+
+- id: public-link
+  en: public link
+  pos: noun
+  definition: >-
+    A link that works for anyone, without an account.
+  mk: јавен линк
+  forms: {gender: m, plural: јавни линкови, definite: јавниот линк}
+  status: proposed
+  confidence: medium
+  reason: >-
+    Word for word, and clear. Nextcloud and ownCloud are the only older source: 39 of 40 strings
+    have it.
+  rejected:
+    - {term: јавна врска, level: avoid, why: 'Correct, but uses врска, which also means connection.'}
+  precedents:
+    - {source: nextcloud, id: assistant:Public link, en: Public link, mk: Јавен линк, supports: true, era: after}
+    - {source: owncloud, id: files_sharing:Public link, en: Public link, mk: Јавен линк, supports: true, era: before, date: '2022-11'}
+  examples:
+    - {en: Copy public link, mk: Копирај го јавниот линк, where: button}
+  see: [shared-link, link.noun]
+  decided: null
+
+- id: link.noun
+  en: link
+  pos: noun
+  definition: >-
+    An address or a piece of text that opens a page or an item.
+  mk: линк
+  forms: {gender: m, plural: линкови, definite: линкот, count: линка}
+  status: disputed
+  confidence: medium
+  reason: >-
+    Both words are correct. линк was chosen because nearly everybody says and writes it, and because врска
+    also means connection and relationship: an app that shows the state of a network needs врска for that,
+    and "Нема врска" can then have only one meaning. The objection deserves a fair hearing. Мицкоски, a
+    linguist whose thesis is on computing words, asks for врска: every other field translates "link",
+    computing alone copies the English word, and the ready Macedonian word is short and clear. Other
+    linguists agree: Митковска calls врска an exact equivalent, and Лазарова-Никовска and Кардалеска
+    (2011) name линк among the words borrowed for prestige. Older software is on their side, with врска in
+    1,138 strings in 27 projects against 463 strings in 19 projects. The dictionary at drmj.eu has линк
+    and explains it through врска.
+  evidence:
+    counted: '2026-12-28'
+    by_kind:
+      - kind: norm
+        finding: >-
+          drmj.eu lists линк and explains it by врска.
+        sources: [drmj]
+      - kind: linguist
+        finding: >-
+          врска: Мицкоски (2021 and 2024, the same voice as the 2009 list) and Митковска (2024).
+          Лазарова-Никовска and Кардалеска (Јазикот наш денешен 20, 2011) list линк as a word used for
+          prestige although an equivalent exists. No linguist was found who defends линк. In the press of
+          2016, as counted by Мицкоски, линк has 230 uses and врска 41.
+        sources: [academic, mickoski-2024, mitkovska-2024]
+      - kind: official
+        finding: >-
+          The 2009 list: врска. Public services: линк 14, врска 2.
+        sources: [mio-poimnik-2009, public-services]
+      - kind: school
+        finding: >-
+          линк 8 voices; врска only in definitions.
+        sources: [school-books]
+      - kind: books
+        finding: >-
+          линк 15.
+        sources: [handbooks]
+      - kind: software
+        finding: >-
+          врска 1,138 strings in 27 projects (Microsoft, Mozilla, WordPress, KDE), линк 463 strings in 19
+          projects (Google, Nextcloud, Signal).
+      - kind: local
+        finding: >-
+          линк 103 voices, врска 1.
+        sources: [site-interfaces-2022]
+      - kind: media
+        finding: >-
+          линк on 4 sites, врска on none.
+        sources: [it-media]
+      - kind: web
+        finding: >-
+          линк 914 documents on 422 sites, врска 56 on 37.
+        sources: [webcorpus]
+      - kind: forums
+        finding: >-
+          линк 206 writers and врска 1 in one sample, 60 and none in the other.
+        sources: [macedonian-forums]
+      - kind: translation
+        finding: >-
+          линк : врска in lines is 116 : 8 in Global Voices and 643 : 223 on websites.
+        sources: [globalvoices, macocu]
+  rejected:
+    - {term: врска, level: avoid, why: 'Good Macedonian, the word that linguists ask for and the more frequent one in older software. Not chosen because it also means connection.'}
+    - {term: хиперврска, level: avoid, why: Only useful where a document editor must be exact.}
+  precedents:
+    - {source: chromium-chromeos, id: IDS_FILE_BROWSER_EXTERNAL_LINK_MESSAGE, en: External link, mk: Надворешен линк, supports: true, era: before, date: '2021-05'}
+    - {source: aosp-settings, id: app_launch_add_link, en: Add link, mk: Додајте линк, supports: true, era: before, date: '2022-08'}
+    - {source: chromium-chromeos, id: 'IDS_NEARBY_TEXT_ATTACHMENTS_CAPITALIZED_LINKS#=1', mk: Линк, supports: true, era: before, date: '2020-02-03'}
+    - {source: microsoft-terminology, id: '31969_1629242_1832264', en: link, mk: врска, supports: false, era: before}
+    - {source: mio-poimnik-2009, id: term, en: link, mk: врска, supports: false, era: before, date: '2009-09'}
+    - {source: wordpress-glossary, id: link (noun), en: link, mk: врска, supports: false, era: after}
+    - {source: academic, id: ukim:16223:p159:link, mk: врска, supports: false, note: 'Мицкоски 2021, doctoral thesis, PDF p. 159', era: before, date: '2021'}
+    - {source: aosp-framework-core, id: core/res:granularity_label_link, mk: врска, supports: false, era: before, date: '2016-11-01'}
+    - {source: mickoski-2024, id: 'mick24:1:link', mk: врска, supports: false, era: after, note: 'Expert opinion; the same author as ukim:16223.'}
+  examples:
+    - {en: Copy link, mk: Копирај го линкот, where: button}
+    - {en: The link has expired, mk: Линкот е истечен, where: error}
+  see: [link, shared-link]
+  decided: null
+
+- id: attachment
+  en: attachment
+  pos: noun
+  definition: >-
+    A file added to a message, note or record.
+  mk: прилог
+  forms: {gender: m, plural: прилози, definite: прилогот, count: прилога}
+  status: proposed
+  confidence: high
+  reason: >-
+    Google, Microsoft and the government list agree, and 12 projects have it.
+  rejected:
+    - {term: приврзок, level: avoid, why: Older GNOME and Windows; means a pendant.}
+    - {term: додаток, level: error, why: The usual word for an add-on.}
+  precedents:
+    - {source: mio-poimnik-2009, id: term, en: attachment, mk: 'прилог, припратка', supports: true, era: before, date: '2009-09'}
+    - {source: microsoft-terminology, id: '12457_16067_1371726', en: attachment, mk: прилог, supports: true, era: before}
+    - {source: wordpress-glossary, id: attachment (noun), en: attachment, mk: прилог, supports: true, era: after}
+    - {source: chromium-ios, id: IDS_IOS_COMPOSEBOX_ADD_ATTACHMENT_BUTTON_ACCESSIBILITY_LABEL, en: Add attachment, mk: Додајте прилог, supports: true, era: after}
+  examples:
+    - {en: Add attachment, mk: Додај прилог, where: button}
+  see: [upload.verb]
+  decided: null
+
+- id: copy.noun
+  en: copy
+  pos: noun
+  definition: >-
+    A second instance of a file or text, made from the first.
+  mk: копија
+  forms: {gender: f, plural: копии, definite: копијата}
+  status: proposed
+  confidence: high
+  reason: >-
+    The ordinary Macedonian noun; the button Copy is the verb копирај.
+  rejected:
+    - {term: примерок, level: avoid, why: "For printed copies."}
+  precedents:
+    - {source: mio-poimnik-2009, id: "term", en: copy, mk: "копирај!, копија", supports: true, era: before, date: '2009-09'}
+    - {source: chromium-desktop, id: "IDS_ERRORPAGES_BUTTON_SHOW_SAVED_COPY", en: Show saved copy, mk: Прикажи зачувана копија, supports: true, era: before, date: '2020-02'}
+  examples:
+    - {en: Save a copy, mk: Зачувај копија, where: button}
+  see: [duplicate.noun, backup.noun]
+  decided: null
+
+- id: backup.noun
+  en: backup
+  pos: noun
+  definition: >-
+    A copy of data kept so that it can be restored after a loss.
+  mk: резервна копија
+  forms: {gender: f, plural: резервни копии, definite: резервната копија}
+  context: >-
+    For the running process, use the verbal phrase правење резервна копија. For a feature name,
+    Резервни копии (plural) reads best.
+  status: reviewed
+  confidence: high
+  reason: >-
+    Understood without English, used by 14 projects from before December 2022, Microsoft among them,
+    and by 5 academic works, and it gives a natural verb phrase. Google often has the loanword
+    instead: бекап is in 57 strings from 6 projects.
+  rejected:
+    - {term: бекап, level: avoid, why: 'Loanword, frequent in Google products. Short, but informal and with a clumsy verb (прави бекап).'}
+    - {term: заштитна копија, level: avoid, why: Old KDE; can suggest copy protection.}
+    - {term: сигурносна копија, level: avoid, why: Old GNOME; сигурносен is about security.}
+  precedents:
+    - {source: microsoft-terminology, id: '6048_19161_441294', en: backup, mk: резервна копија, supports: true, era: before}
+    - {source: aosp-frameworks-other, id: packages/BackupRestoreConfirmation:backup_confirm_title, en: Full backup, mk: Целосна резервна копија, supports: true, era: before, date: '2016-11'}
+    - {source: aosp-settings, id: backup_configure_account_title, en: Backup account, mk: Сметка за бекап, supports: false, era: before, date: '2022-08'}
+    - {source: home-assistant, id: frontend:ui.dialogs.quick-bar.commands.navigation.backups, en: Backups, mk: Резервни копии, supports: true, era: after}
+  examples:
+    - {en: Last backup, mk: Последна резервна копија, where: label}
+    - {en: No backups, mk: Нема резервни копии, where: empty state}
+  see: [backup.verb, restore-from-backup.verb]
+  decided: {by: Martin, "on": 2026-12-28}
+
+- id: backup.verb
+  en: back up
+  pos: verb
+  definition: >-
+    To make a backup of data.
+  mk: направи резервна копија
+  forms: {imperfective: прави резервна копија, user_form: направете резервна копија, noun: правење резервна копија, participle: со резервна копија}
+  status: reviewed
+  confidence: high
+  reason: >-
+    Follows from the noun; Microsoft and Android use this phrase. There is no single verb. The
+    object takes на: Направи резервна копија на фотографиите. The status "backed up" is easiest
+    as Има резервна копија.
+  rejected:
+    - {term: бекапирај, level: error, why: "Slang."}
+    - {term: прави бекап, level: avoid, why: "Google in places; see the noun."}
+  precedents:
+    - {source: microsoft-terminology, id: "11087_18539_441287", en: back up, mk: направи резервна копија, supports: true, era: before}
+    - {source: aosp-frameworks-other, id: "packages/BackupRestoreConfirmation:allow_backup_button_label", en: Back up my data, mk: Направи резервна копија на моите податоци, supports: true, era: before, date: '2016-11'}
+    - {source: chromium-desktop, id: "IDS_FRE_BACKUP_CARD_TITLE", en: Back up your stuff, mk: Направете бекап од вашите работи, supports: false, era: before, date: '2022-11'}
+  examples:
+    - {en: Back up now, mk: Направи резервна копија сега, where: button}
+    - {en: "Backing up…", mk: "Се прави резервна копија…", where: progress}
+  see: [backup.noun]
+  decided: {by: Martin, "on": 2026-12-28}
+
+- id: restore-from-backup.verb
+  en: restore from backup
+  pos: verb
+  definition: >-
+    To bring data back from a backup.
+  mk: врати од резервна копија
+  forms: {imperfective: враќа од резервна копија, user_form: вратете од резервна копија, noun: враќање од резервна копија, participle: вратен од резервна копија}
+  status: reviewed
+  confidence: high
+  reason: >-
+    Combines the accepted врати (restore) with резервна копија. Say what is restored when English
+    does: Врати ги податоците од резервна копија.
+  rejected:
+    - {term: обнови од резервна копија, level: avoid, why: 'Correct; обнови is also read as "refresh" or "renew".'}
+    - {term: врати резервна копија, level: avoid, why: 'Common, but literally it returns the copy, not the data.'}
+  precedents:
+    - {source: signal-android, id: RemoteRestoreScreen__restore_from_backup, en: Restore from backup, mk: Врати од резервна копија, supports: true, era: before, date: '2022-11'}
+    - {source: home-assistant, id: frontend:ui.panel.config.zwave_js.dashboard.nvm_backup.restore_backup, en: Restore from backup, mk: Обнови од резервна копија, supports: false, era: after}
+  examples:
+    - {en: Restore from backup, mk: Врати од резервна копија, where: button}
+  see: [backup.noun]
+  decided: {by: Martin, "on": 2026-12-28}
+
+- id: sync.verb
+  en: sync
+  pos: verb
+  definition: >-
+    To make two sets of data the same.
+  mk: синхронизирај
+  forms: {imperfective: синхронизира, user_form: синхронизирајте, noun: синхронизација, participle: синхронизиран}
+  status: proposed
+  confidence: high
+  reason: >-
+    No competing word in any source: 16 of the 18 projects that have the word.
+  rejected:
+    - {term: синк, level: error, why: Slang.}
+  precedents:
+    - {source: microsoft-terminology, id: '522_150129_442205', en: sync, mk: синхронизирај, supports: true, era: before}
+    - {source: aosp-settings, id: sync_menu_sync_now, en: Sync now, mk: Синхронизирај сега, supports: true, era: before, date: '2016-11'}
+  examples:
+    - {en: Sync now, mk: Синхронизирај сега, where: button}
+    - {en: Syncing…, mk: Се синхронизира…, where: progress}
+  see: [sync.noun]
+  decided: null
+
+- id: sync.noun
+  en: sync
+  pos: noun
+  definition: >-
+    The process or the feature that keeps two sets of data the same.
+  mk: синхронизација
+  forms: {gender: f, plural: синхронизации, definite: синхронизацијата}
+  status: proposed
+  confidence: high
+  reason: >-
+    Google, Microsoft and the government dictionary agree. The verbal noun синхронизирање is
+    also correct and puts more weight on the action.
+  rejected:
+    - {term: "синхр.", level: avoid, why: "Microsoft lists the abbreviation; use it only where space forces it."}
+  precedents:
+    - {source: mio-poimnik-2009, id: "term", en: synchronization, mk: синхронизација, supports: true, era: before, date: '2009-09'}
+    - {source: microsoft-terminology, id: "8422_212229_442381", en: sync, mk: синхронизација, supports: true, era: before}
+    - {source: aosp-settings, id: "sync_failed", en: Sync failed, mk: Синхронизацијата не успеа, supports: true, era: before, date: '2016-11'}
+  examples:
+    - {en: Sync settings, mk: Поставки за синхронизација, where: title}
+  see: [sync.verb]
+  decided: null
+
+- id: storage.place
+  en: storage
+  pos: noun
+  definition: >-
+    A device, service or server location where data is kept.
+  mk: складиште
+  forms: {gender: n, plural: складишта, definite: складиштето}
+  context: >-
+    If the app also has repositories, note that складиште is widely used for "repository" too.
+  status: disputed
+  confidence: low
+  reason: >-
+    Sources split. склад is in 57 strings from 9 projects, Microsoft among them; складиште in 48
+    from 8, Mozilla and Nextcloud among them; Android mostly has меморија. Складиште has a plural
+    and cannot be confused with RAM. Use it only for a place that can be added, chosen or removed;
+    for the amount of room see storage-space.
+  rejected:
+    - {term: склад, level: avoid, why: Microsoft and the government dictionary. Also means harmony (во склад со).}
+    - {term: меморија, level: avoid, why: Android uses it for phone storage. In a technical app it is needed for RAM.}
+    - {term: магацин, level: avoid, why: First in the government dictionary; a warehouse for goods.}
+  precedents:
+    - {source: mozilla-terminology, id: c846, en: storage, mk: складиште, supports: true, era: after}
+    - {source: owncloud, id: lib:Storage, en: Storage, mk: Складиште, supports: true, era: before, date: '2022-11'}
+    - {source: microsoft-terminology, id: '1826_116591_1832383', en: storage, mk: склад, supports: false, era: before}
+    - {source: mio-poimnik-2009, id: term, en: storage, mk: 'магацин, склад', supports: false, era: before, date: '2009-09'}
+    - {source: aosp-frameworks-other, id: packages/ExternalStorageProvider:app_label, en: External Storage, mk: Надворешна меморија, supports: false, era: before, date: '2016-11'}
+  examples:
+    - {en: Add storage, mk: Додај складиште, where: button}
+    - {en: External storage, mk: Надворешно складиште, where: label}
+  see: [storage-space, storage.activity, external]
+  decided: null
+
+- id: storage.activity
+  en: storage
+  pos: noun
+  definition: >-
+    The keeping of data, as an activity or a kind of service.
+  mk: складирање
+  forms: {gender: n, definite: складирањето}
+  status: proposed
+  confidence: medium
+  reason: >-
+    The verbal noun fits settings about how and where data is kept. 86 strings from 14 projects have
+    it, Android among them.
+  rejected:
+    - {term: чување, level: avoid, why: 'Good plain word in a sentence (чување на податоците), too general as a title.'}
+  precedents:
+    - {source: aosp-documentsui, id: root_type_service, en: Storage services, mk: Услуги на складирање, supports: true, era: before, date: '2017-08'}
+    - {source: home-assistant, id: frontend:ui.panel.config.storage.used_space, en: Storage, mk: Складирање, supports: true, era: after}
+  examples:
+    - {en: Storage settings, mk: Поставки за складирање, where: title}
+  see: [storage.place, storage-space]
+  decided: null
+
+- id: storage-space
+  en: storage space
+  pos: noun
+  definition: >-
+    The amount of room for data, used or free.
+  mk: простор за складирање
+  forms: {gender: m, definite: просторот за складирање}
+  status: proposed
+  confidence: high
+  reason: >-
+    Microsoft and Google both use this phrase. Next to a number, простор alone is enough:
+    Искористен простор.
+  rejected:
+    - {term: капацитет, level: avoid, why: "Right for the total size of a disk, wrong for the free part."}
+    - {term: празно место, level: avoid, why: "Used for the Space key."}
+  precedents:
+    - {source: microsoft-terminology, id: "25094_2775728_2778833", en: storage space, mk: простор за складирање, supports: true, era: before}
+    - {source: chromium-chromeos, id: "IDS_SETTINGS_GOOGLE_DRIVE_BULK_PINNING_NOT_ENOUGH_SPACE_TITLE_TEXT", en: Not enough storage space, mk: Нема доволно простор за складирање, supports: true, era: after}
+    - {source: aosp-settings, id: "storage_used", en: Storage used, mk: Искористен простор, supports: true, era: after}
+    - {source: aosp-settings, id: "insufficient_storage", en: "Not enough storage space.", mk: "Нема доволно меморија.", supports: false, era: before, date: '2016-11'}
+  examples:
+    - {en: Not enough storage space, mk: Нема доволно простор за складирање, where: error}
+    - {en: Storage used, mk: Искористен простор, where: label}
+  see: [quota, storage.place]
+  decided: null
+
+- id: quota
+  en: quota
+  pos: noun
+  definition: >-
+    The most storage a user or group may use.
+  mk: квота
+  forms: {gender: f, plural: квоти, definite: квотата}
+  status: proposed
+  confidence: high
+  reason: >-
+    Microsoft uses it for the administrative term, and WordPress, Nextcloud and the 2010 glossary
+    agree.
+  rejected:
+    - {term: лимит за складирање, level: avoid, why: 'Microsoft for "storage quota". Clear, but longer, and "limit" needs its own word.'}
+  precedents:
+    - {source: wordpress-glossary, id: quota (noun), en: quota, mk: квота, supports: true, era: before, date: '2020-11'}
+    - {source: foss-glossary-2010, id: term, en: quota, mk: квота, supports: true, era: before, date: '2010-08'}
+    - {source: microsoft-terminology, id: '15691_203237_1943068', en: quota template, mk: шаблон на квота, supports: true, era: before}
+    - {source: microsoft-terminology, id: '25094_1703966_2778829', en: storage quota, mk: лимит за складирање, supports: false, era: before}
+  examples:
+    - {en: Storage quota, mk: Квота за складирање, where: label}
+    - {en: Quota exceeded, mk: Квотата е надмината, where: error}
+  see: [storage-space]
+  decided: null
+
+- id: disk
+  en: disk
+  pos: noun
+  definition: >-
+    A device that stores data permanently, or the space on it.
+  mk: диск
+  forms: {gender: m, plural: дискови, definite: дискот, count: диска}
+  status: proposed
+  confidence: high
+  reason: >-
+    23 of the 23 projects that have the word use it. "Hard disk" is тврд диск.
+  rejected:
+    - {term: цврст диск, level: avoid, why: 'Listed in the government dictionary for "hard disk"; easily read as solid-state.'}
+  precedents:
+    - {source: mio-poimnik-2009, id: term, en: disk, mk: диск, supports: true, era: before, date: '2009-09'}
+    - {source: microsoft-terminology, id: '1930_46651_441518', en: disk, mk: диск, supports: true, era: before}
+    - {source: chromium-desktop, id: IDS_DOWNLOAD_INTERRUPTED_STATUS_DISK_FULL, en: Disk full, mk: Дискот е полн, supports: true, era: before, date: '2020-02'}
+  examples:
+    - {en: Disk usage, mk: Искористеност на дискот, where: label}
+  see: [drive, storage-space]
+  decided: null
+
+- id: drive
+  en: drive
+  pos: noun
+  definition: >-
+    A disk or partition as the operating system shows it, or a storage device you plug in.
+  mk: диск
+  forms: {gender: m, plural: дискови, definite: дискот, count: диска}
+  status: disputed
+  confidence: medium
+  reason: >-
+    Microsoft and the government dictionary have податочна единица, which few users recognise. In
+    running text диск is used far more widely (127 strings from 10 projects against 7 from 3). A USB
+    drive is USB-меморија.
+  rejected:
+    - {term: податочна единица, level: avoid, why: 'Exact and official, but unfamiliar.'}
+    - {term: погон, level: avoid, why: Serbian and Croatian usage; in Macedonian first a plant or propulsion.}
+    - {term: уред, level: avoid, why: Means device; too wide.}
+  precedents:
+    - {source: microsoft-terminology, id: '1989_48436_1371401', en: drive, mk: податочна единица, supports: false, era: before}
+    - {source: mio-poimnik-2009, id: term, en: drive, mk: податочна единица, supports: false, era: before, date: '2009-09'}
+    - {source: aosp-framework-core, id: core/res:storage_usb_drive, en: USB drive, mk: USB-меморија, supports: true, note: Supports the USB form., era: before, date: '2022-09'}
+  examples:
+    - {en: External drive, mk: Надворешен диск, where: label}
+  see: [disk]
+  decided: null
+
+- id: external
+  en: external
+  pos: adjective
+  definition: >-
+    Located outside the app, the device or the organization.
+  mk: надворешен
+  forms: {m: надворешен, f: надворешна, n: надворешно, plural: надворешни}
+  status: reviewed
+  confidence: high
+  reason: >-
+    The usual word: 272 strings from 24 projects against 7 from 3 with екстерен, which is a valid
+    word with the same meaning and no advantage.
+  rejected:
+    - {term: екстерен, level: avoid, why: 'In the dictionaries, but almost absent from software.'}
+  precedents:
+    - {source: microsoft-terminology, id: '18529_650883_1095936', en: external data, mk: надворешни податоци, supports: true, era: before}
+    - {source: chromium-chromeos, id: IDS_FILE_BROWSER_EXTERNAL_LINK_MESSAGE, en: External link, mk: Надворешен линк, supports: true, era: before, date: '2021-05'}
+  examples:
+    - {en: External library, mk: Надворешна библиотека, where: label}
+  see: [internal]
+  decided: {by: Martin, "on": 2026-12-28}
+
+- id: internal
+  en: internal
+  pos: adjective
+  definition: >-
+    Located inside the app, the device or the organization.
+  mk: внатрешен
+  forms: {m: внатрешен, f: внатрешна, n: внатрешно, plural: внатрешни}
+  status: proposed
+  confidence: high
+  reason: >-
+    The pair of надворешен, used by Google and Microsoft.
+  rejected:
+    - {term: интерен, level: avoid, why: "Valid; suits company rules more than software."}
+  precedents:
+    - {source: microsoft-terminology, id: "12197_68819_1371721", en: internal modem, mk: внатрешен модем, supports: true, era: before}
+    - {source: chromium-chromeos, id: "IDS_SETTINGS_PEOPLE_CONFIGURE_PIN_INTERNAL_ERROR", en: Internal error, mk: Внатрешна грешка, supports: true, era: before, date: '2020-02'}
+  examples:
+    - {en: Internal error, mk: Внатрешна грешка, where: error}
+  see: [external]
+  decided: null
+
+- id: local
+  en: local
+  pos: adjective
+  definition: >-
+    On this device or network, not on a remote server.
+  mk: локален
+  forms: {m: локален, f: локална, n: локално, plural: локални}
+  status: proposed
+  confidence: high
+  reason: >-
+    No competitor except месен in MediaWiki.
+  rejected:
+    - {term: месен, level: avoid, why: MediaWiki; reads as municipal.}
+  precedents:
+    - {source: microsoft-terminology, id: '4972_75877_1372344', en: local, mk: локален, supports: true, era: before}
+    - {source: chromium-desktop, id: IDS_WEBRTC_LOGS_LOG_LOCAL_FILE_LABEL_FORMAT, en: 'Local file:', mk: 'Локална датотека:', supports: true, era: before, date: '2020-02'}
+  examples:
+    - {en: Local files, mk: Локални датотеки, where: label}
+  see: [remote]
+  decided: null
+
+- id: remote
+  en: remote
+  pos: adjective
+  definition: >-
+    On another computer or server, reached over the network.
+  mk: оддалечен
+  forms: {m: оддалечен, f: оддалечена, n: оддалечено, plural: оддалечени}
+  context: >-
+    When "remote" simply means the server, на серверот is clearer. Nextcloud translates "Remote
+    folder" as Папка на серверот.
+  status: disputed
+  confidence: medium
+  reason: >-
+    Two meanings share one English word, and the academic works keep them apart. A thing that is far
+    away (a server, a folder, a user) is оддалечен, so Бахтовски 2017 and Наџински 2018. An action
+    done from a distance (control, access, sign-in) is далечински, so Гелев 2012, Панајотов 2013 and
+    Гаврилов 2017. In software before December 2022 оддалечен is in 239 strings from 15 projects and
+    далечински in 157 from 13. Google and Microsoft write далечински for both senses.
+  evidence:
+    counted: '2026-12-28'
+    by_kind:
+      - kind: official
+        finding: >-
+          The 2009 list: далечински пристап for remote access.
+        sources: [mio-poimnik-2009]
+      - kind: academic
+        finding: >-
+          Theses keep the senses apart: оддалечен for a thing, далечински for an action.
+        sources: [academic]
+      - kind: software
+        finding: >-
+          оддалеч- 239 strings in 15 projects, далечинск- 157 strings in 13 projects.
+      - kind: web
+        finding: >-
+          In all senses, remote controls included: далечински 579 documents on 257 sites, оддалечен 35 on 26.
+        sources: [webcorpus]
+  rejected:
+    - {term: далечински, level: avoid, why: 'Right for "remote control" and "remote access". For a file it sounds as if the file were operated from afar.'}
+    - {term: далечен, level: avoid, why: GNOME; only says distant.}
+  precedents:
+    - {source: kde3, id: kdelibs/katepart, en: Remote files, mk: Оддалечени датотеки, supports: true, era: before, date: '2007-02'}
+    - {source: gimp, id: gimp-data-extras:po/mk.po, en: Remote File, mk: Оддалечена датотека, supports: true, era: before, date: '2008-10'}
+    - {source: microsoft-terminology, id: '17421_645119_1522852', en: remote host, mk: далечински домаќин, supports: false, era: before}
+    - {source: chromium-desktop, id: IDS_REMOTE_DEVICES_TITLE, en: Remote devices, mk: Далечински уреди, supports: false, era: before, date: '2020-02'}
+  examples:
+    - {en: Remote folder, mk: Оддалечена папка, where: label}
+    - {en: Remote access, mk: Далечински пристап, where: title}
+  see: [local]
+  decided: null
+
+- id: offline
+  en: offline
+  pos: adjective
+  definition: >-
+    Without a network connection, or available without one.
+  mk: офлајн
+  forms: {invariable: true}
+  context: >-
+    When "offline" means that a file is missing from its disk, write недостапен instead.
+  status: disputed
+  confidence: medium
+  reason: >-
+    Google uses the loanword in Chrome and Android (41 of 55 older strings), and it works as
+    adjective and adverb without endings. Microsoft and the government dictionary have исклучен,
+    which users read as switched off.
+  rejected:
+    - {term: исклучен, level: avoid, why: 'Microsoft and the 2009 dictionary. Also the word for "turned off".'}
+    - {term: без мрежа, level: avoid, why: Plain and correct for a status message; awkward before a noun.}
+  precedents:
+    - {source: chromium-chromeos, id: IDS_SETTINGS_STORAGE_ITEM_OFFLINE, en: Offline files, mk: Офлајн датотеки, supports: true, era: after}
+    - {source: aosp-frameworks-other, id: packages/PackageInstaller:unarchive_error_offline_title, en: 'You''re offline', mk: Офлајн сте, supports: true, era: after}
+    - {source: microsoft-terminology, id: '40112_2330405_2334350', en: offline map, mk: офлајн мапа, supports: true, era: before}
+    - {source: microsoft-terminology, id: '30989_1584352_1587176', en: offline, mk: исклучен, supports: false, era: before}
+    - {source: chromium-android, id: IDS_LOCATION_BAR_VERBOSE_STATUS_OFFLINE, en: Offline, mk: Без мрежа, supports: false, era: before, date: '2020-02'}
+  examples:
+    - {en: Offline files, mk: Офлајн датотеки, where: label}
+    - {en: You are offline, mk: Немате интернет-врска, where: message}
+  see: [remote]
+  decided: null
+
+- id: trash.noun
+  en: trash
+  pos: noun
+  definition: >-
+    The place where deleted items stay until they are removed for good.
+  mk: корпа
+  forms: {gender: f, plural: корпи, definite: корпата}
+  status: disputed
+  confidence: medium
+  reason: >-
+    All four names are correct, and software is divided. Before December 2022 корпа is in 150
+    strings from 8 projects (Google, KDE, Nextcloud), ѓубре in 273 from 10 (GNOME, Mozilla, part of
+    WordPress), отпад in 119 from 8 and канта in 16 from 4 (Microsoft and the government list have
+    канта за отпадоци). No academic source was found. корпа was chosen because it is on every
+    Android phone, is short and neutral, and works in Премести во корпата. Against it: корпа is
+    first a basket, also the one in a shop. The long form корпа за отпадоци removes any doubt.
+  evidence:
+    counted: '2026-12-28'
+    by_kind:
+      - kind: official
+        finding: >-
+          The 2009 list: канта за отпадоци.
+        sources: [mio-poimnik-2009]
+      - kind: school
+        finding: >-
+          No agreed word: корпа in 1 book (2009), електронска кошница and канта за отпадоци in another
+          (2018), ѓубре for Linux.
+        sources: [school-books]
+      - kind: books
+        finding: >-
+          Гелев 2009: Корпа за отпадоци (Recycle Bin).
+        sources: [handbooks]
+      - kind: software
+        finding: >-
+          корп- 150 strings in 8 projects, ѓубре 273 strings in 10 projects, отпад 119 strings in 8 projects,
+          канта 16 strings in 4 projects.
+      - kind: web
+        finding: >-
+          Too few to decide: Recycle Bin on 10 sites, корпа за отпадоци 11, корпа 9, ѓубре 11, the last
+          mostly in a figurative sense.
+        sources: [webcorpus]
+      - kind: forums
+        finding: >-
+          No writer was found who calls it корпа; one Linux user has ѓубре.
+        sources: [macedonian-forums]
+  rejected:
+    - {term: отпад, level: avoid, why: 'WordPress and one Microsoft form. Correct; names the waste, not the container.'}
+    - {term: канта за отпадоци, level: avoid, why: 'The Windows name. Clear, but long for a menu or button.'}
+    - {term: ѓубре, level: avoid, why: 'GNOME, Shotwell and gThumb. Literally garbage, and harsh beside personal files.'}
+    - {term: кошница, level: avoid, why: Microsoft and Moodle use it for the shopping cart.}
+  precedents:
+    - {source: chromium-chromeos, id: IDS_FILE_BROWSER_EMPTY_TRASH_FOLDER_TITLE, en: Nothing in trash, mk: Нема ништо во корпата, supports: true, era: before, date: '2022-11'}
+    - {source: aosp-documentsui, id: trash_completed, en: In trash, mk: Во „Корпа“, supports: true, era: after}
+    - {source: kde, id: kdebase/konqueror@4.4.5, en: Trash, mk: Корпа, supports: true, era: before, date: '2010-01'}
+    - {source: aosp-settings, id: storage_trash, mk: Корпа, supports: true, era: before, date: '2022-08-29'}
+    - {source: microsoft-terminology, id: '40265_2718223_2721935', en: recycle bin, mk: канта за отпадоци, supports: false, era: before}
+    - {source: mio-poimnik-2009, id: term, en: recycle bin, mk: канта за отпадоци, supports: false, era: before, date: '2009-09'}
+    - {source: microsoft-terminology, id: '40265_2341225_2721941', en: trash, mk: отпад, supports: false, era: before}
+    - {source: wordpress-glossary, id: trash (noun), en: trash, mk: отпад, supports: false, era: before, date: '2020-11'}
+    - {source: gnome, id: 'eog:po/mk.po#action (to trash)', en: Trash, mk: Ѓубре, supports: false, era: before, date: '2012-01'}
+    - {source: foss-glossary-2010, id: term, mk: 'ѓубре, отпад', supports: false, era: before, date: '2010-08-15'}
+    - {source: microsoft-terminology, id: '40265_2341225_2721935', mk: канта за отпадоци, supports: false, era: before}
+  examples:
+    - {en: Trash, mk: Корпа, where: menu}
+    - {en: The trash is empty, mk: Корпата е празна, where: empty state}
+  see: [trash.verb, empty-trash.verb]
+  decided: null
+
+- id: trash.verb
+  en: move to trash
+  pos: verb
+  definition: >-
+    To delete an item in a way that can still be reversed.
+  mk: премести во корпата
+  forms: {imperfective: преместува во корпата, user_form: преместете во корпата, noun: преместување во корпата, participle: преместен во корпата}
+  status: disputed
+  confidence: medium
+  reason: >-
+    It follows the decision on the noun. English also uses "trash" alone as a verb; translate that
+    with the same phrase, because no single Macedonian verb is in use. For the opposite, "restore
+    from trash", write врати од корпата.
+  rejected:
+    - {term: фрли, level: avoid, why: 'KDE has Фрли ја датотеката. Lively, but it suggests that the item is gone.'}
+    - {term: избриши, level: error, why: Hides the difference between a step that can be undone and a final one.}
+    - {term: премести во отпад, level: avoid, why: WordPress; follows from отпад.}
+  precedents:
+    - {source: chromium-chromeos, id: IDS_FILE_BROWSER_MOVE_TO_TRASH_BUTTON_LABEL, en: Move to trash, mk: Премести во корпата, supports: true, era: before, date: '2022-11'}
+    - {source: aosp-mediaprovider, id: 'permission_progress_trash_image#=1', en: Moving photo to trash…, mk: Се преместува фотографијата во корпата…, supports: true, era: after}
+    - {source: wordpress-glossary, id: trash (verb), en: trash, mk: премести во отпад, supports: false, era: before, date: '2020-11'}
+    - {source: kde, id: kdelibs/kio4@4.4.5, en: Trash File, mk: Фрли ја датотеката, supports: false, era: before, date: '2010-01'}
+  examples:
+    - {en: Move to trash, mk: Премести во корпата, where: button}
+    - {en: Moved to trash, mk: Преместено во корпата, where: message}
+  see: [trash.noun]
+  decided: null
+
+- id: empty-trash.verb
+  en: empty trash
+  pos: verb
+  definition: >-
+    To delete for good everything that is in the trash.
+  mk: испразни ја корпата
+  forms: {imperfective: ја празни корпата, user_form: испразнете ја корпата, noun: празнење на корпата}
+  status: disputed
+  confidence: medium
+  reason: >-
+    It follows the decision on the noun. The object is definite, so the short pronoun ја is needed.
+  rejected:
+    - {term: испразни корпа, level: avoid, why: 'Telegraphic. Leaves out the article and the pronoun, though one known trash is meant.'}
+    - {term: празна корпа, level: error, why: 'Reads "empty" as an adjective.'}
+  precedents:
+    - {source: kde, id: 'kdebase/plasma_applet_trash@4.4.5#@action:button', en: Empty Trash, mk: Испразни ја корпата, supports: true, era: before, date: '2010-01'}
+    - {source: aosp-documentsui, id: empty_trash_banner_button, en: Empty trash, mk: Испразни ја „Корпата“, supports: true, era: after}
+    - {source: gnome, id: gnome-settings-daemon:po/mk.po, en: Empty Trash, mk: Испразни го ѓубрето, supports: false, era: before, date: '2012-01'}
+  examples:
+    - {en: Empty trash, mk: Испразни ја корпата, where: button}
+  see: [trash.noun]
+  decided: null
+
+- id: recent
+  en: recent
+  pos: adjective
+  definition: >-
+    Used, added or changed a short time ago.
+  mk: неодамнешен
+  forms: {m: неодамнешен, f: неодамнешна, n: неодамнешно, plural: неодамнешни, adverb: неодамна}
+  status: proposed
+  confidence: high
+  reason: >-
+    Google uses it, and with the adverb it is in 119 strings from 14 projects against 134 from 14
+    with скорешен. As a heading use the plural Неодамнешни; before a participle use the adverb:
+    Неодамна додадени.
+  rejected:
+    - {term: скорешен, level: avoid, why: Correct and shorter; frequent in GNOME and Wikimedia.}
+    - {term: последен, level: avoid, why: Means last or latest.}
+  precedents:
+    - {source: aosp-permissioncontroller, id: PermissionController:sort_spinner_recent, en: Recent, mk: Неодамнешни, supports: true, era: before, date: '2022-08'}
+    - {source: chromium-chromeos, id: IDS_ASH_PHONE_HUB_CAMERA_ROLL_TITLE, en: Recent photos, mk: Неодамнешни фотографии, supports: true, era: before, date: '2022-11'}
+    - {source: kodi, id: '#20382', en: Recently added, mk: Неодамна додадени, supports: true, era: before, date: '2022-10'}
+    - {source: aosp-framework-core, id: core/res:recent_tasks_title, en: Recent, mk: Скорешни, supports: false, era: before, date: '2016-11'}
+  examples:
+    - {en: Recent, mk: Неодамнешни, where: title}
+    - {en: Recently added, mk: Неодамна додадени, where: title}
+  decided: null
+
+- id: favorites
+  en: favorites
+  pos: noun
+  definition: >-
+    Items the user has marked so as to find them easily.
+  mk: омилени
+  forms: {plural: омилени, definite: омилените, singular: омилен / омилена / омилено}
+  status: proposed
+  confidence: high
+  reason: >-
+    Google, Microsoft and most community projects agree: 13 of the 14 projects that have the word.
+    It is an adjective used as a noun, so a single item agrees in gender: омилена фотографија.
+  rejected:
+    - {term: фаворити, level: avoid, why: Mostly older Nextcloud text; a favourite in a race or contest.}
+    - {term: обележувачи, level: error, why: Bookmarks.}
+  precedents:
+    - {source: microsoft-terminology, id: '29694_1509726_1832215', en: favorites, mk: омилени, supports: true, era: before}
+    - {source: aosp-mediaprovider, id: photopicker:photopicker_hsr_favorites_album_label, en: Favorites, mk: Омилени, supports: true, era: before, date: '2022-07'}
+    - {source: nextcloud-android, id: favorite, en: Add to favorites, mk: Додади во фаворити, supports: false, era: before, date: '2022-11'}
+  examples:
+    - {en: Favorites, mk: Омилени, where: menu}
+    - {en: No favorites yet, mk: Сѐ уште нема омилени, where: empty state}
+  see: [favorite.verb]
+  decided: null
+
+- id: favorite.verb
+  en: add to favorites
+  pos: verb
+  definition: >-
+    To mark an item as a favorite.
+  mk: додај во омилени
+  forms: {imperfective: додава во омилени, user_form: додајте во омилени, noun: додавање во омилени, participle: додаден во омилени}
+  status: proposed
+  confidence: high
+  reason: >-
+    The phrase is the plain Macedonian way to say it, and the older strings for "add to favorites"
+    have it. The bare English verb "favorite" gets the same translation, and the opposite is
+    отстрани од омилени.
+  rejected:
+    - {term: омили, level: error, why: Not a usable verb in this sense.}
+  precedents:
+    - {source: home-assistant, id: frontend:ui.panel.lovelace.editor.card.generic.add_favorite, en: Add to favorites, mk: Додај во омилени, supports: true, era: after}
+    - {source: signal-desktop, id: icu:messageContextMenu__sticker--addFavorite.messageformat, en: Add to Favorites, mk: Додајте во Омилени, supports: true, era: after}
+    - {source: gnome, id: gnome-shell:po/mk.po, mk: Додај во омилени, supports: true, era: before, date: '2011-12-08'}
+  examples:
+    - {en: Add to favorites, mk: Додај во омилени, where: button}
+    - {en: Remove from favorites, mk: Отстрани од омилени, where: button}
+  see: [favorites]
+  decided: null
+
+- id: item
+  en: item
+  pos: noun
+  definition: >-
+    One entry in a list or view, of any type.
+  mk: ставка
+  forms: {gender: f, plural: ставки, definite: ставката}
+  status: proposed
+  confidence: high
+  reason: >-
+    Three words compete. ставка is in 467 strings from 22 projects before December 2022, Google and
+    Microsoft first among them; елемент in 435 from 14; предмет in 347 from 25, mostly GNOME. The
+    government list has ставка too. It fits anything that stands in a list, also a mix of photos and
+    videos. In the dictionary ставка is an entry in a text and a rate of pay, so the computer sense
+    is an extension that software has made.
+  rejected:
+    - {term: елемент, level: avoid, why: WordPress and KDE. Good for a part of a page or interface.}
+    - {term: предмет, level: avoid, why: GNOME; a physical object or a school subject.}
+  precedents:
+    - {source: mio-poimnik-2009, id: term, en: item, mk: 'ставка, предмет', supports: true, era: before, date: '2009-09'}
+    - {source: microsoft-terminology, id: '9120_234575_442467', en: item, mk: ставка, supports: true, era: before}
+    - {source: aosp-mediaprovider, id: 'picker_album_item_count#=1', en: ^1 item, mk: ^1 ставка, supports: true, era: after}
+    - {source: foss-glossary-2010, id: term, en: item, mk: 'предмет, елемент', supports: false, era: before, date: '2010-08'}
+  examples:
+    - {en: '{count} items selected', mk: 'Избрани се {count} ставки', where: message}
+  see: [asset, list]
+  decided: null
+
+- id: asset
+  en: asset
+  pos: noun
+  definition: >-
+    In content management: one stored file, such as a photo, video or font, together with its data.
+  mk: ставка
+  forms: {gender: f, plural: ставки, definite: ставката}
+  context: >-
+    If the app only holds photos and videos, фотографии и видеа is often better than any single
+    word.
+  status: disputed
+  confidence: low
+  reason: >-
+    No older source has ставка for "asset" itself, so this is a judgement: it is the word for "item"
+    (467 strings before December 2022), and users of Android and Samsung galleries meet it today for
+    a mixed set of photos and videos. The other side: средство is in 37 strings from 5 projects,
+    Microsoft and LibreOffice among them, for project files and media. ставка was chosen because
+    средство also means "tool" and, in the plural, "funds", which confuses beside photos. An app
+    that shows both "asset" and "item" for different things needs a second word.
+  rejected:
+    - {term: средство, level: avoid, why: 'Microsoft for project files, Google for asset IDs. The strongest rival; it also means "means", "tool" and, in the plural, "funds".'}
+    - {term: ресурс, level: avoid, why: 'Defensible, but it is the settled word for "resource" and has no precedent here.'}
+    - {term: имот, level: error, why: 'Property, the business sense.'}
+    - {term: предност, level: error, why: 'Moodle; an advantage, the wrong sense.'}
+    - {term: содржина, level: avoid, why: SuperTuxKart uses it for game assets. Works only as a collective.}
+  precedents:
+    - {source: microsoft-terminology, id: '19414_658951_1523050', en: asset, mk: средство, supports: false, note: The definition is about files added to a project., era: before}
+    - {source: microsoft-terminology, id: '9007_1512541_1943442', en: asset library, mk: библиотека со средства, supports: false, era: before}
+    - {source: aosp-mediaprovider, id: 'picker_album_item_count#=1', en: ^1 item, mk: ^1 ставка, supports: true, note: 'Indirect: the English is item.', era: after}
+    - {source: microsoft-terminology, id: '2290_103825_441900', en: resource, mk: ресурс, supports: false, note: Shows that ресурс is taken., era: before}
+    - {source: moodle, id: scorm:asset, en: Asset, mk: Предност, supports: false, era: before, date: '2012-10'}
+  examples:
+    - {en: '{count} assets', mk: '{count} ставки', where: label}
+  see: [item, file]
+  decided: null
+
+- id: list
+  en: list
+  pos: noun
+  definition: >-
+    Several entries shown one after another.
+  mk: листа
+  forms: {gender: f, plural: листи, definite: листата}
+  context: >-
+    The word for a sheet of paper is лист, plural листови.
+  status: proposed
+  confidence: high
+  reason: >-
+    листа and список are equally correct: the official dictionary explains each by the other, and
+    linguists use both. The choice is one of habit, not of norm. листа leads in every kind of source;
+    inside software the exceptions are Google, Microsoft and Wikimedia. The government list of 2009 has a
+    useful pattern: листа for an element on the screen or in a text (паѓачка листа, нумерирана листа),
+    список for a set of people or tasks (список на примачи, список со задачи). For список: Google,
+    Microsoft and Wikimedia use it, Мургоски gives it first, and to some it sounds more native.
+  evidence:
+    counted: '2026-12-28'
+    by_kind:
+      - kind: norm
+        finding: >-
+          The official dictionary explains each by the other. Мургоски: список first, листа second.
+        sources: [makedonski-gov, murgoski]
+      - kind: linguist
+        finding: >-
+          No linguist was found who rejects листа. Јанушева (2018) uses both words in one definition of a
+          menu, and Мицкоски writes список in his thesis. Editors of Wikipedia chose список in 2009,
+          because листа is a loanword.
+        sources: [academic, wikipedia-mk-debates]
+      - kind: official
+        finding: >-
+          The 2009 list has both, by the pattern above; its one exception is контрола на списокот for list
+          control. Public services: листа 11, список 3.
+        sources: [mio-poimnik-2009, public-services]
+      - kind: school
+        finding: >-
+          листа 10 voices, список 8.
+        sources: [school-books]
+      - kind: books
+        finding: >-
+          листа 17, список 8.
+        sources: [handbooks]
+      - kind: academic
+        finding: >-
+          Teachers: листа 10, список 2. Summaries of theses: листа 62 works, список 1.
+        sources: [finki-teaching]
+      - kind: software
+        finding: >-
+          листа 2,495 strings in 41 projects, список 731 strings in 17 projects. Google and Microsoft have
+          список: 143 strings and 114 strings.
+      - kind: local
+        finding: >-
+          For a wish list: листа 23 voices, список none.
+        sources: [site-interfaces-2022]
+      - kind: media
+        finding: >-
+          листа on 4 sites, список on 3; in articles 82 to 3.
+        sources: [it-media]
+      - kind: web
+        finding: >-
+          листа 2,246 documents on 519 sites, список 363 on 194.
+        sources: [webcorpus]
+      - kind: forums
+        finding: >-
+          листа 41 writers and список 5 in one sample, 8 and 1 in the other.
+        sources: [macedonian-forums]
+      - kind: translation
+        finding: >-
+          листа : список in lines is 725 : 134 in SETimes, 45 : 19 in TED, 165 : 33 in Global Voices and
+          959 : 238 on websites. Film subtitles, a weaker source, are about even (745 : 832).
+        sources: [setimes, ted2020, globalvoices, macocu]
+  rejected:
+    - {term: список, level: avoid, why: Equally correct; the word of Google and Microsoft. Good for a set of people or tasks. Do not mix the two for one thing.}
+    - {term: лист, level: error, why: A sheet or a leaf.}
+  precedents:
+    - {source: mio-poimnik-2009, id: drop-down list, en: drop-down list, mk: паѓачка листа, supports: true, era: before, date: 2009-09}
+    - {source: gnome, id: 'evince:po/mk.po', en: List, mk: Листа, supports: true, era: before, date: 2012-01}
+    - {source: wordpress, id: block title, en: List, mk: Листа, supports: true, era: before, date: '2022-10-01'}
+    - {source: microsoft-terminology, id: '21003_763869_1372566', en: List, mk: Список, supports: false, era: before}
+    - {source: microsoft-terminology, id: '24581_1136141_1465506', en: external list, mk: надворешен список, supports: false, era: before}
+    - {source: mio-poimnik-2009, id: task list, en: task list, mk: список со задачи, supports: false, era: before, date: 2009-09}
+  examples:
+    - {en: List view, mk: Приказ како листа, where: label}
+    - {en: Add to list, mk: Додај во листата, where: button}
+  see: [item]
+  decided: null
+
+- id: library
+  en: library
+  pos: noun
+  definition: >-
+    The whole set of media or documents that an app manages.
+  mk: библиотека
+  forms: {gender: f, plural: библиотеки, definite: библиотеката}
+  status: disputed
+  confidence: medium
+  reason: >-
+    Microsoft and nearly every community project use библиотека, media players included (315 of 340
+    strings). Google calls a photo library збирка. Библиотека is preferred because it keeps library
+    apart from collection.
+  rejected:
+    - {term: збирка, level: avoid, why: 'Google for photo and media libraries. Good Macedonian, but also the word for collection.'}
+  precedents:
+    - {source: microsoft-terminology, id: '16317_209984_442342', en: library, mk: библиотека, supports: true, era: before}
+    - {source: microsoft-terminology, id: '40703_2360428_2361473', en: video library, mk: видеобиблиотека, supports: true, era: before}
+    - {source: chromium-ios, id: IDS_IOS_FILE_UPLOAD_PANEL_PHOTO_LIBRARY_ACTION_LABEL, en: Photo Library, mk: Збирка фотографии, supports: false, era: after}
+    - {source: chromium-chromeos, id: IDS_ASH_DESKS_TEMPLATES_DESKS_BAR_BUTTON_LIBRARY, en: Library, mk: Збирка, supports: false, era: before, date: '2022-11'}
+  examples:
+    - {en: Photo library, mk: Библиотека со фотографии, where: label}
+  see: [collection]
+  decided: null
+
+- id: collection
+  en: collection
+  pos: noun
+  definition: >-
+    A group of items put together by the user or by the app.
+  mk: колекција
+  forms: {gender: f, plural: колекции, definite: колекцијата}
+  status: disputed
+  confidence: medium
+  reason: >-
+    Google and Microsoft use both words. In all, колекција is in 110 strings from 12 projects before
+    December 2022 and збирка in 25 from 6. It also leaves no doubt beside Google's збирка for
+    library.
+  rejected:
+    - {term: збирка, level: avoid, why: Equally correct and more native. Choose it if the app has no library.}
+    - {term: собирање, level: error, why: 'The act of collecting, as in data collection.'}
+  precedents:
+    - {source: microsoft-terminology, id: '24284_1119138_2387985', en: collection, mk: колекција, supports: true, era: before}
+    - {source: microsoft-terminology, id: '52775_2997861_2999303', en: collection, mk: збирка, supports: false, era: before}
+    - {source: aosp-mediaprovider, id: photopicker:photopicker_categories_nav_button_label, en: Collections, mk: Збирки, supports: false, era: after}
+    - {source: jellyfin, id: web:Collections, en: Collections, mk: Колекции, supports: true, era: before, date: '2022-11'}
+  examples:
+    - {en: Add to collection, mk: Додај во колекција, where: button}
+  see: [library]
+  decided: null
+
+- id: import.verb
+  en: import
+  pos: verb
+  definition: >-
+    To bring data from another program or place into this one.
+  mk: увези
+  forms: {imperfective: увезува, user_form: увезете, noun: увоз, participle: увезен}
+  status: proposed
+  confidence: high
+  reason: >-
+    Google, Microsoft, Mozilla and 30 projects in all agree, and the noun увоз is short enough for a
+    title.
+  rejected:
+    - {term: внеси, level: avoid, why: 'Older KDE. It means to enter or type in, which forms need.'}
+    - {term: импортирај, level: avoid, why: Loanword without need.}
+  precedents:
+    - {source: mio-poimnik-2009, id: term, en: import, mk: 'увоз, увези!', supports: true, era: before, date: '2009-09'}
+    - {source: microsoft-terminology, id: '2467_65001_441646', en: import, mk: увези, supports: true, era: before}
+    - {source: wordpress-glossary, id: import (verb), en: import, mk: увези, supports: true, era: after}
+    - {source: kde, id: kdebase/keditbookmarks@4.4.5, en: Import, mk: Внеси, supports: false, era: before, date: '2009-06'}
+  examples:
+    - {en: Import photos, mk: Увези фотографии, where: button}
+    - {en: Import failed, mk: Увозот не успеа, where: error}
+  see: [export.verb]
+  decided: null
+
+- id: export.verb
+  en: export
+  pos: verb
+  definition: >-
+    To save data from this program in a form other programs can use.
+  mk: извези
+  forms: {imperfective: извезува, user_form: извезете, noun: извоз, participle: извезен}
+  status: proposed
+  confidence: high
+  reason: >-
+    The pair of увези in the same sources. The noun is извоз.
+  rejected:
+    - {term: изнеси, level: avoid, why: Older KDE; to carry out or to present.}
+    - {term: експортирај, level: avoid, why: Loanword without need.}
+  precedents:
+    - {source: microsoft-terminology, id: '7948_52504_2785762', en: export, mk: извези, supports: true, era: before}
+    - {source: wordpress-glossary, id: export (verb), en: export, mk: извези, supports: true, era: after}
+    - {source: kde, id: kdelibs/kcmcrypto@4.4.5, en: Export, mk: Изнеси, supports: false, era: before, date: '2007-11'}
+  examples:
+    - {en: Export as JSON, mk: Извези како JSON, where: button}
+  see: [import.verb]
+  decided: null
+
+- id: version
+  en: version
+  pos: noun
+  definition: >-
+    One numbered or dated state of a program or a file.
+  mk: верзија
+  forms: {gender: f, plural: верзии, definite: верзијата}
+  status: proposed
+  confidence: high
+  reason: >-
+    Google, Microsoft and the government dictionary agree. The number follows without a comma:
+    Верзија 4.2.
+  rejected:
+    - {term: издание, level: avoid, why: "For \"release\" or \"edition\"."}
+  precedents:
+    - {source: mio-poimnik-2009, id: "term", en: version, mk: верзија, supports: true, era: before, date: '2009-09'}
+    - {source: microsoft-terminology, id: "16607_592811_1372476", en: version, mk: верзија, supports: true, era: before}
+  examples:
+    - {en: Current version, mk: Тековна верзија, where: label}
+    - {en: A new version is available, mk: Достапна е нова верзија, where: message}
+  decided: null
+
+- id: size
+  en: size
+  pos: noun
+  definition: >-
+    How large a file or an image is.
+  mk: големина
+  forms: {gender: f, plural: големини, definite: големината}
+  status: proposed
+  confidence: high
+  reason: >-
+    Used by 38 of the 40 projects that have the word, for bytes and for dimensions. For width and
+    height together, димензии is more exact.
+  rejected:
+    - {term: должина, level: error, why: Length.}
+  precedents:
+    - {source: microsoft-terminology, id: '19205_652177_1465472', en: size, mk: големина, supports: true, era: before}
+    - {source: chromium-android, id: IDS_PDF_PROPERTIES_FILE_SIZE, en: File size, mk: Големина на датотека, supports: true, era: before, date: '2021-05'}
+  examples:
+    - {en: File size, mk: Големина на датотеката, where: label}
+  see: [resolution, storage-space]
+  decided: null
+
+- id: checksum
+  en: checksum
+  pos: noun
+  definition: >-
+    A short value calculated from data to find errors or changes in it.
+  mk: контролна сума
+  forms: {gender: f, plural: контролни суми, definite: контролната сума}
+  status: proposed
+  confidence: high
+  reason: >-
+    Microsoft, KDE and the 2010 glossary agree. Three academic works write сума за проверка and one
+    контролна сума.
+  rejected:
+    - {term: чексума, level: avoid, why: Half translated.}
+    - {term: проверка, level: error, why: Means a check in general.}
+    - {term: сума за проверка, level: avoid, why: 'Clear and used in academic works (Панајотов 2013, Ефнушева 2017, Михајлоска 2017). Longer, and absent from software.'}
+  precedents:
+    - {source: microsoft-terminology, id: '1241_31081_2305459', en: checksum, mk: контролна сума, supports: true, era: before}
+    - {source: foss-glossary-2010, id: term, en: checksum, mk: контролна сума, supports: true, era: before, date: '2010-08'}
+    - {source: academic, id: ugd:10354:p25:checksum, mk: сума за проверка, supports: false, note: 'Панајотов 2013, master thesis, PDF p. 25', era: before, date: '2013'}
+  examples:
+    - {en: Checksum mismatch, mk: Контролната сума не се совпаѓа, where: error}
+  see: [hash]
+  decided: null
+
+- id: hash
+  en: hash
+  pos: noun
+  definition: >-
+    A value of fixed length that a one-way function calculates from data.
+  mk: хаш
+  forms: {gender: m, plural: хашови, definite: хашот, count: хаша}
+  status: disputed
+  confidence: medium
+  reason: >-
+    Two transcriptions of one English word, and the sources are truly mixed. Software is level; the
+    teachers of computing prefer хеш, though the course descriptions on cryptography have хаш; the web
+    leans to хаш and the forums are even. No dictionary and no linguist decides. хаш was chosen because
+    Google and Microsoft show it and because it agrees with хаштаг, where the vowel is settled. For хеш:
+    it is the more frequent form in university work, the 2009 government list has it, and it matches кеш
+    for "cache". If your readers come from a faculty of computing, хеш is just as good.
+  evidence:
+    counted: '2026-12-28'
+    by_kind:
+      - kind: norm
+        finding: >-
+          Мургоски has хаш for the sign #, and no entry for the value.
+        sources: [murgoski]
+      - kind: official
+        finding: >-
+          The 2009 government list has хеш in the name of the SHA algorithm. The national team for computer
+          incidents (MKD-CIRT) writes хеш.
+        sources: [mio-poimnik-2009, handbooks]
+      - kind: school
+        finding: >-
+          Neither word was found in this sense.
+        sources: [school-books]
+      - kind: academic
+        finding: >-
+          Teachers and theses of FINKI: хеш 17, хаш 7. The descriptions of three courses of 2018, cryptography
+          among them, have хаш.
+        sources: [finki-teaching]
+      - kind: software
+        finding: >-
+          хаш 20 strings in 8 projects, хеш 15 strings in 8 projects.
+      - kind: media
+        finding: >-
+          хаш on 1 site.
+        sources: [it-media]
+      - kind: web
+        finding: >-
+          хаш 61 documents on 22 sites (about a fifth in other senses), хеш 20 on 13.
+        sources: [webcorpus]
+      - kind: forums
+        finding: >-
+          хаш 5 writers, хеш 5; 12 write hash in English.
+        sources: [macedonian-forums]
+      - kind: translation
+        finding: >-
+          Too few to decide.
+        sources: [macocu]
+  rejected:
+    - {term: хеш, level: avoid, why: 'Equally good, and the more frequent form in university work. Google and Microsoft have the other vowel.'}
+    - {term: тараба, level: error, why: 'The # sign; MediaWiki has Тарабна вредност.'}
+  precedents:
+    - {source: microsoft-terminology, id: '7642_60536_1867982', en: hash, mk: хаш, supports: true, era: before}
+    - {source: aosp-settings, id: abt_device_information_verified_boot_hash, en: Verified boot hash, mk: Хаш на потврдено подигање, supports: true, era: after}
+    - {source: django, id: hash, en: hash, mk: хеш, supports: false, era: before, date: '2022-11'}
+    - {source: academic, id: ukim:17564:p31:hash, mk: хеш, supports: false, note: 'Михајлоска 2017, doctoral thesis, PDF p. 31', era: before, date: '2017'}
+    - {source: mio-poimnik-2009, id: term, en: Secure hash algorithm, mk: безбеден хеш-алгоритам, supports: false, era: before, date: 2009-09}
+    - {source: academic, id: 'F18L3S122:np:hash', mk: хаш, supports: true, era: before, date: '2018', note: 'Course description, Криптографија, FINKI 2018'}
+  examples:
+    - {en: File hash, mk: Хаш на датотеката, where: label}
+  see: [checksum]
+  decided: null
+
+- id: duplicate.noun
+  en: duplicate
+  pos: noun
+  definition: >-
+    An item that is the same as another one.
+  mk: дупликат
+  forms: {gender: m, plural: дупликати, definite: дупликатот, count: дупликата}
+  status: proposed
+  confidence: high
+  reason: >-
+    Chrome and 17 projects in all use it, and it is an ordinary word outside computing.
+  rejected:
+    - {term: двојник, level: error, why: A person who looks like another.}
+  precedents:
+    - {source: chromium-ios, id: IDS_IOS_CREDENTIAL_IMPORT_CONFLICT_RESOLUTION_TITLE, en: Merge duplicates, mk: Спојување на дупликатите, supports: true, era: after}
+    - {source: aosp-launcher3, id: folder_creator_remove_duplicates, en: Remove duplicates on home screen, mk: Отстранете ги дупликатите на почетниот екран, supports: true, era: after}
+    - {source: chromium-android, id: IDS_DUPLICATE_TAB_MENU_ITEM, mk: Направи дупликат, supports: true, era: before, date: '2020-02-03'}
+  examples:
+    - {en: Find duplicates, mk: Најди дупликати, where: button}
+    - {en: No duplicates found, mk: Не се пронајдени дупликати, where: empty state}
+  see: [duplicate, copy.noun]
+  decided: null
+
+- id: compress
+  en: compress
+  pos: verb
+  definition: >-
+    To make data take less space.
+  mk: компримирај
+  forms: {imperfective: компримира, user_form: компримирајте, noun: компресија, participle: компримиран}
+  status: disputed
+  confidence: medium
+  reason: >-
+    Both verbs are regular and mean the same. Microsoft, Android and the 2009 government list have
+    компримирај, and the noun is компресија for both. Usage goes against this choice: компресирај, built
+    from that noun, is more frequent in community software and on the web, and a little more in school
+    sources. компримирај stays for its professional support; компресирај is no mistake.
+  evidence:
+    counted: '2026-12-28'
+    by_kind:
+      - kind: official
+        finding: >-
+          The 2009 list: компримирај!, збиј!, згусни!
+        sources: [mio-poimnik-2009]
+      - kind: school
+        finding: >-
+          A form of компресира 3 voices, of компримира 2.
+        sources: [school-books]
+      - kind: software
+        finding: >-
+          компресира 78 strings in 6 projects, компримира 11 strings in 6 projects.
+      - kind: web
+        finding: >-
+          In all senses: компресирај 88 documents on 46 sites, компримирај 6 on 6.
+        sources: [webcorpus]
+  rejected:
+    - {term: компресирај, level: avoid, why: 'Equally understandable, and more frequent. Not the form of Microsoft and Android.'}
+    - {term: збиј, level: avoid, why: The government dictionary lists збивање; not in use.}
+  precedents:
+    - {source: microsoft-terminology, id: '1134_36967_441433', en: compress, mk: компримирај, supports: true, era: before}
+    - {source: aosp-documentsui, id: menu_compress, en: Compress, mk: Компримирај, supports: true, era: before, date: '2022-08'}
+    - {source: microsoft-terminology, id: '922_37103_441434', en: compression, mk: компресија, supports: true, era: before}
+    - {source: gnome, id: file-roller:po/mk.po, en: Compress, mk: Компресирај, supports: false, era: before, date: '2012-01'}
+  examples:
+    - {en: Compress images, mk: Компримирај ги сликите, where: option}
+  see: [archive.file, codec]
+  decided: null

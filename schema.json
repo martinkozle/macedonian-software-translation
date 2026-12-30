@@ -1,0 +1,129 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "One topic file in terms/",
+  "description": "A list of entries, one per meaning. Read with YAML 1.2 rules: 'on' is a string and dates stay strings.",
+  "type": "array",
+  "items": { "$ref": "#/$defs/entry" },
+  "$defs": {
+    "text": { "type": "string", "minLength": 1, "pattern": "\\S" },
+    "entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "en", "pos", "definition", "mk", "status", "confidence", "reason", "precedents", "decided"],
+      "properties": {
+        "id": {
+          "description": "Stable English key. Add the part of speech or the sense when a word has several: download.verb",
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*(\\.[a-z0-9]+(-[a-z0-9]+)*)?$"
+        },
+        "en": { "$ref": "#/$defs/text" },
+        "pos": { "enum": ["noun", "proper noun", "verb", "adjective", "adverb", "pronoun", "preposition", "conjunction", "interjection", "phrase", "abbreviation"] },
+        "definition": { "$ref": "#/$defs/text" },
+        "mk": { "description": "The one preferred term. Equal to en when the term stays in English.", "$ref": "#/$defs/text" },
+        "keep_english": { "type": "boolean" },
+        "forms": {
+          "description": "What a translator needs to inflect the term. Keys are free: gender, plural, definite, count, user_form, noun ... Use invariable: true for words without forms.",
+          "type": "object",
+          "additionalProperties": { "type": ["string", "boolean", "null"] }
+        },
+        "context": { "description": "When the term applies, and other senses of the English word.", "$ref": "#/$defs/text" },
+        "status": { "enum": ["proposed", "reviewed", "disputed"] },
+        "confidence": { "enum": ["high", "medium", "low"] },
+        "reason": { "$ref": "#/$defs/text" },
+        "rejected": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["term", "level", "why"],
+            "properties": {
+              "term": { "$ref": "#/$defs/text" },
+              "level": { "description": "error is wrong and fails a check; avoid is valid Macedonian that we do not use", "enum": ["error", "avoid"] },
+              "why": { "$ref": "#/$defs/text" }
+            }
+          }
+        },
+        "precedents": {
+          "description": "Include sources that disagree. May be empty only when the reason says that no precedent was found.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["source", "id", "mk", "supports"],
+            "properties": {
+              "source": { "description": "A key in sources.yaml", "$ref": "#/$defs/text" },
+              "id": { "description": "The string's key inside the source", "$ref": "#/$defs/text" },
+              "en": { "description": "The English string, when it differs from the entry", "$ref": "#/$defs/text" },
+              "mk": { "$ref": "#/$defs/text" },
+              "supports": { "type": "boolean" },
+              "era": { "description": "Was this Macedonian text written before December 2022, when LLM translation became common? Only 'before' counts as independent evidence. unknown = cannot be shown.", "enum": ["before", "after", "unknown"] },
+              "date": { "description": "The text is at least this old: the date of the oldest version found that contains it, not the day it was written.", "type": "string", "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$" },
+              "note": { "$ref": "#/$defs/text" }
+            }
+          }
+        },
+        "evidence": {
+          "description": "For a term that people argue about: what each kind of source says. One finding per kind, in the order of the enum; kinds are never added together.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["counted", "by_kind"],
+          "properties": {
+            "counted": { "description": "The day the sources were read", "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+            "by_kind": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["kind", "finding"],
+                "properties": {
+                  "kind": {
+                    "description": "norm: dictionaries and the orthography. linguist: named language experts, one voice per person. official: lists and sites of the state. school: textbooks and programmes. books: handbooks and manuals. academic: university teaching and research. software: the corpus behind counts.tsv. local: interfaces made in Macedonia. media: the press. web: ordinary web pages. forums: people writing to each other. translation: translated texts",
+                    "enum": ["norm", "linguist", "official", "school", "books", "academic", "software", "local", "media", "web", "forums", "translation"]
+                  },
+                  "finding": { "$ref": "#/$defs/text" },
+                  "sources": { "description": "Keys in sources.yaml", "type": "array", "minItems": 1, "uniqueItems": true, "items": { "$ref": "#/$defs/text" } }
+                }
+              }
+            }
+          }
+        },
+        "examples": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["en", "mk"],
+            "properties": {
+              "en": { "$ref": "#/$defs/text" },
+              "mk": { "$ref": "#/$defs/text" },
+              "where": { "description": "button, title, message, field ...", "$ref": "#/$defs/text" }
+            }
+          }
+        },
+        "see": { "type": "array", "uniqueItems": true, "items": { "type": "string" } },
+        "decided": {
+          "oneOf": [
+            { "type": "null" },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["by", "on"],
+              "properties": {
+                "by": { "$ref": "#/$defs/text" },
+                "on": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" }
+              }
+            }
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "status": { "const": "reviewed" } }, "required": ["status"] },
+          "then": { "properties": { "decided": { "type": "object" } } },
+          "else": { "properties": { "decided": { "type": "null" } } }
+        }
+      ]
+    }
+  }
+}

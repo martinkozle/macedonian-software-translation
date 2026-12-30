@@ -1,0 +1,1906 @@
+# Accounts, sign-in, permissions, privacy and security.
+# Precedent sources are keys in sources.yaml; "note" gives the English string when it differs from the entry.
+# Counts in reasons are strings in the collected texts (not published) on 2026-12-28, without sources of unknown origin.
+
+- id: account
+  en: account
+  pos: noun
+  definition: >-
+    The record that identifies one person or organisation to a service and holds its sign-in data
+    and settings.
+  mk: сметка
+  forms: {gender: f, plural: сметки, definite: сметката}
+  status: reviewed
+  confidence: high
+  reason: >-
+    The short, everyday word, the label in 14 projects, and used in the text of 27 of the 31
+    projects that have the English word, Google, Microsoft and Mozilla included. It also leaves
+    профил free for "profile", which apps often show on the same screen. Use корисничка сметка only
+    where it could be read as a bank account or a bill.
+  rejected:
+    - {term: профил, level: error, why: 'A profile is the visible data about a user. Using one word for both makes "account" and "profile" indistinguishable.'}
+    - {term: кориснички налог, level: avoid, why: 'Common in speech and understood, but longer; налог also means "order, warrant".'}
+  precedents:
+    - {source: chromium-desktop, id: IDS_AUTOFILL_AI_ORDER_ACCOUNT_ATTRIBUTE_NAME, mk: Сметка, supports: true, era: before, date: '2020-02'}
+    - {source: aosp-settings, id: my_device_info_account_preference_title, mk: Сметка, supports: true, era: before, date: '2022-08'}
+    - {source: mozilla-terminology, id: c789, mk: сметка, supports: true, era: after}
+    - {source: wordpress-glossary, id: user account (noun), mk: корисничка сметка, supports: true, note: 'English: user account', era: after}
+  examples:
+    - {en: Delete account, mk: Избриши ја сметката, where: button}
+    - {en: Your account has been locked., mk: Вашата сметка е заклучена., where: message}
+  see: [profile, user]
+  decided: {by: Martin, "on": 2026-12-28}
+
+- id: profile
+  en: profile
+  pos: noun
+  definition: >-
+    The descriptive data about a user, such as name and picture, or a named set of settings.
+  mk: профил
+  forms: {gender: m, plural: профили, definite: профилот}
+  status: reviewed
+  confidence: high
+  reason: >-
+    An established international word with no rival in the corpus. Keep it for the profile only,
+    never for the account.
+  precedents:
+    - {source: microsoft-terminology, id: '10348_209878_2344190', mk: профил, supports: true, era: before}
+    - {source: chromium-desktop, id: IDS_TASK_MANAGER_PROFILE_NAME_COLUMN, mk: Профил, supports: true, era: before, date: '2020-02'}
+  examples:
+    - {en: Edit profile, mk: Уреди профил, where: button}
+  see: [account, profile-picture]
+  decided: {by: Martin, 'on': 2026-12-28}
+
+- id: user
+  en: user
+  pos: noun
+  definition: >-
+    A person who uses the software, or the record that stands for that person.
+  mk: корисник
+  forms: {gender: m, plural: корисници, definite: корисникот}
+  status: proposed
+  confidence: high
+  reason: >-
+    No rival was found in text from before December 2022. The masculine form serves as the generic
+    one; where the sentence allows it, address the reader with вие and the question of gender
+    disappears.
+  precedents:
+    - {source: aosp-settings, id: trusted_credentials_user_tab, mk: Корисник, supports: true, era: before, date: '2016-11'}
+    - {source: aosp-framework-core, id: core/res:unnamed_user_name, mk: Корисник, supports: true, era: before, date: '2022-09'}
+  examples:
+    - {en: Add user, mk: Додај корисник, where: button}
+    - {en: No users found, mk: Не се пронајдени корисници, where: message}
+  see: [username, account]
+  decided: null
+
+- id: username
+  en: username
+  pos: noun
+  definition: >-
+    The unique name a person types to sign in.
+  mk: корисничко име
+  forms: {gender: n, plural: кориснички имиња, definite: корисничкото име}
+  status: proposed
+  confidence: high
+  reason: >-
+    30 of the 30 projects that have the term use it, Google and Microsoft among them. The adjective
+    makes clear that it is not the person's own name.
+  rejected:
+    - {term: име на корисник, level: avoid, why: 'Reads as the name of the person, which is the display name.'}
+  precedents:
+    - {source: aosp-settings, id: apn_user, mk: Корисничко име, supports: true, era: before, date: '2016-11'}
+    - {source: aosp-framework-core, id: core/res:autofill_save_type_username, mk: корисничко име, supports: true, era: before, date: '2022-09'}
+    - {source: mediawiki-core, id: apihelp-login-param-name, mk: Корисничко име., supports: true, era: before, date: '2022-11'}
+  examples:
+    - {en: Incorrect username or password., mk: Погрешно корисничко име или лозинка., where: message}
+  see: [display-name, user]
+  decided: null
+
+- id: display-name
+  en: display name
+  pos: noun
+  definition: >-
+    The name shown to other people, as opposed to the name used to sign in.
+  mk: име за приказ
+  forms: {gender: n, plural: имиња за приказ, definite: името за приказ}
+  status: proposed
+  confidence: medium
+  reason: >-
+    The shortest of the correct forms, and the label in 4 projects, Mozilla among them. Microsoft
+    and the 2009 government list have the equal име за прикажување; the difference is length only.
+    Chrome also writes име за приказ, but only in later text.
+  rejected:
+    - {term: име за прикажување, level: avoid, why: 'Correct, only longer.'}
+    - {term: име на екранот, level: error, why: Reads as the name of the screen.}
+  precedents:
+    - {source: chromium-ios, id: IDS_IOS_SHOW_PASSKEY_DISPLAY_NAME, mk: Име за приказ, supports: true, era: after}
+    - {source: chromium-desktop, id: IDS_PASSWORD_MANAGER_UI_DISPLAY_NAME_PLACEHOLDER, mk: Нема име за приказ, supports: true, note: 'English: No display name', era: after}
+    - {source: django, id: display name, mk: име за приказ, supports: true, era: before, date: '2022-11-30'}
+    - {source: microsoft-terminology, id: '34595_1994025_1995516', mk: име за прикажување, supports: false, era: before}
+    - {source: mozilla-terminology, id: c867, mk: прикажано име, supports: false, era: after}
+  examples:
+    - {en: Change display name, mk: Промени го името за приказ, where: button}
+  see: [username]
+  decided: null
+
+- id: administrator
+  en: administrator
+  pos: noun
+  definition: >-
+    A user with the right to manage the system and other users.
+  mk: администратор
+  forms: {gender: m, plural: администратори, definite: администраторот}
+  status: proposed
+  confidence: high
+  reason: >-
+    23 of the 25 projects that have the word write it so. Write the full word also for the English
+    short form "admin"; the clipped админ is speech.
+  rejected:
+    - {term: админ, level: avoid, why: 'Colloquial. Acceptable only where there is no room, for example in a badge.'}
+  precedents:
+    - {source: aosp-settings, id: user_admin, mk: Администратор, supports: true, note: 'English: Admin', era: before, date: '2016-11'}
+    - {source: microsoft-terminology, id: '14125_118592_441975', mk: администратор, supports: true, era: before}
+    - {source: mio-poimnik-2009, id: administrator, mk: администратор, supports: true, era: before, date: '2009-09'}
+  examples:
+    - {en: Contact your administrator., mk: Обратете се кај администраторот., where: message}
+  see: [role, permission]
+  decided: null
+
+- id: owner
+  en: owner
+  pos: noun
+  definition: The user to whom an item belongs and who controls who else may use it.
+  mk: сопственик
+  forms: {gender: m, plural: сопственици, definite: сопственикот}
+  status: proposed
+  confidence: high
+  reason: >-
+    The plain Macedonian word, shared by Google and Microsoft.
+  precedents:
+    - {source: microsoft-terminology, id: '11803_89506_2308059', mk: сопственик, supports: true, era: before}
+    - {source: aosp-settings, id: user_owner, mk: Сопственик, supports: true, era: after}
+  examples:
+    - {en: Only the owner can delete this folder., mk: Само сопственикот може да ја избрише папкава., where: message}
+  see: [member, permission]
+  decided: null
+
+- id: guest
+  en: guest
+  pos: noun
+  definition: >-
+    A person using the system without an account of their own, usually with fewer rights.
+  mk: гостин
+  forms: {gender: m, plural: гости, definite: гостинот}
+  status: proposed
+  confidence: high
+  reason: >-
+    Used by Google, Microsoft and the community projects. Note the irregular plural гости.
+  precedents:
+    - {source: aosp-framework-core, id: core/res:guest_name, mk: Гостин, supports: true, era: before, date: '2022-09'}
+    - {source: microsoft-terminology, id: '17321_640444_2775223', mk: гостин, supports: true, era: before}
+    - {source: moodle, id: moodle:guest, mk: Гостин, supports: true, era: before, date: '2012-10'}
+  examples:
+    - {en: Continue as guest, mk: Продолжи како гостин, where: button}
+  see: [user]
+  decided: null
+
+- id: member
+  en: member
+  pos: noun
+  definition: A user who belongs to a group.
+  mk: член
+  forms: {gender: m, plural: членови, definite: членот}
+  status: proposed
+  confidence: high
+  reason: >-
+    The ordinary word for belonging to a group; no rival found.
+  precedents:
+    - {source: microsoft-terminology, id: '15306_415686_1953741', mk: член, supports: true, era: before}
+    - {source: mio-poimnik-2009, id: member, mk: член, supports: true, era: before, date: '2009-09'}
+  examples:
+    - {en: Add members, mk: Додај членови, where: button}
+  see: [role, owner]
+  decided: null
+
+- id: role
+  en: role
+  pos: noun
+  definition: >-
+    A named set of permissions given to a user.
+  mk: улога
+  forms: {gender: f, plural: улоги, definite: улогата}
+  status: proposed
+  confidence: high
+  reason: >-
+    14 of the 14 projects that have the word use it, and Microsoft uses улога inside its longer
+    terms for the same idea.
+  rejected:
+    - {term: рола, level: error, why: Slang; not the standard word for a function or part.}
+  precedents:
+    - {source: moodle, id: moodle:role, mk: Улога, supports: true, era: before, date: '2012-10'}
+    - {source: microsoft-terminology, id: '21022_1216839_2305684', mk: Улога на RBAC, supports: true, note: 'English: RBAC role', era: before}
+  examples:
+    - {en: Change role, mk: Промени ја улогата, where: button}
+  see: [permission]
+  decided: null
+
+- id: permission
+  en: permission
+  pos: noun
+  definition: >-
+    The right to carry out an action or to use a resource.
+  mk: дозвола
+  forms: {gender: f, plural: дозволи, definite: дозволата}
+  status: proposed
+  confidence: high
+  reason: >-
+    Android phones set to Macedonian show дозволи for app permissions, so users already know the
+    word in this exact sense.
+  rejected:
+    - {term: пермисија, level: avoid, why: Unneeded loan with a common native word beside it.}
+    - {term: привилегија, level: avoid, why: A privilege is a special advantage; keep it for systems that really separate the two.}
+  precedents:
+    - {source: microsoft-terminology, id: '16494_592341_1543873', mk: дозвола, supports: true, era: before}
+    - {source: aosp-permissioncontroller, id: PermissionController:permission_search_keyword, mk: дозволи, supports: true, note: 'English: permissions', era: before, date: '2022-08'}
+    - {source: aosp-settings, id: permissions_label, mk: Дозволи, supports: true, note: 'English: Permissions', era: before, date: '2016-11'}
+    - {source: foss-glossary-2010, id: permission, mk: 'дозвола, привилегија', supports: true, era: before, date: '2010-08'}
+  examples:
+    - {en: You do not have permission to edit this item., mk: Немате дозвола да ја уредите ставкава., where: message}
+  see: [access, role]
+  decided: null
+
+- id: access
+  en: access
+  pos: noun
+  definition: The ability to open or use something.
+  mk: пристап
+  forms: {gender: m, definite: пристапот, verb: пристапи (imperfective пристапува)}
+  status: proposed
+  confidence: high
+  reason: >-
+    The established noun. Normally used in the singular. The preposition is до or на: пристап до
+    датотеките.
+  precedents:
+    - {source: microsoft-terminology, id: '11393_4913_441201', mk: пристап, supports: true, era: before}
+    - {source: mio-poimnik-2009, id: access, mk: пристап, supports: true, era: before, date: '2009-09'}
+    - {source: chromium-desktop, id: IDS_WEBSTORE_DOWNLOAD_ACCESS_DENIED, mk: Пристапот е одбиен., supports: true, note: 'English: Access denied.', era: before, date: '2020-02'}
+  examples:
+    - {en: Access denied, mk: Пристапот е одбиен, where: message}
+  see: [permission]
+  decided: null
+
+- id: sign-in.verb
+  en: sign in
+  pos: verb
+  definition: >-
+    To identify yourself to a service and start using it. The same term serves "log in" and "log
+    on".
+  mk: најави се
+  forms: {imperative: најави се, user_form: најавете се, imperfective: се најавува, noun: најавување}
+  status: disputed
+  confidence: high
+  reason: >-
+    Google and most community projects say најав-: 859 strings in 28 projects, against 46 strings in
+    12 projects with пријав-, Microsoft among them. Original academic writing agrees: 17 works from
+    2010 to 2021 have најава or најавување and 3 have пријавување. Google writes the plural even on
+    buttons; we keep the singular, as for every other command. One translation for "sign in", "log
+    in" and "log on", because the English difference is only a matter of house style. The
+    preposition is со for the method (најави се со OAuth) and на or во for the place.
+  evidence:
+    counted: '2026-12-28'
+    by_kind:
+      - kind: official
+        finding: >-
+          The 2009 list has пријавување for log on. Public services: најави се 12, логирај се 3, пријави
+          се 1.
+        sources: [mio-poimnik-2009, public-services]
+      - kind: academic
+        finding: >-
+          најава or најавување 17 works, пријавување 3. In a second set of theses најава 12, пријава 10.
+        sources: [academic]
+      - kind: software
+        finding: >-
+          најав- 859 strings in 28 projects, пријав- 46 strings in 12 projects.
+      - kind: local
+        finding: >-
+          најави се 123 voices, the noun најава 59, логирај се 23. пријави се is on 37, but it mostly
+          invites to a newsletter and does not count here.
+        sources: [site-interfaces-2022]
+      - kind: web
+        finding: >-
+          As a short label: најави се on 61 sites, пријава on 58, најава on 35, пријави се on 18, логирај
+          се on 9. In running text the spoken word leads: логира се 1,365 documents on 402 sites, најави
+          се 635 on 280, пријави се 149 on 110.
+        sources: [webcorpus]
+      - kind: forums
+        finding: >-
+          логира се 75 writers and најави се 16 in one sample, 22 and 13 in the other.
+        sources: [macedonian-forums]
+  rejected:
+    - {term: пријави се, level: avoid, why: 'Microsoft''s choice. пријави also means "report" and "apply", so "Пријави" beside "Report" is ambiguous.'}
+    - {term: логирај се, level: avoid, why: Jargon.}
+  precedents:
+    - {source: home-assistant, id: frontend:ui.panel.config.voice_assistants.assistants.cloud.sign_in, mk: Најави се, supports: true, era: after}
+    - {source: phpmyadmin, id: Log in, mk: Најави се, supports: true, note: 'English: Log in', era: before, date: '2022-11'}
+    - {source: aosp-settings, id: private_space_retry_signin_title, mk: Најавете се, supports: true, note: plural form, era: after}
+    - {source: mozilla-terminology, id: c628, mk: најавете се, supports: true, note: plural form, era: after}
+    - {source: microsoft-terminology, id: '11031_112633_1883685', mk: пријави се, supports: false, era: before}
+  examples:
+    - {en: Sign in, mk: Најави се, where: button}
+    - {en: Sign in to continue., mk: Најавете се за да продолжите., where: message}
+  see: [sign-in.noun, sign-out.verb, sign-up.verb]
+  decided: null
+
+- id: sign-in.noun
+  en: sign-in
+  pos: noun
+  definition: >-
+    The act of identifying yourself to a service, or the page where this happens. Also "login".
+  mk: најава
+  forms: {gender: f, plural: најави, definite: најавата}
+  status: disputed
+  confidence: high
+  reason: >-
+    The short noun fits titles and labels, and matches the button Најави се. It is the label for
+    "login" in 10 projects against 2 for пријавување, and seventeen academic works from 2010 to 2021
+    use најава or најавување.
+  rejected:
+    - {term: пријавување, level: avoid, why: 'Microsoft and the 2009 government list; collides with "reporting".'}
+    - {term: најавување, level: avoid, why: 'Correct, but it names the process. Use it where the course of the action matters.'}
+  precedents:
+    - {source: home-assistant, id: smarttub:config.step.user.title, mk: Најава, supports: true, note: 'English: Login', era: after}
+    - {source: foss-glossary-2010, id: login, mk: 'најава најави се, најавување', supports: true, note: 'English: login', era: before, date: '2010-08'}
+    - {source: mio-poimnik-2009, id: log on, mk: пријавување, supports: false, note: 'English: log on', era: before, date: '2009-09'}
+    - {source: chromium-desktop, id: IDS_DEVICE_LOG_TYPE_LOGIN, mk: Најавување, supports: false, note: 'English: Login', era: before, date: '2020-02'}
+    - {source: academic, id: ukim:17555:p108:sign-in, mk: најава, supports: true, note: 'Ајановски 2013, doctoral thesis, PDF p. 108', era: before, date: '2013'}
+    - {source: academic, id: ukim:17562:p67:sign-in, mk: најава, supports: true, note: 'Гаврилов 2017, doctoral thesis, PDF p. 67', era: before, date: '2017'}
+    - {source: academic, id: ukim:17582:p71:sign-in, mk: најавување, supports: false, note: 'Станков 2021, doctoral thesis, PDF p. 71; the process noun', era: before, date: '2021'}
+  examples:
+    - {en: Login page, mk: Страница за најава, where: title}
+    - {en: Failed login attempts, mk: Неуспешни обиди за најава, where: label}
+  see: [sign-in.verb]
+  decided: null
+
+- id: remember-me
+  en: remember me
+  pos: phrase
+  definition: >-
+    The checkbox that keeps the user signed in on this device.
+  mk: Запомни ме
+  forms: {invariable: true}
+  status: proposed
+  confidence: medium
+  reason: >-
+    The user speaks to the program, so the singular imperative is right. Few older programs have the
+    label (3 strings in 2 projects), but on Macedonian websites it has no real rival.
+  evidence:
+    counted: '2026-12-28'
+    by_kind:
+      - kind: software
+        finding: >-
+          Запомни ме 3 strings in 2 projects.
+      - kind: local
+        finding: >-
+          Запомни ме 41 voices, Запамети ме 2.
+        sources: [site-interfaces-2022]
+      - kind: web
+        finding: >-
+          Запомни ме on 60 sites, Запамети ме on 6.
+        sources: [webcorpus]
+  rejected:
+    - {term: Запамети ме, level: avoid, why: 'To keep in memory, as one learns a poem; rare on this checkbox.'}
+  precedents:
+    - {source: wordpress, id: Remember Me, en: Remember Me, mk: Запомни ме, supports: true, era: before, date: '2022-10-01'}
+    - {source: openstreetmap-website, id: sessions.new.remember, en: Remember me, mk: Запомни ме, supports: true, era: before, date: '2022-11-30'}
+  examples:
+    - {en: Remember me, mk: Запомни ме, where: checkbox}
+  see: [sign-in.verb]
+  decided: null
+
+- id: one-time-code
+  en: one-time code
+  pos: noun
+  definition: >-
+    A code that is valid for a single sign-in or confirmation.
+  mk: еднократен код
+  forms: {gender: m, plural: еднократни кодови, definite: еднократниот код}
+  context: >-
+    For one-time password (OTP) write еднократна лозинка, with OTP in brackets where people know the
+    short form from their bank.
+  status: proposed
+  confidence: medium
+  reason: >-
+    еднократен is the ordinary word for something used once, and it is in 18 strings in 6 projects for
+    "one-time", in Google, Microsoft, Signal and KDE. Banks write еднократна лозинка for OTP. No rival
+    was found.
+  precedents:
+    - {source: microsoft-terminology, id: '9326_2767720_2769940', en: one-time passcode, mk: еднократен код за лозинка, supports: true, era: before}
+    - {source: public-services, id: 'one-time code:еднократна лозинка / ОТП', en: one-time code, mk: еднократна лозинка / ОТП, supports: true, era: before, date: '2021-07-18', note: Guide of a bank.}
+  examples:
+    - {en: Enter the one-time code, mk: Внесете го еднократниот код, where: message}
+  see: [two-factor-authentication, password]
+  decided: null
+
+- id: cookie
+  en: cookie
+  pos: noun
+  definition: >-
+    A small piece of data that a website stores in the browser.
+  mk: колаче
+  forms: {gender: n, plural: колачиња, definite: колачето, definite_plural: колачињата}
+  status: proposed
+  confidence: high
+  reason: >-
+    The translation of the English image is settled: колачиња is in 174 strings in 11 projects, the 2009
+    government list and a university textbook have колаче, and the notices on Macedonian websites say
+    колачиња.
+  evidence:
+    counted: '2026-12-28'
+    by_kind:
+      - kind: official
+        finding: >-
+          The 2009 list: колаче. The agency for the protection of personal data published a guide on колачиња
+          in 2022.
+        sources: [mio-poimnik-2009, handbooks]
+      - kind: school
+        finding: >-
+          колаче, 3 voices.
+        sources: [school-books]
+      - kind: software
+        finding: >-
+          The plural колачиња 174 strings in 11 projects, forms of the singular колаче 52 strings in 8
+          projects.
+      - kind: local
+        finding: >-
+          колачиња 110 voices, cookies in English 24.
+        sources: [site-interfaces-2022]
+  rejected:
+    - {term: кукиња, level: avoid, why: A loanword from speech; колачиња is understood by everybody.}
+  precedents:
+    - {source: mio-poimnik-2009, id: cookie, mk: колаче, supports: true, era: before, date: 2009-09}
+    - {source: microsoft-terminology, id: '2755_550_441125', mk: колаче, supports: true, era: before}
+    - {source: firefox, id: 'siteDataSettings.ftl:site-data-column-cookies.label', en: Cookies, mk: Колачиња, supports: true, era: before, date: '2022-11-23'}
+    - {source: academic, id: 'book:itech:p145:cookie', mk: веб колаче, supports: true, era: before, date: '2015', note: 'Јаневски 2015, textbook, p. 145'}
+  examples:
+    - {en: Accept cookies, mk: Прифати ги колачињата, where: button}
+  see: [browser]
+  decided: null
+
+- id: firewall
+  en: firewall
+  pos: noun
+  definition: >-
+    A program or device that decides which network connections are let through.
+  mk: заштитен ѕид
+  forms: {gender: m, plural: заштитни ѕидови, definite: заштитниот ѕид}
+  context: >-
+    For administrators add the English in brackets once.
+  status: disputed
+  confidence: medium
+  reason: >-
+    It says what the wall is for. Google, Microsoft and GNOME have it, and so does the thesis of Мицкоски
+    (2021). For огнен ѕид: it is the literal translation, three school sources teach it and part of KDE
+    has it, so readers may know it better from school. Neither is wrong.
+  evidence:
+    counted: '2026-12-28'
+    by_kind:
+      - kind: linguist
+        finding: >-
+          Мицкоски (2021, p. 161): заштитен ѕид.
+        sources: [academic]
+      - kind: school
+        finding: >-
+          огнен ѕид 3 voices (2011 to 2018), заштитен ѕид none.
+        sources: [school-books]
+      - kind: software
+        finding: >-
+          заштитен ѕид 42 strings in 5 projects, огнен ѕид 9 strings in 3 projects.
+      - kind: translation
+        finding: >-
+          A few lines only: заштитен ѕид 4, огнен ѕид 2.
+        sources: [setimes, globalvoices, macocu]
+  rejected:
+    - {term: огнен ѕид, level: avoid, why: 'Literal, and the word of the school books. Suggests fire more than protection.'}
+  precedents:
+    - {source: microsoft-terminology, id: '2815_1421_1095940', mk: заштитен ѕид, supports: true, era: before}
+    - {source: gnome, id: 'gnome-system-tools:po/mk.po', mk: Заштитен ѕид, supports: true, era: before, date: '2008-02-21'}
+    - {source: chromium-chromeos, id: IDS_NETWORK_DIAGNOSTICS_FIREWALL_GROUP, mk: Заштитен ѕид, supports: true, era: before, date: '2021-05-23'}
+    - {source: academic, id: 'mickoski2021:p161:firewall', mk: заштитен ѕид, supports: true, era: before, date: '2021', note: 'Мицкоски 2021, doctoral thesis, PDF p. 161'}
+  examples:
+    - {en: Check the firewall settings., mk: Проверете ги поставките на заштитниот ѕид., where: message}
+  see: [network, port]
+  decided: null
+
+- id: sign-out.verb
+  en: sign out
+  pos: verb
+  definition: >-
+    To end your use of a service under your account. Also "log out" and "log off".
+  mk: одјави се
+  forms: {imperative: одјави се, user_form: одјавете се, imperfective: се одјавува, noun: одјавување}
+  status: proposed
+  confidence: high
+  reason: >-
+    The natural pair of најави се and the form of Google, Microsoft and the community projects that
+    have the term.
+  rejected:
+    - {term: излези, level: avoid, why: 'Means closing or leaving the app, not ending the session.'}
+  precedents:
+    - {source: chromium-desktop, id: IDS_SCREEN_LOCK_SIGN_OUT, mk: Одјави се, supports: true, era: before, date: '2020-02'}
+    - {source: chromium-android, id: IDS_SIGN_OUT, mk: Одјави се, supports: true, era: before, date: '2020-02'}
+    - {source: androidx, id: car/app/app-samples/showcase/common/src/main:sign_out_action_title, mk: Одјавете се, supports: true, note: plural form, era: before, date: '2022-11'}
+    - {source: foss-glossary-2010, id: logout, mk: 'одјави се, одјава', supports: true, note: 'English: logout', era: before, date: '2010-08'}
+  examples:
+    - {en: Sign out, mk: Одјави се, where: button}
+    - {en: You have been signed out., mk: Одјавени сте., where: message}
+  see: [sign-in.verb, sign-out.noun]
+  decided: null
+
+- id: sign-out.noun
+  en: sign-out
+  pos: noun
+  definition: The act of ending your use of a service under your account. Also "logout".
+  mk: одјава
+  forms: {gender: f, plural: одјави, definite: одјавата}
+  status: proposed
+  confidence: high
+  reason: >-
+    Pairs with најава.
+  rejected:
+    - {term: одјавување, level: avoid, why: Correct; names the process and is longer.}
+  precedents:
+    - {source: roundcube, id: logout, mk: Одјава, supports: true, note: 'English: Logout', era: before, date: '2022-11'}
+    - {source: paperless-ngx, id: '3797778920049399855', mk: Одјава, supports: true, note: 'English: Logout', era: after}
+    - {source: mio-poimnik-2009, id: log off, mk: одјавување, supports: false, note: 'English: log off', era: before, date: '2009-09'}
+  examples:
+    - {en: Sign out of all devices, mk: Одјава од сите уреди, where: title}
+  see: [sign-out.verb, sign-in.noun]
+  decided: null
+
+- id: sign-up.verb
+  en: sign up
+  pos: verb
+  definition: >-
+    To create a new account for yourself.
+  mk: регистрирај се
+  forms: {imperative: регистрирај се, user_form: регистрирајте се, imperfective: се регистрира, noun: регистрација}
+  status: disputed
+  confidence: medium
+  reason: >-
+    Clearly different from најави се, which matters because both buttons stand side by side. In English
+    the two differ by one word; in Macedonian they should not look alike. The noun регистрација is well
+    attested, and регистрирај се is what Macedonian websites had on this button in 2022. No older
+    software was found that has it: зачлени се is in 3 projects and запиши се in 1.
+  evidence:
+    counted: '2026-12-28'
+    by_kind:
+      - kind: software
+        finding: >-
+          зачлени се 13 strings in 3 projects, запиши се 1 string in 1 project.
+      - kind: local
+        finding: >-
+          регистрирај се 70 voices, the noun регистрација 40, зачлени се 30.
+        sources: [site-interfaces-2022]
+  rejected:
+    - {term: зачлени се, level: avoid, why: 'Means joining as a member of an organisation. Fine for a community, odd for a private server.'}
+    - {term: запиши се, level: avoid, why: Suggests enrolling in a course or on a list.}
+    - {term: пријави се, level: error, why: 'Many readers understand it as "sign in".'}
+  precedents:
+    - {source: paperless-ngx, id: Sign up, mk: Регистрирај се, supports: true, era: after}
+    - {source: aosp-settingslib, id: packages/SettingsLib:tap_to_sign_up, mk: Допрете за да се регистрирате, supports: true, note: 'English: Tap to sign up', era: before, date: '2022-09'}
+    - {source: microsoft-terminology, id: '11043_112681_1520093', mk: запиши се, supports: false, era: before}
+    - {source: wordpress, id: Sign up, mk: Зачлени се, supports: false, era: before, date: '2022-10'}
+  examples:
+    - {en: Sign up, mk: Регистрирај се, where: button}
+  see: [sign-in.verb, registration]
+  decided: null
+
+- id: registration
+  en: registration
+  pos: noun
+  definition: The process of creating a new account.
+  mk: регистрација
+  forms: {gender: f, plural: регистрации, definite: регистрацијата}
+  status: proposed
+  confidence: high
+  reason: >-
+    The noun that belongs to регистрирај се.
+  rejected:
+    - {term: зачленување, level: avoid, why: See sign up.}
+  precedents:
+    - {source: microsoft-terminology, id: '12171_151583_442213', mk: регистрација, supports: true, era: before}
+  examples:
+    - {en: Registration is disabled., mk: Регистрацијата е оневозможена., where: message}
+  see: [sign-up.verb]
+  decided: null
+
+- id: invite.verb
+  en: invite
+  pos: verb
+  definition: To ask someone to join a group, a server or a shared item.
+  mk: покани
+  forms: {imperative: покани, user_form: поканете, imperfective: поканува, noun: поканување}
+  status: proposed
+  confidence: high
+  reason: >-
+    The ordinary verb, without rivals. Careful: покани is also the plural of the noun покана, so a
+    menu item "Invites" needs its context checked.
+  precedents:
+    - {source: microsoft-terminology, id: '7421_184828_442324', mk: покани, supports: true, era: before}
+    - {source: signal-android, id: ManageGroupActivity_invite_now, mk: Покани сега, supports: true, note: 'English: Invite now', era: before, date: '2022-11'}
+  examples:
+    - {en: Invite people, mk: Покани луѓе, where: button}
+  see: [invitation]
+  decided: null
+
+- id: invitation
+  en: invitation
+  pos: noun
+  definition: The message or link that asks someone to join.
+  mk: покана
+  forms: {gender: f, plural: покани, definite: поканата}
+  status: proposed
+  confidence: high
+  reason: >-
+    The ordinary noun, also for "invite" used as a noun.
+  precedents:
+    - {source: microsoft-terminology, id: '6172_1276170_2329707', mk: покана, supports: true, era: before}
+    - {source: microsoft-terminology, id: '39298_2281275_2324151', mk: покана, supports: true, note: 'English: invite', era: before}
+  examples:
+    - {en: The invitation has expired., mk: Поканата е истечена., where: message}
+  see: [invite.verb]
+  decided: null
+
+- id: password
+  en: password
+  pos: noun
+  definition: >-
+    A secret string a person types to prove their identity.
+  mk: лозинка
+  forms: {gender: f, plural: лозинки, definite: лозинката}
+  status: proposed
+  confidence: high
+  reason: >-
+    39 of the 40 projects that have the word use it, among them Google, Microsoft, Mozilla and
+    WordPress.
+  rejected:
+    - {term: шифра, level: avoid, why: 'Everyday speech; also means "cipher" and "code number".'}
+    - {term: парола, level: avoid, why: A slogan or a military password.}
+  precedents:
+    - {source: aosp-settings, id: unlock_set_unlock_password_title, mk: Лозинка, supports: true, era: before, date: '2016-11'}
+    - {source: mozilla-terminology, id: c787, mk: лозинка, supports: true, era: after}
+    - {source: wordpress-glossary, id: password (noun), mk: лозинка, supports: true, era: after}
+    - {source: foss-glossary-2010, id: password, mk: лозинка, supports: true, era: before, date: '2010-08'}
+    - {source: microsoft-terminology, id: '7874_7042_441214', mk: пристапен код, supports: false, note: one of several Microsoft renderings, era: before}
+    - {source: academic, id: ukim:16749:np:password, mk: лозинка, supports: true, note: 'Наџински 2018, doctoral thesis', era: before, date: '2018'}
+  examples:
+    - {en: 'Forgot your password?', mk: 'Ја заборавивте лозинката?', where: link}
+    - {en: Change password, mk: Промени ја лозинката, where: button}
+  see: [passphrase, pin-code]
+  decided: null
+
+- id: show-password
+  en: show password
+  pos: phrase
+  definition: >-
+    The switch that makes the typed password readable.
+  mk: Прикажи ја лозинката
+  forms: {opposite: Скриј ја лозинката, user_form: прикажете ја лозинката}
+  status: proposed
+  confidence: high
+  reason: >-
+    The article and the short pronoun belong here, because the password meant is the one in the field.
+    Chrome writes it this way; Android, Firefox, GNOME and WordPress have the shorter Прикажи лозинка,
+    which reads as "show some password". The two forms together are the label in 11 strings in 5
+    projects, and there is no other word in use.
+  rejected:
+    - {term: Прикажи лозинка, level: avoid, why: 'Common and understood; the definite form is more natural for a known thing (STYLE.md, 7.1).'}
+  precedents:
+    - {source: chromium-desktop, id: IDS_PASSWORD_MANAGER_UI_SHOW_PASSWORD, en: Show password, mk: Прикажи ја лозинката, supports: true, era: before, date: '2020-02-03'}
+    - {source: firefox, id: 'aboutLogins.ftl:login-item-password-reveal-checkbox.aria-label', en: Show password, mk: Прикажи лозинка, supports: false, era: before, date: '2022-11-23'}
+    - {source: wordpress, id: Show password, en: Show password, mk: Прикажи лозинка, supports: false, era: before, date: '2022-10-01'}
+  examples:
+    - {en: Show password, mk: Прикажи ја лозинката, where: button}
+  see: [password, hide]
+  decided: null
+
+- id: forgot-password
+  en: forgot password?
+  pos: phrase
+  definition: >-
+    The link on a sign-in page for people who no longer know their password.
+  mk: Ја заборавивте лозинката?
+  forms: {short: 'Заборавена лозинка?'}
+  status: proposed
+  confidence: high
+  reason: >-
+    A question to the user in the вие form, as everywhere in sentences. It is the label in 8 strings in
+    4 projects, Android, Chrome, Wikimedia and OpenStreetMap, and the most frequent form on Macedonian
+    websites. Заборавена лозинка? (3 strings in 3 projects) is just as correct and fits where space is
+    short.
+  evidence:
+    counted: '2026-12-28'
+    by_kind:
+      - kind: software
+        finding: >-
+          Ја заборавивте лозинката? 8 strings in 4 projects, Заборавена лозинка? 3 strings in 3 projects.
+      - kind: local
+        finding: >-
+          Ја заборавивте лозинката? 43 voices, Заборавена лозинка? 37.
+        sources: [site-interfaces-2022]
+  rejected:
+    - {term: 'Заборавена лозинка?', level: avoid, why: Equally correct and shorter. Pick one per product.}
+    - {term: 'Ја заборави лозинката?', level: avoid, why: Addresses the user as ти.}
+  precedents:
+    - {source: aosp-settings, id: lockpassword_forgot_password, en: 'Forgot your password?', mk: 'Ја заборавивте лозинката?', supports: true, era: before, date: '2022-08-29'}
+    - {source: openstreetmap-website, id: sessions.new.lost password link, en: 'Lost your password?', mk: 'Ја заборавивте лозинката?', supports: true, era: before, date: '2022-11-30'}
+    - {source: mediawiki-core, id: userlogin-resetpassword-link, en: 'Forgot your password?', mk: 'Ја заборавивте лозинката?', supports: true, era: before, date: '2022-11-30'}
+    - {source: nextcloud, id: 'core:Forgot password?', en: 'Forgot password?', mk: 'Заборавена лозинка?', supports: false, era: before, date: '2022-11-30'}
+    - {source: wordpress, id: 'Lost your password?', en: 'Lost your password?', mk: 'Ја изгубивте лозинката?', supports: false, era: before, date: '2022-10-01'}
+  examples:
+    - {en: 'Forgot your password?', mk: 'Ја заборавивте лозинката?', where: link}
+  see: [password]
+  decided: null
+
+- id: passphrase
+  en: passphrase
+  pos: noun
+  definition: >-
+    A secret made of several words, longer than a password, often used to protect a key.
+  mk: пристапна фраза
+  forms: {gender: f, plural: пристапни фрази, definite: пристапната фраза}
+  status: disputed
+  confidence: low
+  reason: >-
+    Sources split. лозинка is in 100 strings from 9 projects, Microsoft and part of Chrome among
+    them; тајна фраза in 81 strings from 3; пристапна фраза only in 5, all from Chrome. A separate
+    term is worth having, because an app that asks for both a password and a passphrase must not
+    call them by one name. Where only a passphrase exists, лозинка is acceptable.
+  rejected:
+    - {term: тајна фраза, level: avoid, why: GNOME and KDE. Clear and correct; the closest rival.}
+    - {term: лозинка, level: avoid, why: 'Loses the difference from "password".'}
+  precedents:
+    - {source: chromium-desktop, id: IDS_SETTINGS_PASSPHRASE_PLACEHOLDER, mk: Пристапна фраза, supports: true, era: before, date: '2020-02'}
+    - {source: chromium-android, id: IDS_SYNC_ENTER_CUSTOM_PASSPHRASE_HINT, mk: Пристапна фраза, supports: true, era: before, date: '2020-02'}
+    - {source: microsoft-terminology, id: '13076_269325_1371744', mk: лозинка, supports: false, era: before}
+    - {source: foss-glossary-2010, id: passphrase, mk: тајна фраза, supports: false, era: before, date: '2010-08'}
+  examples:
+    - {en: Enter the passphrase for the key., mk: Внесете ја пристапната фраза за клучот., where: message}
+  see: [password]
+  decided: null
+
+- id: pin-code
+  en: PIN code
+  pos: noun
+  definition: >-
+    A short number used as a secret for unlocking.
+  mk: PIN-код
+  forms: {gender: m, plural: PIN-кодови, definite: PIN-кодот}
+  status: reviewed
+  confidence: high
+  reason: >-
+    Rule: acronyms stay in Latin script and take a hyphen before a Macedonian noun; the ending goes
+    on the noun. Google writes it so in Android and Chrome. For the bare "PIN" also write PIN-код
+    whenever an ending is needed.
+  rejected:
+    - {term: ПИН-код, level: avoid, why: 'Microsoft''s form and the one the 2017 orthography prefers. Latin is allowed there, and matches what users see on phones.'}
+    - {term: PIN-от, level: avoid, why: 'Attach the article to the noun: PIN-кодот.'}
+    - {term: пин код, level: error, why: An acronym before a noun needs capitals and a hyphen.}
+  precedents:
+    - {source: chromium-desktop, id: IDS_LIBADDRESSINPUT_PIN_CODE_LABEL, mk: PIN-код, supports: true, era: before, date: '2020-02'}
+    - {source: aosp-framework-core, id: core/res:keyguard_password_enter_pin_prompt, mk: Нов PIN-код, supports: true, note: 'English: New PIN code', era: before, date: '2016-11'}
+    - {source: aosp-settings, id: supervision_delete_pin_preference_title, mk: Избришете го PIN-кодот, supports: true, note: 'English: Delete PIN', era: after}
+    - {source: microsoft-terminology, id: '6602_91967_2058657', mk: ПИН-код, supports: false, note: 'English: PIN; Cyrillic acronym', era: before}
+  examples:
+    - {en: Enter your PIN code, mk: Внесете го PIN-кодот, where: message}
+    - {en: Reset PIN code, mk: Ресетирај го PIN-кодот, where: button}
+  see: [password]
+  decided: {by: Martin, "on": 2026-12-28}
+
+- id: passkey
+  en: passkey
+  pos: noun
+  definition: >-
+    A sign-in method that replaces the password with a cryptographic key pair stored on a device.
+  mk: криптографски клуч
+  forms: {gender: m, plural: криптографски клучеви, definite: криптографскиот клуч}
+  status: disputed
+  confidence: low
+  reason: >-
+    Chosen because Chrome already had it before December 2022 (33 strings) and Android's own passkey
+    dialog shows it today. An app that used another name would break the link between its button and
+    that dialog. The other side: this is one publisher only, the term does not say what the thing is
+    for, and Microsoft's пристапен клуч and Signal's клуч за пристап are easier to understand. Both
+    are later than November 2022, so no older rival exists.
+  rejected:
+    - {term: лозинка, level: error, why: 'That is "password", the thing a passkey replaces.'}
+    - {term: клуч за пристап, level: avoid, why: 'Good Macedonian, and Signal has it in later text; but close to "access key" and "API key", and not what the phone shows.'}
+    - {term: пристапен клуч, level: avoid, why: 'Microsoft, in later text; the same objection.'}
+  precedents:
+    - {source: aosp-frameworks-other, id: packages/CredentialManager:passkey, mk: криптографски клуч, supports: true, era: after}
+    - {source: chromium-desktop, id: 'IDS_PASSWORD_MANAGER_PASSKEYS_COUNTER#=1', mk: 1 криптографски клуч, supports: true, note: 'English: 1 passkey', era: after}
+    - {source: chromium-desktop, id: IDS_AUTOFILL_PASSKEYS_TITLE, en: Passkeys, mk: Криптографски клучеви, supports: true, era: before, date: '2022-11-28'}
+    - {source: microsoft-terminology, id: '55085_3122864_3123027', mk: пристапен клуч, supports: false, era: after}
+    - {source: signal-android, id: TwoFactorSelectionScreen__passkey, mk: Клуч за пристап, supports: false, era: after}
+    - {source: mozilla-terminology, id: c669, mk: лозинка, supports: false, note: means password; wrong, era: after}
+  examples:
+    - {en: Add passkey, mk: Додај криптографски клуч, where: button}
+    - {en: Sign in with a passkey, mk: Најави се со криптографски клуч, where: button}
+  see: [password, key, security-key]
+  decided: null
+
+- id: two-factor-authentication
+  en: two-factor authentication
+  pos: noun
+  definition: >-
+    Sign-in that asks for two different kinds of proof, for example a password and a code. Often
+    "2FA".
+  mk: двофакторска автентикација
+  forms: {gender: f, definite: двофакторската автентикација}
+  status: disputed
+  confidence: low
+  reason: >-
+    A judgement, decided on word formation and not on counts: двофакторски is formed directly from фактор
+    with -ски, as лекторски is from лектор. The Skopje computer science faculty writes дво-факторска
+    автентикација in a 2018 course description. In software from before December 2022 only двофакторна is
+    found (17 strings in 2 projects, 15 of them from Nextcloud and 2 from WordPress); later text is
+    divided. The other form is not an error. Google and Microsoft name the related "2-step verification"
+    instead.
+  evidence:
+    counted: '2026-12-28'
+    by_kind:
+      - kind: academic
+        finding: >-
+          дво-факторска автентикација in a course description of FINKI (2018).
+        sources: [academic]
+      - kind: software
+        finding: >-
+          Only двофакторна is found in text from before December 2022, nearly all of it from Nextcloud.
+      - kind: web
+        finding: >-
+          двофакторна автентикација 10 documents on 9 sites, двофакторска 3 on 3.
+        sources: [webcorpus]
+  rejected:
+    - {term: двофакторна автентикација, level: avoid, why: Equally understandable. Pick one form per app.}
+    - {term: двофакторска автентификација, level: avoid, why: 'Use автентикација, see authentication.'}
+  precedents:
+    - {source: signal-android, id: TwoFactorNameEntryScreen__two_factor_method_set_up, mk: Поставен е начин за двофакторска автентикација, supports: true, note: 'English: Two-factor method set up', era: after}
+    - {source: paperless-ngx, id: '8900662509426586619', mk: Двофакторска автентикација, supports: true, era: after}
+    - {source: nextcloud, id: core:Two-factor authentication, mk: Двофакторна автентикација, supports: false, era: before, date: '2022-11'}
+    - {source: aosp-systemui, id: packages/SystemUI:kg_prompt_title_after_secure_lock_device, mk: Потврда во 2 чекора, supports: false, note: 'English: 2-step verification; a related English term', era: after}
+    - {source: microsoft-terminology, id: '33884_1939265_1951707', mk: проверка во два чекори, supports: false, note: 'English: two-step verification; a related English term', era: before}
+  examples:
+    - {en: Turn on two-factor authentication, mk: Вклучи двофакторска автентикација, where: button}
+  see: [authentication, verification-code]
+  decided: null
+
+- id: authentication
+  en: authentication
+  pos: noun
+  definition: >-
+    Proving who a user or a system is.
+  mk: автентикација
+  forms: {gender: f, definite: автентикацијата}
+  status: proposed
+  confidence: high
+  reason: >-
+    The loan is what Microsoft, the 2009 government list and 16 projects use, against 4 with
+    автентификација; in academic works from 2010 to 2021 it is 17 against 4. It stays distinct from
+    авторизација (what you may do) and from потврда (checking a code or an address).
+  rejected:
+    - {term: автентификација, level: avoid, why: 'A frequent variant, but not the form in the main sources.'}
+    - {term: проверка, level: avoid, why: Too general; used by ChromeOS.}
+    - {term: авторизација, level: error, why: A different concept.}
+  precedents:
+    - {source: microsoft-terminology, id: '3341_16998_1371434', mk: автентикација, supports: true, era: before}
+    - {source: mio-poimnik-2009, id: authentication, mk: автентикација, supports: true, era: before, date: '2009-09'}
+    - {source: chromium-chromeos, id: IDS_ONC_CELLULAR_APN_AUTHENTICATION, mk: Проверка, supports: false, era: before, date: '2020-02'}
+    - {source: foss-glossary-2010, id: authentication, mk: проверување на автентичноста(Linux) автентикација(Windows), supports: true, era: before, date: '2010-08'}
+    - {source: academic, id: ukim:17562:p68:authentication, mk: автентикација, supports: true, note: 'Гаврилов 2017, doctoral thesis, PDF p. 68', era: before, date: '2017'}
+    - {source: academic, id: ukim:17575:p40:authentication, mk: автентикација, supports: true, note: 'Стојанов 2018, doctoral thesis, PDF p. 40', era: before, date: '2018'}
+    - {source: academic, id: ukim:17565:p54:authentication, mk: автентификација, supports: false, note: 'Ачкоски 2012, doctoral thesis, PDF p. 54', era: before, date: '2012'}
+  examples:
+    - {en: Authentication failed., mk: Автентикацијата не успеа., where: message}
+  see: [authenticate, authorization, two-factor-authentication]
+  decided: null
+
+- id: authenticate
+  en: authenticate
+  pos: verb
+  definition: >-
+    To prove who you are, or to check who someone is.
+  mk: автентицирај
+  forms: {imperative: автентицирај, user_form: автентицирајте, imperfective: автентицира, noun: автентикација, reflexive: автентицирај се}
+  status: proposed
+  confidence: medium
+  reason: >-
+    Follows the noun and is used by Android and Mozilla. Follow the English: "sign in" stays најави
+    се.
+  precedents:
+    - {source: mozilla-terminology, id: c613, mk: автентицира, supports: true, era: before, date: '2022-09'}
+    - {source: aosp-framework-core, id: core/res:httpErrorAuth, mk: Не може да се автентицира., supports: true, note: 'English: Couldn''t authenticate.', era: before, date: '2022-09'}
+    - {source: aosp-settings, id: security_settings_face_enroll_education_title_unlock_disabled, mk: Користење на лицето за проверка, supports: false, note: 'English: Use your face to authenticate', era: before, date: '2022-08'}
+  examples:
+    - {en: Could not authenticate with the server., mk: Не може да се автентицира на серверот., where: message}
+  see: [authentication, sign-in.verb]
+  decided: null
+
+- id: authorization
+  en: authorization
+  pos: noun
+  definition: >-
+    Deciding or granting what an identified user or app may do.
+  mk: авторизација
+  forms: {gender: f, plural: авторизации, definite: авторизацијата, verb: авторизирај}
+  status: proposed
+  confidence: high
+  reason: >-
+    Microsoft, the 2009 government list and 13 projects have it, and so do 14 academic works from
+    2010 to 2021. Do not mix it with автентикација.
+  rejected:
+    - {term: овластување, level: avoid, why: 'Good word for a legal power or mandate, and used in 8 academic works, mostly for the permission that was given; less clear as a technical step.'}
+  precedents:
+    - {source: microsoft-terminology, id: '266_325_441119', mk: авторизација, supports: true, era: before}
+    - {source: mio-poimnik-2009, id: authorization, mk: авторизација, supports: true, era: before, date: '2009-09'}
+    - {source: foss-glossary-2010, id: authorization, mk: авторизација, supports: true, era: before, date: '2010-08'}
+    - {source: chromium-chromeos, id: IDS_ARC_OPT_IN_DIALOG_AUTHORIZATION_FAILED, mk: Авторизацијата не успеа, supports: true, note: 'English: Authorization failed', era: before, date: '2020-02'}
+    - {source: academic, id: ukim:17562:p58:authorization, mk: авторизација, supports: true, note: 'Гаврилов 2017, doctoral thesis, PDF p. 58', era: before, date: '2017'}
+    - {source: academic, id: ugd:10870:p52:authorization, mk: авторизација, supports: true, note: 'Ачкоски 2012, lecture notes, PDF p. 52', era: before, date: '2012'}
+  examples:
+    - {en: Authorization required, mk: Потребна е авторизација, where: message}
+  see: [authentication, permission]
+  decided: null
+
+- id: verify
+  en: verify
+  pos: verb
+  definition: >-
+    To check that something is genuine, for example an email address or a phone number.
+  mk: потврди
+  forms: {imperative: потврди, user_form: потврдете, imperfective: потврдува, noun: потврда}
+  status: disputed
+  confidence: medium
+  reason: >-
+    Google's choice and the most common one: 150 strings in 13 projects against 99 in 16 for
+    провери, which Microsoft prefers. It says what the user does: confirms that the address is
+    theirs. When the program does the checking (files, a backup), use провери.
+  rejected:
+    - {term: верифицирај, level: avoid, why: 'Understood, but a loan where a plain verb exists.'}
+  precedents:
+    - {source: chromium-android, id: IDS_IDENTITY_ERROR_MESSAGE_BUTTON_VERIFY, mk: Потврди, supports: true, era: before, date: '2020-02'}
+    - {source: aosp-settings, id: abt_boot_state_verified_summary, mk: Потврдена, supports: true, note: 'English: Verified', era: after}
+    - {source: microsoft-terminology, id: '7690_128035_1372383', mk: провери, supports: false, era: before}
+    - {source: signal-desktop, id: icu:PinReminderMegaphone__verify.messageformat, mk: Верифицирај, supports: false, era: after}
+  examples:
+    - {en: Verify your email address, mk: Потврдете ја адресата на е-пошта, where: title}
+  see: [verification-code]
+  decided: null
+
+- id: verification-code
+  en: verification code
+  pos: noun
+  definition: >-
+    A short code sent to the user to confirm an address, a phone or a sign-in.
+  mk: код за потврда
+  forms: {gender: m, plural: кодови за потврда, definite: кодот за потврда}
+  status: proposed
+  confidence: low
+  reason: >-
+    Matches потврди and Chrome's wording. The older evidence is thin: one string in Chrome for this
+    term against верификациски код in Microsoft and потврден код in Wikimedia.
+  rejected:
+    - {term: верификациски код, level: avoid, why: Microsoft; heavier and tied to a verb we do not use.}
+  precedents:
+    - {source: chromium-desktop, id: IDS_AUTOFILL_GMAIL_OTP_VERIFICATION_CODE_LABEL, mk: Код за потврда, supports: true, era: before, date: '2021-05'}
+    - {source: microsoft-terminology, id: '43350_2455378_2483127', mk: верификациски код, supports: false, era: before}
+  examples:
+    - {en: Enter the verification code., mk: Внесете го кодот за потврда., where: message}
+  see: [verify, two-factor-authentication]
+  decided: null
+
+- id: recovery
+  en: recovery
+  pos: noun
+  definition: >-
+    Regaining access to an account, or getting data back after a loss.
+  mk: враќање
+  forms: {gender: n, definite: враќањето, verb: врати}
+  status: disputed
+  confidence: medium
+  reason: >-
+    Follows restore = врати. For getting back an account, data or files, враќање is the wider form
+    in software: 46 strings in 10 projects against 32 in 9 for обнова, which Microsoft has. For a
+    system after a disaster, academic writing has another word, опоравување (8 works). Say what is
+    being recovered: враќање на сметката, враќање на податоците.
+  rejected:
+    - {term: обнова, level: avoid, why: Also means renewal and refurbishment. Good in Microsoft contexts.}
+    - {term: повраток, level: avoid, why: Rare in software outside MediaWiki.}
+    - {term: опоравување, level: avoid, why: 'The word of 8 academic works for recovery of a system after a disaster, so it is right in that sense. The digital dictionary has no entry for it. For an account or a file use враќање.'}
+  precedents:
+    - {source: chromium-desktop, id: IDS_PASSWORD_MANAGER_UI_BACKUP_PASSWORD_TAG, mk: Враќање, supports: true, era: after}
+    - {source: aosp-settings, id: supervision_recovery_email_verified, mk: Е-поштата за враќање е потврдена, supports: true, note: 'English: Recovery email verified', era: after}
+    - {source: chromium-chromeos, id: IDS_SETTINGS_PEOPLE_RECOVERY_TOGGLE_LABEL, en: Local data recovery, mk: Враќање на локалните податоци, supports: true, era: before, date: '2022-11-28'}
+    - {source: microsoft-terminology, id: '38878_2259608_2261637', mk: клуч за обнова, supports: false, note: 'English: recovery key', era: before}
+    - {source: academic, id: ugd:10870:p38:restore-(get-data-back), en: restore (get data back), mk: враќање, supports: true, note: 'Ачкоски 2012, lecture notes, PDF p. 38', era: before, date: '2012'}
+    - {source: academic, id: ukim:17562:p60:recovery-(disaster), en: recovery (disaster), mk: опоравување, supports: false, note: 'Гаврилов 2017, doctoral thesis, PDF p. 60; after a disaster', era: before, date: '2017'}
+  examples:
+    - {en: Account recovery, mk: Враќање на сметката, where: title}
+  see: [recovery-code]
+  decided: null
+
+- id: recovery-code
+  en: recovery code
+  pos: noun
+  definition: >-
+    A one-time code kept aside for signing in when the usual method is lost.
+  mk: код за враќање
+  forms: {gender: m, plural: кодови за враќање, definite: кодот за враќање}
+  status: proposed
+  confidence: low
+  reason: >-
+    Built from recovery = враќање, by analogy. No precedent from before December 2022 was found, so
+    this is a judgement. If it stands alone, write out код за враќање на сметката.
+  rejected:
+    - {term: резервен код, level: avoid, why: 'That is a "backup code", so in Nextcloud and Wikimedia before December 2022. Many services use both names for the same thing; then either will do.'}
+  precedents:
+    - {source: aosp-settings, id: supervision_recovery_email_added, mk: Додадена е е-пошта за враќање, supports: true, note: 'English: Recovery email added', era: after}
+    - {source: mediawiki-extensions, id: oathauth:oathauth-auth-recovery-code-label, mk: Код за повраток, supports: false, era: after}
+    - {source: microsoft-terminology, id: '38878_2259608_2261637', mk: клуч за обнова, supports: false, note: 'English: recovery key', era: before}
+  examples:
+    - {en: Save your recovery codes in a safe place., mk: Зачувајте ги кодовите за враќање на безбедно место., where: message}
+  see: [recovery]
+  decided: null
+
+- id: session
+  en: session
+  pos: noun
+  definition: >-
+    The period between signing in and signing out on one device or browser.
+  mk: сесија
+  forms: {gender: f, plural: сесии, definite: сесијата}
+  status: proposed
+  confidence: high
+  reason: >-
+    29 of the 31 projects that have the word use it, Google, Microsoft and the government list among
+    them, and about 20 academic works. MediaWiki has седница.
+  rejected:
+    - {term: седница, level: error, why: 'A meeting of a body, such as a parliament. MediaWiki uses it.'}
+  precedents:
+    - {source: microsoft-terminology, id: '14727_168754_1953762', mk: сесија, supports: true, era: before}
+    - {source: mio-poimnik-2009, id: session, mk: сесија, supports: true, era: before, date: '2009-09'}
+    - {source: chromium-desktop, id: IDS_ERROR_MAX_SESSION_LENGTH, mk: Далечинската сесија истече., supports: true, note: 'English: The remote session has expired.', era: before, date: '2020-02'}
+    - {source: academic, id: ukim:17562:p70:session, mk: сесија, supports: true, note: 'Гаврилов 2017, doctoral thesis, PDF p. 70', era: before, date: '2017'}
+  examples:
+    - {en: Your session has expired. Sign in again., mk: Сесијата истече. Најавете се повторно., where: message}
+  see: [sign-in.noun, token]
+  decided: null
+
+- id: token
+  en: token
+  pos: noun
+  definition: >-
+    A string issued by a system that stands for a permission or an identity.
+  mk: токен
+  forms: {gender: m, plural: токени, definite: токенот}
+  status: proposed
+  confidence: high
+  reason: >-
+    Rule: transliterated. There is no Macedonian word an administrator would recognise, and токен
+    takes endings without trouble. Four academic works from 2012 to 2018 use it for a security
+    token.
+  rejected:
+    - {term: шифра, level: error, why: 'Means password, cipher or code; MediaWiki only.'}
+    - {term: жетон, level: avoid, why: A physical token for a machine or a casino; also the token of a token-ring network (Наџински 2018).}
+  precedents:
+    - {source: microsoft-terminology, id: '1310_1736123_1745099', mk: токен, supports: true, era: before}
+    - {source: chromium-desktop, id: IDS_SUPPORT_TOOL_COPY_TOKEN_BUTTON_TEXT, mk: Копирајте го токенот, supports: true, note: 'English: Copy token', era: after}
+    - {source: microsoft-terminology, id: '37577_2144334_2512983', mk: токен за пристап, supports: true, note: 'English: access token', era: before}
+    - {source: mediawiki-core, id: prefs-tokenwatchlist, mk: Шифра, supports: false, era: before, date: '2022-11'}
+    - {source: academic, id: ukim:17562:p87:token, mk: токен, supports: true, note: 'Гаврилов 2017, doctoral thesis, PDF p. 87', era: before, date: '2017'}
+    - {source: academic, id: ukim:17565:p67:token, mk: токен, supports: true, note: 'Ачкоски 2012, doctoral thesis, PDF p. 67', era: before, date: '2012'}
+  examples:
+    - {en: Access token, mk: Токен за пристап, where: label}
+    - {en: The token is not valid., mk: Токенот не е важечки., where: message}
+  see: [api-key, session]
+  decided: null
+
+- id: api-key
+  en: API key
+  pos: noun
+  definition: >-
+    A secret string that lets a program use an API in the name of a user.
+  mk: API-клуч
+  forms: {gender: m, plural: API-клучеви, definite: API-клучот}
+  status: reviewed
+  confidence: medium
+  reason: >-
+    Rule: the acronym stays in Latin script, "key" is translated, and the two are joined by a
+    hyphen, as the orthography asks for an abbreviation before a noun (IP-адреса). The hyphen rests
+    on that rule and not on precedent: the projects that had the term before December 2022 write API
+    клуч.
+  rejected:
+    - {term: АПИ-клуч, level: avoid, why: Cyrillic acronym; see api.}
+    - {term: API клуч, level: avoid, why: Missing hyphen.}
+  precedents:
+    - {source: home-assistant, id: open_router:config.step.user.data.api_key, mk: API клуч, supports: true, note: no hyphen, era: after}
+    - {source: jellyfin, id: web:HeaderApiKeys, mk: API клучеви, supports: true, note: 'English: API Keys; no hyphen', era: after}
+    - {source: chromium-desktop, id: IDS_MISSING_GOOGLE_API_KEYS, en: Google API keys are missing. Some functionality of Chromium will be disabled., mk: Клучевите Google API недостасуваат. Некои функции на Chromium ќе бидат оневозможени., supports: true, era: before, date: '2020-02-03'}
+  examples:
+    - {en: New API key, mk: Нов API-клуч, where: button}
+    - {en: Copy the API key now., mk: Копирајте го API-клучот сега., where: message}
+  see: [api, key, token]
+  decided: {by: Martin, "on": 2026-12-28}
+
+- id: key
+  en: key
+  pos: noun
+  definition: >-
+    A secret or public value used for encryption, signing or access. Not a key on a keyboard.
+  mk: клуч
+  forms: {gender: m, plural: клучеви, definite: клучот, count: клуча}
+  status: proposed
+  confidence: high
+  reason: >-
+    The literal word works in all compounds: јавен клуч, приватен клуч. A key on the keyboard is
+    копче, and a key in a table or in JSON is also клуч.
+  rejected:
+    - {term: копче, level: error, why: A keyboard key or a button.}
+  precedents:
+    - {source: microsoft-terminology, id: '15476_72470_441687', mk: клуч, supports: true, era: before}
+    - {source: mozilla-terminology, id: c843, mk: јавен клуч, supports: true, note: 'English: public key', era: after}
+    - {source: mozilla-terminology, id: c845, mk: приватен клуч, supports: true, note: 'English: private key', era: after}
+  examples:
+    - {en: Private key, mk: Приватен клуч, where: label}
+  see: [api-key, passkey, encryption]
+  decided: null
+
+- id: security-key
+  en: security key
+  pos: noun
+  definition: >-
+    A small physical device used to prove identity at sign-in.
+  mk: безбедносен клуч
+  forms: {gender: m, plural: безбедносни клучеви, definite: безбедносниот клуч}
+  status: proposed
+  confidence: high
+  reason: >-
+    Chrome and Microsoft had it before December 2022. Not the same as a passkey, although apps list
+    them together.
+  precedents:
+    - {source: microsoft-terminology, id: '12560_257510_2769946', mk: безбедносен клуч, supports: true, era: before}
+    - {source: chromium-desktop, id: IDS_SETTINGS_SECURITY_KEYS_TITLE, mk: Управувајте со безбедносните клучеви, supports: true, note: 'English: Manage security keys', era: before, date: '2020-02'}
+    - {source: mozilla-terminology, id: c551, mk: безбедносни клучеви, supports: true, note: 'English: security keys', era: after}
+  examples:
+    - {en: Insert your security key., mk: Вметнете го безбедносниот клуч., where: message}
+  see: [passkey]
+  decided: null
+
+- id: certificate
+  en: certificate
+  pos: noun
+  definition: A signed file that ties a public key to a name, used for secure connections.
+  mk: сертификат
+  forms: {gender: m, plural: сертификати, definite: сертификатот}
+  status: proposed
+  confidence: high
+  reason: >-
+    What Chrome shows and what administrators say. Microsoft also lists потврда, which we need for
+    "confirmation".
+  rejected:
+    - {term: потврда, level: avoid, why: 'A certificate from an office, or "confirmation".'}
+  precedents:
+    - {source: chromium-desktop, id: IDS_SETTINGS_CERTIFICATE_MANAGER_V2_NUM_CERTS#=1, mk: 1 сертификат, supports: true, note: 'English: 1 certificate', era: after}
+    - {source: microsoft-terminology, id: '203_442_441121', mk: сертификат, supports: true, era: before}
+    - {source: mio-poimnik-2009, id: certificate, mk: 'потврда, сертификат', supports: true, era: before, date: '2009-09'}
+    - {source: microsoft-terminology, id: '203_442_1371340', mk: потврда, supports: false, era: before}
+  examples:
+    - {en: The certificate has expired., mk: Сертификатот е истечен., where: message}
+  see: [encryption]
+  decided: null
+
+- id: encryption
+  en: encryption
+  pos: noun
+  definition: >-
+    Turning data into a form that only the holder of a key can read.
+  mk: шифрирање
+  forms: {gender: n, definite: шифрирањето, adjective: шифриран}
+  status: proposed
+  confidence: medium
+  reason: >-
+    Google, Microsoft, Mozilla and the government list use the шифрир- family, and шифрирање is in
+    the Macedonian dictionary at drmj.eu, where енкрипција has no entry. The community went the
+    other way: енкрипција is in 110 strings from 12 projects and криптирање in 181 from 4, against 58 from 8. Nobody will misunderstand either; we follow the dictionary and the professional
+    sources.
+  rejected:
+    - {term: енкрипција, level: avoid, why: Common in community projects and speech; a loan with a good native rival.}
+    - {term: криптирање, level: avoid, why: Older KDE and GNOME usage.}
+    - {term: кодирање, level: error, why: 'That is encoding, which hides nothing.'}
+  precedents:
+    - {source: microsoft-terminology, id: '3366_1177_441136', mk: шифрирање, supports: true, era: before}
+    - {source: aosp-settings, id: encryption_settings_title, mk: Шифрирање, supports: true, era: before, date: '2022-08'}
+    - {source: mozilla-terminology, id: c574, mk: шифрирање, supports: true, era: after}
+    - {source: foss-glossary-2010, id: encryption, mk: 'криптирање(KDE), кодирање, шифирање(Mozillа), неологизам - енкрипција', supports: false, era: before, date: '2010-08'}
+  examples:
+    - {en: Encryption is turned on., mk: Шифрирањето е вклучено., where: message}
+  see: [encrypt, key]
+  decided: null
+
+- id: encrypt
+  en: encrypt
+  pos: verb
+  definition: >-
+    To turn data into a form that only the holder of a key can read. The opposite is "decrypt".
+  mk: шифрирај
+  forms: {imperative: шифрирај, user_form: шифрирајте, imperfective: шифрира, noun: шифрирање, opposite: дешифрирај}
+  status: proposed
+  confidence: medium
+  reason: >-
+    The verb of шифрирање, chosen for the same reasons; енкриптирај is in 9 projects against 7. The
+    opposite is дешифрирај, as in Microsoft's terms and the government list.
+  rejected:
+    - {term: енкриптирај, level: avoid, why: See encryption.}
+    - {term: кодирај, level: error, why: 'Means "encode".'}
+  precedents:
+    - {source: microsoft-terminology, id: '7641_50797_1371581', mk: шифрирај, supports: true, era: before}
+    - {source: mio-poimnik-2009, id: encrypt, mk: шифрирај!, supports: true, era: before, date: '2009-09'}
+    - {source: mozilla-terminology, id: c575, mk: шифрирај, supports: true, era: after}
+    - {source: microsoft-terminology, id: '11502_44023_441483', mk: дешифрирај, supports: true, note: 'English: decrypt', era: before}
+  examples:
+    - {en: Encrypt backup, mk: Шифрирај ја резервната копија, where: button}
+  see: [encryption]
+  decided: null
+
+- id: end-to-end-encryption
+  en: end-to-end encryption
+  pos: noun
+  definition: >-
+    Encryption where only the sender and the receiver hold the keys, not the server.
+  mk: целосно шифрирање
+  forms: {gender: n, definite: целосното шифрирање}
+  status: disputed
+  confidence: low
+  reason: >-
+    Signal's present wording, and it reads naturally, but it appears only after November 2022. The
+    older renderings are literal: енкрипцијата од крај-до-крај in Nextcloud and шифрирање
+    од-крај-до-крај in Signal itself. So this choice is a judgement and open for discussion. Where
+    the exact property matters, write целосно шифрирање (од крај до крај) once.
+  rejected:
+    - {term: шифрирање од крај до крај, level: avoid, why: 'Literal and more exact, and the only form with older precedents. The strongest rival.'}
+  precedents:
+    - {source: signal-desktop, id: icu:Preferences--LinkedDevices--DeviceList--footer.messageformat, mk: Пораките и информациите за разговорите се заштитени со целосно шифрирање на сите уреди, supports: true, note: 'English: Messages and chat info are protected by end-to-end encryption on all devices', era: after}
+    - {source: nextcloud-android, id: end_to_end_encryption_not_enabled, en: End-to-end encryption disabled on server., mk: Енкрипцијата од крај-до-крај е оневозможена на серверот., supports: false, era: before, date: '2022-11-30'}
+  examples:
+    - {en: Messages are end-to-end encrypted., mk: Пораките се целосно шифрирани., where: message}
+  see: [encryption]
+  decided: null
+
+- id: privacy
+  en: privacy
+  pos: noun
+  definition: >-
+    Control over who can see personal data and activity.
+  mk: приватност
+  forms: {gender: f, definite: приватноста}
+  status: proposed
+  confidence: high
+  reason: >-
+    26 of the 27 projects that have the word use it, Google and Microsoft among them.
+  rejected:
+    - {term: тајност, level: avoid, why: Means secrecy.}
+    - {term: лични податоци, level: avoid, why: 'Means personal data, which is only a part of it.'}
+  precedents:
+    - {source: aosp-settings, id: privacy_header, mk: Приватност, supports: true, era: before, date: '2022-08'}
+    - {source: chromium-android, id: IDS_PRIVACY_SECTION_TITLE, mk: Приватност, supports: true, era: before, date: '2020-02'}
+  examples:
+    - {en: Privacy settings, mk: Поставки за приватност, where: title}
+  see: [privacy-policy, private]
+  decided: null
+
+- id: privacy-policy
+  en: privacy policy
+  pos: noun
+  definition: >-
+    The document that says how personal data is collected and used.
+  mk: политика за приватност
+  forms: {gender: f, plural: политики за приватност, definite: политиката за приватност}
+  status: proposed
+  confidence: high
+  reason: >-
+    Chrome, Mozilla and 7 projects in all use it. WordPress chose полиса, which in Macedonian is an
+    insurance policy.
+  rejected:
+    - {term: полиса за приватност, level: error, why: полиса is an insurance policy.}
+  precedents:
+    - {source: chromium-desktop, id: IDS_SETTINGS_ABOUT_PAGE_PRIVACY_POLICY, mk: Политика за приватност, supports: true, era: before, date: '2020-02'}
+    - {source: mozilla-terminology, id: c631, mk: Политика за приватност, supports: true, era: after}
+    - {source: wordpress-glossary, id: privacy policy (noun), mk: полиса за приватност, supports: false, era: after}
+    - {source: microsoft-terminology, id: '7691_156523_2775305', mk: правила за приватност, supports: false, era: before}
+  examples:
+    - {en: Read the privacy policy., mk: Прочитајте ја политиката за приватност., where: link}
+  see: [privacy, terms-of-use]
+  decided: null
+
+- id: security
+  en: security
+  pos: noun
+  definition: >-
+    Protection against misuse, attack and unwanted access.
+  mk: безбедност
+  forms: {gender: f, definite: безбедноста, adjective: безбедносен}
+  status: proposed
+  confidence: high
+  reason: >-
+    The label in 13 projects, Google, Microsoft and Mozilla among them. The adjective безбедносен is
+    needed for compounds.
+  rejected:
+    - {term: сигурност, level: avoid, why: Closer to certainty and reliability.}
+  precedents:
+    - {source: aosp-settings, id: security_settings_title, mk: Безбедност, supports: true, era: before, date: '2016-11'}
+    - {source: chromium-chromeos, id: IDS_SETTINGS_INTERNET_HOTSPOT_CONFIG_SECURITY_LABEL, mk: Безбедност, supports: true, era: before, date: '2020-02'}
+    - {source: foss-glossary-2010, id: security, mk: 'безбедност, сигурност', supports: true, era: before, date: '2010-08'}
+  examples:
+    - {en: Security, mk: Безбедност, where: title}
+  see: [privacy]
+  decided: null
+
+- id: credentials
+  en: credentials
+  pos: noun
+  definition: >-
+    The data used to sign in, usually a username with a password, token or key.
+  mk: акредитиви
+  forms: {gender: m, singular: акредитив, definite: акредитивите}
+  status: proposed
+  confidence: medium
+  reason: >-
+    The term in Android settings, Chrome and the government list, so administrators meet it already.
+    It is also the banking word for a letter of credit. One academic work writes ингеренции (engl.
+    credentials).
+  rejected:
+    - {term: податоци за најава, level: avoid, why: 'A fair choice in a sign-in dialog, but too narrow for tokens and keys.'}
+  precedents:
+    - {source: mio-poimnik-2009, id: credentials, mk: акредитиви, supports: true, era: before, date: '2009-09'}
+    - {source: aosp-settings, id: user_credentials, mk: Кориснички акредитиви, supports: true, note: 'English: User credentials', era: before, date: '2022-08'}
+    - {source: microsoft-terminology, id: '12369_606_1986737', mk: информации за пријавување, supports: false, era: before}
+    - {source: academic, id: ukim:17562:p71:credentials, mk: ингеренции, supports: false, note: 'Гаврилов 2017, doctoral thesis, PDF p. 71', era: before, date: '2017'}
+  examples:
+    - {en: Invalid credentials, mk: Неважечки акредитиви, where: message}
+  see: [sign-in.noun, password]
+  decided: null
+
+- id: revoke
+  en: revoke
+  pos: verb
+  definition: >-
+    To take back a permission, a key or a link so that it stops working.
+  mk: повлечи
+  forms: {imperative: повлечи, user_form: повлечете, imperfective: повлекува, noun: повлекување}
+  status: disputed
+  confidence: medium
+  reason: >-
+    Sources split. отповикај is in 11 projects and 49 strings from before December 2022, повлечи in
+    7 and 26; Google and Mozilla use both. повлечи was chosen because it goes with all the usual
+    objects: повлечи дозвола, пристап, клуч.
+  rejected:
+    - {term: отповикај, level: avoid, why: 'More frequent in older text and correct. Used for recalling a person or cancelling an order; KDE also has it for "undo".'}
+    - {term: одземи, level: avoid, why: 'Right for taking a right away from a person, wrong for a key or a link.'}
+  precedents:
+    - {source: chromium-android, id: IDS_WEBSITE_SETTINGS_REVOKE_PERMISSION, mk: Повлечи ја дозволата, supports: true, note: 'English: Revoke permission', era: after}
+    - {source: chromium-desktop, id: IDS_PAGE_INFO_DELETE_SERIAL_PORT_WITH_NAME, mk: 'Повлечете го пристапот за {PORT_NAME}', supports: true, note: 'English: Revoke access for {PORT_NAME}', era: after}
+    - {source: androidx, id: car/app/app-samples/showcase/common/src/main:permissions_granted_msg, en: All permissions have been granted. Please revoke permissions from Settings., mk: Сите дозволи се одобрени. Повлечете ги дозволите од „Поставки“., supports: true, era: before, date: '2022-11-30'}
+    - {source: jellyfin, id: web:ButtonRevoke, mk: Отповикај, supports: false, era: before, date: '2022-11'}
+    - {source: nextcloud, id: calendar:Revoke, mk: Одземи, supports: false, era: after}
+    - {source: aosp-framework-core, id: core/res:revoke, mk: Отповикај, supports: false, era: before, date: '2016-11-01'}
+  examples:
+    - {en: Revoke access, mk: Повлечи го пристапот, where: button}
+  see: [permission, api-key]
+  decided: null
+
+- id: lock.verb
+  en: lock
+  pos: verb
+  definition: >-
+    To block use or changes until a secret is entered or the lock is removed.
+  mk: заклучи
+  forms: {imperative: заклучи, user_form: заклучете, imperfective: заклучува, noun: заклучување, state: заклучен}
+  status: proposed
+  confidence: high
+  reason: >-
+    The ordinary verb, without rivals. The noun for the lock icon is катанец.
+  precedents:
+    - {source: aosp-settings, id: private_space_category_lock, mk: Заклучи, supports: true, era: after}
+    - {source: aosp-framework-core, id: core/res:global_action_unrestricted_lock, mk: Заклучи, supports: true, era: after}
+    - {source: gnome, id: seahorse:po/mk.po, mk: Заклучи, supports: true, era: before, date: '2012-01-02'}
+  examples:
+    - {en: Lock screen, mk: Заклучи го екранот, where: button}
+  see: [unlock.verb]
+  decided: null
+
+- id: unlock.verb
+  en: unlock
+  pos: verb
+  definition: To make something usable again after it was locked.
+  mk: отклучи
+  forms: {imperative: отклучи, user_form: отклучете, imperfective: отклучува, noun: отклучување, state: отклучен}
+  status: proposed
+  confidence: high
+  reason: >-
+    The ordinary opposite of заклучи.
+  precedents:
+    - {source: microsoft-terminology, id: '22613_1050742_1832419', mk: отклучи, supports: true, era: before}
+    - {source: chromium-desktop, id: IDS_CRYPTO_MODULE_AUTH_DIALOG_OK_BUTTON_LABEL, mk: Отклучи, supports: true, era: before, date: '2020-02'}
+  examples:
+    - {en: Unlock with fingerprint, mk: Отклучи со отпечаток, where: button}
+  see: [lock.verb]
+  decided: null
+
+- id: public
+  en: public
+  pos: adjective
+  definition: Open to everyone.
+  mk: јавен
+  forms: {f: јавна, n: јавно, plural: јавни}
+  status: proposed
+  confidence: high
+  reason: >-
+    The ordinary word. As a bare label with no visible noun, use the neuter Јавно.
+  rejected:
+    - {term: објавен, level: error, why: Means published.}
+  precedents:
+    - {source: mastodon, id: privacy.public.short, mk: Јавно, supports: true, era: before, date: '2022-11'}
+    - {source: mozilla-terminology, id: c843, mk: јавен клуч, supports: true, note: 'English: public key', era: after}
+  examples:
+    - {en: Public link, mk: Јавен линк, where: label}
+  see: [private, visibility]
+  decided: null
+
+- id: private
+  en: private
+  pos: adjective
+  definition: Open only to the owner or to chosen people.
+  mk: приватен
+  forms: {f: приватна, n: приватно, plural: приватни}
+  status: proposed
+  confidence: high
+  reason: >-
+    Used by Google and Microsoft. личен is "personal", which answers a different question (whose),
+    not who can see it.
+  rejected:
+    - {term: личен, level: avoid, why: Means "personal".}
+  precedents:
+    - {source: microsoft-terminology, id: '10095_339958_1832327', mk: Приватен, supports: true, era: before}
+    - {source: aosp-settingslib, id: 'packages/SettingsLib/ProfileSelector:settingslib_category_private', mk: Приватно, supports: true, era: after}
+    - {source: mio-poimnik-2009, id: private, mk: 'личен, приватен', supports: true, era: before, date: '2009-09'}
+  examples:
+    - {en: Make private, mk: Направи приватно, where: button}
+  see: [public, privacy]
+  decided: null
+
+- id: hidden
+  en: hidden
+  pos: adjective
+  definition: >-
+    Not shown in the normal view.
+  mk: скриен
+  forms: {f: скриена, n: скриено, plural: скриени, verb: скриј}
+  status: proposed
+  confidence: high
+  reason: >-
+    The more common form: 297 strings with скри- in 23 projects against 30 with сокри- in 9. The
+    verb for "hide" should then be скриј, so that the button and the state match.
+  rejected:
+    - {term: сокриен, level: avoid, why: Also standard. Mixing the two forms in one app is the real fault.}
+  precedents:
+    - {source: microsoft-terminology, id: '626_61316_441621', mk: скриен, supports: true, era: before}
+    - {source: chromium-chromeos, id: IDS_ASH_STATUS_TRAY_NEARBY_SHARE_TILE_LABEL_HIDDEN, mk: Скриен, supports: true, era: after}
+    - {source: moodle, id: editor_tinymce:media_dlg:hidden, mk: Сокриено, supports: false, era: unknown}
+  examples:
+    - {en: Show hidden files, mk: Прикажи ги скриените датотеки, where: button}
+  see: [visibility]
+  decided: null
+
+- id: visibility
+  en: visibility
+  pos: noun
+  definition: >-
+    Who can see an item, or whether it is shown.
+  mk: видливост
+  forms: {gender: f, definite: видливоста, adjective: видлив}
+  status: proposed
+  confidence: high
+  reason: >-
+    13 of the 14 projects that have the word use it.
+  precedents:
+    - {source: microsoft-terminology, id: '19382_658448_1953771', mk: видливост, supports: true, era: before}
+    - {source: mio-poimnik-2009, id: visibility, mk: видливост, supports: true, era: before, date: '2009-09'}
+    - {source: chromium-chromeos, id: IDS_SHORTCUT_CUSTOMIZATION_SUBCATEGORY_VISIBILITY, mk: Видливост, supports: true, era: after}
+  examples:
+    - {en: Change visibility, mk: Промени ја видливоста, where: button}
+  see: [public, private, hidden]
+  decided: null
+
+- id: expire
+  en: expire
+  pos: verb
+  definition: To stop being valid after a set time.
+  mk: истече
+  forms: {imperfective: истекува, noun: истекување, participle: истечен}
+  status: proposed
+  confidence: high
+  reason: >-
+    истекува for what will happen, истече for what has just happened, истечен for the state. The
+    command form is not used, because things expire by themselves.
+  rejected:
+    - {term: застари, level: error, why: Means "to become outdated".}
+  precedents:
+    - {source: microsoft-terminology, id: '2470_52378_2740616', mk: истекува, supports: true, era: before}
+    - {source: chromium-android, id: IDS_SITE_SETTINGS_EXPIRES_TODAY_LABEL, mk: Истекува денес, supports: true, note: 'English: Expires today', era: after}
+    - {source: chromium-chromeos, id: IDS_SETTINGS_KERBEROS_ACCOUNTS_SIGNED_OUT, mk: Истечен, supports: true, note: 'English: Expired', era: before, date: '2020-02'}
+  examples:
+    - {en: The link expires in 7 days., mk: Линкот истекува за 7 дена., where: message}
+    - {en: The link has expired., mk: Линкот е истечен., where: message}
+  see: [expiry-date]
+  decided: null
+
+- id: expiry-date
+  en: expiration date
+  pos: noun
+  definition: The day after which something is no longer valid.
+  mk: датум на истекување
+  forms: {gender: m, plural: датуми на истекување, definite: датумот на истекување}
+  status: proposed
+  confidence: high
+  reason: >-
+    Fits links, keys and certificates, and repeats the verb. рок на важност is Chrome's wording for
+    payment cards.
+  rejected:
+    - {term: рок на важност, level: avoid, why: Good for cards and documents.}
+    - {term: рок на траење, level: avoid, why: What is printed on food.}
+  precedents:
+    - {source: chromium-desktop, id: IDS_AUTOFILL_FILLED_CARD_INFORMATION_BUBBLE_EXP_DATE_LABEL_VIRTUAL_CARD, mk: 'Датум на истекување:', supports: true, era: before, date: '2020-02'}
+    - {source: chromium-ios, id: IDS_IOS_AUTOFILL_EXP_DATE, mk: Датум на истекување, supports: true, era: before, date: '2020-02'}
+    - {source: mio-poimnik-2009, id: expiration date, mk: рок на важење, supports: false, era: before, date: '2009-09'}
+  examples:
+    - {en: No expiration date, mk: Без датум на истекување, where: label}
+  see: [expire]
+  decided: null
+
+- id: device
+  en: device
+  pos: noun
+  definition: >-
+    A phone, computer or other piece of equipment.
+  mk: уред
+  forms: {gender: m, plural: уреди, definite: уредот}
+  status: proposed
+  confidence: high
+  reason: >-
+    32 of the 32 projects that have the word use it. Mind the plural: уреди is also the command
+    "edit", so "Уреди" alone on a button is always read as the verb.
+  precedents:
+    - {source: chromium-android, id: IDS_HISTORY_CLIENT_FILTER_CHIP_TEXT, mk: Уред, supports: true, era: before, date: '2020-02'}
+    - {source: mozilla-terminology, id: c788, mk: уред, supports: true, era: after}
+    - {source: foss-glossary-2010, id: device, mk: уред, supports: true, era: before, date: '2010-08'}
+  examples:
+    - {en: Remove device, mk: Отстрани го уредот, where: button}
+  see: [trusted-device]
+  decided: null
+
+- id: trusted-device
+  en: trusted device
+  pos: noun
+  definition: >-
+    A device the user has marked as safe, so that fewer checks are made on it.
+  mk: доверлив уред
+  forms: {gender: m, plural: доверливи уреди, definite: доверливиот уред}
+  status: proposed
+  confidence: low
+  reason: >-
+    доверлив carries exactly the idea of trust that is given. This is a judgement: no precedent from
+    before December 2022 has it. Android uses it in later text, and the only older string (Blueman)
+    has сигурни уреди.
+  rejected:
+    - {term: сигурен уред, level: avoid, why: 'Says that the device is safe, not that it is trusted.'}
+  precedents:
+    - {source: aosp-frameworks-other, id: packages/CompanionDeviceManager:trust_type_cross_device_authentication_summary, mk: Дозволете доверлив уред да го автентицира и отклучи уредов., supports: true, note: 'English: Allow a trusted device to authenticate and unlock this device.', era: after}
+    - {source: microsoft-terminology, id: '19265_652237_1371856', mk: сигурна локација, supports: false, note: 'English: trusted location', era: before}
+    - {source: blueman, id: blueman:po/mk.po, en: Accept files from trusted devices, mk: Прифати датотеки од сигурни уреди, supports: false, era: before, date: '2022-11-28'}
+  examples:
+    - {en: Trust this device, mk: Означи го уредов како доверлив, where: button}
+  see: [device]
+  decided: null
+
+- id: terms-of-use
+  en: terms of use
+  pos: noun
+  definition: >-
+    The rules a user accepts when using a service. Also "terms of service".
+  mk: услови за користење
+  forms: {gender: m, number: plural, definite: условите за користење}
+  status: proposed
+  confidence: low
+  reason: >-
+    Chrome and Nextcloud have it for "Terms of service" in text from before December 2022. One
+    translation serves both English names. For "Terms of use" Wikimedia and OpenStreetMap have
+    услови на употреба and Microsoft услови на користење, so the exact form is a judgement; the
+    variants differ only in the preposition and in употреба or користење.
+  rejected:
+    - {term: услови на услугата, level: avoid, why: 'Literal for "terms of service"; reads as the terms of one favour or service.'}
+  precedents:
+    - {source: chromium-desktop, id: IDS_ABOUT_TERMS_OF_SERVICE, mk: Услови за користење, supports: true, note: 'English: Terms of Service', era: before, date: '2020-02'}
+    - {source: chromium-chromeos, id: IDS_ARC_OPT_IN_DIALOG_TERMS_OF_SERVICE, en: Terms of Service, mk: Услови за користење, supports: true, era: before, date: '2020-02-03'}
+    - {source: microsoft-terminology, id: '25787_1216679_1373929', mk: Услови на користење, supports: false, era: before}
+    - {source: mozilla-terminology, id: c632, mk: Услови за употреба, supports: false, note: 'English: Terms of Service', era: after}
+    - {source: openstreetmap-website, id: accounts.show.terms_of_use.heading, mk: Услови на употреба, supports: false, era: before, date: '2022-11'}
+    - {source: mediawiki-extensions, id: mobile:mobile-frontend-terms-text, mk: Услови на употреба, supports: false, era: before, date: '2022-11-30'}
+  examples:
+    - {en: I accept the terms of use, mk: Ги прифаќам условите за користење, where: checkbox}
+  see: [privacy-policy, license]
+  decided: null
+
+- id: license
+  en: license
+  pos: noun
+  definition: >-
+    The permission to use software and its conditions, or the key that proves it was bought.
+  mk: лиценца
+  forms: {gender: f, plural: лиценци, definite: лиценцата}
+  status: proposed
+  confidence: high
+  reason: >-
+    24 of the 25 projects that have the word use it.
+  rejected:
+    - {term: дозвола, level: avoid, why: 'Needed for "permission".'}
+  precedents:
+    - {source: aosp-settings, id: license_title, mk: Лиценца, supports: true, era: before, date: '2016-11'}
+    - {source: mio-poimnik-2009, id: license, mk: лиценца, supports: true, era: before, date: '2009-09'}
+    - {source: foss-glossary-2010, id: license, mk: лиценца, supports: true, era: before, date: '2010-08'}
+  examples:
+    - {en: Open source licenses, mk: Лиценци за отворен код, where: title}
+  see: [open-source, terms-of-use]
+  decided: null
+
+- id: email
+  en: email
+  pos: noun
+  definition: >-
+    Electronic mail as a service, or an address or a message, depending on the context.
+  mk: е-пошта
+  forms: {gender: f, definite: е-поштата, message: порака по е-пошта}
+  status: proposed
+  confidence: high
+  reason: >-
+    The orthography gives е-пошта with a hyphen, and Google, Microsoft and the government list use
+    it. The е is Cyrillic: a Latin e looks the same but breaks search. For a single message write
+    порака, е-порака when the kind matters, and for a form field адреса за е-пошта.
+  rejected:
+    - {term: имејл, level: avoid, why: Fine in speech.}
+    - {term: електронска пошта, level: avoid, why: Correct but long.}
+    - {term: e-пошта, level: error, why: Written with a Latin e.}
+  precedents:
+    - {source: aosp-settings, id: preview_pager_email_title, mk: Е-пошта, supports: true, era: after}
+    - {source: androidx, id: car/app/app-samples/showcase/common/src/main:email_hint, mk: Е-пошта, supports: true, era: before, date: '2022-11'}
+    - {source: mio-poimnik-2009, id: e-mail, mk: е-пошта, supports: true, note: 'English: e-mail', era: before, date: '2009-09'}
+    - {source: microsoft-terminology, id: '10041_725782_441555', mk: електронска пошта, supports: false, era: before}
+  examples:
+    - {en: Send email, mk: Испрати е-пошта, where: button}
+    - {en: We have sent you an email., mk: Ви испративме порака по е-пошта., where: message}
+  see: [email-address]
+  decided: null
+
+- id: email-address
+  en: email address
+  pos: noun
+  definition: >-
+    The address to which electronic mail is sent.
+  mk: адреса за е-пошта
+  forms: {gender: f, plural: адреси за е-пошта, definite: адресата за е-пошта}
+  status: proposed
+  confidence: medium
+  reason: >-
+    The two forms are in equally many projects, but адреса за е-пошта is in 152 strings from 10
+    projects and адреса на е-пошта in 48 from 10. Google and Microsoft mostly have на, Mozilla and
+    WordPress за. Both are correct Macedonian; we fix one preposition, and за says what the address
+    is for.
+  rejected:
+    - {term: адреса на е-пошта, level: avoid, why: 'Google''s and Microsoft''s usual form. Equally correct.'}
+    - {term: е-пошта адреса, level: error, why: English word order.}
+  precedents:
+    - {source: aosp-framework-core, id: core/res:autofill_save_type_email_address, mk: адреса на е-пошта, supports: false, era: before, date: '2022-09'}
+    - {source: chromium-desktop, id: IDS_SUPPORT_TOOL_EMAIL, mk: Адреса на е-пошта, supports: false, era: before, date: '2020-02'}
+    - {source: mozilla-terminology, id: c818, mk: адреса за е-пошта, supports: true, era: after}
+    - {source: django, id: Email address, mk: Адреса за е-пошта (email), supports: true, era: before, date: '2022-11-30'}
+  examples:
+    - {en: Enter a valid email address., mk: Внесете важечка адреса за е-пошта., where: message}
+  see: [email]
+  decided: null
+
+- id: email-message
+  en: email message
+  pos: noun
+  definition: >-
+    One message sent by email.
+  mk: е-порака
+  forms: {gender: f, plural: е-пораки, definite: е-пораката}
+  context: >-
+    Also for the short English form "an email".
+  status: proposed
+  confidence: medium
+  reason: >-
+    е-пошта is the service and the address, е-порака is the single letter. The form follows е-пошта.
+    Older evidence is thin but comes from three separate sources, KDE, Microsoft and the 2009
+    government list; the plain порака is more frequent and is enough when the text is already about
+    email.
+  rejected:
+    - {term: е-пошта, level: avoid, why: 'Common for a single message too, but then "3 emails" has no plural.'}
+    - {term: имејл, level: avoid, why: Speech.}
+  precedents:
+    - {source: microsoft-terminology, id: '3547_2060333_1371442', en: email, mk: е-порака, supports: true, era: before}
+  examples:
+    - {en: We sent you an email., mk: Ви испративме е-порака., where: message}
+  see: [email, email-address, send]
+  decided: null
+
+- id: avatar
+  en: avatar
+  pos: noun
+  definition: >-
+    A small picture or drawing that stands for a user.
+  mk: аватар
+  forms: {gender: m, plural: аватари, definite: аватарот}
+  status: proposed
+  confidence: high
+  reason: >-
+    Rule: transliterated, as in 9 of the 10 projects that have the word. Use it when the source says
+    "avatar", and профилна слика for "profile picture".
+  precedents:
+    - {source: microsoft-terminology, id: '42822_2428420_2775184', mk: аватар, supports: true, era: before}
+    - {source: chromium-chromeos, id: IDS_PERSONALIZATION_APP_AVATAR_LABEL, mk: Аватар, supports: true, era: before, date: '2022-11'}
+  examples:
+    - {en: Change avatar, mk: Промени го аватарот, where: button}
+  see: [profile-picture]
+  decided: null
+
+- id: profile-picture
+  en: profile picture
+  pos: noun
+  definition: The photo a user has set for their profile.
+  mk: профилна слика
+  forms: {gender: f, plural: профилни слики, definite: профилната слика}
+  status: proposed
+  confidence: high
+  reason: >-
+    Chrome and Mozilla use it, and social networks have made it a fixed phrase (judgement). It stays
+    слика even where "photo" is фотографија.
+  rejected:
+    - {term: профил слика, level: error, why: 'Two nouns side by side, as in English.'}
+  precedents:
+    - {source: chromium-desktop, id: IDS_ACCOUNT_SELECTION_DATA_SHARING_PICTURE, mk: профилна слика, supports: true, era: before, date: '2021-05'}
+    - {source: mozilla-terminology, id: c869, mk: профилна слика, supports: true, era: after}
+    - {source: microsoft-terminology, id: '40063_2329165_2331815', mk: слика на профил, supports: false, era: before}
+  examples:
+    - {en: Set as profile picture, mk: Постави како профилна слика, where: button}
+  see: [avatar, profile]
+  decided: null
+
+- id: identity-provider
+  en: identity provider
+  pos: noun
+  definition: >-
+    An outside service that confirms who the user is for other apps.
+  mk: давател на идентитет
+  forms: {gender: m, plural: даватели на идентитет, definite: давателот на идентитет}
+  status: disputed
+  confidence: low
+  reason: >-
+    No software precedent from before December 2022 has the whole term. Academic writing is divided:
+    Гаврилов 2017 has провајдер на идентитет, Стојанова 2020 давател на услуги for "service
+    provider", and the linguist Мицкоски 2021 prefers давател or снабдувач to провајдер. We follow
+    the linguist and the WordPress glossary, which rules давател for "provider". On a settings page
+    add the English once in brackets, as the theses do.
+  rejected:
+    - {term: провајдер на идентитет, level: avoid, why: The form of Гаврилов 2017 and closer to what engineers write. The strongest rival.}
+  precedents:
+    - {source: microsoft-terminology, id: '15641_231839_442407', mk: идентитет, supports: true, note: 'English: identity; for the second part', era: before}
+    - {source: wordpress-glossary, id: provider (noun), mk: давател, supports: true, note: 'English: provider; for the first part', era: after}
+    - {source: academic, id: ukim:17562:p68:identity-provider, mk: провајдер на идентитет, supports: false, note: 'Гаврилов 2017, doctoral thesis, PDF p. 68', era: before, date: '2017'}
+    - {source: academic, id: ugd:24415:p79:service-provider, en: service provider, mk: давател на услуги, supports: true, note: 'Стојанова 2020, doctoral thesis, PDF p. 79', era: before, date: '2020'}
+  examples:
+    - {en: Choose an identity provider, mk: Изберете давател на идентитет, where: title}
+  see: [single-sign-on, oauth]
+  decided: null
+
+- id: single-sign-on
+  en: single sign-on
+  pos: noun
+  definition: >-
+    One sign-in that opens several separate apps. Often "SSO".
+  mk: единствена најава
+  forms: {gender: f, definite: единствената најава}
+  status: proposed
+  confidence: low
+  reason: >-
+    Uses our word најава. Microsoft's еднократно пријавување suggests signing in one time only, as
+    with a one-time password. This is a judgement without a direct precedent; academic works leave
+    the term in English. The acronym SSO stays in Latin script and should appear beside it.
+  rejected:
+    - {term: еднократно пријавување, level: avoid, why: 'Easily read as "one-time sign-in".'}
+  precedents:
+    - {source: microsoft-terminology, id: '2050_113259_1096041', mk: еднократно пријавување, supports: false, era: before}
+  examples:
+    - {en: Single sign-on (SSO), mk: Единствена најава (SSO), where: title}
+  see: [sign-in.noun, identity-provider]
+  decided: null
+
+- id: oauth
+  en: OAuth
+  pos: proper noun
+  definition: >-
+    An open standard that lets an app act for a user without seeing the password.
+  mk: OAuth
+  keep_english: true
+  status: proposed
+  confidence: high
+  reason: >-
+    Rule: names of standards and protocols stay in English and in Latin script. An ending goes on a
+    Macedonian noun beside it: најава преку OAuth, OAuth-токенот. Academic works do the same
+    (Ајановски 2013, Стојанов 2018).
+  rejected:
+    - {term: ОАут, level: error, why: Nobody writes or searches it so.}
+  precedents:
+    - {source: microsoft-terminology, id: '31061_1588674_2687717', mk: OAuth, supports: true, era: before}
+    - {source: academic, id: ukim:17555:p108:OAuth, mk: OAuth, supports: true, note: 'Ајановски 2013, doctoral thesis, PDF p. 108', era: before, date: '2013'}
+  examples:
+    - {en: Sign in with OAuth, mk: Најави се преку OAuth, where: button}
+  see: [identity-provider, token]
+  decided: null
+
+- id: claim
+  en: claim
+  pos: noun
+  definition: >-
+    One statement about a user, such as a name or a role, that an identity provider sends to an app
+    inside a token.
+  mk: атрибут
+  forms: {gender: m, plural: атрибути, definite: атрибутот}
+  context: >-
+    OAuth and OpenID Connect. Write the English once in brackets where the setting is introduced:
+    атрибут (claim).
+  status: disputed
+  confidence: low
+  reason: >-
+    No software from before December 2022 translates the OAuth term as атрибут; this is a judgement
+    by meaning. The nearest original use is Ачкоски 2012, who calls the user data in a SAML token
+    атрибути. The other side: тврдење is the literal word, and Microsoft has изјава (claims provider
+    = давател на изјави). атрибут was chosen because an administrator maps the claim to a property
+    of the user, and тврдење sounds as if somebody disputes it.
+  rejected:
+    - {term: тврдење, level: avoid, why: Literal and exact in the sense of a signed statement. Reads as an assertion that may be false.}
+    - {term: изјава, level: avoid, why: 'Microsoft''s word. Sounds like a statement to the police or the press.'}
+  precedents:
+    - {source: academic, id: ukim:17565:p67:attribute-(user-attribute-in-a-SAML-token), en: attribute (user attribute in a SAML token), mk: атрибут, supports: true, note: 'Ачкоски 2012, doctoral thesis, PDF p. 67', era: before, date: '2012'}
+    - {source: microsoft-terminology, id: '23713_1088881_1943129', en: claims provider, mk: давател на изјави, supports: false, era: before}
+  examples:
+    - {en: Role claim, mk: Атрибут за улогата (role claim), where: admin setting}
+  see: [oauth, identity-provider, token]
+  decided: null
+
+- id: biometrics
+  en: biometrics
+  pos: noun
+  definition: >-
+    Recognising a person by the body, such as a face or a fingerprint.
+  mk: биометрика
+  forms: {gender: f, definite: биометриката, adjective: биометриски}
+  status: proposed
+  confidence: medium
+  reason: >-
+    Used by Android and Microsoft. The adjective is биометриски: биометриска автентикација.
+  precedents:
+    - {source: aosp-permissioncontroller, id: SafetyCenter/Resources:biometrics_title, mk: Биометрика, supports: true, era: after}
+    - {source: microsoft-terminology, id: '38929_2264327_2769861', mk: биометрика, supports: true, era: before}
+  examples:
+    - {en: Unlock with biometrics, mk: Отклучи со биометрика, where: button}
+  see: [unlock.verb]
+  decided: null

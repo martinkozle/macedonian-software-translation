@@ -1,0 +1,1971 @@
+# Photos, video and media. English to Macedonian.
+# "Professional sources" are Google (AOSP, AndroidX, Chromium), Microsoft and the 2009 government dictionary.
+# Counts are English strings that match the term, taken from the precedent corpus on 2026-12-28.
+# In precedents, "supports: false" marks a source that uses another word. "on" is quoted because YAML 1.1 reads it as true.
+
+- id: photo
+  en: photo
+  pos: noun
+  definition: >-
+    An image taken with a camera.
+  mk: фотографија
+  forms: {gender: f, plural: фотографии, definite: фотографијата}
+  status: reviewed
+  confidence: high
+  reason: >-
+    Google keeps photo and image apart in Macedonian as in English: фотографи- is in 132 of 140
+    older Google strings with "photo". In all sources it is 493 strings against 105 with слика. This
+    lets an app say Фотографии for the user's pictures and слика for any image, icon or picture
+    file.
+  rejected:
+    - {term: слика, level: avoid, why: 'Everyday word for a photo, and shorter. Reserved here for image and picture.'}
+    - {term: фото, level: avoid, why: 'Only as the first part of a compound: фотоалбум, фотоапарат.'}
+  precedents:
+    - {source: aosp-mediaprovider, id: 'permission_progress_trash_image#=1', en: Moving photo to trash…, mk: Се преместува фотографијата во корпата…, supports: true, era: after}
+    - {source: microsoft-terminology, id: '21553_777744_1373899', en: Photos, mk: Фотографии, supports: true, era: before}
+    - {source: signal-android, id: ThreadRecord_photo, en: Photo, mk: Слика, supports: false, era: before, date: '2022-11'}
+  examples:
+    - {en: Photos, mk: Фотографии, where: menu}
+    - {en: Delete photo, mk: Избриши ја фотографијата, where: button}
+  see: [image, picture]
+  decided: {by: Martin, "on": 2026-12-28}
+
+- id: image
+  en: image
+  pos: noun
+  definition: >-
+    Any still picture as data: a photo, drawing, icon or scan.
+  mk: слика
+  forms: {gender: f, plural: слики, definite: сликата}
+  context: >-
+    In server administration "image" can be a disk or container image. That is another meaning and
+    needs its own entry.
+  status: reviewed
+  confidence: high
+  reason: >-
+    Close to unanimous: 34 of the 35 projects that have the word use it. It covers all still
+    pictures, while фотографија is only for those made with a camera.
+  rejected:
+    - {term: имиџ, level: error, why: Means public image or reputation.}
+  precedents:
+    - {source: mio-poimnik-2009, id: term, en: image, mk: слика, supports: true, era: before, date: '2009-09'}
+    - {source: microsoft-terminology, id: '1294_64520_441640', en: image, mk: слика, supports: true, era: before}
+    - {source: wordpress-glossary, id: image (noun), en: image, mk: слика, supports: true, era: before, date: '2020-11'}
+  examples:
+    - {en: Image size, mk: Големина на сликата, where: label}
+  see: [photo, picture]
+  decided: {by: Martin, "on": 2026-12-28}
+
+- id: picture
+  en: picture
+  pos: noun
+  definition: >-
+    A less technical word for an image, common in "profile picture".
+  mk: слика
+  forms: {gender: f, plural: слики, definite: сликата}
+  status: reviewed
+  confidence: high
+  reason: >-
+    Microsoft treats picture and image as one concept, and so does Macedonian. "Take a picture"
+    is the verb фотографирај or сликај.
+  rejected:
+    - {term: фотографија, level: avoid, why: "Only if the text clearly speaks of a camera photo."}
+  precedents:
+    - {source: microsoft-terminology, id: "1294_370920_441640", en: picture, mk: слика, supports: true, era: before}
+    - {source: aosp-camera2, id: "pref_camera_picturesize_title", en: Picture size, mk: Големина на слика, supports: true, era: before, date: '2016-08'}
+    - {source: chromium-android, id: "IDS_ACCOUNT_SELECTION_DATA_SHARING_PICTURE", en: profile picture, mk: профилна слика, supports: true, era: before, date: '2021-05'}
+  examples:
+    - {en: Profile picture, mk: Профилна слика, where: label}
+  see: [image, photo]
+  decided: {by: Martin, "on": 2026-12-28}
+
+- id: video
+  en: video
+  pos: noun
+  definition: >-
+    A recording with moving pictures.
+  mk: видео
+  forms: {gender: n, plural: видеа, definite: видеото}
+  status: proposed
+  confidence: high
+  reason: >-
+    A neuter noun with a regular plural, used by 29 of the 29 projects that have the word. In
+    compounds it is written together: видеозапис, видеоплеер.
+  rejected:
+    - {term: филм, level: error, why: 'A film, not any recording.'}
+  precedents:
+    - {source: microsoft-terminology, id: '31545_1606490_1644131', en: Video, mk: Видео, supports: true, era: before}
+    - {source: chromium-chromeos, id: 'IDS_NEARBY_FILE_ATTACHMENTS_CAPITALIZED_VIDEOS#other', en: '# videos', mk: '# видеа', supports: true, era: before, date: '2021-05'}
+  examples:
+    - {en: Play video, mk: Пушти го видеото, where: button}
+    - {en: '{count} videos', mk: '{count} видеа', where: label}
+  see: [playback, photo]
+  decided: null
+
+- id: album
+  en: album
+  pos: noun
+  definition: >-
+    A named group of photos and videos, or a music release.
+  mk: албум
+  forms: {gender: m, plural: албуми, definite: албумот, count: албума}
+  status: proposed
+  confidence: high
+  reason: >-
+    The only word in use. After a number take care with the count form: два албума, but многу
+    албуми.
+  precedents:
+    - {source: mio-poimnik-2009, id: "term", en: album, mk: албум, supports: true, era: before, date: '2009-09'}
+    - {source: microsoft-terminology, id: "23403_1080482_1832149", en: album, mk: албум, supports: true, era: before}
+    - {source: aosp-mediaprovider, id: "picker_albums_empty_message", en: No albums, mk: Нема албуми, supports: true, era: before, date: '2022-07'}
+  examples:
+    - {en: Create album, mk: Создај албум, where: button}
+    - {en: Add to album, mk: Додај во албум, where: button}
+  see: [cover, collection]
+  decided: null
+
+- id: cover
+  en: cover
+  pos: noun
+  definition: >-
+    The picture that represents an album or a page.
+  mk: насловна слика
+  forms: {gender: f, plural: насловни слики, definite: насловната слика}
+  status: proposed
+  confidence: low
+  reason: >-
+    Microsoft calls an album cover насловна фотографија, or just насловна. With слика the phrase
+    also fits a video frame or a drawing, and WordPress has it. Older evidence is thin: 13 strings
+    from 3 projects.
+  rejected:
+    - {term: насловна фотографија, level: avoid, why: Microsoft. Equally good where the cover is always a photo.}
+    - {term: омот, level: avoid, why: The sleeve of a music record; right for album art in a music player.}
+    - {term: корица, level: avoid, why: The cover of a book.}
+  precedents:
+    - {source: microsoft-terminology, id: '38699_2254354_2256960', en: cover, mk: насловна фотографија, supports: true, note: 'Same adjective, with photo.', era: before}
+    - {source: wordpress, id: block title, en: Cover, mk: Насловна слика, supports: true, era: before, date: '2022-10'}
+    - {source: androidx, id: mediarouter/mediarouter/src/main:mr_controller_album_art, en: Album art, mk: Омот на албум, supports: false, era: before, date: '2022-11'}
+  examples:
+    - {en: Set as album cover, mk: Постави како насловна слика на албумот, where: button}
+  see: [album, thumbnail]
+  decided: null
+
+- id: thumbnail
+  en: thumbnail
+  pos: noun
+  definition: >-
+    A small version of an image, used in grids and lists.
+  mk: сликичка
+  forms: {gender: f, plural: сликички, definite: сликичката}
+  status: reviewed
+  confidence: high
+  reason: >-
+    сликичка is in 129 strings from 17 projects before December 2022, Google, Microsoft and the 2009
+    government list among them, and Мицкоски 2021 calls it the correct word. минијатура is mostly
+    from Wikimedia. The older academic works describe the thing instead: мала слика за
+    идентификација (Роп 2014).
+  rejected:
+    - {term: минијатура, level: avoid, why: 'Wikimedia. Correct, but first a small painting.'}
+    - {term: икона, level: error, why: An icon.}
+  precedents:
+    - {source: mio-poimnik-2009, id: term, en: thumbnail, mk: сликичка, supports: true, era: before, date: '2009-09'}
+    - {source: microsoft-terminology, id: '12284_121514_1371722', en: thumbnail, mk: сликичка, supports: true, era: before}
+    - {source: foss-glossary-2010, id: term, en: thumbnail, mk: сликичка, supports: true, era: before, date: '2010-08'}
+    - {source: mediawiki-core, id: uploadstash-header-thumb, en: Thumbnail, mk: Минијатура, supports: false, era: before, date: '2022-11'}
+    - {source: academic, id: ukim:16223:p101:thumbnail, mk: сликичка, supports: true, note: 'Мицкоски 2021, doctoral thesis, PDF p. 101', era: before, date: '2021'}
+  examples:
+    - {en: Generate thumbnails, mk: Создај сликички, where: button}
+  see: [preview.noun, cover]
+  decided: {by: Martin, "on": 2026-12-28}
+
+- id: preview.noun
+  en: preview
+  pos: noun
+  definition: >-
+    A quick look at an item before opening it, or a medium-size image made for that.
+  mk: преглед
+  forms: {gender: m, plural: прегледи, definite: прегледот, count: прегледа}
+  status: proposed
+  confidence: high
+  reason: >-
+    The main word in every group of sources: 698 strings from 29 projects. The button is the verb
+    прегледај.
+  rejected:
+    - {term: увид, level: avoid, why: 'One Microsoft product; now rather "insight".'}
+    - {term: претпреглед, level: avoid, why: 'Exact, but a calque that no source here uses.'}
+  precedents:
+    - {source: chromium-android, id: IDS_LOCATION_BAR_PAINT_PREVIEW_PAGE_STATUS, en: Preview, mk: Преглед, supports: true, era: before, date: '2020-02'}
+    - {source: microsoft-terminology, id: '33930_1953996_1961607', en: preview, mk: преглед, supports: true, era: before}
+    - {source: wordpress-glossary, id: preview (noun), en: preview, mk: преглед, supports: true, era: before, date: '2020-11'}
+    - {source: microsoft-terminology, id: '37478_2139118_2352843', en: Preview, mk: Увид, supports: false, era: before}
+  examples:
+    - {en: Preview, mk: Преглед, where: title}
+    - {en: No preview available, mk: Нема достапен преглед, where: message}
+  see: [thumbnail]
+  decided: null
+
+- id: gallery
+  en: gallery
+  pos: noun
+  definition: >-
+    A view or app that shows many images together.
+  mk: галерија
+  forms: {gender: f, plural: галерии, definite: галеријата}
+  status: proposed
+  confidence: high
+  reason: >-
+    14 of the 14 projects that have the word use it.
+  precedents:
+    - {source: mio-poimnik-2009, id: term, en: gallery, mk: галерија, supports: true, era: before, date: '2009-09'}
+    - {source: microsoft-terminology, id: '47048_2650938_2775222', en: gallery, mk: галерија, supports: true, era: before}
+  examples:
+    - {en: Open gallery, mk: Отвори ја галеријата, where: button}
+  see: [library, album]
+  decided: null
+
+- id: slideshow
+  en: slideshow
+  pos: noun
+  definition: >-
+    Automatic display of photos one after another.
+  mk: слајдшоу
+  forms: {gender: n, plural: слајдшоуа, definite: слајдшоуто}
+  status: disputed
+  confidence: low
+  reason: >-
+    Before December 2022 the loanword, in its three spellings, is in 74 strings from 6 projects
+    (LibreOffice, KDE, GNOME, Shotwell); the phrase приказ на слајдови is in 12 from 3, Microsoft
+    and ChromeOS among them. One academic work has слајдшоу (Јанчески 2019). слајдшоу was chosen
+    because it is short enough for a button, more projects have it, and photos on a phone are not
+    слајдови. For the phrase: it is the choice of Microsoft and Google, it declines easily, and the
+    loanword has no dictionary entry.
+  evidence:
+    counted: '2026-12-28'
+    by_kind:
+      - kind: software
+        finding: >-
+          слајдшоу in its spellings 74 strings in 6 projects, приказ на слајдови 12 strings in 3 projects,
+          презентација 24 strings in 4 projects.
+      - kind: web
+        finding: >-
+          слајдшоу 42 documents on 24 sites, приказ or проекција на слајдови 11 on 11.
+        sources: [webcorpus]
+  rejected:
+    - {term: приказ на слајдови, level: avoid, why: 'Microsoft''s and ChromeOS''s phrase, correct and purely Macedonian. The strongest rival.'}
+    - {term: презентација, level: avoid, why: 'Means a presentation with content, not a run of photos.'}
+    - {term: слајд-шоу, level: avoid, why: 'The same word with a hyphen. One spelling is enough, and Macedonian does not need the hyphen here.'}
+  precedents:
+    - {source: microsoft-terminology, id: '21278_768422_1372599', en: Slideshow, mk: Приказ на слајдови, supports: false, era: before}
+    - {source: chromium-chromeos, id: IDS_PERSONALIZATION_APP_AMBIENT_MODE_ANIMATION_SLIDESHOW_LABEL, en: Slide show, mk: Приказ на слајдови, supports: false, era: before, date: '2022-11'}
+    - {source: wordpress-glossary, id: slideshow (noun), en: slideshow, mk: слајдшоу, supports: true, era: after}
+    - {source: piwigo, id: slideshow, en: slideshow, mk: Презентација, supports: false, era: before, date: '2022-11'}
+    - {source: academic, id: ukim:17563:p92:slideshow, mk: слајдшоу, supports: true, note: 'Јанчески 2019, doctoral thesis, PDF p. 92', era: before, date: '2019'}
+    - {source: kodi, id: '#108', mk: Слајдшоу, supports: true, era: before, date: '2022-10-14'}
+  examples:
+    - {en: Start slideshow, mk: Започни слајдшоу, where: button}
+  see: [fullscreen]
+  decided: null
+
+- id: timeline
+  en: timeline
+  pos: noun
+  definition: >-
+    A view of items in order of time.
+  mk: временска линија
+  forms: {gender: f, plural: временски линии, definite: временската линија}
+  status: reviewed
+  confidence: medium
+  reason: >-
+    Microsoft's term, in 4 projects before December 2022 against 3 with времеплов, and also in
+    Мицкоски 2021. It is literal and clear, and it can be used for photos, events and video editing.
+  rejected:
+    - {term: времеплов, level: avoid, why: 'Nextcloud. A pretty word, but it means time machine.'}
+    - {term: временска рамка, level: error, why: 'A time frame, meaning a period.'}
+    - {term: хронологија, level: avoid, why: A good plain alternative; no precedent as a name of a view.}
+  precedents:
+    - {source: microsoft-terminology, id: '2077_149214_1372304', en: timeline, mk: временска линија, supports: true, era: before}
+    - {source: kodi, id: '#19032', en: Timeline, mk: Временска линија, supports: true, era: before, date: '2022-10'}
+    - {source: nextcloud, id: memories:Timeline, en: Timeline, mk: Времеплов, supports: false, era: before, date: '2022-11'}
+  examples:
+    - {en: Timeline, mk: Временска линија, where: menu}
+  see: [memories]
+  decided: {by: Martin, "on": 2026-12-28}
+
+- id: memories
+  en: memories
+  pos: noun
+  definition: >-
+    Photos from earlier years that an app shows again.
+  mk: спомени
+  forms: {gender: m, plural: спомени, definite: спомените, singular: спомен, count: спомена}
+  status: reviewed
+  confidence: medium
+  reason: >-
+    In Macedonian one keeps and shares спомени, and one of the few older precedents agrees: ChromeOS
+    writes омилените спомени about Google Photos. The evidence is thin.
+  rejected:
+    - {term: сеќавања, level: avoid, why: 'Mozilla''s term base. Closer to the ability or act of remembering.'}
+    - {term: мемории, level: error, why: Computer memory; Firefox uses it for AI assistant memories.}
+  precedents:
+    - {source: nextcloud, id: assistant:No memories yet, en: No memories yet, mk: Сè уште нема спомени, supports: true, era: after}
+    - {source: nextcloud, id: photos:Your memories under your control, en: Your memories under your control, mk: Вашите спомени под ваша контрола, supports: true, era: before, date: '2022-11'}
+    - {source: mozilla-terminology, id: c673, en: memories, mk: сеќавања, supports: false, era: after}
+  examples:
+    - {en: Memories, mk: Спомени, where: title}
+    - {en: No memories yet, mk: Сѐ уште нема спомени, where: empty state}
+  see: [timeline]
+  decided: {by: Martin, "on": 2026-12-28}
+
+- id: camera
+  en: camera
+  pos: noun
+  definition: >-
+    The device, or the part of a phone, that takes photos and video.
+  mk: камера
+  forms: {gender: f, plural: камери, definite: камерата}
+  status: proposed
+  confidence: high
+  reason: >-
+    Google and Microsoft use it for phones and computers: 20 of the 21 projects that have the word
+    use it. For a separate photo camera, фотоапарат is the exact word, for example in metadata where
+    maker and model are listed.
+  rejected:
+    - {term: фотоапарат, level: avoid, why: Correct for a stand-alone camera only.}
+  precedents:
+    - {source: aosp-permissioncontroller, id: PermissionController:privdash_label_camera, en: Camera, mk: Камера, supports: true, era: before, date: '2022-08'}
+    - {source: microsoft-terminology, id: '11655_27151_2786102', en: camera, mk: камера, supports: true, era: before}
+    - {source: aosp-settings, id: 'app_ops_summaries[26]', en: camera, mk: фотоапарат, supports: false, era: before, date: '2016-11'}
+  examples:
+    - {en: Allow camera access, mk: Дозволи пристап до камерата, where: button}
+    - {en: Camera model, mk: Модел на фотоапаратот, where: label}
+  see: [lens]
+  decided: null
+
+- id: lens
+  en: lens
+  pos: noun
+  definition: >-
+    The optical part of a camera, listed in photo details.
+  mk: објектив
+  forms: {gender: m, plural: објективи, definite: објективот, count: објектива}
+  status: proposed
+  confidence: medium
+  reason: >-
+    The photographic term, used in Android before December 2022. Older desktop programs more often
+    write леќа (21 strings), which is one glass element.
+  rejected:
+    - {term: леќа, level: avoid, why: 'One glass element, or a contact lens.'}
+  precedents:
+    - {source: chromium-ios, id: IDS_IOS_WIDGET_KIT_EXTENSION_QUICK_ACTIONS_LENS_A11Y_LABEL, en: Lens, mk: Објектив, supports: true, era: after}
+    - {source: aosp-camera2, id: mode_refocus, en: Lens Blur, mk: Замаглен објектив, supports: true, era: before, date: '2016-08'}
+  examples:
+    - {en: Lens model, mk: Модел на објективот, where: label}
+  see: [aperture, focal-length]
+  decided: null
+
+- id: aperture
+  en: aperture
+  pos: noun
+  definition: >-
+    The size of the lens opening, written as an f-number.
+  mk: бленда
+  forms: {gender: f, plural: бленди, definite: блендата}
+  context: >-
+    The full form is отвор на блендата. In a list of photo details the value f/1.8 makes the short
+    бленда clear.
+  status: disputed
+  confidence: medium
+  reason: >-
+    The photographer's word; a textbook of film camera work of 2024 gives it as the word used in practice.
+    An Epson manual, KDE and LibreOffice have it too, and the press writes „отвор на блендата f/1.8“. That
+    full form, отвор на блендата, is the clearest one and the better choice where there is room, because
+    people also say бленда for the shutter. Google is split between Отвор (Gallery and Camera) and
+    Апертура (Files); in a list of photo details Отвор alone says only "opening", and апертура is a word
+    of science.
+  evidence:
+    counted: '2026-12-28'
+    by_kind:
+      - kind: books
+        finding: >-
+          Epson: бленда (2007), апертура once (2008). Sony (2020): отвор. The film textbook of Митрикески
+          (ирис or дијафрагма, in practice бленда) is of 2024, so it is cited and not counted.
+        sources: [device-manuals, film-textbook-2024]
+      - kind: software
+        finding: >-
+          отвор 5 strings in 4 projects, апертура 5 strings in 3 projects, бленда 6 strings in 3 projects.
+      - kind: media
+        finding: >-
+          бленда for the opening in 57 articles, often as отвор на блендата; отвор alone in 3, апертура in
+          none.
+        sources: [it-media]
+  rejected:
+    - {term: отвор, level: avoid, why: "Two Google apps and Sony. Clear only in a phrase such as отвор на блендата."}
+    - {term: апертура, level: avoid, why: "Correct scientific term, used by the Android Files app."}
+  precedents:
+    - {source: kde, id: "kdegraphics/kfile_exr@4.4.5", en: Aperture, mk: Бленда, supports: true, era: before, date: '2007-11'}
+    - {source: aosp-gallery2, id: "filtershow_exif_aperture", en: Aperture, mk: Отвор, supports: false, era: before, date: '2016-08'}
+    - {source: aosp-documentsui, id: "metadata_aperture", en: Aperture, mk: Апертура, supports: false, era: before, date: '2022-08'}
+    - {source: device-manuals, id: 'epson07b:p42:aperture (F-stop)', en: aperture (F-stop), mk: бленда, supports: true, era: before, date: '2007'}
+    - {source: device-manuals, id: 'sonyA7R4:p7:aperture priority', en: aperture priority, mk: приоритет на отворот, supports: false, era: before, date: '2020'}
+  examples:
+    - {en: "Aperture: f/1.8", mk: "Бленда: f/1,8", where: label}
+  see: [shutter-speed, lens]
+  decided: null
+
+- id: exposure
+  en: exposure
+  pos: noun
+  definition: >-
+    The amount of light that reaches the sensor.
+  mk: експозиција
+  forms: {gender: f, plural: експозиции, definite: експозицијата}
+  status: proposed
+  confidence: high
+  reason: >-
+    Microsoft and Android Camera use the photographic term. Macedonian needs it, because
+    изложеност is also exposure to risk.
+  rejected:
+    - {term: изложеност, level: avoid, why: "Shotwell and one string in Android Gallery. Used by Microsoft for security."}
+    - {term: експозитура, level: error, why: "A branch office. Found in Nextcloud."}
+  precedents:
+    - {source: microsoft-terminology, id: "19722_673385_3071867", en: exposure, mk: експозиција, supports: true, era: before}
+    - {source: aosp-camera2, id: "pref_camera_exposure_compensation", en: Manual exposure, mk: Рачна експозиција, supports: true, era: before, date: '2016-08'}
+    - {source: microsoft-terminology, id: "52919_3004121_3005373", en: exposure, mk: изложеност, supports: false, note: "The security sense.", era: before}
+  examples:
+    - {en: Exposure, mk: Експозиција, where: label}
+  see: [shutter-speed, brightness]
+  decided: null
+
+- id: shutter-speed
+  en: shutter speed
+  pos: noun
+  definition: >-
+    How long the sensor collects light for one photo.
+  mk: време на експозиција
+  forms: {gender: n, definite: времето на експозиција}
+  status: disputed
+  confidence: medium
+  reason: >-
+    The value is a time in seconds, and this name says so. Android Gallery and others translate the
+    synonym "exposure time" this way. What people read most is брзина на блендата, in camera manuals and
+    in the press; it is widespread but imprecise, because the part that opens and closes is the shutter
+    (затворач), and the blades called бленда set the size of the opening.
+  evidence:
+    counted: '2026-12-28'
+    by_kind:
+      - kind: books
+        finding: >-
+          Sony (2020) has бленда for the shutter 183 times and затворач 9 times.
+        sources: [device-manuals]
+      - kind: software
+        finding: >-
+          For shutter speed and exposure time: експозиција 8 strings in 4 projects, бленда 3 strings in 2
+          projects, затворач 2 strings in 1 project.
+      - kind: media
+        finding: >-
+          брзина на блендата or бленда for the shutter in 12 articles, затворач in none.
+        sources: [it-media]
+  rejected:
+    - {term: брзина на блендата, level: avoid, why: 'Widespread, but imprecise: the blades named бленда set the opening, not the time.'}
+    - {term: брзина на затворачот, level: avoid, why: Exact and literal. Sony and MediaWiki have it; fewer people know затворач.}
+  precedents:
+    - {source: aosp-gallery2, id: filtershow_exif_exposure_time, en: Exposure Time, mk: Време на експозиција, supports: true, era: before, date: 2016-08, note: The English is a synonym.}
+    - {source: aosp-documentsui, id: metadata_shutter_speed, en: Shutter speed, mk: Брзина на блендата, supports: false, era: before, date: 2022-08}
+    - {source: device-manuals, id: 'sonyA7R4:p48:shutter speed', mk: брзина на блендата, supports: false, era: before, date: '2020'}
+    - {source: device-manuals, id: 'sonyA7R4:p140:shutter speed', mk: брзина на затворачот, supports: false, era: before, date: '2020'}
+    - {source: mediawiki-core, id: exif-shutterspeedvalue, en: APEX shutter speed, mk: APEX-брзина на затворачот, supports: false, era: before, date: '2022-11-30'}
+  examples:
+    - {en: Shutter speed, mk: Време на експозиција, where: label}
+  see: [exposure, aperture]
+  decided: null
+
+- id: iso
+  en: ISO
+  pos: noun
+  definition: >-
+    The light sensitivity of the sensor, as a number.
+  mk: ISO
+  keep_english: true
+  forms: {gender: n, with_noun: ISO-вредност}
+  status: proposed
+  confidence: high
+  reason: >-
+    A standard name that is printed on every camera. Where a noun is needed, write ISO-вредност
+    or осетливост (ISO).
+  rejected:
+    - {term: ИСО, level: avoid, why: "The orthography permits it, but cameras show Latin letters."}
+  precedents:
+    - {source: kde, id: "kdebase/plasma_applet_folderview@4.4.5#On a camera", en: "ISO Speed:", mk: "ISO-брзина:", supports: true, era: before, date: '2010-01'}
+    - {source: mediawiki-core, id: "exif-isospeedratings", en: ISO speed rating, mk: Светлоосетливост по ISO, supports: true, era: before, date: '2022-11'}
+  examples:
+    - {en: ISO 400, mk: ISO 400, where: label}
+  see: [exposure]
+  decided: null
+
+- id: focal-length
+  en: focal length
+  pos: noun
+  definition: >-
+    The property of a lens that sets the angle of view, in millimetres.
+  mk: фокусно растојание
+  forms: {gender: n, plural: фокусни растојанија, definite: фокусното растојание}
+  status: disputed
+  confidence: medium
+  reason: >-
+    фокусно растојание and фокусна должина are equally correct, and the second is the more frequent one
+    in software labels, in camera manuals and in the press. растојание was chosen because Microsoft and
+    Android Camera have it and because it says what is measured: a distance. If your sources write
+    фокусна должина, there is no reason to change them.
+  evidence:
+    counted: '2026-12-28'
+    by_kind:
+      - kind: books
+        finding: >-
+          Sony (2020): фокусна должина 18 times, растојание twice. A film textbook of 2024, later than the
+          cut-off and not counted, has both and prefers должина.
+        sources: [device-manuals, film-textbook-2024]
+      - kind: software
+        finding: >-
+          фокусна должина 6 strings in 6 projects, фокусно растојание 4 strings in 3 projects.
+      - kind: media
+        finding: >-
+          фокусна должина in 7 articles, растојание in none.
+        sources: [it-media]
+      - kind: web
+        finding: >-
+          Too few to decide.
+        sources: [webcorpus]
+  rejected:
+    - {term: фокусна должина, level: avoid, why: 'Equally correct, and more frequent.'}
+  precedents:
+    - {source: microsoft-terminology, id: '19838_687152_1868336', en: focal length, mk: фокусно растојание, supports: true, era: before}
+    - {source: aosp-gallery2, id: filtershow_exif_focal_length, en: Focal Length, mk: Фокусно растојание, supports: true, era: before, date: 2016-08}
+    - {source: aosp-documentsui, id: metadata_focal_length, en: Focal length, mk: Фокусна должина, supports: false, era: before, date: 2022-08}
+    - {source: gthumb, id: 'gthumb:po/mk.po', en: Focal length, mk: Фокусна должина, supports: false, era: before, date: '2006-08-12'}
+    - {source: shotwell, id: 'shotwell:po/mk.po', en: 'Focal length:', mk: 'Фокусна должина:', supports: false, era: before, date: '2013-09-20'}
+  examples:
+    - {en: Focal length, mk: Фокусно растојание, where: label}
+  see: [lens]
+  decided: null
+
+- id: resolution
+  en: resolution
+  pos: noun
+  definition: >-
+    The number of pixels in an image, video or screen.
+  mk: резолуција
+  forms: {gender: f, plural: резолуции, definite: резолуцијата}
+  status: proposed
+  confidence: high
+  reason: >-
+    17 of the 19 projects that have the word use it.
+  rejected:
+    - {term: разложеност, level: error, why: iD editor only; not used in this sense.}
+  precedents:
+    - {source: mio-poimnik-2009, id: term, en: resolution, mk: резолуција, supports: true, era: before, date: '2009-09'}
+    - {source: microsoft-terminology, id: '4367_103601_441899', en: resolution, mk: резолуција, supports: true, era: before}
+    - {source: chromium-chromeos, id: IDS_SETTINGS_DISPLAY_RESOLUTION_TITLE, en: Resolution, mk: Резолуција, supports: true, era: before, date: '2020-02'}
+  examples:
+    - {en: Video resolution, mk: Резолуција на видеото, where: label}
+  see: [aspect-ratio, quality]
+  decided: null
+
+- id: aspect-ratio
+  en: aspect ratio
+  pos: noun
+  definition: >-
+    The relation of width to height.
+  mk: сооднос
+  forms: {gender: m, plural: соодноси, definite: соодносот, count: соодноса}
+  status: proposed
+  confidence: medium
+  reason: >-
+    Google, Microsoft and the government list have it, but in few strings (5); community projects
+    more often write пропорција (14 strings from 6 projects). If the context does not show what is
+    compared, use Microsoft's longer сооднос на ширина/висина.
+  rejected:
+    - {term: пропорција, level: avoid, why: 'SMPlayer, WordPress and the 2010 glossary. Understandable, less exact.'}
+    - {term: сооднос на аспект, level: error, why: Copies the English word aspect.}
+  precedents:
+    - {source: mio-poimnik-2009, id: term, en: aspect ratio, mk: сооднос, supports: true, era: before, date: '2009-09'}
+    - {source: microsoft-terminology, id: '10520_15221_441269', en: aspect ratio, mk: сооднос на ширина/висина, supports: true, era: before}
+    - {source: chromium-chromeos, id: IDS_PHOTO_ASPECT_RATIO_BUTTON, en: Photo aspect ratio, mk: Сооднос на фотографија, supports: true, era: before, date: '2022-11'}
+    - {source: foss-glossary-2010, id: term, en: aspect ratio, mk: пропорција на графички приказ, supports: false, era: before, date: '2010-08'}
+  examples:
+    - {en: Keep aspect ratio, mk: Задржи го соодносот, where: option}
+  see: [crop, resolution]
+  decided: null
+
+- id: crop
+  en: crop
+  pos: verb
+  definition: >-
+    To cut away the edges of an image.
+  mk: исечи
+  forms: {imperfective: сече, user_form: исечете, noun: сечење, participle: исечен}
+  context: >-
+    Button and menu item in an image editor. As a noun name the object, because сечење alone is also
+    cutting text: Сечење на сликата.
+  status: proposed
+  confidence: medium
+  reason: >-
+    The government list, Microsoft, Android Camera and Android Gallery have исечи, and it leads as a
+    button. отсечи is equally correct: Epson uses it in all its manuals and Microsoft lists it second.
+    On the web the two are level. Pick one per product; исечи is also "cut", so where both commands
+    stand side by side, отсечи is the better word for crop.
+  evidence:
+    counted: '2026-12-28'
+    by_kind:
+      - kind: official
+        finding: >-
+          The 2009 list: исечи!
+        sources: [mio-poimnik-2009]
+      - kind: books
+        finding: >-
+          Epson (2007 to 2009): отсече 91 times, исече 4 times. Sony (2020): исече.
+        sources: [device-manuals]
+      - kind: software
+        finding: >-
+          As a button: исечи 5 strings in 4 projects, отсечи 2 strings in 2 projects.
+      - kind: web
+        finding: >-
+          In all senses: исечи 30 documents on 26 sites, отсечи 31 on 22.
+        sources: [webcorpus]
+  rejected:
+    - {term: отсечи, level: avoid, why: 'Equally correct: Epson and the second form of Microsoft. It stresses the part that is removed.'}
+    - {term: скрати, level: error, why: 'To shorten, which suits text or a video clip.'}
+  precedents:
+    - {source: mio-poimnik-2009, id: term, en: crop, mk: исечи!, supports: true, era: before, date: '2009-09'}
+    - {source: microsoft-terminology, id: '7105_40880_1371566', en: crop, mk: исечи, supports: true, era: before}
+    - {source: aosp-gallery2, id: crop, en: Crop, mk: Исечи, supports: true, era: before, date: '2016-08'}
+    - {source: microsoft-terminology, id: '7105_40880_2528563', en: crop, mk: отсечи, supports: false, era: before}
+    - {source: device-manuals, id: 'epson07a:p20:crop', mk: отсече, supports: false, era: before, date: '2007'}
+  examples:
+    - {en: Crop, mk: Исечи, where: button}
+  see: [rotate, aspect-ratio]
+  decided: null
+
+- id: rotate
+  en: rotate
+  pos: verb
+  definition: >-
+    To turn an image around its centre.
+  mk: ротирај
+  forms: {imperfective: ротира, user_form: ротирајте, noun: ротирање, participle: ротиран}
+  status: proposed
+  confidence: high
+  reason: >-
+    Used by Google and Microsoft. The setting or gesture is the noun ротација. Directions:
+    налево, надесно.
+  rejected:
+    - {term: заврти, level: avoid, why: "Good Macedonian, but some projects use it for flip."}
+  precedents:
+    - {source: microsoft-terminology, id: "10084_106109_2418281", en: rotate, mk: ротирај, supports: true, era: before}
+    - {source: aosp-camera2, id: "tiny_planet_rotate", en: Rotate, mk: Ротирај, supports: true, era: before, date: '2016-08'}
+    - {source: aosp-camera2, id: "rotate_left", en: Rotate left, mk: Ротирај налево, supports: true, era: before, date: '2016-08'}
+  examples:
+    - {en: Rotate left, mk: Ротирај налево, where: button}
+  see: [flip]
+  decided: null
+
+- id: flip
+  en: flip
+  pos: verb
+  definition: >-
+    To mirror an image from left to right or from top to bottom.
+  mk: преврти
+  forms: {imperfective: превртува, user_form: превртете, noun: превртување, participle: превртен}
+  status: proposed
+  confidence: medium
+  reason: >-
+    Microsoft uses it for this meaning, and so do KDE, GNOME and GIMP. Always add the direction:
+    хоризонтално or вертикално.
+  rejected:
+    - {term: сврти, level: avoid, why: "Microsoft for turning a foldable device; for an image it reads as rotate."}
+    - {term: отсликај, level: avoid, why: "Google for screen mirroring."}
+  precedents:
+    - {source: microsoft-terminology, id: "9483_55065_2418203", en: flip, mk: преврти, supports: true, era: before}
+    - {source: kde, id: "kdesdk/umbrello@4.4.5", en: Flip Horizontal, mk: Преврти хоризонтално, supports: true, era: before, date: '2006-09'}
+    - {source: microsoft-terminology, id: "50674_2868547_2870847", en: flip, mk: сврти, supports: false, era: before}
+  examples:
+    - {en: Flip horizontally, mk: Преврти хоризонтално, where: button}
+  see: [rotate]
+  decided: null
+
+- id: filter.effect
+  en: filter
+  pos: noun
+  definition: >-
+    A ready-made look that changes the colours or tone of a photo.
+  mk: филтер
+  forms: {gender: m, plural: филтри, definite: филтерот}
+  status: proposed
+  confidence: high
+  reason: >-
+    The same word as for filtering a list. The plural is филтри, without е.
+  context: >-
+    If the same screen also filters a list, call this one филтер за слика.
+  rejected:
+    - {term: филтери, level: avoid, why: "Plural seen in two community projects; the others have филтри."}
+  precedents:
+    - {source: mio-poimnik-2009, id: "term", en: filter, mk: филтер, supports: true, era: before, date: '2009-09'}
+    - {source: aosp-gallery2, id: "bwfilter", en: BW Filter, mk: Филтер за ЦБ, supports: true, era: before, date: '2016-08'}
+  examples:
+    - {en: Apply filter, mk: Примени филтер, where: button}
+  see: [brightness]
+  decided: null
+
+- id: brightness
+  en: brightness
+  pos: noun
+  definition: >-
+    How light an image or a screen is.
+  mk: осветленост
+  forms: {gender: f, definite: осветленоста}
+  status: proposed
+  confidence: high
+  reason: >-
+    The word of Google, Microsoft and the government dictionary: 49 older strings from 9 projects.
+  rejected:
+    - {term: светлина, level: avoid, why: Light itself.}
+    - {term: осветлување, level: error, why: 'Lighting, or the act of lighting.'}
+  precedents:
+    - {source: mio-poimnik-2009, id: term, en: brightness, mk: осветленост, supports: true, era: before, date: '2009-09'}
+    - {source: microsoft-terminology, id: '11936_23875_441327', en: brightness, mk: осветленост, supports: true, era: before}
+    - {source: aosp-gallery2, id: editor_grad_brightness, en: Brightness, mk: Осветленост, supports: true, era: before, date: '2016-08'}
+  examples:
+    - {en: Brightness, mk: Осветленост, where: label}
+  see: [contrast, saturation]
+  decided: null
+
+- id: contrast
+  en: contrast
+  pos: noun
+  definition: >-
+    The difference between light and dark parts.
+  mk: контраст
+  forms: {gender: m, plural: контрасти, definite: контрастот}
+  status: proposed
+  confidence: high
+  reason: >-
+    The only word in use.
+  precedents:
+    - {source: microsoft-terminology, id: "4789_39249_441450", en: contrast, mk: контраст, supports: true, era: before}
+    - {source: aosp-gallery2, id: "contrast", en: Contrast, mk: Контраст, supports: true, era: before, date: '2016-08'}
+  examples:
+    - {en: Contrast, mk: Контраст, where: label}
+  see: [brightness]
+  decided: null
+
+- id: saturation
+  en: saturation
+  pos: noun
+  definition: >-
+    How strong the colours are.
+  mk: заситеност
+  forms: {gender: f, definite: заситеноста}
+  status: proposed
+  confidence: high
+  reason: >-
+    Microsoft, Android and Chromium agree. It names a state, as the English word does.
+  rejected:
+    - {term: заситување, level: avoid, why: "GNOME; names the process."}
+    - {term: сатурација, level: avoid, why: "Loanword in Nextcloud and Home Assistant; valid, less clear."}
+  precedents:
+    - {source: microsoft-terminology, id: "10452_107217_3041492", en: saturation, mk: заситеност, supports: true, era: before}
+    - {source: aosp-gallery2, id: "saturation", en: Saturation, mk: Заситеност, supports: true, era: before, date: '2016-08'}
+    - {source: nextcloud, id: "memories:Saturation", en: Saturation, mk: Сатурација, supports: false, era: after}
+  examples:
+    - {en: Saturation, mk: Заситеност, where: label}
+  see: [contrast]
+  decided: null
+
+- id: quality
+  en: quality
+  pos: noun
+  definition: >-
+    How good an image, video or sound is.
+  mk: квалитет
+  forms: {gender: m, plural: квалитети, definite: квалитетот}
+  status: proposed
+  confidence: high
+  reason: >-
+    The only word in use. It is followed by на: квалитет на сликата.
+  rejected:
+    - {term: каквоќа, level: avoid, why: "Native and in the standard language, but absent from software."}
+  precedents:
+    - {source: microsoft-terminology, id: "18891_651242_1465468", en: quality, mk: квалитет, supports: true, era: before}
+    - {source: aosp-gallery2, id: "quality", en: Quality, mk: Квалитет, supports: true, era: before, date: '2016-08'}
+    - {source: aosp-camera2, id: "pref_video_quality_title", en: Video quality, mk: Квалитет на видео, supports: true, era: before, date: '2016-08'}
+  examples:
+    - {en: Image quality, mk: Квалитет на сликата, where: label}
+  see: [bitrate, resolution]
+  decided: null
+
+- id: frame
+  en: frame
+  pos: noun
+  definition: >-
+    One of the still images that make up a video.
+  mk: рамка
+  forms: {gender: f, plural: рамки, definite: рамката}
+  context: >-
+    рамка is also the border around a picture. In an editor that has both, write видеорамка or give the
+    English in brackets once.
+  status: disputed
+  confidence: medium
+  reason: >-
+    The teachers who write about video coding say рамка: клучна рамка, I-, P- and B-рамки. So do KDE and
+    GNOME. Outside software and teaching, usage goes against it: on websites and in the press рамка comes
+    last, after фрејм, слика and кадар, and a Sony manual has both рамки and слики во секунда. кадар looks
+    natural, but for people who make films it is a shot, a piece of film between two cuts, and not a
+    single picture; the film textbook of Митрикески (2024) uses it that way throughout. For кадар:
+    Microsoft has it in "frame rate", some writers on technology use it, and рамка has the second meaning
+    of a border. The loanword фрејм leads in speech and on websites.
+  evidence:
+    counted: '2026-12-28'
+    by_kind:
+      - kind: official
+        finding: >-
+          The 2009 list has слика and рамка.
+        sources: [mio-poimnik-2009]
+      - kind: school
+        finding: >-
+          A programme of 2012 has клучен кадар, for animation. No school source has рамка for a video
+          frame.
+        sources: [school-books]
+      - kind: books
+        finding: >-
+          Sony (2020) writes рамки во секунда 5 times and слики во секунда 12 times. The film textbook, of
+          2024 and not counted, has кадар only for a shot, and фрејм for the single picture.
+        sources: [device-manuals, film-textbook-2024]
+      - kind: academic
+        finding: >-
+          Works on video: рамка 5, фрејм 3, кадар 2, one of them on animation.
+        sources: [finki-teaching, academic]
+      - kind: software
+        finding: >-
+          In frame rate, frames per second and key frame: рамка 21 strings in 5 projects, кадар 8 strings in 2
+          projects, слика 5 strings in 3 projects.
+      - kind: media
+        finding: >-
+          For a single picture or the rate per second: слики in 10 articles, фрејм in 5, кадри in 3, рамки
+          in none.
+        sources: [it-media]
+      - kind: web
+        finding: >-
+          Before „во секунда“: фрејмови 163 documents on 41 sites, слики 66 on 33, кадри 25 on 15, рамки 20 on
+          14.
+        sources: [webcorpus]
+      - kind: forums
+        finding: >-
+          фрејм 7 writers, рамка 1, кадар none.
+        sources: [macedonian-forums]
+      - kind: translation
+        finding: >-
+          A few lines only, on websites: кадар 7, рамка 5, фрејм 4, слика 4.
+        sources: [macocu]
+  rejected:
+    - {term: кадар, level: avoid, why: 'Microsoft has it in "frame rate". For film people it is a shot, which consists of many frames.'}
+    - {term: слика, level: avoid, why: Microsoft and the government list. Ambiguous beside photos.}
+    - {term: фрејм, level: avoid, why: The usual word in speech and on websites; a loanword that has a Macedonian equivalent.}
+  precedents:
+    - {source: academic, id: 'ukim:16747:p63:frame-(video)', en: frame (video), mk: рамка, supports: true, era: before, date: '2019', note: 'Јакимовски 2019, doctoral thesis, PDF p. 63'}
+    - {source: academic, id: 'ukim:17574:np:frame-(video)', en: frame (video), mk: рамка, supports: true, era: before, date: '2020', note: 'Јоксимоски 2020, doctoral thesis'}
+    - {source: device-manuals, id: 'sonyA7R4:p219:frames per second', en: frames per second, mk: рамки во секунда, supports: true, era: before, date: '2020'}
+    - {source: mio-poimnik-2009, id: frame, mk: 'слика, рамка', supports: true, era: before, date: 2009-09}
+    - {source: microsoft-terminology, id: '8849_56363_2176576', en: frames per second, mk: кадри во секунда, supports: false, era: before}
+    - {source: microsoft-terminology, id: '10039_56540_441597', en: frame, mk: слика, supports: false, era: before}
+    - {source: academic, id: 'ukim:17563:p122:frame-(animation)', en: frame (animation), mk: кадар, supports: false, era: before, date: '2019', note: 'Јанчески 2019, doctoral thesis, PDF p. 122'}
+  examples:
+    - {en: Next frame, mk: Следна рамка, where: button}
+    - {en: Key frame, mk: Клучна рамка, where: label}
+  see: [frame-rate]
+  decided: null
+
+- id: frame-rate
+  en: frame rate
+  pos: noun
+  definition: >-
+    How many frames a video shows per second.
+  mk: брзина на рамки
+  forms: {gender: f, definite: брзината на рамките}
+  context: >-
+    The unit is рамки во секунда, or FPS where space is short.
+  status: disputed
+  confidence: low
+  reason: >-
+    Follows frame = рамка. Older evidence is thin and split four ways: KDE, GNOME and one doctoral
+    thesis have рамки, Microsoft кадри, Google стапка на слики, and the press writes fps or фрејмови.
+    брзина names the quantity better than стапка, which suggests a percentage.
+  evidence:
+    counted: '2026-12-28'
+    by_kind:
+      - kind: books
+        finding: >-
+          Sony (2020) has стапка на рамка for the rate and рамки во секунда for the unit.
+        sources: [device-manuals]
+      - kind: academic
+        finding: >-
+          брзина на рамки (Василева Стојановска 2015), фреквенција на рамките (Јаневски 2015).
+        sources: [academic]
+      - kind: software
+        finding: >-
+          рамки 6 strings in 3 projects, слики 3 strings in 2 projects, кадри 2 strings in 1 project, all from
+          Microsoft.
+      - kind: web
+        finding: >-
+          See frame: фрејмови во секунда leads, слики, кадри and рамки follow.
+        sources: [webcorpus]
+  rejected:
+    - {term: брзина на кадри, level: avoid, why: Microsoft. Follows кадар; see frame.}
+    - {term: стапка на слики, level: avoid, why: 'Google. Стапка suggests a percentage, and слики suggests photos.'}
+  precedents:
+    - {source: kde, id: kdemultimedia/kfile_theora@4.4.5, en: Frame Rate, mk: Брзина на рамки, supports: true, era: before, date: '2005-01-31'}
+    - {source: academic, id: 'ukim:17559:p62:frame-rate', mk: брзина на рамки, supports: true, era: before, date: '2015', note: 'Василева Стојановска 2015, doctoral thesis, PDF p. 62'}
+    - {source: academic, id: 'book:itech:p165:frame rate', mk: фреквенција на рамките, supports: true, era: before, date: '2015', note: 'Јаневски 2015, textbook, p. 165'}
+    - {source: microsoft-terminology, id: '8849_56362_2081423', en: frame rate, mk: брзина на кадри, supports: false, era: before}
+    - {source: chromium-chromeos, id: IDS_FILE_BROWSER_METADATA_BOX_FRAME_RATE, en: Frame rate, mk: Стапка на слики, supports: false, era: before, date: 2020-02}
+    - {source: firefox, id: 'aboutSupport.ftl:target-frame-rate', en: Target Frame Rate, mk: Целна брзина на кадри, supports: false, era: after}
+  examples:
+    - {en: Maximum frame rate, mk: Максимална брзина на рамки, where: label}
+    - {en: 30 frames per second, mk: 30 рамки во секунда, where: label}
+  see: [frame, bitrate]
+  decided: null
+
+- id: bitrate
+  en: bitrate
+  pos: noun
+  definition: >-
+    The amount of data per second in a video or audio stream.
+  mk: битска брзина
+  forms: {gender: f, plural: битски брзини, definite: битската брзина}
+  context: >-
+    проток stays free for network throughput, which is how teachers of networking use it.
+  status: disputed
+  confidence: medium
+  reason: >-
+    The term of the works that define it: three doctoral theses, a university textbook and a school book
+    from 2011 have битска брзина, and it needs no explanation. It was not found in older software, so
+    nobody will recognise it from a menu. For проток: Microsoft and the 2009 government list have it, and
+    it is shorter, but the same people use it for the throughput of a network, and the two occur side by
+    side in video settings.
+  evidence:
+    counted: '2026-12-28'
+    by_kind:
+      - kind: official
+        finding: >-
+          The 2009 list: проток, with the explanation that it is measured in bits per second.
+        sources: [mio-poimnik-2009]
+      - kind: school
+        finding: >-
+          битска брзина as the main term and бинарен проток as its synonym (Јовановска, Домазетовска,
+          Телекомуникации II, 2011, p. 20).
+        sources: [school-books]
+      - kind: academic
+        finding: >-
+          битска брзина in 4 works (Ахмеди 2014, Јаневски 2015, Шуминоски 2016, Китанов 2018), брзина на
+          битови in 1 (Василева Стојановска 2015). Teachers of networking also write податочна брзина and
+          брзина на пренос.
+        sources: [academic, finki-teaching]
+      - kind: software
+        finding: >-
+          брзина на битови 72 strings in 3 projects, проток 4 strings in 3 projects, битска брзина none.
+  rejected:
+    - {term: проток, level: avoid, why: 'Microsoft and the government list. Also the throughput of a network, which is a different number.'}
+    - {term: брзина на битови, level: avoid, why: KDE and Василева Стојановска 2015. Literal and understandable; longer.}
+    - {term: битрејт, level: avoid, why: Known to specialists only.}
+    - {term: стапка на битови, level: avoid, why: Google. Literal.}
+  precedents:
+    - {source: academic, id: 'ukim:16740:p25:bitrate', mk: битска брзина, supports: true, era: before, date: '2018', note: 'Китанов 2018, doctoral thesis, PDF p. 25'}
+    - {source: academic, id: 'ukim:16736:p19:bitrate', mk: битска брзина, supports: true, era: before, date: '2016', note: 'Шуминоски 2016, doctoral thesis, PDF p. 19'}
+    - {source: academic, id: 'book:itech:p172:bitrate', mk: битска брзина, supports: true, era: before, date: '2015', note: 'Јаневски 2015, textbook, p. 172'}
+    - {source: microsoft-terminology, id: '9284_21853_1371625', en: bitrate, mk: проток, supports: false, era: before}
+    - {source: mio-poimnik-2009, id: term, en: bit rate, mk: проток (изразен во битови во секунда), supports: false, era: before, date: 2009-09}
+    - {source: kde, id: kdemultimedia/juk@4.4.5, en: Bitrate, mk: Брзина на битови, supports: false, era: before, date: 2007-11}
+    - {source: aosp-settings, id: 'bluetooth_a2dp_codec_lhdc_playback_quality_titles[9]', en: Best Effort (Adaptive Bit Rate), mk: Најдобра можност (приспособлива стапка на битови), supports: false, era: after}
+  examples:
+    - {en: Maximum bitrate, mk: Максимална битска брзина, where: label}
+  see: [quality, frame-rate]
+  decided: null
+
+- id: codec
+  en: codec
+  pos: noun
+  definition: >-
+    The method or program that encodes and decodes audio or video.
+  mk: кодек
+  forms: {gender: m, plural: кодеци, definite: кодекот, count: кодека}
+  status: proposed
+  confidence: high
+  reason: >-
+    11 of the 11 projects that have the word write кодек, and three academic works do too. The
+    plural in use is кодеци. Codec names stay in Latin script: H.264, HEVC, AV1.
+  rejected:
+    - {term: кодекс, level: error, why: A code of rules.}
+  precedents:
+    - {source: mio-poimnik-2009, id: term, en: codec, mk: кодек, supports: true, era: before, date: '2009-09'}
+    - {source: microsoft-terminology, id: '12192_33928_441404', en: codec, mk: кодек, supports: true, era: before}
+    - {source: chromium-chromeos, id: IDS_FILE_BROWSER_METADATA_BOX_CODEC, en: Codec, mk: Кодек, supports: true, era: before, date: '2020-02'}
+    - {source: academic, id: ukim:16736:p65:codec, mk: кодек, supports: true, note: 'Шуминоски 2016, doctoral thesis, PDF p. 65', era: before, date: '2016'}
+  examples:
+    - {en: Video codec, mk: Видеокодек, where: label}
+  see: [encoding, transcoding]
+  decided: null
+
+- id: encoding
+  en: encoding
+  pos: noun
+  definition: >-
+    The process of turning media into a given format, or its result.
+  mk: кодирање
+  forms: {gender: n, plural: кодирања, definite: кодирањето, imperative: кодирај, participle: кодиран}
+  status: proposed
+  confidence: high
+  reason: >-
+    Microsoft has the noun and Mozilla the verb кодирај, and KDE and Moodle agree.
+  rejected:
+    - {term: енкодирање, level: avoid, why: "GNOME and Gramps. The en- adds nothing; kept only by analogy with English."}
+    - {term: шифрирање, level: error, why: "Encryption. Chromium has it for Base64, wrongly."}
+  precedents:
+    - {source: microsoft-terminology, id: "6516_50772_441559", en: encoding, mk: кодирање, supports: true, era: before}
+    - {source: mozilla-terminology, id: "c578", en: encode, mk: кодирај, supports: true, era: after}
+    - {source: gnome, id: "gnome-terminal:po/mk.po", en: Encoding, mk: Енкодирање, supports: false, era: before, date: '2012-01'}
+  examples:
+    - {en: Encoding options, mk: Опции за кодирање, where: title}
+    - {en: Encoded videos, mk: Кодирани видеа, where: label}
+  see: [transcoding, codec]
+  decided: null
+
+- id: transcoding
+  en: transcoding
+  pos: noun
+  definition: >-
+    Converting media from one format or quality to another.
+  mk: транскодирање
+  forms: {gender: n, plural: транскодирања, definite: транскодирањето, imperative: транскодирај, participle: транскодиран}
+  status: proposed
+  confidence: medium
+  reason: >-
+    Only a few older strings have the term, Android among them. A user of such settings knows it.
+  rejected:
+    - {term: прекодирање, level: avoid, why: 'Wikimedia. More native, and equally logical, but found in one project only.'}
+    - {term: конверзија, level: avoid, why: Any conversion.}
+  precedents:
+    - {source: aosp-settingslib, id: packages/SettingsLib:transcode_enable_all, en: Enable transcoding, mk: Овозможи транскодирање, supports: true, era: before, date: '2022-09'}
+    - {source: nextcloud, id: memories:Transcoder, en: Transcoder, mk: Транскодер, supports: true, era: after}
+    - {source: mediawiki-extensions, id: tmh:timedmedia-status-header, en: Transcode status, mk: Состојба на прекодирањето, supports: false, era: before, date: '2022-11'}
+  examples:
+    - {en: Transcode videos, mk: Транскодирај ги видеата, where: button}
+  see: [encoding, hardware-acceleration]
+  decided: null
+
+- id: hardware-acceleration
+  en: hardware acceleration
+  pos: noun
+  definition: >-
+    Using the graphics chip instead of the processor for heavy work.
+  mk: хардверско забрзување
+  forms: {gender: n, definite: хардверското забрзување}
+  status: proposed
+  confidence: high
+  reason: >-
+    Microsoft, Android, Firefox and LibreOffice agree.
+  rejected:
+    - {term: хардверска акцелерација, level: avoid, why: "Kodi. Loanword where a common word exists."}
+  precedents:
+    - {source: microsoft-terminology, id: "37438_2129698_2181527", en: hardware acceleration, mk: хардверско забрзување, supports: true, era: before}
+    - {source: firefox, id: "preferences.ftl:performance-allow-hw-accel.label", en: Use hardware acceleration when available, mk: Користи хардверско забрзување кога е достапно, supports: true, era: before, date: '2022-11'}
+  examples:
+    - {en: Hardware acceleration, mk: Хардверско забрзување, where: title}
+  see: [transcoding]
+  decided: null
+
+- id: playback
+  en: playback
+  pos: noun
+  definition: >-
+    The playing of video or audio.
+  mk: репродукција
+  forms: {gender: f, definite: репродукцијата}
+  status: proposed
+  confidence: high
+  reason: >-
+    The main Google word, in 9 projects. Microsoft and the government dictionary have повторно
+    пуштање, which users read as "playing again", and Microsoft also has плејбек, which in
+    Macedonian is miming to a recording.
+  rejected:
+    - {term: плејбек, level: avoid, why: Microsoft and GNOME. Known mainly from concerts.}
+    - {term: повторно пуштање, level: avoid, why: 'Official, but suggests a second time.'}
+  precedents:
+    - {source: chromium-android, id: IDS_READALOUD_SPEED_MENU_TITLE, en: Playback Speed, mk: Брзина на репродукција, supports: true, era: before, date: '2022-11'}
+    - {source: chromium-chromeos, id: IDS_RECORDER_PLAYBACK_CONTROLS_LANDMARK_ARIA_LABEL, en: Playback controls, mk: Контроли за репродукција, supports: true, era: after}
+    - {source: microsoft-terminology, id: '3510_318739_1883679', en: playback, mk: плејбек, supports: false, era: before}
+    - {source: mio-poimnik-2009, id: term, en: playback, mk: повторно пуштање, supports: false, era: before, date: '2009-09'}
+  examples:
+    - {en: Playback speed, mk: Брзина на репродукција, where: label}
+  see: [play]
+  decided: null
+
+- id: audio
+  en: audio
+  pos: noun
+  definition: >-
+    Sound as a type of media, or the sound track of a video.
+  mk: аудио
+  forms: {gender: n, definite: аудиото}
+  status: proposed
+  confidence: high
+  reason: >-
+    Used by all three professional sources. Use звук for what the user hears and controls:
+    Исклучи го звукот.
+  rejected:
+    - {term: звук, level: avoid, why: "Better for \"sound\" and for mute controls."}
+  precedents:
+    - {source: mio-poimnik-2009, id: "term", en: audio, mk: аудио, supports: true, era: before, date: '2009-09'}
+    - {source: microsoft-terminology, id: "10451_16349_441277", en: audio, mk: аудио, supports: true, era: before}
+  examples:
+    - {en: Audio codec, mk: Аудиокодек, where: label}
+  see: [codec, video]
+  decided: null
+
+- id: subtitles
+  en: subtitles
+  pos: noun
+  definition: >-
+    Text shown over a video with its dialogue.
+  mk: титлови
+  forms: {gender: m, plural: титлови, definite: титловите, singular: титл}
+  context: >-
+    Closed captions for the hard of hearing are титлови too. Автоматски титлови is Google's term for
+    live captions.
+  status: disputed
+  confidence: medium
+  reason: >-
+    ChromeOS and 4 projects in all have титлови, against 6 with превод, and Google also uses it for
+    closed captions. Microsoft has превод, everyday usage for foreign films, but subtitles are often
+    in the original language, and превод is needed for "translation".
+  rejected:
+    - {term: превод, level: avoid, why: 'Microsoft, VLC. Right only if the text really is a translation.'}
+    - {term: поднаслов, level: error, why: The second title of a text; frequent mistake.}
+  precedents:
+    - {source: chromium-chromeos, id: IDS_OS_SETTINGS_TAG_A11Y_AUDIO_AND_CAPTIONS_PAGE_ALT1, en: Subtitles, mk: Титлови, supports: true, era: before, date: '2020-02'}
+    - {source: chromium-android, id: IDS_ACCESSIBILITY_CAPTIONS_TITLE, en: Captions, mk: Титлови, supports: true, era: before, date: '2020-02'}
+    - {source: firefox, id: pictureinpicture.ftl:pictureinpicture-subtitles-btn.aria-label, en: Subtitles, mk: Титлови, supports: true, era: after}
+    - {source: microsoft-terminology, id: '957_117447_2323347', en: subtitle, mk: превод, supports: false, era: before}
+    - {source: mio-poimnik-2009, id: term, en: subtitle, mk: поднаслов, supports: false, era: before, date: '2009-09'}
+  examples:
+    - {en: Show subtitles, mk: Прикажи титлови, where: option}
+  see: [caption]
+  decided: null
+
+- id: caption
+  en: caption
+  pos: noun
+  definition: >-
+    A short text that belongs to one photo or figure.
+  mk: опис
+  forms: {gender: m, plural: описи, definite: описот, count: описа}
+  context: >-
+    If the app has both caption and description on one screen, keep опис for the description and use
+    натпис for the caption.
+  status: disputed
+  confidence: low
+  reason: >-
+    Microsoft lists both опис and објаснување, Chromium has опис, and the government dictionary
+    објаснување. Before December 2022 опис is in 48 strings from 4 projects, објаснување in 10 from
+    3. Опис is the natural label for a text field under a photo.
+  rejected:
+    - {term: објаснување, level: avoid, why: Official; reads as an explanation.}
+    - {term: наслов, level: error, why: A title. Common in WordPress and LibreOffice.}
+    - {term: натпис, level: avoid, why: An inscription or sign. Usable if опис is taken.}
+  precedents:
+    - {source: microsoft-terminology, id: '1744_27670_1883590', en: caption, mk: опис, supports: true, era: before}
+    - {source: chromium-desktop, id: IDS_AX_ROLE_CAPTION, en: caption, mk: опис, supports: true, era: before, date: '2020-02'}
+    - {source: microsoft-terminology, id: '1744_27670_1371394', en: caption, mk: објаснување, supports: false, era: before}
+    - {source: mio-poimnik-2009, id: term, en: caption, mk: објаснување, supports: false, era: before, date: '2009-09'}
+  examples:
+    - {en: Add a caption, mk: Додај опис, where: button}
+  see: [description, subtitles]
+  decided: null
+
+- id: description
+  en: description
+  pos: noun
+  definition: >-
+    A longer free text about an item.
+  mk: опис
+  forms: {gender: m, plural: описи, definite: описот, count: описа}
+  status: proposed
+  confidence: high
+  reason: >-
+    27 of the 28 projects that have the word use it.
+  rejected:
+    - {term: дескрипција, level: error, why: Not used outside linguistics.}
+  precedents:
+    - {source: chromium-chromeos, id: IDS_FEEDBACK_TOOL_DESCRIPTION_LABEL, en: Description, mk: Опис, supports: true, era: before, date: '2020-02'}
+    - {source: chromium-desktop, id: IDS_EXTENSIONS_NO_DESCRIPTION, en: No description provided, mk: Не е даден опис, supports: true, era: before, date: '2020-02'}
+  examples:
+    - {en: Add a description, mk: Додај опис, where: button}
+  see: [caption]
+  decided: null
+
+- id: live-photo
+  en: live photo
+  pos: noun
+  definition: >-
+    A photo stored with a few seconds of video. Also called motion photo.
+  mk: подвижна фотографија
+  forms: {gender: f, plural: подвижни фотографии, definite: подвижната фотографија}
+  status: proposed
+  confidence: low
+  reason: >-
+    Google's own term for Android motion photos in later text. No precedent from before December
+    2022 has it, so this is a judgement. It describes what the user sees. Use one term for the Apple
+    and Android names unless the text is about the brand.
+  rejected:
+    - {term: жива фотографија, level: avoid, why: 'Nextcloud. Copies "live"; reads as "lively".'}
+    - {term: движечка фотографија, level: avoid, why: Nextcloud. Suggests something that drives.}
+  precedents:
+    - {source: aosp-mediaprovider, id: photopicker:photopicker_motion_photo, en: Motion Photo, mk: Подвижна фотографија, supports: true, era: before, date: '2022-07'}
+    - {source: nextcloud, id: memories:Play Live Photo, en: Play Live Photo, mk: Пушти жива фотографија, supports: false, era: after}
+    - {source: nextcloud, id: memories:Edit Live Photo, en: Edit Live Photo, mk: Уреди движечка фотографија, supports: false, era: after}
+  examples:
+    - {en: Motion photos, mk: Подвижни фотографии, where: title}
+  see: [photo, video]
+  decided: null
+
+- id: screenshot
+  en: screenshot
+  pos: noun
+  definition: >-
+    A picture of what the screen shows.
+  mk: слика од екранот
+  forms: {gender: f, plural: слики од екранот, definite: сликата од екранот}
+  status: proposed
+  confidence: high
+  reason: >-
+    The usual form in Google products and in the 2010 glossary: 125 older strings from 16 projects.
+  rejected:
+    - {term: скриншот, level: avoid, why: Common in speech; informal.}
+    - {term: кадар на екранот, level: avoid, why: The government dictionary; never took hold.}
+    - {term: снимка од екранот, level: avoid, why: Better kept for a screen recording.}
+  precedents:
+    - {source: aosp-frameworks-other, id: libs/WindowManager/Shell:screenshot_text, en: Screenshot, mk: Слика од екранот, supports: true, era: before, date: '2016-11'}
+    - {source: foss-glossary-2010, id: term, en: screenshot, mk: слика од екранот, supports: true, era: before, date: '2010-08'}
+    - {source: mio-poimnik-2009, id: term, en: screenshot, mk: кадар на екранот, supports: false, era: before, date: '2009-09'}
+    - {source: microsoft-terminology, id: '10766_692181_1868785', en: screenshot, mk: Отсекување екран, supports: false, era: before}
+  examples:
+    - {en: Screenshots, mk: Слики од екранот, where: title}
+  see: [image]
+  decided: null
+
+- id: metadata
+  en: metadata
+  pos: noun
+  definition: >-
+    Data that describes a file, such as date, camera and place.
+  mk: метаподатоци
+  forms: {gender: m, plural: метаподатоци, definite: метаподатоците, singular: метаподаток}
+  status: proposed
+  confidence: high
+  reason: >-
+    All professional sources agree, and so do four academic works from 2014 to 2018. It is plural in
+    Macedonian (метаподатоците се…) and written as one word, as the orthography requires for мета-
+    compounds.
+  rejected:
+    - {term: мета податоци, level: error, why: Two words; a spelling mistake.}
+    - {term: метадата, level: avoid, why: Jellyfin; half translated.}
+  precedents:
+    - {source: mio-poimnik-2009, id: term, en: metadata, mk: метаподатоци, supports: true, era: before, date: '2009-09'}
+    - {source: microsoft-terminology, id: '7369_80126_1371575', en: metadata, mk: метаподатоци, supports: true, era: before}
+    - {source: chromium-chromeos, id: IDS_EXPERT_SAVE_METADATA, en: Save metadata, mk: Зачувувај метаподатоци, supports: true, era: before, date: '2020-02'}
+    - {source: academic, id: ukim:2523:np:metadata, mk: метаподатоци, supports: true, note: 'Роп 2014, master thesis', era: before, date: '2014'}
+  examples:
+    - {en: Refresh metadata, mk: Освежи ги метаподатоците, where: button}
+  see: [exif]
+  decided: null
+
+- id: sidecar-file
+  en: sidecar file
+  pos: noun
+  definition: >-
+    A small file kept beside a photo or video that holds its metadata, usually with the same name.
+  mk: придружна датотека
+  forms: {gender: f, plural: придружни датотеки, definite: придружната датотека}
+  context: >-
+    For administrators write the English once in brackets: придружна датотека (sidecar).
+  status: proposed
+  confidence: low
+  reason: >-
+    A judgement: no Macedonian source with this term was found, in software or in academic work.
+    придружен is the ordinary word for something that goes along with another thing, as in придружно
+    писмо.
+  rejected:
+    - {term: сајдкар, level: avoid, why: Transcribed English that nobody would look up.}
+  precedents: []
+  examples:
+    - {en: Write metadata to sidecar files, mk: Запишувај ги метаподатоците во придружни датотеки (sidecar), where: setting}
+  see: [metadata, exif, file]
+  decided: null
+
+- id: exif
+  en: EXIF
+  pos: noun
+  definition: >-
+    The standard that stores camera data inside image files.
+  mk: EXIF
+  keep_english: true
+  forms: {with_noun: EXIF-податоци}
+  status: proposed
+  confidence: high
+  reason: >-
+    A format name, so it stays in Latin script. Before a noun write a hyphen: EXIF-податоци. The
+    sources leave it in Latin but often forget the hyphen.
+  precedents:
+    - {source: aosp-gallery2, id: "filtershow_show_info_panel_exif", en: EXIF Data, mk: EXIF податоци, supports: true, note: "Without the hyphen that the orthography asks for.", era: before, date: '2016-08'}
+    - {source: commons-android, id: "manage_exif_tags", en: Manage EXIF Tags, mk: Раков. со EXIF-ознаки, supports: true, era: before, date: '2022-11'}
+  examples:
+    - {en: EXIF data, mk: EXIF-податоци, where: title}
+  see: [metadata]
+  decided: null
+
+- id: raw
+  en: RAW
+  pos: noun
+  definition: >-
+    An image file with unprocessed data from the sensor.
+  mk: RAW
+  keep_english: true
+  forms: {with_noun: 'RAW-датотека, RAW-датотеки'}
+  status: proposed
+  confidence: medium
+  reason: >-
+    Cameras and photo programs show the name RAW, so users look for it; six older projects keep it
+    in English. Microsoft's необработена датотека is a good explanation but not what the user sees
+    on the camera.
+  rejected:
+    - {term: необработена датотека, level: avoid, why: Microsoft. Use it to explain the term.}
+    - {term: суров, level: error, why: Uncooked or crude; a word-for-word translation.}
+  precedents:
+    - {source: nextcloud, id: memories:Stack RAW files with same name, en: Stack RAW files with same name, mk: Подреди RAW датотеки со исто име, supports: true, era: after}
+    - {source: androidx, id: car/app/app-samples/showcase/common/src/main:raw_speed, en: Raw Speed, mk: Брзина на RAW, supports: true, era: before, date: '2022-11-30'}
+    - {source: microsoft-terminology, id: '10862_558778_2390267', en: RAW file, mk: необработена датотека, supports: false, era: before}
+  examples:
+    - {en: RAW files, mk: RAW-датотеки, where: label}
+  see: [file]
+  decided: null
+
+- id: date-taken
+  en: date taken
+  pos: noun
+  definition: >-
+    The date on which a photo or video was made.
+  mk: датум на снимање
+  forms: {gender: m, plural: датуми на снимање, definite: датумот на снимање}
+  status: proposed
+  confidence: low
+  reason: >-
+    Fits both photos and videos. No older source has this phrase, so it is a judgement; it follows
+    сними, the verb for both. The ChromeOS phrase in later text covers photos only.
+  rejected:
+    - {term: датум на фотографирање, level: avoid, why: 'ChromeOS. Exact for photos, wrong for videos.'}
+    - {term: датум на создавање, level: error, why: 'The date the file was created, which can differ.'}
+  precedents:
+    - {source: aosp-camera2, id: photo_date_content_description, en: Photo taken on %s, mk: Фотографијата е снимена на %s, supports: true, note: 'Same verb, in a sentence.', era: before, date: '2016-08'}
+    - {source: chromium-chromeos, id: IDS_FILE_BROWSER_METADATA_BOX_DATE_TAKEN, en: Date taken, mk: Датум на фотографирање, supports: false, era: after}
+  examples:
+    - {en: Sort by date taken, mk: Подреди според датумот на снимање, where: option}
+  see: [metadata]
+  decided: null
+
+- id: media
+  en: media
+  pos: noun
+  definition: >-
+    Photos, videos and audio taken together.
+  mk: медиумски датотеки
+  forms: {gender: f, plural: медиумски датотеки, definite: медиумските датотеки, singular: медиумска датотека}
+  context: >-
+    If the app holds only photos and videos, write фотографии и видеа.
+  status: disputed
+  confidence: low
+  reason: >-
+    Alone, медиуми means the press, so a noun must follow. Before December 2022 7 projects write
+    медиумски датотеки or содржини, and one academic work has медиумски датотеки (Јанчески 2019).
+    медиуми alone is more frequent (88 strings), and Google writes аудиовизуелни содржини, which is
+    exact but too long for a phone. "Media type" is тип на медиумска датотека.
+  rejected:
+    - {term: аудиовизуелни содржини, level: avoid, why: Google. Correct and formal; use it if there is room.}
+    - {term: медиуми, level: avoid, why: Newspapers and television.}
+    - {term: медија, level: avoid, why: Nextcloud and Mastodon. The Macedonian noun is медиум.}
+    - {term: мултимедија, level: avoid, why: The WordPress glossary. Implies a mixed presentation.}
+  precedents:
+    - {source: mio-poimnik-2009, id: term, en: media file, mk: медиумска датотека, supports: true, era: before, date: '2009-09'}
+    - {source: signal-android, id: MediaOverviewActivity_Media, en: Media, mk: Медиумски датотеки, supports: true, era: after}
+    - {source: aosp-settingslib, id: packages/SettingsLib:media_category, en: Media, mk: Аудиовизуелни содржини, supports: false, era: before, date: '2022-09'}
+    - {source: wordpress-glossary, id: media (noun), en: media, mk: мултимедија, supports: false, era: before, date: '2020-11'}
+    - {source: academic, id: ukim:17563:p156:media-files, en: media files, mk: медиумски датотеки, supports: true, note: 'Јанчески 2019, doctoral thesis, PDF p. 156', era: before, date: '2019'}
+  examples:
+    - {en: Select media, mk: Избери датотеки, where: button}
+  see: [photo, video, file]
+  decided: null
+
+- id: tag.noun
+  en: tag
+  pos: noun
+  definition: >-
+    A word the user attaches to items in order to find them.
+  mk: ознака
+  forms: {gender: f, plural: ознаки, definite: ознаката}
+  status: reviewed
+  confidence: high
+  reason: >-
+    Microsoft, the government dictionary, WordPress and most community projects agree (626 strings
+    from 18 projects, against 76 with етикета and 82 with таг).
+  rejected:
+    - {term: етикета, level: avoid, why: 'Mozilla and GNOME. Kept here for "label".'}
+    - {term: таг, level: avoid, why: Informal loanword; the government dictionary lists it second.}
+  precedents:
+    - {source: mio-poimnik-2009, id: term, en: tag, mk: 'ознака, таг', supports: true, era: before, date: '2009-09'}
+    - {source: microsoft-terminology, id: '10210_119575_3020805', en: tag, mk: ознака, supports: true, era: before}
+    - {source: wordpress-glossary, id: tag (noun), en: tag, mk: ознака, supports: true, era: before, date: '2020-11'}
+    - {source: mozilla-terminology, id: c675, en: tag, mk: етикета, supports: false, era: after}
+  examples:
+    - {en: Add tag, mk: Додај ознака, where: button}
+    - {en: Tags, mk: Ознаки, where: title}
+  see: [tag.verb, label]
+  decided: {by: Martin, "on": 2026-12-28}
+
+- id: tag.verb
+  en: tag
+  pos: verb
+  definition: >-
+    To attach a tag to an item, or to say who is in a photo.
+  mk: означи
+  forms: {imperfective: означува, user_form: означете, noun: означување, participle: означен}
+  context: >-
+    Означи is sometimes used for "select". Use избери for that, so that the two stay apart.
+  status: proposed
+  confidence: high
+  reason: >-
+    10 projects have it, and it belongs to the same root as ознака.
+  rejected:
+    - {term: тагирај, level: avoid, why: Informal. The government dictionary lists тагирање as a second form.}
+  precedents:
+    - {source: microsoft-terminology, id: '22388_1044098_1520102', en: tag, mk: означи, supports: true, era: before}
+    - {source: mozilla-terminology, id: c674, en: tag, mk: означи, supports: true, era: after}
+  examples:
+    - {en: Tag photos, mk: Означи ги фотографиите, where: button}
+  see: [tag.noun]
+  decided: null
+
+- id: label
+  en: label
+  pos: noun
+  definition: >-
+    A short name shown on or next to something.
+  mk: етикета
+  forms: {gender: f, plural: етикети, definite: етикетата}
+  status: proposed
+  confidence: medium
+  reason: >-
+    Google and Microsoft mostly use it. In all sources ознака and натпис are more frequent: 36
+    strings against 187 and 100. That leaves ознака free for tag.
+  rejected:
+    - {term: ознака, level: avoid, why: 'Used for label too, but collides with tag.'}
+    - {term: натпис, level: avoid, why: KDE and MediaWiki; good for text on a button.}
+    - {term: налепница, level: avoid, why: A sticker; Microsoft for printed labels.}
+  precedents:
+    - {source: microsoft-terminology, id: '10006_155781_442231', en: label, mk: етикета, supports: true, era: before}
+    - {source: aosp-settings, id: sim_onboarding_label_sim_dialog_title, en: SIM label, mk: Етикета на SIM-картичката, supports: true, era: after}
+    - {source: chromium-chromeos, id: IDS_SETTINGS_CROSTINI_PORT_FORWARDING_LIST_LABEL, en: Label, mk: Ознака, supports: false, era: before, date: '2020-02'}
+    - {source: mio-poimnik-2009, id: term, en: label, mk: 'ознака, назив, лепенка, етикета', supports: false, era: before, date: '2009-09'}
+  examples:
+    - {en: Label, mk: Етикета, where: label}
+  see: [tag.noun]
+  decided: null
+
+- id: rating
+  en: rating
+  pos: noun
+  definition: >-
+    The number of stars or points given to an item.
+  mk: оцена
+  forms: {gender: f, plural: оцени, definite: оцената}
+  status: disputed
+  confidence: medium
+  reason: >-
+    The user gives a mark, and that is оцена, with the verb оцени. Before December 2022 it is in 38
+    strings from 13 projects, against 58 from 12 with рејтинг. Рејтинг, Microsoft's main word, is an
+    overall standing computed from many votes.
+  evidence:
+    counted: '2026-12-28'
+    by_kind:
+      - kind: official
+        finding: >-
+          The 2009 list: рејтинг, оценка.
+        sources: [mio-poimnik-2009]
+      - kind: software
+        finding: >-
+          оцен- 38 strings in 13 projects, рејтинг 58 strings in 12 projects.
+      - kind: web
+        finding: >-
+          In all senses: оценка 297 documents on 138 sites, оцена 186 on 106, рејтинг 151 on 88.
+        sources: [webcorpus]
+  rejected:
+    - {term: рејтинг, level: avoid, why: Microsoft and Shotwell. Right for an average score.}
+    - {term: оценка, level: avoid, why: Second form in the government dictionary; the glossary keeps to оцена.}
+    - {term: рангирање, level: error, why: Ranking.}
+  precedents:
+    - {source: wordpress-glossary, id: rating (noun), en: rating, mk: оцена, supports: true, era: after}
+    - {source: microsoft-terminology, id: '38639_2247838_2250839', en: Ratings and reviews, mk: Оцени и прегледи, supports: true, era: before}
+    - {source: microsoft-terminology, id: '37274_2114074_2182388', en: rating, mk: рејтинг, supports: false, era: before}
+    - {source: mio-poimnik-2009, id: term, en: rating, mk: 'рејтинг, оценка', supports: false, era: before, date: '2009-09'}
+  examples:
+    - {en: Rating, mk: Оцена, where: label}
+  see: [favorites]
+  decided: null
+
+- id: face
+  en: face
+  pos: noun
+  definition: >-
+    A human face found in a photo.
+  mk: лице
+  forms: {gender: n, plural: лица, definite: лицето}
+  context: >-
+    Лице can also mean a person in legal language. Use личност for person so that the two never
+    meet.
+  status: reviewed
+  confidence: medium
+  reason: >-
+    The anatomical word and the usual one for faces in pictures; academic works from 2017 to 2021
+    have лица in both face detection and face recognition. Google writes лик (96 older strings),
+    mostly about unlocking a phone. For Face Detection it writes Откривање лица, though later text
+    in the Android photo picker says слични ликови. Лик also means character and image of a person.
+  rejected:
+    - {term: лик, level: avoid, why: 'Google''s word for face unlock, and once for faces in photos.'}
+    - {term: фаца, level: error, why: Slang.}
+  precedents:
+    - {source: aosp-settings, id: auto_rotate_switch_face_based, en: Face Detection, mk: Откривање лица, supports: true, era: before, date: '2022-08'}
+    - {source: aosp-camera2, id: effect_silly_faces, en: SILLY FACES, mk: ГЛУПАВИ ЛИЦА, supports: true, era: before, date: '2016-08'}
+    - {source: aosp-mediaprovider, id: photopicker:photopicker_people_category_empty_state_body, en: 'Photos and videos, grouped by similar faces, will appear here', mk: Овде ќе се појават фотографиите и видеата групирани според слични ликови, supports: false, era: after}
+    - {source: aosp-settings, id: security_settings_face_preference_summary_none_new, en: Add face, mk: Додајте лик, supports: false, note: Face unlock., era: after}
+  examples:
+    - {en: Unnamed faces, mk: Лица без име, where: title}
+  see: [person, face-detection, face-recognition]
+  decided: {by: Martin, "on": 2026-12-28}
+
+- id: person
+  en: person
+  pos: noun
+  definition: >-
+    One human being that the app knows by face or name.
+  mk: личност
+  forms: {gender: f, plural: личности, definite: личноста}
+  status: reviewed
+  confidence: medium
+  reason: >-
+    Keeps person apart from face, since лице means both. It is in 123 older strings from 14
+    projects, about as many as лице (131 from 13). For several people the plural is луѓе, not
+    личности.
+  rejected:
+    - {term: лице, level: avoid, why: 'Google, Home Assistant and Gramps. Correct in general, but means face in a photo app.'}
+    - {term: човек, level: avoid, why: 'Natural in a sentence; as a label it reads as "man".'}
+    - {term: особа, level: avoid, why: Close to Serbian and Croatian; rare in Macedonian software.}
+  precedents:
+    - {source: paperless-ngx, id: Person, en: Person, mk: Личност, supports: true, era: after}
+    - {source: chromium-desktop, id: IDS_AX_IMAGE_ANNOTATION_ICON_PERSON, en: Person icon, mk: Икона со личност, supports: true, era: before, date: '2022-11'}
+    - {source: chromium-chromeos, id: IDS_ASH_ADD_USER_BUTTON, en: Add Person, mk: Додај лице, supports: false, era: before, date: '2020-02'}
+  examples:
+    - {en: Add person, mk: Додај личност, where: button}
+    - {en: Unknown person, mk: Непозната личност, where: label}
+  see: [people, face]
+  decided: {by: Martin, "on": 2026-12-28}
+
+- id: people
+  en: people
+  pos: noun
+  definition: >-
+    The persons that appear in photos, or a list of contacts.
+  mk: луѓе
+  forms: {plural: луѓе, definite: луѓето}
+  status: reviewed
+  confidence: high
+  reason: >-
+    20 of the 25 projects that have the word use it, Google and Microsoft among them. It is the
+    suppletive plural of човек, so the count form is needed with numbers: двајца луѓе, 5 луѓе.
+  rejected:
+    - {term: лица, level: avoid, why: Reads as faces in a photo app.}
+    - {term: личности, level: avoid, why: Sounds like public figures.}
+  precedents:
+    - {source: microsoft-terminology, id: '25810_1217801_1373931', en: People, mk: Луѓе, supports: true, era: before}
+    - {source: androidx, id: emoji2/emoji2-emojipicker/src/main:emoji_category_people, en: PEOPLE, mk: ЛУЃЕ, supports: true, era: before, date: '2022-11'}
+    - {source: gramps, id: People, en: People, mk: Лица, supports: false, era: before, date: '2022-10'}
+  examples:
+    - {en: People, mk: Луѓе, where: menu}
+    - {en: '{count} people', mk: '{count} луѓе', where: label}
+  see: [person]
+  decided: {by: Martin, "on": 2026-12-28}
+
+- id: face-detection
+  en: face detection
+  pos: noun
+  definition: >-
+    Finding where faces are in an image, without saying whose they are.
+  mk: откривање лица
+  forms: {gender: n, definite: откривањето лица}
+  status: proposed
+  confidence: medium
+  reason: >-
+    Android's term, and откривање is the native word. Three academic works write детекција на лица.
+    It must differ from recognition, because the two are separate steps and often separate settings.
+  rejected:
+    - {term: препознавање лица, level: error, why: That is recognition.}
+    - {term: детекција на лица, level: avoid, why: Loanword; understood.}
+  precedents:
+    - {source: aosp-settings, id: auto_rotate_switch_face_based, en: Face Detection, mk: Откривање лица, supports: true, era: before, date: '2022-08'}
+    - {source: academic, id: ukim:17577:np:face-detection, mk: детекција на лица, supports: false, note: 'Ламески 2017, doctoral thesis', era: before, date: '2017'}
+  examples:
+    - {en: Face detection, mk: Откривање лица, where: title}
+  see: [face-recognition, face]
+  decided: null
+
+- id: face-recognition
+  en: face recognition
+  pos: noun
+  definition: >-
+    Deciding which faces belong to the same or to a known person.
+  mk: препознавање лица
+  forms: {gender: n, definite: препознавањето лица}
+  status: proposed
+  confidence: low
+  reason: >-
+    No software text from before December 2022 has the term. Academic works do, always with на:
+    препознавање на лица in three, препознавање на лице in one. We leave out на, as Android does in
+    откривање лица; Macedonian allows both after a verbal noun with a general object. The word is
+    settled, the preposition is a judgement.
+  rejected:
+    - {term: препознавање на лице, level: avoid, why: Correct; the singular suits face unlock.}
+    - {term: препознавање на ликови, level: avoid, why: 'Follows лик, which is not used here for face.'}
+    - {term: препознавање на лица, level: avoid, why: 'The academic form (Бахтовски 2017, Настески 2018). Fully correct; only the preposition differs.'}
+  precedents:
+    - {source: nextcloud, id: memories:Face Recognition is installed and enabled, en: Face Recognition is installed and enabled, mk: Препознавањето лица е инсталирано и овозможено, supports: true, era: after}
+    - {source: nextcloud, id: recognize:Face recognition, en: Face recognition, mk: Препознавање на ликови, supports: false, era: after}
+    - {source: academic, id: uklo:9088:p74:face-recognition, mk: препознавање на лица, supports: false, note: 'Настески 2018, doctoral thesis, PDF p. 74', era: before, date: '2018'}
+    - {source: academic, id: ukim:19029:np:face-recognition, mk: препознавање на лица, supports: false, note: 'Бахтовски 2017, doctoral thesis', era: before, date: '2017'}
+  examples:
+    - {en: Facial recognition, mk: Препознавање лица, where: title}
+  see: [face-detection, person]
+  decided: null
+
+- id: object-recognition
+  en: object recognition
+  pos: noun
+  definition: >-
+    Finding and naming things in a photo.
+  mk: препознавање објекти
+  forms: {gender: n, definite: препознавањето објекти}
+  status: proposed
+  confidence: low
+  reason: >-
+    No precedent for the full term was found, so this is a judgement. It is built like препознавање
+    лица, and објект is the word for "object" in Microsoft and Google. For "object detection" use
+    откривање објекти.
+  rejected:
+    - {term: препознавање предмети, level: avoid, why: Good for things only; animals and scenes are not предмети.}
+  precedents:
+    - {source: microsoft-terminology, id: '46861_2638683_2644213', en: object, mk: објект, supports: true, note: Supports the noun only., era: before}
+  examples:
+    - {en: Object recognition, mk: Препознавање објекти, where: title}
+  see: [face-recognition]
+  decided: null
+
+- id: ocr
+  en: OCR
+  pos: noun
+  definition: >-
+    Reading text from an image. In full, optical character recognition.
+  mk: OCR
+  keep_english: true
+  forms: {with_noun: 'OCR-модел, OCR-податоци'}
+  status: proposed
+  confidence: low
+  reason: >-
+    Technical users know the acronym. Older evidence is thin: 5 strings from 2 projects keep it in
+    Latin script. Spell it out once with Microsoft's and KDE's phrase оптичко препознавање знаци.
+  rejected:
+    - {term: ОЦР, level: avoid, why: Microsoft writes the acronym in Cyrillic; not recognised by most users.}
+    - {term: ОПЗ, level: avoid, why: 'Old KDE, from the Macedonian phrase; never spread.'}
+  precedents:
+    - {source: paperless-ngx, id: Remote OCR, en: Remote OCR, mk: Оддалечен OCR, supports: true, era: after}
+    - {source: microsoft-terminology, id: '3702_86682_441802', en: optical character recognition, mk: оптичко препознавање знаци, supports: true, note: The full form., era: before}
+    - {source: microsoft-terminology, id: '3702_86681_1371444', en: OCR, mk: ОЦР, supports: false, era: before}
+  examples:
+    - {en: Text recognition (OCR), mk: Препознавање текст (OCR), where: title}
+  see: [object-recognition]
+  decided: null
+
+- id: map
+  en: map
+  pos: noun
+  definition: >-
+    A drawing of an area on which places or photos are shown.
+  mk: мапа
+  forms: {gender: f, plural: мапи, definite: мапата}
+  context: >-
+    The map of a website is мапа на сајтот, and nobody argues about that one. A bus ticket, a bank card
+    and a playing card are карта.
+  status: disputed
+  confidence: medium
+  reason: >-
+    Both words are correct: the dictionaries explain each by the other, and no linguist was found who
+    objects to either. So the choice rests on use and on clarity. мапа is what people write when they
+    write Macedonian themselves, on websites, in forums and in the summaries of theses, and on a screen
+    it has one meaning, while карта is also a ticket, a bank card and a playing card. For карта: it
+    comes first in the dictionary of Мургоски, and Google, OpenStreetMap and Wikimedia use it, so many
+    people see it in the maps they open most. Software as a whole is about even.
+  evidence:
+    counted: '2026-12-28'
+    by_kind:
+      - kind: norm
+        finding: >-
+          The official dictionary explains карта by мапа and мапа by карта. The one at drmj.eu explains мапа
+          as географска карта. Мургоски gives карта first and мапа second.
+        sources: [makedonski-gov, drmj, murgoski]
+      - kind: linguist
+        finding: >-
+          No linguist takes a side. A handbook for journalists (Героски 2009) replaces карта by мапа in
+          geography; an editor of Wikipedia (2010) called мапа an anglicism.
+        sources: [geroski-2009, wikipedia-mk-debates]
+      - kind: official
+        finding: >-
+          The 2009 government list has мапа in character map, document map and memory map, and nothing on
+          geographic maps. Five institutions write мапа and one карта, but three of the five mean the map of a
+          site.
+        sources: [mio-poimnik-2009, public-services]
+      - kind: school
+        finding: >-
+          Few cases, about even.
+        sources: [school-books]
+      - kind: academic
+        finding: >-
+          Teachers: карта 6, мапа 7. Summaries of theses: карта in 1 work, мапа in 27.
+        sources: [finki-teaching]
+      - kind: software
+        finding: >-
+          All senses, with memory maps and image maps: мапа 174 strings in 17 projects, карта 129 strings in 7
+          projects. Geographic maps only, sorted by hand: мапа about 62 strings in 10 projects (Microsoft,
+          GNOME, Nextcloud, Signal, Kodi), карта about 121 in 7 (Android, Chrome, OpenStreetMap, Wikimedia).
+          KDE has both.
+      - kind: local
+        finding: >-
+          мапа 24 voices, карта 1, not counting 48 site maps, which are all мапа.
+        sources: [site-interfaces-2022]
+      - kind: media
+        finding: >-
+          мапа on 4 sites, карта on none.
+        sources: [it-media]
+      - kind: web
+        finding: >-
+          мапа 852 documents on 295 sites, карта 157 on 91. In pages from before 2018 it is 86 sites to 21.
+        sources: [webcorpus]
+      - kind: forums
+        finding: >-
+          мапа 39 writers and карта 8 in one sample, 36 and 2 in the other.
+        sources: [macedonian-forums]
+      - kind: translation
+        finding: >-
+          мапа : карта in lines is 69 : 51 in SETimes, 53 : 11 in TED, 110 : 17 in Global Voices and 176 : 108
+          on websites.
+        sources: [setimes, ted2020, globalvoices, macocu]
+  rejected:
+    - {term: карта, level: avoid, why: 'Equally correct, and the word of Google, OpenStreetMap and Wikimedia. If a product already uses it throughout, keep it. Not chosen because it also means a ticket and a card.'}
+  precedents:
+    - {source: microsoft-terminology, id: '25102_1629246_1832273', en: Maps, mk: Мапи, supports: true, era: before}
+    - {source: signal-android, id: PlacePickerActivity_title, en: Map, mk: Мапа, supports: true, era: before, date: '2022-11-30'}
+    - {source: nextcloud, id: 'maps:Maps', en: Maps, mk: Мапи, supports: true, era: before, date: '2022-11-30'}
+    - {source: academic, id: 'ukim:16738:p35:map-(geographic)', en: map (geographic), mk: мапа, supports: true, era: before, date: '2020', note: 'Панев 2020, doctoral thesis, PDF p. 35'}
+    - {source: academic, id: 'ugd:13871:p80:map-(geographic)', en: map (geographic), mk: мапа, supports: true, era: before, date: '2015', note: 'Ѓеоргиевски 2015, master thesis, PDF p. 80'}
+    - {source: foss-glossary-2010, id: term, en: map, mk: 'мапа, карта', supports: true, era: before, date: 2010-08}
+    - {source: chromium-ios, id: IDS_IOS_WHATS_NEW_MINI_MAPS_SCREENSHOT_TEXT_MAPS, en: Maps, mk: Карти, supports: false, era: before, date: '2020-02-03'}
+    - {source: openstreetmap-website, id: geocoder.search_osm_nominatim.prefix.information.map, en: Map, mk: Карта, supports: false, era: before, date: '2022-11-30'}
+    - {source: academic, id: 'ukim:17565:p111:map-(geographic)', en: map (geographic), mk: карта, supports: false, era: before, date: '2012', note: 'Ачкоски 2012, doctoral thesis, PDF p. 111'}
+    - {source: academic, id: 'ukim:17563:p120:map-(geographic)', en: map (geographic), mk: карта, supports: false, era: before, date: '2019', note: 'Јанчески 2019, doctoral thesis, PDF p. 120'}
+  examples:
+    - {en: Show on map, mk: Прикажи на мапата, where: button}
+    - {en: Map settings, mk: Поставки за мапата, where: title}
+  see: [location, place]
+  decided: null
+
+- id: location
+  en: location
+  pos: noun
+  definition: >-
+    Where a photo was taken or where a device is.
+  mk: локација
+  forms: {gender: f, plural: локации, definite: локацијата}
+  status: proposed
+  confidence: high
+  reason: >-
+    Google, Microsoft and the government dictionary agree: 29 of the 33 projects that have the word
+    use it.
+  rejected:
+    - {term: местоположба, level: avoid, why: Native and exact; long. Used by the Wikimedia and OpenStreetMap projects.}
+    - {term: место, level: avoid, why: 'Kept for "place".'}
+  precedents:
+    - {source: mio-poimnik-2009, id: term, en: location, mk: локација, supports: true, era: before, date: '2009-09'}
+    - {source: microsoft-terminology, id: '13646_233165_2687712', en: location, mk: локација, supports: true, era: before}
+    - {source: aosp-permissioncontroller, id: PermissionController:privdash_label_location, en: Location, mk: Локација, supports: true, era: before, date: '2022-08'}
+  examples:
+    - {en: Edit location, mk: Уреди ја локацијата, where: button}
+    - {en: No location, mk: Нема локација, where: label}
+  see: [place, map]
+  decided: null
+
+- id: place
+  en: place
+  pos: noun
+  definition: >-
+    A named town, sight or area by which photos are grouped.
+  mk: место
+  forms: {gender: n, plural: места, definite: местото}
+  status: proposed
+  confidence: high
+  reason: >-
+    Google and Microsoft both have it. It differs from локација, which is the exact position.
+  rejected:
+    - {term: локација, level: avoid, why: "Loses the difference between a named place and coordinates."}
+  precedents:
+    - {source: chromium-desktop, id: "IDS_NTP_WALLPAPER_SEARCH_CATEGORY_PLACES", en: Places, mk: Места, supports: true, era: after}
+    - {source: microsoft-terminology, id: "50138_2835571_2840503", en: place, mk: место, supports: true, era: before}
+    - {source: mate, id: "caja:po/mk.po", en: Places, mk: Локации, supports: false, era: before, date: '2021-09'}
+  examples:
+    - {en: Places, mk: Места, where: title}
+  see: [location]
+  decided: null
+
+- id: stack.noun
+  en: stack
+  pos: noun
+  definition: >-
+    Several similar photos shown as one, for example a burst.
+  mk: куп
+  forms: {gender: m, plural: купови, definite: купот, count: купа}
+  status: reviewed
+  confidence: medium
+  reason: >-
+    A pile of photos lying on top of each other is exactly what the user sees. Microsoft uses
+    the diminutive купче for the same feature in its Photos app, so the image has a professional
+    precedent; куп is the plain form.
+  rejected:
+    - {term: купче, level: avoid, why: "Microsoft. Same root, needlessly small."}
+    - {term: група, level: avoid, why: "Clear, but collides with every other kind of group."}
+    - {term: стек, level: error, why: "The programming data structure."}
+    - {term: магацин, level: error, why: "Old computing term for the same structure."}
+  precedents:
+    - {source: microsoft-terminology, id: "37049_2106698_2179111", en: stack, mk: купче, supports: true, note: "Same root; the definition is about groups of similar photos.", era: before}
+    - {source: foss-glossary-2010, id: "term", en: stack, mk: "магацин (?)", supports: false, note: "The programming sense.", era: before, date: '2010-08'}
+  examples:
+    - {en: "{count} photos in the stack", mk: "{count} фотографии во купот", where: label}
+  see: [stack.verb, unstack.verb]
+  decided: {by: Martin, "on": 2026-12-28}
+
+- id: stack.verb
+  en: stack
+  pos: verb
+  definition: >-
+    To put several photos into one stack.
+  mk: стави во куп
+  forms: {imperfective: става во куп, user_form: ставете во куп, noun: ставање во куп, participle: ставен во куп}
+  status: reviewed
+  confidence: low
+  reason: >-
+    Uses the noun, so the button and the result carry the same word. No source has this phrase, so
+    it is a judgement; Microsoft's verb is нареди, which also means "arrange" and "order".
+  rejected:
+    - {term: нареди, level: avoid, why: Microsoft. Without context it does not say that photos disappear into one pile.}
+    - {term: подреди, level: error, why: Sort. Nextcloud has it for stacking.}
+    - {term: натрупај, level: avoid, why: To heap up; sounds untidy.}
+  precedents:
+    - {source: microsoft-terminology, id: '37048_2106697_2179110', en: stack, mk: нареди, supports: false, era: before}
+    - {source: nextcloud, id: memories:Stack RAW files with same name, en: Stack RAW files with same name, mk: Подреди RAW датотеки со исто име, supports: false, era: after}
+  examples:
+    - {en: Stack, mk: Стави во куп, where: button}
+  see: [stack.noun, unstack.verb]
+  decided: {by: Martin, "on": 2026-12-28}
+
+- id: unstack.verb
+  en: unstack
+  pos: verb
+  definition: >-
+    To take photos out of a stack so that each is shown separately.
+  mk: растури го купот
+  forms: {imperative: растури го купот, user_form: растурете го купот, noun: растурање на купот, participle: растурен}
+  status: disputed
+  confidence: low
+  reason: >-
+    The button breaks up the whole pile, and растури says that. The only older precedent is
+    Microsoft's bare растури. The object must stay, because растури alone sounds like damage. The
+    other side: извади од куп is the exact opposite of стави во куп and sounds milder, but it says
+    that one photo is taken out. For that action write Отстрани од купот.
+  rejected:
+    - {term: извади од куп, level: avoid, why: 'Milder, but names one photo leaving the pile. Fits "remove from stack".'}
+    - {term: растури, level: avoid, why: Microsoft. Without an object it sounds like damage.}
+  precedents:
+    - {source: microsoft-terminology, id: '37050_2106699_2179831', en: unstack, mk: растури, supports: true, era: before}
+  examples:
+    - {en: Unstack, mk: Растури го купот, where: button}
+  see: [stack.verb, stack.noun]
+  decided: null
+
+- id: cast.verb
+  en: cast
+  pos: verb
+  definition: >-
+    To play media from this device on a TV or speaker.
+  mk: емитувај
+  forms: {imperfective: емитува, user_form: емитувајте, noun: емитување, participle: емитуван}
+  context: >-
+    The product name Google Cast stays in English.
+  status: proposed
+  confidence: high
+  reason: >-
+    Google, which made the feature, and Microsoft both use it: 56 older strings, nearly all from
+    Google. Name the target with на: Емитувај на телевизор.
+  rejected:
+    - {term: пренеси, level: avoid, why: Kept for transfer.}
+    - {term: проектирај, level: avoid, why: Jellyfin; suggests a projector.}
+    - {term: кастирај, level: error, why: 'Slang, copied from English.'}
+  precedents:
+    - {source: microsoft-terminology, id: '23584_2328433_2334345', en: cast, mk: емитувај, supports: true, era: before}
+    - {source: chromium-chromeos, id: IDS_ASH_GLOBAL_MEDIA_CONTROLS_CAST_LIST_HEADER, en: Cast to, mk: Емитувај на, supports: true, era: after}
+    - {source: microsoft-terminology, id: '23601_2328434_1643870', en: Cast to Device, mk: Пушти на, supports: false, era: before}
+  examples:
+    - {en: Cast, mk: Емитувај, where: button}
+    - {en: 'Casting to {device}', mk: 'Се емитува на {device}', where: message}
+  see: [play]
+  decided: null
+
+- id: fullscreen
+  en: full screen
+  pos: noun
+  definition: >-
+    A view that fills the whole screen.
+  mk: цел екран
+  forms: {gender: m, definite: целиот екран}
+  status: proposed
+  confidence: high
+  reason: >-
+    23 of the 25 projects that have the term use it. With a verb use на: Прикажи на цел екран.
+  rejected:
+    - {term: целосен екран, level: avoid, why: 'Correct, only rare.'}
+  precedents:
+    - {source: mio-poimnik-2009, id: term, en: full screen, mk: цел екран, supports: true, era: before, date: '2009-09'}
+    - {source: aosp-frameworks-other, id: libs/WindowManager/Shell:fullscreen_text, en: Fullscreen, mk: Цел екран, supports: true, era: after}
+    - {source: mozilla-terminology, id: c841, en: full screen, mk: цел екран, supports: true, era: after}
+  examples:
+    - {en: Exit full screen, mk: Излези од цел екран, where: button}
+  see: [slideshow]
+  decided: null

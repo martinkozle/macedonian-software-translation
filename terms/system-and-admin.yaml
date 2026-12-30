@@ -1,0 +1,2750 @@
+# Servers, networks, jobs, configuration, extensions, versions and other administration terms.
+# Reasons that start with "Rule:" state whether a term is kept in English, transliterated or translated.
+# Precedent sources are keys in sources.yaml; "note" gives the English string when it differs from the entry.
+# Counts in reasons are strings in the collected texts (not published) on 2026-12-28, without sources of unknown origin.
+
+- id: server
+  en: server
+  pos: noun
+  definition: >-
+    A computer or program that provides data or services to other programs.
+  mk: сервер
+  forms: {gender: m, plural: сервери, definite: серверот}
+  status: proposed
+  confidence: high
+  reason: >-
+    Rule: transliterated. The orthography lists сервер among the ordinary IT words, and 32 of the 34
+    projects that have the word use it, Google and Microsoft among them; only the MediaWiki family
+    mostly says опслужувач. Academic works have сервер.
+  rejected:
+    - {term: опслужувач, level: avoid, why: A coined word that administrators do not use. It lives on in Wikipedia.}
+  precedents:
+    - {source: aosp-settings, id: apn_server, mk: Сервер, supports: true, era: before, date: '2016-11'}
+    - {source: microsoft-terminology, id: '13683_110861_1372439', mk: сервер, supports: true, era: before}
+    - {source: foss-glossary-2010, id: server, mk: сервер, supports: true, era: before, date: '2010-08'}
+    - {source: mio-poimnik-2009, id: server, mk: 'сервер, опслужувач', supports: true, era: before, date: '2009-09'}
+    - {source: academic, id: ukim:17555:p111:server, mk: сервер, supports: true, note: 'Ајановски 2013, doctoral thesis, PDF p. 111', era: before, date: '2013'}
+  examples:
+    - {en: The server is unavailable., mk: Серверот е недостапен., where: message}
+    - {en: Server address, mk: Адреса на серверот, where: label}
+  see: [client, host]
+  decided: null
+
+- id: client
+  en: client
+  pos: noun
+  definition: A program or device that uses the services of a server.
+  mk: клиент
+  forms: {gender: m, plural: клиенти, definite: клиентот}
+  status: proposed
+  confidence: high
+  reason: >-
+    Rule: international word, adapted. No rival.
+  precedents:
+    - {source: microsoft-terminology, id: '728_483_441123', mk: клиент, supports: true, era: before}
+    - {source: mio-poimnik-2009, id: client, mk: клиент, supports: true, era: before, date: '2009-09'}
+    - {source: foss-glossary-2010, id: client, mk: клиент, supports: true, era: before, date: '2010-08'}
+  examples:
+    - {en: Client version, mk: Верзија на клиентот, where: label}
+  see: [server]
+  decided: null
+
+- id: host
+  en: host
+  pos: noun
+  definition: >-
+    A computer on a network, named by its address or host name.
+  mk: хост
+  forms: {gender: m, plural: хостови, definite: хостот}
+  status: disputed
+  confidence: medium
+  reason: >-
+    Rule: transliterated, because administrators recognise хост at once. Professional sources split:
+    Microsoft, the 2009 government list and part of Chrome say домаќин, while Chrome's proxy
+    settings and Android's host name say хост. Before December 2022 хост is in 182 strings from 14
+    projects and домаќин in 67 from 14. Thirteen academic works from 2010 to 2021 have хост and
+    three домаќин. The older word also reads as the host of a meeting.
+  evidence:
+    counted: '2026-12-28'
+    by_kind:
+      - kind: academic
+        finding: >-
+          Theses: хост 13 works, домаќин 3. Teachers of networking use both: домаќин leads in the
+          exercises and in one course, хост in two others.
+        sources: [academic, finki-teaching]
+      - kind: software
+        finding: >-
+          хост 182 strings in 14 projects, домаќин 67 strings in 14 projects.
+      - kind: web
+        finding: >-
+          In all senses, people included: домаќин 131 documents on 80 sites, хост 66 on 32.
+        sources: [webcorpus]
+  rejected:
+    - {term: домаќин, level: avoid, why: The older translation. Keep it for the person who hosts a call or an event.}
+    - {term: сервер, level: avoid, why: A host need not be a server.}
+  precedents:
+    - {source: chromium-chromeos, id: IDS_SETTINGS_INTERNET_NETWORK_PROXY_SOCKS_HOST, mk: Хост на SOCKS, supports: true, note: 'English: SOCKS Host', era: before, date: '2020-02'}
+    - {source: chromium-chromeos, id: IDS_ONC_VPN_OPENVPN_EXTRA_HOSTS, mk: Дополнителни хостови, supports: true, note: 'English: Extra hosts', era: before, date: '2020-02'}
+    - {source: moodle, id: auth_imap:auth_imaphost_key, mk: Хост, supports: true, era: before, date: '2012-10'}
+    - {source: chromium-android, id: IDS_HISTORY_HOST_FILTER_CHIP_TEXT, mk: Домаќин, supports: false, era: before, date: '2020-02'}
+    - {source: mio-poimnik-2009, id: host, mk: домаќин, supports: false, era: before, date: '2009-09'}
+    - {source: foss-glossary-2010, id: host, mk: 'сервер, компјутер, хост, домаќин', supports: true, era: before, date: '2010-08'}
+    - {source: academic, id: uklo:9085:p68:host, mk: хост, supports: true, note: 'Јанкуловски 2017, doctoral thesis, PDF p. 68', era: before, date: '2017'}
+    - {source: academic, id: ugd:10354:p38:host, mk: хост, supports: true, note: 'Панајотов 2013, master thesis, PDF p. 38', era: before, date: '2013'}
+    - {source: academic, id: ukim:16223:p98:host, mk: домаќин, supports: false, note: 'Мицкоски 2021, doctoral thesis, PDF p. 98', era: before, date: '2021'}
+  examples:
+    - {en: Host and port, mk: Хост и порта, where: label}
+    - {en: Could not find the host., mk: Не може да се најде хостот., where: message}
+  see: [hostname, server, port]
+  decided: null
+
+- id: hostname
+  en: host name
+  pos: noun
+  definition: >-
+    The name by which a computer is known on a network.
+  mk: име на хост
+  forms: {gender: n, plural: имиња на хостови, definite: името на хостот}
+  status: proposed
+  confidence: high
+  reason: >-
+    Follows хост. Chrome uses exactly this.
+  rejected:
+    - {term: име на домаќин, level: avoid, why: Follows домаќин; see host.}
+  precedents:
+    - {source: aosp-settings, id: private_dns_title, mk: Име на хост, supports: true, note: 'English: Hostname', era: after}
+    - {source: debian-installer, id: packages/po/sublevel1/mk.po, mk: 'Име на хост:', supports: true, note: 'English: Hostname:', era: before, date: '2022-11'}
+    - {source: microsoft-terminology, id: '3557_2103498_2305566', mk: име на домаќин, supports: false, note: 'English: hostname', era: before}
+  examples:
+    - {en: Enter the host name., mk: Внесете го името на хостот., where: message}
+  see: [host, domain]
+  decided: null
+
+- id: port
+  en: port
+  pos: noun
+  definition: >-
+    A numbered end point for network connections on one computer.
+  mk: порта
+  forms: {gender: f, plural: порти, definite: портата, after_number: порта 8080}
+  status: proposed
+  confidence: high
+  reason: >-
+    Google, Microsoft and the government list have the feminine порта, and so do 25 of the 28
+    projects that have the word.
+  rejected:
+    - {term: порт, level: avoid, why: The masculine form appears in a few projects and in speech.}
+    - {term: приклучок, level: error, why: 'A physical connector, such as a USB socket. The sources of KDE also use it for "plugin".'}
+  precedents:
+    - {source: aosp-settings, id: apn_http_port, mk: Порта, supports: true, era: before, date: '2022-08'}
+    - {source: microsoft-terminology, id: '18941_651347_1465470', mk: порта, supports: true, era: before}
+    - {source: mio-poimnik-2009, id: port, mk: порта, supports: true, era: before, date: '2009-09'}
+  examples:
+    - {en: Port 443 is already in use., mk: Портата 443 веќе се користи., where: message}
+  see: [host]
+  decided: null
+
+- id: address
+  en: address
+  pos: noun
+  definition: A string that says where something can be reached on a network.
+  mk: адреса
+  forms: {gender: f, plural: адреси, definite: адресата}
+  status: proposed
+  confidence: high
+  reason: >-
+    The ordinary word. Say which address is meant when there may be doubt: IP-адреса, адреса на
+    серверот.
+  precedents:
+    - {source: chromium-desktop, id: IDS_HISTORY_CRITICAL_ACTION_FORM_FILL_TYPE_ADDRESS, mk: Адреса, supports: true, era: before, date: '2020-02'}
+    - {source: chromium-chromeos, id: IDS_SETTINGS_PRINTING_CUPS_PRINTER_ADVANCED_ADDRESS, mk: Адреса, supports: true, era: before, date: '2020-02'}
+  examples:
+    - {en: Server address, mk: Адреса на серверот, where: label}
+  see: [ip-address, url]
+  decided: null
+
+- id: ip-address
+  en: IP address
+  pos: noun
+  definition: The number that identifies a device on a network.
+  mk: IP-адреса
+  forms: {gender: f, plural: IP-адреси, definite: IP-адресата}
+  status: proposed
+  confidence: high
+  reason: >-
+    Rule: Latin acronym, hyphen, Macedonian noun. The orthography gives this very example and allows
+    both IP and ИП. Google uses Latin, Microsoft Cyrillic.
+  rejected:
+    - {term: ИП-адреса, level: avoid, why: Correct by the orthography; we keep all acronyms in Latin.}
+    - {term: IP адреса, level: avoid, why: Missing hyphen.}
+  precedents:
+    - {source: openstreetmap-website, id: users.lists.show.ip_address, mk: IP-адреса, supports: true, era: after}
+    - {source: aosp-settingslib, id: 'packages/SettingsLib:adb_wireless_ip_addr_preference_title', mk: IP-адреса и порта, supports: true, note: 'English: IP address & Port', era: before, date: '2022-09'}
+    - {source: microsoft-terminology, id: '892_2455_1371365', mk: ИП-адреса, supports: false, era: before}
+    - {source: moodle, id: 'mnet:ipaddress', mk: IP адреса, supports: false, note: no hyphen, era: before, date: '2012-10'}
+  examples:
+    - {en: Your IP address has been blocked., mk: Вашата IP-адреса е блокирана., where: message}
+  see: [address, url]
+  decided: null
+
+- id: domain
+  en: domain
+  pos: noun
+  definition: A named part of the internet, such as example.com.
+  mk: домен
+  forms: {gender: m, plural: домени, definite: доменот}
+  status: proposed
+  confidence: high
+  reason: >-
+    Rule: international word. No rival of weight.
+  rejected:
+    - {term: домејн, level: error, why: Copies the English pronunciation.}
+  precedents:
+    - {source: aosp-settings, id: wifi_eap_domain, mk: Домен, supports: true, era: before, date: '2016-11'}
+    - {source: microsoft-terminology, id: '10984_47577_1832201', mk: домен, supports: true, era: before}
+    - {source: mio-poimnik-2009, id: domain, mk: домен, supports: true, era: before, date: '2009-09'}
+    - {source: microsoft-terminology, id: '4803_47660_2305518', mk: име на домен, supports: true, note: 'English: domain name', era: before}
+  examples:
+    - {en: Allowed domains, mk: Дозволени домени, where: label}
+  see: [hostname]
+  decided: null
+
+- id: network
+  en: network
+  pos: noun
+  definition: Computers and devices connected to each other.
+  mk: мрежа
+  forms: {gender: f, plural: мрежи, definite: мрежата}
+  status: proposed
+  confidence: high
+  reason: >-
+    The ordinary word, with adjective мрежен (мрежна врска). It also means "grid", so avoid it for a
+    grid of pictures on the same screen.
+  precedents:
+    - {source: aosp-settings, id: status_operator, mk: Мрежа, supports: true, era: before, date: '2016-11'}
+    - {source: chromium-desktop, id: IDS_TASK_MANAGER_NET_COLUMN, mk: Мрежа, supports: true, era: before, date: '2020-02'}
+  examples:
+    - {en: No network connection, mk: Нема мрежна врска, where: message}
+  see: [connection]
+  decided: null
+
+- id: connection
+  en: connection
+  pos: noun
+  definition: A working link between two devices or programs.
+  mk: врска
+  forms: {gender: f, plural: врски, definite: врската, verb: 'поврзи (поврзете, поврзува)', state: поврзан, opposite: прекини ја врската}
+  status: proposed
+  confidence: high
+  reason: >-
+    врска for the state (има врска, врската е прекината) and поврзување for the act of connecting.
+    This is one reason why "link" (hyperlink) is better as линк: врска is then free.
+  rejected:
+    - {term: конекција, level: avoid, why: An unneeded loan.}
+  precedents:
+    - {source: chromium-chromeos, id: IDS_NETWORK_DIAGNOSTICS_CONNECTION_GROUP, mk: Врска, supports: true, era: before, date: '2020-02'}
+    - {source: chromium-ios, id: IDS_IOS_PAGE_INFO_CONNECTION, mk: Врска, supports: true, era: before, date: '2020-02'}
+    - {source: wordpress-glossary, id: connection (noun), mk: врска, supports: true, era: before, date: '2020-11'}
+    - {source: mio-poimnik-2009, id: connection, mk: 'поврзување, врска', supports: true, era: before, date: '2009-09'}
+  examples:
+    - {en: Connection lost, mk: Врската е прекината, where: message}
+    - {en: Test connection, mk: Провери ја врската, where: button}
+  see: [network]
+  decided: null
+
+- id: proxy
+  en: proxy
+  pos: noun
+  definition: A server that passes requests on between a client and another server.
+  mk: прокси
+  forms: {gender: n, plural: use прокси-сервери, definite: проксито (or прокси-серверот)}
+  status: proposed
+  confidence: high
+  reason: >-
+    Rule: transliterated. Google and Microsoft write прокси. Use прокси-сервер where a plural or a
+    clear ending is needed.
+  rejected:
+    - {term: посредник, level: avoid, why: 'Mozilla. A correct description, but not the word in network settings on phones.'}
+    - {term: полномошник, level: avoid, why: Old Mozilla translation; it means a legal proxy.}
+  precedents:
+    - {source: aosp-settings, id: proxy_settings_title, mk: Прокси, supports: true, era: before, date: '2016-11'}
+    - {source: microsoft-terminology, id: '16231_95688_1832328', mk: прокси, supports: true, era: before}
+    - {source: microsoft-terminology, id: '62_3160_441185', mk: прокси-сервер, supports: true, note: 'English: proxy server', era: before}
+    - {source: foss-glossary-2010, id: proxy, mk: 'полномошник(Mozilla), прокси (посредник)(KDE), прокси(Windows)', supports: true, era: before, date: '2010-08'}
+    - {source: mozilla-terminology, id: c852, mk: посреднички сервер, supports: false, note: 'English: proxy server', era: after}
+  examples:
+    - {en: Trusted proxies, mk: Доверливи прокси-сервери, where: label}
+  see: [server]
+  decided: null
+
+- id: endpoint
+  en: endpoint
+  pos: noun
+  definition: >-
+    An address at which a service accepts requests.
+  mk: крајна точка
+  forms: {gender: f, plural: крајни точки, definite: крајната точка}
+  status: proposed
+  confidence: high
+  reason: >-
+    Rule: translated. The literal translation is used by Chrome, Microsoft and 8 projects in all,
+    and by two academic works.
+  rejected:
+    - {term: ендпоинт, level: avoid, why: Developer jargon.}
+  precedents:
+    - {source: chromium-chromeos, id: IDS_ONC_VPN_WIREGUARD_ENDPOINT, mk: Крајна точка, supports: true, era: before, date: '2022-11'}
+    - {source: nextcloud, id: serverinfo:Endpoint URL, mk: URL на крајната точка, supports: true, note: 'English: Endpoint URL', era: after}
+    - {source: firefox, id: aiFeatures.ftl:smart-window-model-custom-url.label, mk: Крајна точка на моделот, supports: true, note: 'English: Model endpoint', era: after}
+    - {source: academic, id: ukim:17562:p77:endpoint, mk: крајна точка, supports: true, note: 'Гаврилов 2017, doctoral thesis, PDF p. 77', era: before, date: '2017'}
+    - {source: academic, id: ukim:16740:p75:endpoint, mk: крајна точка, supports: true, note: 'Китанов 2018, doctoral thesis, PDF p. 75', era: before, date: '2018'}
+  examples:
+    - {en: Endpoint URL, mk: URL-адреса на крајната точка, where: label}
+  see: [api, url]
+  decided: null
+
+- id: webhook
+  en: webhook
+  pos: noun
+  definition: >-
+    A request that one system sends to another by itself when something happens.
+  mk: webhook
+  keep_english: true
+  forms: {gender: m, note: 'not inflected; put the ending on a noun beside it: webhook-повикот, webhook-адресата'}
+  status: proposed
+  confidence: low
+  reason: >-
+    Rule: kept in English. There is no Macedonian word that administrators would recognise. This is
+    a judgement: the only older rendering is Microsoft's повратен сигнал од веб. Nobody would search
+    for that phrase.
+  rejected:
+    - {term: повратен сигнал од веб, level: avoid, why: 'Describes a callback, but hides the name of the technology.'}
+    - {term: вебхук, level: avoid, why: 'Transliteration is possible, but no source in the corpus uses it.'}
+  precedents:
+    - {source: home-assistant, id: frontend:ui.panel.config.automation.editor.triggers.type.webhook.webhook_settings, mk: Поставки за Webhook, supports: true, note: 'English: Webhook settings', era: after}
+    - {source: paperless-ngx, id: webhook url, mk: URL на webhook, supports: true, note: 'English: webhook url', era: after}
+    - {source: microsoft-terminology, id: '42091_2381832_2514701', mk: повратен сигнал од веб, supports: false, era: before}
+  examples:
+    - {en: Send a webhook, mk: Испрати webhook, where: button}
+  see: [trigger, api]
+  decided: null
+
+- id: api
+  en: API
+  pos: noun
+  definition: >-
+    A defined way for programs to use the functions of another program.
+  mk: API
+  keep_english: true
+  forms: {gender: n, note: 'not inflected; put the ending on a noun: API-повикот, API-клучот'}
+  status: reviewed
+  confidence: high
+  reason: >-
+    Rule: acronyms stay in Latin script. 15 of the 15 projects that have it write API. Microsoft
+    writes АПИ but keeps "REST API", which shows how the Cyrillic form breaks in compounds.
+  rejected:
+    - {term: АПИ, level: avoid, why: Microsoft; allowed by the orthography.}
+    - {term: приложник, level: avoid, why: A coined word known only in MediaWiki.}
+  precedents:
+    - {source: microsoft-terminology, id: '37459_2138003_2687731', mk: REST API, supports: true, note: 'English: REST API', era: before}
+    - {source: chromium-desktop, id: IDS_EXTENSIONS_ACTIVITY_ARGUMENTS_HEADING, mk: Аргументи за функцијата API, supports: true, note: 'English: API function arguments', era: before, date: '2020-02'}
+    - {source: home-assistant, id: frontend:ui.panel.config.apps.dashboard.capability.label.auth, mk: API за авторизација, supports: true, note: 'English: Auth API', era: after}
+    - {source: microsoft-terminology, id: '1124_49642_1371375', mk: АПИ, supports: false, era: before}
+    - {source: mediawiki-core, id: version-api, mk: Приложник, supports: false, era: before, date: '2022-11'}
+  examples:
+    - {en: API documentation, mk: Документација за API, where: title}
+  see: [api-key, endpoint]
+  decided: {by: Martin, "on": 2026-12-28}
+
+- id: url
+  en: URL
+  pos: noun
+  definition: >-
+    The full address of a page or resource on the web.
+  mk: URL-адреса
+  forms: {gender: f, plural: URL-адреси, definite: URL-адресата}
+  status: reviewed
+  confidence: high
+  reason: >-
+    Rule: Latin acronym, hyphen, Macedonian noun, which gives it a gender and an ending. A bare URL
+    is fine in a narrow label.
+  rejected:
+    - {term: УРЛ, level: avoid, why: Microsoft; not used in browsers.}
+    - {term: URL адреса, level: avoid, why: Missing hyphen.}
+  precedents:
+    - {source: chromium-desktop, id: IDS_AX_ROLE_URL, mk: URL, supports: true, era: before, date: '2020-02'}
+    - {source: home-assistant, id: update:entity_component._.state_attributes.release_url.name, mk: URL-адреса на изданието, supports: true, note: 'English: Release URL', era: after}
+    - {source: microsoft-terminology, id: '14888_125492_1371809', mk: УРЛ, supports: false, era: before}
+    - {source: microsoft-terminology, id: '14888_125492_1520163', mk: веб-адреса, supports: false, era: before}
+  examples:
+    - {en: Copy URL, mk: Копирај ја URL-адресата, where: button}
+    - {en: Enter a valid URL., mk: Внесете важечка URL-адреса., where: message}
+  see: [address, ip-address]
+  decided: {by: Martin, "on": 2026-12-28}
+
+- id: browser
+  en: browser
+  pos: noun
+  definition: >-
+    The program with which people open websites.
+  mk: прелистувач
+  forms: {gender: m, plural: прелистувачи, definite: прелистувачот}
+  context: >-
+    веб-прелистувач where it could be another kind of browser, such as a file browser.
+  status: disputed
+  confidence: high
+  reason: >-
+    It names what one does with pages, leads clearly in software, and leaves пребарувач free for a
+    search engine. For пребарувач: many people say it for the browser, about as many websites as say
+    прелистувач, and some teachers write it; but a text that has both a browser and a search engine then
+    becomes unclear.
+  evidence:
+    counted: '2026-12-28'
+    by_kind:
+      - kind: norm
+        finding: >-
+          drmj.eu has прегледувач, and no entry for прелистувач.
+        sources: [drmj]
+      - kind: linguist
+        finding: >-
+          Мицкоски (2009 and 2021): прелистувач, also прегледувач; пребарувач is a search engine.
+        sources: [academic]
+      - kind: official
+        finding: >-
+          The 2009 list: веб-прелистувач, веб-прегледувач. Public services: пребарувач 6, прелистувач 3.
+        sources: [mio-poimnik-2009, public-services]
+      - kind: school
+        finding: >-
+          веб-прелистувач 5 voices. пребарувач is the search engine there; one book once uses it for the
+          browser.
+        sources: [school-books]
+      - kind: books
+        finding: >-
+          пребарувач 8, прелистувач 3.
+        sources: [handbooks]
+      - kind: academic
+        finding: >-
+          Teachers and theses: пребарувач 16 voices, some of them for a search engine; прелистувач 15.
+        sources: [finki-teaching]
+      - kind: software
+        finding: >-
+          прелистувач 509 strings in 25 projects, пребарувач 42 strings in 15 projects, прегледувач 32 strings
+          in 8 projects.
+      - kind: local
+        finding: >-
+          прелистувач and пребарувач 12 sites each.
+        sources: [site-interfaces-2022]
+      - kind: web
+        finding: >-
+          прелистувач 1,112 documents on 163 sites, пребарувач 415 on 177, search engines partly included.
+        sources: [webcorpus]
+      - kind: forums
+        finding: >-
+          прелистувач 20 writers, браузер 17, пребарувач 14 in one sample; пребарувач 12, браузер 12,
+          прелистувач 2 in the other.
+        sources: [macedonian-forums]
+  rejected:
+    - {term: пребарувач, level: avoid, why: 'Widely said, but it is also the word for a search engine.'}
+    - {term: прегледувач, level: avoid, why: 'Microsoft and the government list. Correct; rarer, and also "viewer".'}
+    - {term: браузер, level: avoid, why: A loanword from speech.}
+  precedents:
+    - {source: chromium-android, id: IDS_NOTIFICATION_CATEGORY_BROWSER, en: Browser, mk: Прелистувач, supports: true, era: before, date: '2020-02-03'}
+    - {source: kde, id: kdepim/kmail@4.4.5, en: Browser, mk: Прелистувач, supports: true, era: before, date: '2007-02-28'}
+    - {source: mio-poimnik-2009, id: web browser, en: web browser, mk: 'веб-прелистувач, веб-прегледувач', supports: true, era: before, date: 2009-09}
+    - {source: academic, id: 'ukim:17582:p71:browser', mk: прелистувач, supports: true, era: before, date: '2021', note: 'Станков 2021, doctoral thesis, PDF p. 71'}
+    - {source: microsoft-terminology, id: '5712_131979_442049', mk: Веб-прегледувач, supports: false, era: before}
+    - {source: microsoft-terminology, id: '5712_131979_1883587', mk: пребарувач, supports: false, era: before}
+    - {source: academic, id: 'thesis:ug18998:browser', mk: веб пребарувач, supports: false, era: before, date: '2017', note: 'Master thesis, Штип 2017'}
+  examples:
+    - {en: Open in browser, mk: Отвори во прелистувач, where: menu item}
+  see: [tab.browser, website, extension]
+  decided: null
+
+- id: website
+  en: website
+  pos: noun
+  definition: >-
+    All the pages under one address.
+  mk: веб-сајт
+  forms: {gender: m, plural: веб-сајтови, definite: веб-сајтот, short: сајт}
+  context: >-
+    One page of it is a веб-страница.
+  status: disputed
+  confidence: medium
+  reason: >-
+    It keeps the whole apart from a single page, which веб-страница does not: many people use that word
+    for both. Google and WordPress have веб-сајт. For веб-локација: the 2009 government list and Microsoft
+    have it, Мицкоски asks for it, and it avoids the loanword; but it is rare outside software and
+    official lists, and локација is a place on a map. Usage goes against this choice. School books,
+    SETimes, TED and translated websites have веб-страница more often, most of them far more often, and of
+    the four words on Macedonian websites веб-сајт is the rarest. The short form сајт leads there. Only
+    Global Voices and the software counted here have веб-сајт more often.
+  evidence:
+    counted: '2026-12-28'
+    by_kind:
+      - kind: linguist
+        finding: >-
+          Мицкоски (2009, 2021 and 2024; the same voice as the 2009 list): веб-локација.
+        sources: [academic, mickoski-2024]
+      - kind: official
+        finding: >-
+          The 2009 list: веб-локација.
+        sources: [mio-poimnik-2009]
+      - kind: school
+        finding: >-
+          интернет-страница 6 voices, веб-страница 5, веб-сајт 3; many mean the whole site.
+        sources: [school-books]
+      - kind: software
+        finding: >-
+          веб-сајт 171 strings in 12 projects, веб-страница 97 strings in 12 projects, веб-страна 24 strings
+          in 10 projects, веб-локација or мрежно место 73 strings in 8 projects.
+      - kind: local
+        finding: >-
+          сајт 50 voices, веб-страница 28, веб-страна 25, веб-сајт 14.
+        sources: [site-interfaces-2022]
+      - kind: translation
+        finding: >-
+          веб-страница : веб-сајт in lines is 285 : 5 in SETimes, 38 : 10 in TED, 186 : 249 in Global
+          Voices and 1,404 : 192 on websites, single pages partly included. веб-локација has 49 in Global
+          Voices and 52 on websites.
+        sources: [setimes, ted2020, globalvoices, macocu]
+  rejected:
+    - {term: веб-локација, level: avoid, why: Microsoft and the government list; the word the linguist asks for. Rare outside software.}
+    - {term: веб-страница, level: avoid, why: 'Common for the whole site too, but needed for a single page.'}
+    - {term: мрежно место, level: avoid, why: 'Mozilla. A literal formation, not in use elsewhere.'}
+  precedents:
+    - {source: odoo, id: Website, en: Website, mk: Вебсајт, supports: true, era: before, date: '2016-06-08'}
+    - {source: jellyfin, id: 'web:ButtonWebsite', en: Website, mk: Вебсајт, supports: true, era: before, date: '2022-11-30'}
+    - {source: gnome, id: 'evolution:po/mk.po', en: Web Site, mk: Веб сајт, supports: true, era: before, date: '2011-12-12'}
+    - {source: mio-poimnik-2009, id: web site, en: web site, mk: веб-локација, supports: false, era: before, date: 2009-09}
+    - {source: microsoft-terminology, id: '1365_125954_442015', en: Web site, mk: Веб-локација, supports: false, era: before}
+    - {source: mickoski-2024, id: 'mick24:4:website', mk: веб-локација, supports: false, era: after, note: Expert opinion.}
+    - {source: firefox, id: 'permissions.ftl:permissions-site-name.label', en: Website, mk: Мрежно место, supports: false, era: before, date: '2022-11-23'}
+    - {source: wordpress, id: Website, en: Website, mk: Веб страница, supports: false, era: before, date: '2022-10-01'}
+  examples:
+    - {en: Visit website, mk: Посети го веб-сајтот, where: button}
+  see: [web-page, browser]
+  decided: null
+
+- id: web-page
+  en: web page
+  pos: noun
+  definition: >-
+    A single document that a browser shows.
+  mk: веб-страница
+  forms: {gender: f, plural: веб-страници, definite: веб-страницата, short: страница}
+  status: proposed
+  confidence: high
+  reason: >-
+    Microsoft and the 2009 government list with Мицкоски, who worked on it, agree, and it is in 149
+    strings in 11 projects. страна is a side, not a page.
+  rejected:
+    - {term: веб-страна, level: avoid, why: страна is a side; Мицкоски advises against it.}
+  precedents:
+    - {source: mio-poimnik-2009, id: web page, mk: веб-страница, supports: true, era: before, date: 2009-09}
+    - {source: microsoft-terminology, id: '6293_1060959_441198', en: webpage, mk: веб-страница, supports: true, era: before}
+    - {source: kde, id: kdepim/kaddressbook@4.4.5, en: 'Web page:', mk: 'Веб-страница:', supports: true, era: before, date: '2007-02-28'}
+    - {source: academic, id: 'mickoski2021:p53:web-page', mk: веб-страница, supports: true, era: before, date: '2021', note: 'Мицкоски 2021, doctoral thesis, PDF p. 53'}
+  examples:
+    - {en: This web page is not available., mk: Оваа веб-страница не е достапна., where: message}
+  see: [website]
+  decided: null
+
+- id: cloud
+  en: cloud
+  pos: noun
+  definition: >-
+    Servers on the internet that store data or run programs for many customers.
+  mk: облак
+  forms: {gender: m, definite: облакот, phrase: во облакот}
+  status: proposed
+  confidence: high
+  reason: >-
+    The image is the same in both languages, and the word is in 77 strings in 11 projects, Google and
+    Microsoft among them; клауд is common too, in speech and in titles of theses (53 works at FINKI,
+    against 64 with облак).
+  rejected:
+    - {term: клауд, level: avoid, why: The loanword. Common in speech and in titles of theses.}
+  precedents:
+    - {source: microsoft-terminology, id: '21098_766633_1693009', mk: облак, supports: true, era: before}
+    - {source: chromium-desktop, id: IDS_POLICY_SOURCE_CLOUD, en: Cloud, mk: Облак, supports: true, era: before, date: '2020-02-03'}
+    - {source: academic, id: 'mickoski2021:p53:cloud-file', en: cloud file, mk: датотека во облакот, supports: true, era: before, date: '2021', note: 'Мицкоски 2021, doctoral thesis, PDF p. 53'}
+  examples:
+    - {en: Save to the cloud, mk: Зачувај во облакот, where: button}
+  see: [server]
+  decided: null
+
+- id: router
+  en: router
+  pos: noun
+  definition: >-
+    The device that connects a home or office network to the internet.
+  mk: рутер
+  forms: {gender: m, plural: рутери, definite: рутерот}
+  status: proposed
+  confidence: medium
+  reason: >-
+    What people call the box at home, in 10 strings in 5 projects, Google among them. Microsoft has
+    пренасочувач, which describes the function and which nobody would look for on the shelf.
+  rejected:
+    - {term: пренасочувач, level: avoid, why: Microsoft. Also the word for something that redirects.}
+  precedents:
+    - {source: chromium-desktop, id: IDS_ERRORPAGES_SUGGESTION_CHECK_HARDWARE_SUMMARY, en: 'Checking the network cables, modem, and router', mk: 'Да ги проверите мрежните кабли, модемот и рутерот', supports: true, era: before, date: '2020-02-03'}
+    - {source: microsoft-terminology, id: '7931_106258_1371586', mk: пренасочувач, supports: false, era: before}
+  examples:
+    - {en: Restart the router., mk: Рестартирајте го рутерот., where: message}
+  see: [network, firewall]
+  decided: null
+
+- id: developer
+  en: developer
+  pos: noun
+  definition: >-
+    A person who writes or maintains software.
+  mk: програмер
+  forms: {gender: m, plural: програмери, definite: програмерот, feminine: програмерка}
+  context: >-
+    For a company that makes an app, развивач or издавач fits better.
+  status: disputed
+  confidence: medium
+  reason: >-
+    The everyday word for the profession, and Android and Chrome have it: Опции за програмери. For
+    развивач: KDE and Microsoft use it, the national classification of occupations has развивачи на
+    софтвер, and it covers more than writing code. In speech people say девелопер.
+  evidence:
+    counted: '2026-12-28'
+    by_kind:
+      - kind: official
+        finding: >-
+          The national classification of occupations (2015): развивачи на софтвер.
+        sources: [academic]
+      - kind: software
+        finding: >-
+          програмер 55 strings in 11 projects, развивач 191 strings in 11 projects, most of it from KDE.
+      - kind: translation
+        finding: >-
+          On websites програмер 687 lines, девелопер 36, развивач 19. Global Voices is even.
+        sources: [macocu, globalvoices]
+  rejected:
+    - {term: развивач, level: avoid, why: 'KDE, Microsoft and the classification of occupations. Correct; hardly said.'}
+    - {term: девелопер, level: avoid, why: The spoken loanword; also a builder of houses.}
+  precedents:
+    - {source: chromium-desktop, id: IDS_DEVELOPER_MENU_MAC, en: Developer, mk: Програмер, supports: true, era: before, date: '2020-02-03'}
+    - {source: nextcloud, id: 'settings:Developer documentation', en: Developer documentation, mk: Документација за програмери, supports: true, era: before, date: '2022-11-30'}
+    - {source: kde, id: kdebase/systemsettings@4.4.5, en: Developer, mk: Развивач, supports: false, era: before, date: '2010-02-01'}
+    - {source: academic, id: 'nkz2015:2512', en: Software developers, mk: Развивачи на софтвер, supports: false, era: before, date: '2015', note: National classification of occupations 2015}
+  examples:
+    - {en: Developer options, mk: Опции за програмери, where: title}
+  see: [debug]
+  decided: null
+
+- id: exception
+  en: exception
+  pos: noun
+  definition: >-
+    A case that a rule leaves out; in programming, an unexpected condition that interrupts a program.
+  mk: исклучок
+  forms: {gender: m, plural: исклучоци, definite: исклучокот}
+  context: >-
+    A program throws an exception: фрла исклучок; it catches one: фаќа исклучок.
+  status: proposed
+  confidence: high
+  reason: >-
+    One word for both senses, in 76 strings in 13 projects and in the teaching of programming, where no
+    other word was found.
+  evidence:
+    counted: '2026-12-28'
+    by_kind:
+      - kind: academic
+        finding: >-
+          исклучок 9 voices, no rival; 4 of them are translated or adapted courses.
+        sources: [finki-teaching, academic]
+  precedents:
+    - {source: microsoft-terminology, id: '15273_52105_2305538', mk: исклучок, supports: true, era: before}
+    - {source: gnome, id: 'gtksourceview5:po/mk.po', en: Exception Handling, mk: Справување со исклучоци, supports: true, era: before, date: '2012-01-02'}
+    - {source: academic, id: 'thesis:ug10430:exception', mk: исклучок, supports: true, era: before, date: '2013', note: 'Master thesis, Штип 2013, PDF p. 61'}
+  examples:
+    - {en: Add exception, mk: Додај исклучок, where: button}
+  see: [error, stack-trace]
+  decided: null
+
+- id: database
+  en: database
+  pos: noun
+  definition: >-
+    An organised store of data that a program reads and writes.
+  mk: база на податоци
+  forms: {gender: f, plural: бази на податоци, definite: базата на податоци, short: база}
+  status: proposed
+  confidence: high
+  reason: >-
+    Rule: translated. 24 of the 29 projects that have the word use it, Microsoft among them. After
+    the first mention, or in a narrow label, база is enough.
+  rejected:
+    - {term: датабаза, level: error, why: Half-translated English.}
+    - {term: база со податоци, level: avoid, why: A Microsoft variant; the same meaning.}
+  precedents:
+    - {source: microsoft-terminology, id: '1444_43230_441481', mk: база на податоци, supports: true, era: before}
+    - {source: mio-poimnik-2009, id: database, mk: база на податоци, supports: true, era: before, date: '2009-09'}
+    - {source: moodle, id: install:database, mk: База на податоци, supports: true, era: before, date: '2012-10'}
+  examples:
+    - {en: Could not connect to the database., mk: Не може да се воспостави врска со базата на податоци., where: message}
+  see: [dump, query.database]
+  decided: null
+
+- id: dump
+  en: dump
+  pos: noun
+  definition: >-
+    A file with the full content of a database or of memory, written out for backup or analysis.
+  mk: дамп
+  forms: {gender: m, plural: дампови, definite: дампот}
+  status: proposed
+  confidence: low
+  reason: >-
+    Rule: transliterated. This is what administrators say, and it keeps the dump apart from other
+    backups. The evidence is thin (libvirt). Microsoft has резервна копија and резервна датотека.
+  rejected:
+    - {term: резервна копија, level: avoid, why: 'Fine when the dump is kept as a backup and the page has no other kind of backup. Otherwise the two cannot be told apart.'}
+    - {term: исфрлање, level: error, why: KDE; literally throwing out.}
+  precedents:
+    - {source: libvirt, id: libvirt:po/mk.po, mk: Направи дамп за доменот., supports: true, note: 'English: Core dump a domain.', era: before, date: '2015-02'}
+    - {source: microsoft-terminology, id: '6048_557844_441294', mk: резервна копија, supports: false, era: before}
+    - {source: microsoft-terminology, id: '6048_557844_442872', mk: резервна датотека, supports: false, era: before}
+  examples:
+    - {en: Memory dump, mk: Дамп од меморијата, where: title}
+  see: [database]
+  decided: null
+
+- id: query.database
+  en: query
+  pos: noun
+  definition: >-
+    A request for data that is written in the language of a database.
+  mk: прашалник
+  forms: {gender: m, plural: прашалници, definite: прашалникот, count: прашалника}
+  context: >-
+    Only for databases. What a user types into a search field has its own entry.
+  status: disputed
+  confidence: low
+  reason: >-
+    The word of Microsoft Access, of the 2009 government list, of the school programme and of a
+    university handbook, so whoever learned about databases in Macedonian probably learned this one. Its
+    weakness is real: in everyday Macedonian прашалник is a questionnaire. Teachers are divided between
+    прашалник, прашање and упит. For барање: more software projects have it, but it is also "request",
+    and a server has both. In an interface for administrators add the English in brackets once.
+  evidence:
+    counted: '2026-12-28'
+    by_kind:
+      - kind: official
+        finding: >-
+          The 2009 list has прашалник, also in compounds such as прашалник за ажурирање.
+        sources: [mio-poimnik-2009]
+      - kind: school
+        finding: >-
+          прашалник in the programme for year II (2012).
+        sources: [school-books]
+      - kind: books
+        finding: >-
+          Гелев 2009: „Работа со прашалници (Queries)“.
+        sources: [handbooks]
+      - kind: academic
+        finding: >-
+          Teachers and theses: прашалник 10 voices, прашање 9, упит 8, барање 1.
+        sources: [finki-teaching, academic]
+      - kind: software
+        finding: >-
+          All senses: барање 131 strings in 15 projects, прашалник 66 strings in 6 projects (Microsoft, the
+          government list and GNOME have nearly all), прашање 82 strings in 5 projects, упит 10 strings in 1
+          project.
+      - kind: forums
+        finding: >-
+          Twelve writers, all with the English word query.
+        sources: [macedonian-forums]
+  rejected:
+    - {term: барање, level: avoid, why: 'Used by more projects, but it is also the word for "request".'}
+    - {term: упит, level: avoid, why: 'A term that some engineers use (Ачкоски 2012, Ристеска Стојкоска 2013) and phpMyAdmin. The dictionary at drmj.eu has no entry for it.'}
+    - {term: прашање, level: avoid, why: As frequent in university work. In an interface it reads as a question to the user.}
+  precedents:
+    - {source: microsoft-terminology, id: '15551_96356_441880', mk: прашалник, supports: true, era: before}
+    - {source: mio-poimnik-2009, id: query, mk: прашалник, supports: true, era: before, date: 2009-09}
+    - {source: gnome, id: 'gtranslator:po/mk.po', mk: Прашалник, supports: true, era: before, date: '2003-06-15'}
+    - {source: academic, id: 'ukim:17582:p82:query', mk: прашалник, supports: true, era: before, date: '2021', note: 'Станков 2021, doctoral thesis, PDF p. 82'}
+    - {source: academic, id: 'ukim:17575:p22:query', mk: прашање, supports: false, era: before, date: '2018', note: 'Стојанов 2018, doctoral thesis, PDF p. 22'}
+    - {source: academic, id: 'ukim:17565:p46:query', mk: упит, supports: false, era: before, date: '2012', note: 'Ачкоски 2012, doctoral thesis, PDF p. 46'}
+    - {source: academic, id: 'ukim:16749:np:query', mk: барање, supports: false, era: before, date: '2018', note: 'Наџински 2018, doctoral thesis'}
+    - {source: wordpress-glossary, id: query (noun), mk: 'прашање, барање', supports: false, era: before, date: 2020-11}
+  examples:
+    - {en: Slow queries, mk: Бавни прашалници (queries), where: title}
+  see: [database, query.search]
+  decided: null
+
+- id: query.search
+  en: query
+  pos: noun
+  definition: >-
+    The words that a user types into a search field.
+  mk: пребарување
+  forms: {gender: n, plural: пребарувања, definite: пребарувањето}
+  context: >-
+    When the words themselves are meant and not the act, поимот за пребарување is clearer.
+  status: proposed
+  confidence: low
+  reason: >-
+    Judgement, with thin support. A user searches and does not "query", so the noun of the verb пребарај
+    says it best: Исчисти го пребарувањето. In the few older strings with "search query" барање and
+    пребарување are level; Google writes барање there, which people read as a request.
+  evidence:
+    counted: '2026-12-28'
+    by_kind:
+      - kind: software
+        finding: >-
+          For "search query": барање 7 strings in 3 projects, a form of пребарување 6 strings in 3 projects.
+      - kind: translation
+        finding: >-
+          A few lines only: пребарување 5, прашалник 3.
+        sources: [macocu]
+  rejected:
+    - {term: барање, level: avoid, why: Android writes it. Also the word for "request".}
+  precedents:
+    - {source: microsoft-terminology, id: '29334_1507116_1523160', en: search query, mk: прашалник за пребарување, supports: false, era: before}
+    - {source: androidx, id: 'appcompat/appcompat/src/main:abc_searchview_description_clear', mk: Исчисти барање, supports: false, era: before, date: 2022-11, note: 'English: Clear query'}
+  examples:
+    - {en: Clear search query, mk: Исчисти го пребарувањето, where: button}
+  see: [search, query.database]
+  decided: null
+
+- id: cache
+  en: cache
+  pos: noun
+  definition: >-
+    Temporary storage that makes repeated access faster.
+  mk: кеш
+  forms: {gender: m, plural: кешови, definite: кешот, verb: кешира, participle: кеширан}
+  status: proposed
+  confidence: high
+  reason: >-
+    Rule: transliterated. Phones and browsers show кеш, so users meet it every day. Academic works
+    write кеш or кеш-меморија.
+  rejected:
+    - {term: меѓусклад, level: avoid, why: A coined word used only in MediaWiki.}
+    - {term: привремена меморија, level: avoid, why: Google uses it for the clipboard.}
+  precedents:
+    - {source: aosp-settings, id: cache_header_label, mk: Кеш, supports: true, era: before, date: '2016-11'}
+    - {source: microsoft-terminology, id: '4210_26033_441342', mk: кеш, supports: true, era: before}
+    - {source: aosp-settings, id: clear_cache_btn_text, mk: Избриши го кешот, supports: true, note: 'English: Clear cache', era: after}
+    - {source: foss-glossary-2010, id: cache, mk: 'склад(Mozilla), кеш (KDE, Windows)', supports: true, era: before, date: '2010-08'}
+    - {source: academic, id: ukim:17582:p157:cache, mk: кеш, supports: true, note: 'Станков 2021, doctoral thesis, PDF p. 157', era: before, date: '2021'}
+    - {source: academic, id: ukim:17555:p73:cache, mk: кеш, supports: true, note: 'Ајановски 2013, doctoral thesis, PDF p. 73', era: before, date: '2013'}
+  examples:
+    - {en: Clear cache, mk: Исчисти го кешот, where: button}
+  see: [memory]
+  decided: null
+
+- id: queue
+  en: queue
+  pos: noun
+  definition: >-
+    Items waiting to be processed one after another.
+  mk: редица
+  forms: {gender: f, plural: редици, definite: редицата, state: во редица}
+  status: reviewed
+  confidence: medium
+  reason: >-
+    One word, and it cannot be mistaken for "row" or "order", as ред can. It is the word of the
+    government list, of the older Linux glossary and of two academic works; three more write редица
+    на чекање and two ред на чекање. Google and Microsoft say ред на чекање, which is correct but
+    long for a label.
+  rejected:
+    - {term: ред на чекање, level: avoid, why: 'Correct, three words.'}
+    - {term: ред, level: avoid, why: 'Alone it means row, order or line.'}
+  precedents:
+    - {source: mio-poimnik-2009, id: queue, mk: редица, supports: true, era: before, date: '2009-09'}
+    - {source: foss-glossary-2010, id: 'queue, n.', mk: редица, supports: true, note: 'English: queue, n.', era: before, date: '2010-08'}
+    - {source: aosp-downloadprovider, id: button_queue_for_wifi, mk: Ред на чекање, supports: false, era: before, date: '2016-10'}
+    - {source: microsoft-terminology, id: '56311_3167283_3167493', mk: Редови на чекање, supports: false, note: 'English: Queues', era: after}
+    - {source: academic, id: ukim:16747:p24:queue, mk: редица, supports: true, note: 'Јакимовски 2019, doctoral thesis, PDF p. 24', era: before, date: '2019'}
+    - {source: academic, id: ukim:16738:p28:queue, mk: ред на чекање, supports: false, note: 'Панев 2020, doctoral thesis, PDF p. 28', era: before, date: '2020'}
+  examples:
+    - {en: Clear queue, mk: Исчисти ја редицата, where: button}
+    - {en: Queued, mk: Во редица, where: status}
+  see: [job]
+  decided: {by: Martin, "on": 2026-12-28}
+
+- id: job
+  en: job
+  pos: noun
+  definition: A unit of work that a program runs, usually in the background.
+  mk: задача
+  forms: {gender: f, plural: задачи, definite: задачата}
+  status: reviewed
+  confidence: high
+  reason: >-
+    The same word as for "task". The two are rarely contrasted in one interface, and работа, the
+    literal word, means employment and work in general. If an app does contrast them, use задача во
+    заднина for "job".
+  rejected:
+    - {term: работа, level: avoid, why: Means work or employment.}
+    - {term: џоб, level: error, why: Slang.}
+  precedents:
+    - {source: microsoft-terminology, id: '11456_329896_443022', mk: задача, supports: true, era: before}
+    - {source: foss-glossary-2010, id: job, mk: задача, supports: true, era: before, date: '2010-08'}
+    - {source: mio-poimnik-2009, id: job, mk: 'задача, работа', supports: true, era: before, date: '2009-09'}
+    - {source: aosp-settings, id: print_print_job, mk: Работа за печатење, supports: false, note: 'English: Print job', era: before, date: '2016-11'}
+  examples:
+    - {en: Run job, mk: Изврши ја задачата, where: button}
+    - {en: 2 failed jobs, mk: 2 неуспешни задачи, where: message}
+  see: [task, queue, background.process]
+  decided: {by: Martin, 'on': 2026-12-28}
+
+- id: task
+  en: task
+  pos: noun
+  definition: >-
+    A piece of work to be done by a person or a program.
+  mk: задача
+  forms: {gender: f, plural: задачи, definite: задачата}
+  status: reviewed
+  confidence: high
+  reason: >-
+    21 of the 22 projects that have the word use it.
+  precedents:
+    - {source: chromium-desktop, id: IDS_TASK_MANAGER_TASK_COLUMN, mk: Задача, supports: true, era: before, date: '2020-02'}
+    - {source: microsoft-terminology, id: '8813_180233_442302', mk: задача, supports: true, era: before}
+    - {source: mio-poimnik-2009, id: task, mk: задача, supports: true, era: before, date: '2009-09'}
+  examples:
+    - {en: Task completed, mk: Задачата е завршена, where: message}
+  see: [job]
+  decided: {by: Martin, "on": 2026-12-28}
+
+- id: background.picture
+  en: background
+  pos: noun
+  definition: >-
+    The picture or colour behind the content of a screen, a page or a photo.
+  mk: заднина
+  forms: {gender: f, plural: заднини, definite: заднината}
+  context: >-
+    The home-screen picture (wallpaper) is тапет in some systems and заднина in others.
+  status: disputed
+  confidence: medium
+  reason: >-
+    Usage goes against this choice, and we say so openly: most people write позадина, which leads by far
+    in school books, on the web, in forums and in most software. заднина was chosen because most of those
+    who judge the language prefer it: two dictionaries, Мицкоски (who also worked on the government list
+    of 2009, so the two are one voice) and the list that the Ministry of Culture gave to editors in 2012.
+    Everybody understands it, and Google and Microsoft show it. For позадина: a second linguist uses it as
+    the normal word, and a „dialectal“ word that nearly everybody writes may be on its way into the
+    standard.
+  evidence:
+    counted: '2026-12-28'
+    by_kind:
+      - kind: norm
+        finding: >-
+          drmj.eu marks позадина as a dialectal word, though its own example is about music in the background.
+          Мургоски has only заднина. The dictionary of the Institute (vol. II, 2005, p. 52), as cited by
+          Мицкоски, has заднина.
+        sources: [drmj, murgoski]
+      - kind: linguist
+        finding: >-
+          Мицкоски (thesis of 2021, pp. 100 and 115; the 2009 government list is the same voice) calls заднина
+          right and позадина wrong. Митковска (2024) uses позадина as the normal word. An editor, Героски
+          (2009), lists позадина as non-standard. None of them discusses a program.
+        sources: [academic, mitkovska-2024, geroski-2009]
+      - kind: official
+        finding: >-
+          The list of the Ministry of Culture for editors (2012) corrects позадина to заднина, and the
+          2009 list has заднина. One public service has the word, позадина.
+        sources: [culture-ministry-2012, mio-poimnik-2009, public-services]
+      - kind: school
+        finding: >-
+          позадина 8 voices, заднина 2.
+        sources: [school-books]
+      - kind: books
+        finding: >-
+          Manuals are split: заднина Epson (2007 to 2009), позадина Nokia (2010) and Sony (2020).
+          Handbooks have позадина for the desktop and for a web page (Здравев et al. 1998, Гелев 2009);
+          one guide has заднина for what is seen inside a photo.
+        sources: [device-manuals, academic, handbooks]
+      - kind: academic
+        finding: >-
+          Teaching material: позадина in 2 sources, one on web design and a guide of 2018; заднина none.
+        sources: [finki-teaching]
+      - kind: software
+        finding: >-
+          In phrases such as background colour and background image: позадина 183 strings in 14 projects,
+          подлога 119 strings in 2 projects, заднина 10 strings in 6 projects. In all senses: позадина 460
+          strings in 21 projects, заднина 196 strings in 11 projects.
+      - kind: media
+        finding: >-
+          позадина on 2 sites, заднина on none.
+        sources: [it-media]
+      - kind: web
+        finding: >-
+          позадина 703 documents on 213 sites, заднина 44 on 32.
+        sources: [webcorpus]
+      - kind: forums
+        finding: >-
+          позадина 62 writers and заднина 1 in one sample. The other, smaller one has позадина 14 and
+          заднина none, pictures and programs together.
+        sources: [macedonian-forums]
+      - kind: translation
+        finding: >-
+          In all senses, not only pictures, позадина : заднина in lines is 29 : 1 in SETimes, 23 : 0 in
+          TED, 29 : 4 in Global Voices and 129 : 39 on websites.
+        sources: [setimes, ted2020, globalvoices, macocu]
+  rejected:
+    - {term: позадина, level: avoid, why: 'What most people write. Two dictionaries, a linguist and two lists for editors prefer заднина. If a project already has позадина throughout, consistency matters more.'}
+    - {term: подлога, level: avoid, why: A base or a mat. Used in KDE and LibreOffice for the background of a page or a cell.}
+  precedents:
+    - {source: mio-poimnik-2009, id: background, mk: заднина, supports: true, era: before, date: 2009-09}
+    - {source: aosp-camera2, id: effect_background, mk: ЗАДНИНА, supports: true, era: before, date: '2016-08-24'}
+    - {source: culture-ministry-2012, id: 'lektori:p6:background', mk: заднина, supports: true, era: before, date: 2012-05, note: The list corrects позадина to заднина.}
+    - {source: academic, id: 'ukim:16223:p100:background', mk: заднина, supports: true, era: before, date: '2021', note: 'Мицкоски 2021, doctoral thesis, PDF p. 100'}
+    - {source: firefox, id: 'pageInfo.ftl:media-bg-img', mk: Позадина, supports: false, era: before, date: '2022-11-23'}
+    - {source: foss-glossary-2010, id: background, mk: 'позадина(GNOME, Windows), подлога, заднина(KDE)', supports: false, era: before, date: 2010-08}
+    - {source: academic, id: 'book:win95:p60:background (desktop)', en: background (desktop), mk: позадина, supports: false, era: before, date: '1998', note: 'Здравев, Здравева, Коцева 1998, handbook, p. 60'}
+  examples:
+    - {en: Background color, mk: Боја на заднината, where: label}
+    - {en: Blurred background, mk: Заматена заднина, where: option}
+  see: [background.process]
+  decided: null
+
+- id: background.process
+  en: background
+  pos: noun
+  definition: >-
+    The state of a program or a task that runs without being visible.
+  mk: заднина
+  forms: {gender: f, definite: заднината, phrase: во заднина, adjective: заднински}
+  context: >-
+    Usually in the phrase во заднина. For a background process both заднински процес and процес во
+    заднина are good.
+  status: disputed
+  confidence: medium
+  reason: >-
+    Phones and browsers say во заднина, because Android and Chrome have it, and one word serves for this
+    sense and for the picture behind content. The dictionaries and the lists for editors that prefer
+    заднина to позадина speak of the word in general, not of programs. Usage goes against this choice:
+    outside Google, Microsoft and part of KDE nearly everybody writes во позадина, engineers and teachers
+    included. Both are understood.
+  evidence:
+    counted: '2026-12-28'
+    by_kind:
+      - kind: norm
+        finding: >-
+          drmj.eu marks позадина as a dialectal word, though its own example is about music in the background.
+          Мургоски has only заднина. The dictionary of the Institute (vol. II, 2005, p. 52), as cited by
+          Мицкоски, has заднина.
+        sources: [drmj, murgoski]
+      - kind: linguist
+        finding: >-
+          Мицкоски (thesis of 2021, pp. 100 and 115; the 2009 government list is the same voice) calls заднина
+          right and позадина wrong. Митковска (2024) uses позадина as the normal word. An editor, Героски
+          (2009), lists позадина as non-standard. None of them discusses a program.
+        sources: [academic, mitkovska-2024, geroski-2009]
+      - kind: official
+        finding: >-
+          The list of the Ministry of Culture for editors (2012) corrects позадина to заднина, and the
+          2009 list has заднина. One public service has во позадина.
+        sources: [culture-ministry-2012, mio-poimnik-2009, public-services]
+      - kind: books
+        finding: >-
+          во позадина 2, во заднина none.
+        sources: [handbooks]
+      - kind: academic
+        finding: >-
+          Teachers and theses: во позадина 10 voices, во заднина 1, a thesis of 2015; four more theses
+          have заднина here and there. Doctoral theses have позадински процес (Гаврилов 2017, Бахтовски
+          2017).
+        sources: [finki-teaching, academic]
+      - kind: software
+        finding: >-
+          In phrases such as run in the background: заднина 92 strings in 6 projects (Android and Chrome have
+          most of them), позадина 53 strings in 12 projects.
+      - kind: media
+        finding: >-
+          во позадина on 2 sites, во заднина on none.
+        sources: [it-media]
+      - kind: web
+        finding: >-
+          во позадина 401 documents on 146 sites, во заднина 32 on 25.
+        sources: [webcorpus]
+      - kind: forums
+        finding: >-
+          во позадина 20 writers, во заднина none. A smaller sample has во позадина in 8 posts and во
+          заднина in none.
+        sources: [macedonian-forums]
+      - kind: translation
+        finding: >-
+          A few lines only: позадина 9, заднина 1; two of them are about sound or action behind a scene.
+        sources: [ted2020, globalvoices, macocu]
+  rejected:
+    - {term: позадина, level: avoid, why: 'What most people write, engineers included. Not chosen, so that one word serves for both senses and agrees with what phones show.'}
+  precedents:
+    - {source: microsoft-terminology, id: '10561_19019_1832155', mk: задача во заднина, supports: true, era: before, note: 'English: background task'}
+    - {source: aosp-settings, id: 'app_ops_summaries[63]', mk: извршувај во заднина, supports: true, era: before, date: 2016-11, note: 'English: run in background'}
+    - {source: chromium-desktop, id: IDS_STATUS_TRAY_KEEP_CHROME_RUNNING_IN_BACKGROUND, mk: Остави го Chromium да работи во заднина, supports: true, era: before, date: 2020-02, note: 'English: Let Chromium Run in the Background'}
+    - {source: academic, id: 'thesis:ug12916:background process', en: background process, mk: (работи) во заднина, supports: true, era: before, date: '2015', note: 'Master thesis, Штип 2015, PDF p. 26'}
+    - {source: wordpress-glossary, id: background (noun), mk: позадина, supports: false, era: after}
+    - {source: academic, id: 'ukim:17562:p85:background-process', en: background process, mk: позадински процес, supports: false, era: before, date: '2017', note: 'Гаврилов 2017, doctoral thesis, PDF p. 85'}
+    - {source: academic, id: 'ukim:19029:np:background-process', en: background process, mk: позадински процес, supports: false, era: before, date: '2017', note: 'Бахтовски 2017, doctoral thesis'}
+    - {source: academic, id: 'book:win95:p82:background process', en: background process, mk: (работи) во позадина, supports: false, era: before, date: '1998', note: 'Здравев, Здравева, Коцева 1998, handbook, p. 82'}
+  examples:
+    - {en: Run in background, mk: Извршувај во заднина, where: label}
+    - {en: Background tasks, mk: Задачи во заднина, where: title}
+  see: [job, background.picture]
+  decided: null
+
+- id: worker
+  en: worker
+  pos: noun
+  definition: >-
+    A process that takes jobs from a queue and carries them out.
+  mk: работник
+  forms: {gender: m, plural: работници, definite: работникот}
+  status: proposed
+  confidence: low
+  reason: >-
+    The literal word, used by Chrome for "service worker" and by 2 older projects in all. The
+    evidence is small, and in speech administrators say worker. Do not write работен процес, which
+    people understand as "workflow".
+  rejected:
+    - {term: работен процес, level: error, why: A business process or workflow.}
+  precedents:
+    - {source: paperless-ngx, id: Time from task creation to worker pickup, mk: Време од создавањето на задачата до нејзиното преземање од работникот, supports: true, note: 'English: Time from task creation to worker pickup', era: after}
+    - {source: mozilla-terminology, id: c814, mk: услужен работник, supports: true, note: 'English: service worker', era: after}
+    - {source: firefox, id: aboutdebugging.ftl:about-debugging-runtime-shared-workers.name, mk: Споделени работници, supports: true, note: 'English: Shared Workers', era: after}
+    - {source: chromium-desktop, id: IDS_EXTENSIONS_SERVICE_WORKER_BACKGROUND, en: service worker, mk: услужен работник, supports: true, era: before, date: '2021-05-23'}
+  examples:
+    - {en: Active workers, mk: Активни работници, where: label}
+  see: [job, process]
+  decided: null
+
+- id: thread
+  en: thread
+  pos: noun
+  definition: >-
+    A sequence of instructions that runs in parallel with others inside one process.
+  mk: нишка
+  forms: {gender: f, plural: нишки, definite: нишката}
+  status: proposed
+  confidence: medium
+  reason: >-
+    Rule: translated; the image of a thread works in Macedonian too, and 12 older projects have it.
+    In academic works нитка is as common, in four works against two, with the same meaning. In a
+    mail or chat app "thread" is a conversation, and then разговор is right.
+  rejected:
+    - {term: тред, level: avoid, why: Jargon.}
+    - {term: нитка, level: avoid, why: 'Equally correct and usual in teaching (Здравевски 2017, Ефнушева 2017, Јакимовски 2019). Hardly found in software.'}
+  precedents:
+    - {source: microsoft-terminology, id: '30997_1584658_1587162', mk: нишка, supports: true, era: before}
+    - {source: firefox, id: perftools.ftl:perftools-heading-threads, mk: Нишки, supports: true, note: 'English: Threads', era: before, date: '2022-11'}
+    - {source: microsoft-terminology, id: '30997_1584658_1883687', mk: разговор, supports: false, note: the messaging sense, era: before}
+    - {source: academic, id: ukim:16749:np:thread, mk: нишка, supports: true, note: 'Наџински 2018, doctoral thesis', era: before, date: '2018'}
+    - {source: academic, id: ukim:16747:p60:thread, mk: нитка, supports: false, note: 'Јакимовски 2019, doctoral thesis, PDF p. 60', era: before, date: '2019'}
+  examples:
+    - {en: Number of threads, mk: Број на нишки, where: label}
+  see: [process, concurrency]
+  decided: null
+
+- id: concurrency
+  en: concurrency
+  pos: noun
+  definition: >-
+    How many jobs run at the same time.
+  mk: истовременост
+  forms: {gender: f, definite: истовременоста, phrase: број на истовремени задачи, adjective: истовремен}
+  status: proposed
+  confidence: low
+  reason: >-
+    Moodle, KDE and MediaWiki all describe "concurrent" as истовремен in their labels; the noun is
+    formed from it and is a judgement; Ајановски 2013 has the noun as well. MediaWiki once has
+    едновременост for the noun. On a setting, prefer to say what the number counts: Број на
+    истовремени задачи.
+  rejected:
+    - {term: конкурентност, level: avoid, why: The word of two academic works and of course descriptions. For everybody else it is business competition.}
+    - {term: паралелност, level: avoid, why: 'Close, though parallel is not quite the same as concurrent.'}
+  precedents:
+    - {source: kde, id: kdepim/akregator@4.4.5, mk: Број на истовремени преземања, supports: true, note: 'English: Number of concurrent fetches', era: before, date: '2009-01'}
+    - {source: moodle, id: auth:limitconcurrentlogins, mk: Ограничи истовремени најавувања, supports: true, note: 'English: Limit concurrent logins', era: unknown}
+    - {source: znuny, id: znuny:i18n/Znuny/Znuny.mk.po, mk: Конкурентни Корисници, supports: false, note: 'English: Concurrent Users', era: before, date: '2018-09'}
+  examples:
+    - {en: Job concurrency, mk: Број на истовремени задачи, where: label}
+  see: [job, thread]
+  decided: null
+
+- id: process
+  en: process
+  pos: noun
+  definition: >-
+    A running instance of a program.
+  mk: процес
+  forms: {gender: m, plural: процеси, definite: процесот}
+  status: proposed
+  confidence: high
+  reason: >-
+    Rule: international word, no rival in software or academic work. As a verb, "process" is
+    обработи.
+  precedents:
+    - {source: microsoft-terminology, id: '21004_763870_1372567', mk: Процес, supports: true, era: before}
+    - {source: aosp-settingslib, id: 'packages/SettingsLib:app_process_limit_entries[1]', mk: Нема процеси во заднина, supports: true, note: 'English: No background processes', era: before, date: '2016-11'}
+    - {source: aosp-settings, id: process, mk: Обработи, supports: false, note: the verb, era: after}
+  examples:
+    - {en: The process has stopped., mk: Процесот запре., where: message}
+  see: [thread, service]
+  decided: null
+
+- id: service
+  en: service
+  pos: noun
+  definition: >-
+    A program or an online offering that does work for others.
+  mk: услуга
+  forms: {gender: f, plural: услуги, definite: услугата}
+  status: proposed
+  confidence: high
+  reason: >-
+    Google and Microsoft say услуга for both a system service and an online one. сервис is more
+    frequent in older text, 515 strings from 22 projects against 373 from 15, but outside computing
+    it is a repair shop.
+  rejected:
+    - {term: сервис, level: avoid, why: 'Recognised by administrators and frequent, yet ambiguous.'}
+  precedents:
+    - {source: microsoft-terminology, id: '24349_1122704_2827998', mk: услуга, supports: true, era: before}
+    - {source: aosp-frameworks-other, id: packages/PrintSpooler:add_print_service_label, mk: Додајте услуга, supports: true, note: 'English: Add service', era: before, date: '2022-09'}
+    - {source: chromium-chromeos, id: IDS_SETTINGS_INTERNET_NETWORK_ALWAYS_ON_VPN_SERVICE, mk: Услуга за VPN, supports: true, note: 'English: VPN service', era: before, date: '2022-11'}
+    - {source: blueman, id: blueman:po/mk.po, mk: 'Сервис:', supports: false, era: before, date: '2022-11'}
+  examples:
+    - {en: The service is not running., mk: Услугата не работи., where: message}
+  see: [process, server]
+  decided: null
+
+- id: container
+  en: container
+  pos: noun
+  definition: >-
+    An isolated package in which a program runs with everything it needs.
+  mk: контејнер
+  forms: {gender: m, plural: контејнери, definite: контејнерот}
+  status: proposed
+  confidence: high
+  reason: >-
+    Rule: the existing loan, also in Гаврилов 2017. It is the everyday word for a shipping
+    container, which is the image behind the English term.
+  rejected:
+    - {term: содржател, level: avoid, why: Rare; found in old GNOME.}
+  precedents:
+    - {source: microsoft-terminology, id: '16015_373997_1465454', mk: контејнер, supports: true, era: before}
+    - {source: foss-glossary-2010, id: container, mk: контејнер, supports: true, era: before, date: '2010-08'}
+    - {source: firefox, id: contextual-identity.ftl:user-context-add-container2.label, mk: Додај нов контејнер, supports: true, note: 'English: Add new container', era: before, date: '2022-11'}
+    - {source: academic, id: ukim:17562:p76:container, mk: контејнер, supports: true, note: 'Гаврилов 2017, doctoral thesis, PDF p. 76', era: before, date: '2017'}
+  examples:
+    - {en: Restart the container., mk: Рестартирајте го контејнерот., where: message}
+  see: [service]
+  decided: null
+
+- id: log
+  en: log
+  pos: noun
+  definition: >-
+    A file or list in which a program records what happened.
+  mk: дневник
+  forms: {gender: m, plural: дневници, definite: дневникот, verb: евидентира, activity: евидентирање}
+  status: disputed
+  confidence: medium
+  reason: >-
+    Professional sources split. Microsoft, the government list and the older Linux glossary have дневник;
+    Google mostly has евиденција. дневник can be counted and has a plural (Дневници), which a page called
+    "Logs" needs. Before December 2022 it is in 286 strings from 17 projects, лог in 61 from 11. Theses
+    are even, four with дневник and four with лог; outside software usage goes against дневник: teachers
+    of computing and handbooks lean to лог, and in speech administrators say лог, логови. They will
+    understand дневник beside a file name.
+  evidence:
+    counted: '2026-12-28'
+    by_kind:
+      - kind: official
+        finding: >-
+          The 2009 list: дневник, записник.
+        sources: [mio-poimnik-2009]
+      - kind: books
+        finding: >-
+          лог 3, дневник only as the Journal of Outlook.
+        sources: [handbooks]
+      - kind: academic
+        finding: >-
+          Theses: дневник 4 works, лог 4. Teachers and theses of FINKI: лог 9 voices, дневник 5.
+        sources: [academic, finki-teaching]
+      - kind: software
+        finding: >-
+          дневник 286 strings in 17 projects, лог 61 strings in 11 projects.
+      - kind: web
+        finding: >-
+          In all senses: дневник 130 documents on 92 sites, лог 117 on 86.
+        sources: [webcorpus]
+  rejected:
+    - {term: евиденција, level: avoid, why: Google. A state of being recorded rather than a file.}
+    - {term: лог, level: avoid, why: 'Usual in speech and in academic works (Гаврилов 2017, Котеска 2018). Acceptable in a tool made only for administrators.'}
+    - {term: записник, level: avoid, why: Used by Firefox and Moodle; mainly the minutes of a meeting.}
+  precedents:
+    - {source: microsoft-terminology, id: '2991_2761_441174', mk: дневник, supports: true, era: before}
+    - {source: mio-poimnik-2009, id: log, mk: 'дневник, записник', supports: true, era: before, date: '2009-09'}
+    - {source: paperless-ngx, id: '4804785061014590286', mk: Дневници, supports: true, note: 'English: Logs', era: after}
+    - {source: chromium-chromeos, id: IDS_CHROMEVOX_OPTIONS_SHOW_LOG, mk: Прикажи ја евиденцијата, supports: false, note: 'English: Show Log', era: before, date: '2020-02'}
+    - {source: home-assistant, id: frontend:ui.dialogs.quick-bar.commands.navigation.logs, mk: Логови, supports: false, note: 'English: Logs', era: after}
+    - {source: academic, id: ukim:16749:np:log, mk: дневник, supports: true, note: 'Наџински 2018, doctoral thesis', era: before, date: '2018'}
+    - {source: academic, id: ukim:17580:p3:log, mk: дневник, supports: true, note: 'Здравевски 2017, doctoral thesis, PDF p. 3', era: before, date: '2017'}
+    - {source: academic, id: ukim:17562:p59:log, mk: лог, supports: false, note: 'Гаврилов 2017, doctoral thesis, PDF p. 59', era: before, date: '2017'}
+  examples:
+    - {en: View logs, mk: Прикажи ги дневниците, where: button}
+    - {en: Check the server log for details., mk: Проверете го дневникот на серверот за подетални информации., where: message}
+  see: [debug, event]
+  decided: null
+
+- id: logging
+  en: logging
+  pos: noun
+  definition: >-
+    The writing of events into a log while a program runs.
+  mk: евидентирање
+  forms: {gender: n, plural: евидентирања, definite: евидентирањето}
+  status: proposed
+  confidence: medium
+  reason: >-
+    The verb евидентира says that something is written down for later, and Microsoft, Chrome and the
+    2009 government list use it. Before December 2022 it is in 18 strings from 6 projects. логирање
+    is as frequent in community text and in speech. The file or list that results is дневник.
+  rejected:
+    - {term: логирање, level: avoid, why: 'Usual among administrators. Easily confused with signing in, which many people also call логирање.'}
+  precedents:
+    - {source: microsoft-terminology, id: '8440_76459_441729', mk: евидентирање, supports: true, era: before}
+    - {source: kodi, id: '#14092', mk: Логирање, supports: false, era: before, date: '2022-10-14'}
+  examples:
+    - {en: Enable logging, mk: Овозможи евидентирање, where: setting}
+  see: [log, log-level, debug]
+  decided: null
+
+- id: log-level
+  en: log level
+  pos: noun
+  definition: >-
+    The setting that decides how important an event must be to be written into the log.
+  mk: ниво на евидентирање
+  forms: {gender: n, plural: нивоа на евидентирање, definite: нивото на евидентирање}
+  context: >-
+    The values DEBUG, INFO, WARN and ERROR stay in English.
+  status: proposed
+  confidence: low
+  reason: >-
+    Built from logging = евидентирање, because the level belongs to the writing and not to the file.
+    This is a judgement; the older evidence for the whole term is thin and mixed.
+  rejected:
+    - {term: ниво на лог, level: avoid, why: Half English; follows from лог.}
+  precedents: []
+  examples:
+    - {en: Log level, mk: Ниво на евидентирање, where: setting}
+  see: [logging, log, debug]
+  decided: null
+
+- id: debug
+  en: debug
+  pos: verb
+  definition: >-
+    To look for faults in a program and remove them.
+  mk: отстрани грешки
+  forms: {user_form: отстранете грешки, imperfective: отстранува грешки, noun: отстранување грешки}
+  context: >-
+    Among programmers дебагирај and the noun дебагирање are accepted technical words. The log levels
+    DEBUG, INFO and WARN stay in English, because they are values and not words.
+  status: disputed
+  confidence: medium
+  reason: >-
+    For everybody who is not a programmer отстранување грешки says what happens, and Android's developer
+    options have made it familiar; Microsoft and the 2009 government list agree. For дебагирање: more
+    projects have it, teachers of programming say it, and it is one word with a verb and a noun. In a
+    tool made for programmers it is a good choice.
+  evidence:
+    counted: '2026-12-28'
+    by_kind:
+      - kind: official
+        finding: >-
+          The 2009 list: отстранување грешки.
+        sources: [mio-poimnik-2009]
+      - kind: academic
+        finding: >-
+          Teachers of programming: дебагирање 10.
+        sources: [finki-teaching]
+      - kind: software
+        finding: >-
+          дебаг- 92 strings in 15 projects, отстранување грешки 74 strings in 7 projects, nearly all from
+          Google.
+      - kind: web
+        finding: >-
+          In all senses: дебагирај 33 documents on 18 sites, отстрани грешки 8 on 8.
+        sources: [webcorpus]
+  rejected:
+    - {term: дебагирај, level: avoid, why: 'Accepted among programmers, and more projects have it. Not clear to other readers.'}
+    - {term: чистење од бубачки, level: error, why: A word-for-word joke that stuck in KDE.}
+  precedents:
+    - {source: mio-poimnik-2009, id: debug, mk: отстранување грешки, supports: true, era: before, date: 2009-09}
+    - {source: aosp-settingslib, id: 'packages/SettingsLib:enable_adb', mk: Отстранување грешки преку USB, supports: true, era: before, date: 2022-09, note: 'English: USB debugging'}
+    - {source: microsoft-terminology, id: '13883_43673_441482', mk: отстрани грешка, supports: true, era: before}
+    - {source: gnome, id: 'gnome-bluetooth:po/mk.po', mk: Дебагирај, supports: false, era: before, date: 2012-01}
+    - {source: gimp, id: 'gimp-data-extras:po/mk.po', en: Debug, mk: Дебагирање, supports: false, era: before, date: '2008-10-06'}
+  examples:
+    - {en: Debug mode, mk: Режим за отстранување грешки, where: label}
+  see: [log]
+  decided: null
+
+- id: stack-trace
+  en: stack trace
+  pos: noun
+  definition: >-
+    The list of function calls that were open when an error happened, printed to help find its
+    cause.
+  mk: трага на повиците
+  forms: {gender: f, plural: траги на повиците, definite: трагата на повиците}
+  context: >-
+    Read by administrators and developers. Write the English once in brackets: трага на повиците
+    (stack trace).
+  status: disputed
+  confidence: low
+  reason: >-
+    A judgement: no source has the whole phrase. It joins two older pieces. KDE writes трага for
+    "backtrace" (24 strings), and KDE and LibreOffice write стек на повици for "call stack", so the
+    calls are повици. The other side: стек names the structure that programmers think of, and many
+    of them simply say stack trace. трага на повиците was chosen because it says what the reader
+    sees, a trail of calls, without a word that only programmers know.
+  rejected:
+    - {term: трага на стекот, level: avoid, why: Word for word from English. Clear to programmers only.}
+    - {term: следење на стекот, level: avoid, why: Reads as the activity of watching the stack.}
+  precedents:
+    - {source: kde3, id: kdebase/drkonqi, en: Backtrace, mk: Трага, supports: true, era: before, date: '2005-12-16'}
+    - {source: kde, id: kdelibs/kdelibs4@4.4.5, en: Call Stack, mk: Стек за повик, supports: true, era: before, date: '2010-01-27'}
+  examples:
+    - {en: Copy stack trace, mk: Копирај ја трагата на повиците, where: button}
+  see: [debug, error, log]
+  decided: null
+
+- id: event
+  en: event
+  pos: noun
+  definition: >-
+    Something that happens in a system and that a program can record or react to.
+  mk: настан
+  forms: {gender: m, plural: настани, definite: настанот}
+  status: proposed
+  confidence: high
+  reason: >-
+    The ordinary word, used by 27 of the 29 projects that have it.
+  precedents:
+    - {source: aosp-settings, id: zen_event_rule_type_name, mk: Настан, supports: true, era: before, date: '2022-08'}
+    - {source: microsoft-terminology, id: '21930_780755_1832211', mk: настан, supports: true, era: before}
+    - {source: foss-glossary-2010, id: event, mk: настан, supports: true, era: before, date: '2010-08'}
+  examples:
+    - {en: Recent events, mk: Неодамнешни настани, where: title}
+  see: [trigger, log]
+  decided: null
+
+- id: trigger
+  en: trigger
+  pos: noun
+  definition: >-
+    The event or condition that starts an automation.
+  mk: активатор
+  forms: {gender: m, plural: активатори, definite: активаторот, verb: активира, passive: се активира}
+  status: proposed
+  confidence: medium
+  reason: >-
+    Microsoft and the government list use активатор, and the verb активира goes with it. тригер is
+    recognised by database people and is the closest rival.
+  rejected:
+    - {term: тригер, level: avoid, why: Fine for a database trigger; elsewhere jargon.}
+    - {term: окидач, level: avoid, why: 'Rare in software, and close to the Serbian word for a gun trigger.'}
+    - {term: чкрапало, level: error, why: The trigger of a gun.}
+  precedents:
+    - {source: aosp-settings, id: pcc_audit_log_label_trigger, mk: Активатор, supports: true, era: after}
+    - {source: mio-poimnik-2009, id: trigger, mk: активатор, supports: true, era: before, date: '2009-09'}
+    - {source: home-assistant, id: frontend:ui.panel.config.automation.editor.triggers.add, mk: Додадете активатор, supports: true, note: 'English: Add trigger', era: after}
+    - {source: paperless-ngx, id: triggers, mk: активатори, supports: true, note: 'English: triggers', era: after}
+    - {source: lineageos, id: LineageParts:profile_trigger_notrigger, mk: Нема окидач, supports: false, note: 'English: No trigger', era: before, date: '2022-11'}
+  examples:
+    - {en: Add trigger, mk: Додај активатор, where: button}
+  see: [workflow, automation, action]
+  decided: null
+
+- id: workflow
+  en: workflow
+  pos: noun
+  definition: >-
+    A defined series of steps that is carried out by itself or by people.
+  mk: работен тек
+  forms: {gender: m, plural: работни текови, definite: работниот тек}
+  status: reviewed
+  confidence: medium
+  reason: >-
+    Microsoft is the only older software source; Котеска 2018 writes работните текови, though for
+    the flow of data. It keeps the image of a flow. It is easy to understand and does not collide
+    with процес.
+  rejected:
+    - {term: работен процес, level: avoid, why: 'Sounds like office procedure, and процес is needed for "process".'}
+  precedents:
+    - {source: microsoft-terminology, id: '4205_252678_1522885', mk: работен тек, supports: true, era: before}
+    - {source: paperless-ngx, id: '2889601918256567804', mk: Работни текови, supports: true, note: 'English: Workflows', era: after}
+  examples:
+    - {en: Create workflow, mk: Создај работен тек, where: button}
+  see: [automation, trigger, action]
+  decided: {by: Martin, "on": 2026-12-28}
+
+- id: automation
+  en: automation
+  pos: noun
+  definition: >-
+    A rule that makes the system act by itself.
+  mk: автоматизација
+  forms: {gender: f, plural: автоматизации, definite: автоматизацијата, verb: автоматизирај}
+  status: proposed
+  confidence: high
+  reason: >-
+    Used by the few older projects that have the word, Microsoft among them. The plural serves for
+    single rules.
+  rejected:
+    - {term: автомација, level: error, why: Not a Macedonian word; copied from English.}
+  precedents:
+    - {source: aosp-permissioncontroller, id: PermissionController:app_interaction_interactor_list_title, mk: Автоматизација, supports: true, era: after}
+    - {source: home-assistant, id: frontend:ui.components.logbook.cause_filter.automation, mk: Автоматизации, supports: true, note: 'English: Automations', era: after}
+    - {source: microsoft-terminology, id: '25772_1216604_1523192', en: Word Automation Services, mk: Сервиси за автоматизација на Word, supports: true, era: before}
+    - {source: microsoft-terminology, id: '12370_17867_1371723', mk: Автоматизирање, supports: false, era: before}
+  examples:
+    - {en: New automation, mk: Нова автоматизација, where: button}
+  see: [workflow, trigger]
+  decided: null
+
+- id: action
+  en: action
+  pos: noun
+  definition: >-
+    Something a user or a program does, or can be told to do.
+  mk: дејство
+  forms: {gender: n, plural: дејства, definite: дејството}
+  status: proposed
+  confidence: high
+  reason: >-
+    Google and Microsoft use дејство, and it is a native word: 657 older strings from 24 projects
+    against 300 from 26 with акција, which is as common in community projects. In shops акција means
+    a sale, and elsewhere a campaign.
+  rejected:
+    - {term: акција, level: avoid, why: Understood; see the reason.}
+    - {term: дејствие, level: avoid, why: An older variant.}
+  precedents:
+    - {source: microsoft-terminology, id: '10988_209940_442340', mk: дејство, supports: true, era: before}
+    - {source: aosp-systemui, id: packages/SystemUI:shortcut_helper_customizer_action_key_text, mk: Дејство, supports: true, era: after}
+    - {source: chromium-chromeos, id: IDS_OS_SETTINGS_ACCESSIBILITY_FACEGAZE_ACTIONS_ADD_ACTION, mk: Додајте дејство, supports: true, note: 'English: Add action', era: after}
+    - {source: foss-glossary-2010, id: action, mk: дејство акција - интернационализам!, supports: true, era: before, date: '2010-08'}
+    - {source: aosp-camera2, id: pref_camera_scenemode_entry_action, mk: Дејство, supports: true, era: before, date: '2016-08-24'}
+    - {source: moodle, id: questionnaire:action, mk: Акција, supports: false, era: unknown}
+  examples:
+    - {en: This action cannot be undone., mk: Ова дејство не може да се врати., where: message}
+    - {en: More actions, mk: Повеќе дејства, where: button}
+  see: [trigger]
+  decided: null
+
+- id: schedule.noun
+  en: schedule
+  pos: noun
+  definition: A plan of when something will happen.
+  mk: распоред
+  forms: {gender: m, plural: распореди, definite: распоредот}
+  status: proposed
+  confidence: high
+  reason: >-
+    Used by Google and Microsoft.
+  precedents:
+    - {source: aosp-settings, id: night_display_auto_mode_title, mk: Распоред, supports: true, era: before, date: '2022-08'}
+    - {source: microsoft-terminology, id: '40080_2329245_2340035', mk: Распоред, supports: true, era: before}
+    - {source: aosp-settings, id: battery_saver_auto_no_schedule, mk: Нема распоред, supports: true, note: 'English: No schedule', era: before, date: '2022-08'}
+  examples:
+    - {en: Backup schedule, mk: Распоред за резервни копии, where: label}
+  see: [schedule.verb, cron]
+  decided: null
+
+- id: schedule.verb
+  en: schedule
+  pos: verb
+  definition: To set a time at which something will happen.
+  mk: закажи
+  forms: {imperative: закажи, user_form: закажете, imperfective: закажува, noun: закажување, state: закажан}
+  status: proposed
+  confidence: high
+  reason: >-
+    The natural verb, familiar from appointments, and the choice of Microsoft and WordPress.
+    распореди means "to arrange, to distribute".
+  rejected:
+    - {term: распореди, level: error, why: To arrange or assign.}
+  precedents:
+    - {source: microsoft-terminology, id: '40081_2329246_2340034', mk: закажи, supports: true, era: before}
+    - {source: wordpress-glossary, id: schedule (verb), mk: закажи, supports: true, era: after}
+    - {source: moodle, id: 'tool_task:scheduled', mk: Закажано, supports: true, note: 'English: Scheduled', era: unknown}
+  examples:
+    - {en: Schedule backup, mk: Закажи резервна копија, where: button}
+  see: [schedule.noun]
+  decided: null
+
+- id: cron
+  en: cron
+  pos: proper noun
+  definition: >-
+    The Unix tool that runs jobs at set times, and the notation it uses for those times.
+  mk: cron
+  keep_english: true
+  forms: {note: 'not inflected: cron-израз, cron-задача'}
+  status: proposed
+  confidence: medium
+  reason: >-
+    Rule: names of tools stay in English and in Latin script. What the user has to type is cron
+    syntax, and an administrator will look it up under that name. 5 of the 5 older projects that
+    have it keep it.
+  rejected:
+    - {term: крон, level: avoid, why: Moodle and ownCloud; not searchable.}
+  precedents:
+    - {source: nextcloud, id: serverinfo:System cron, mk: Системски cron, supports: true, note: 'English: System cron', era: after}
+    - {source: drupal, id: Run cron, mk: Извршување на cron, supports: true, note: 'English: Run cron', era: before, date: '2022-10'}
+    - {source: moodle, id: admin:cron, mk: Крон, supports: false, era: unknown}
+  examples:
+    - {en: Cron expression, mk: Cron-израз, where: label}
+  see: [schedule.noun, interval]
+  decided: null
+
+- id: interval
+  en: interval
+  pos: noun
+  definition: The time between two repeated events.
+  mk: интервал
+  forms: {gender: m, plural: интервали, definite: интервалот}
+  status: proposed
+  confidence: high
+  reason: >-
+    Rule: international word, no rival.
+  precedents:
+    - {source: firefox, id: 'perftools.ftl:perftools-devtools-interval-label', mk: 'Интервал:', supports: true, era: before, date: '2022-11'}
+    - {source: chromium-desktop, id: IDS_POLICY_LABEL_REFRESH_INTERVAL, mk: 'Интервал на освежување:', supports: true, note: 'English: Fetch interval:', era: before, date: '2020-02'}
+    - {source: kde, id: kdepim/kmail@4.4.5, mk: 'Интервал за проверка:', supports: true, note: 'English: Check interval:', era: before, date: '2007-02'}
+  examples:
+    - {en: Scan interval, mk: Интервал на скенирање, where: label}
+  see: [timeout, cron]
+  decided: null
+
+- id: timeout
+  en: timeout
+  pos: noun
+  definition: >-
+    The longest time a program waits for an answer before it gives up.
+  mk: истек на време
+  forms: {gender: m, definite: истекот на време, message: времето истече}
+  status: proposed
+  confidence: low
+  reason: >-
+    Follows Chrome and the older Linux glossary (75 strings before December 2022), and fits with
+    истече for "expire". It names the event. For a setting where the user types a number, време на
+    чекање says better what to enter; that wording is a judgement. Academic works do not agree: four
+    of them have four different terms, истек на време (Велкоски 2013) and тајмаут (Панев 2020) among
+    them.
+  rejected:
+    - {term: тајмаут, level: avoid, why: Known from sport and used in speech.}
+    - {term: застој, level: error, why: A standstill.}
+  precedents:
+    - {source: chromium-desktop, id: IDS_DOWNLOAD_INTERRUPTED_STATUS_NETWORK_TIMEOUT, mk: Истек на време на мрежата, supports: true, note: 'English: Network timeout', era: before, date: '2020-02'}
+    - {source: foss-glossary-2010, id: timeout, mk: истек на време (времето истече), supports: true, era: before, date: '2010-08'}
+    - {source: aosp-settings, id: 'vpn_states[4]', mk: Времето истече, supports: true, era: before, date: '2016-11'}
+    - {source: chromium-chromeos, id: IDS_NEARBY_ERROR_TIME_OUT, mk: Истекување, supports: false, note: 'English: Time out', era: before, date: '2021-05'}
+    - {source: academic, id: ugd:10426:p38:timeout, mk: истек на време, supports: true, note: 'Велкоски 2013, master thesis, PDF p. 38', era: before, date: '2013'}
+    - {source: academic, id: ukim:16738:p21:timeout, mk: тајмаут, supports: false, note: 'Панев 2020, doctoral thesis, PDF p. 21', era: before, date: '2020'}
+  examples:
+    - {en: The request timed out., mk: Времето за барањето истече., where: message}
+    - {en: Timeout (seconds), mk: Време на чекање (секунди), where: label}
+    - {en: Timeout (seconds), mk: Време на чекање (секунди), where: setting}
+  see: [expire, retry]
+  decided: null
+
+- id: threshold
+  en: threshold
+  pos: noun
+  definition: The value at which something starts to apply.
+  mk: праг
+  forms: {gender: m, plural: прагови, definite: прагот}
+  status: proposed
+  confidence: high
+  reason: >-
+    The literal word works in Macedonian and is used by Google, Microsoft and the government list.
+  rejected:
+    - {term: граница, level: avoid, why: 'That is a limit, which may not be passed; a threshold is meant to be.'}
+  precedents:
+    - {source: microsoft-terminology, id: '8727_306408_1371614', mk: Праг, supports: true, era: before}
+    - {source: mio-poimnik-2009, id: threshold, mk: праг, supports: true, era: before, date: '2009-09'}
+    - {source: chromium-chromeos, id: IDS_OS_SETTINGS_ACCESSIBILITY_FACEGAZE_ACTIONS_DIALOG_GESTURE_THRESHOLD_KNOB_LABEL, mk: Праг на откривање, supports: true, note: 'English: Detection threshold', era: after}
+  examples:
+    - {en: Detection threshold, mk: Праг на откривање, where: label}
+  see: [limit]
+  decided: null
+
+- id: limit
+  en: limit
+  pos: noun
+  definition: >-
+    The largest or smallest amount allowed.
+  mk: ограничување
+  forms: {gender: n, plural: ограничувања, definite: ограничувањето}
+  status: proposed
+  confidence: medium
+  reason: >-
+    The most common rendering: 341 older strings, against 107 with лимит, and there is a matching
+    verb, ограничи. лимит is short and fine where space is tight.
+  rejected:
+    - {term: лимит, level: avoid, why: Correct loan; keep it for narrow labels.}
+    - {term: граница, level: avoid, why: A border; suits mathematics.}
+  precedents:
+    - {source: aosp-settings, id: supervision_manage_all_apps_title, mk: Ограничувања за апликациите, supports: true, note: 'English: App limits', era: after}
+    - {source: nextcloud, id: files:Limit, mk: Ограничување, supports: true, era: after}
+    - {source: aosp-settings, id: ingress_rate_limit_no_limit_entry, en: No limit, mk: Нема ограничување, supports: true, era: before, date: '2022-08-29'}
+    - {source: aosp-systemui, id: packages/SystemUI:quick_settings_cellular_detail_data_limit, mk: 'Лимит: %s', supports: false, note: 'English: %s limit', era: before, date: '2016-11'}
+    - {source: moodle, id: choice:limit, mk: Граница, supports: false, era: before, date: '2012-10'}
+  examples:
+    - {en: You have reached the limit., mk: Го достигнавте ограничувањето., where: message}
+  see: [threshold]
+  decided: null
+
+- id: configuration
+  en: configuration
+  pos: noun
+  definition: The full set of settings with which a system runs.
+  mk: конфигурација
+  forms: {gender: f, plural: конфигурации, definite: конфигурацијата}
+  status: proposed
+  confidence: high
+  reason: >-
+    Rule: international word. It differs from поставки (settings): конфигурација is the whole, often
+    a file, and поставки are the single choices.
+  precedents:
+    - {source: microsoft-terminology, id: '3190_37665_441438', mk: конфигурација, supports: true, era: before}
+    - {source: mio-poimnik-2009, id: configuration, mk: конфигурација, supports: true, era: before, date: '2009-09'}
+  examples:
+    - {en: Export configuration, mk: Извези ја конфигурацијата, where: button}
+  see: [configure, environment-variable]
+  decided: null
+
+- id: configure
+  en: configure
+  pos: verb
+  definition: >-
+    To choose settings so that a system works as wanted.
+  mk: конфигурирај
+  forms: {imperative: конфигурирај, user_form: конфигурирајте, imperfective: конфигурира, noun: конфигурирање}
+  status: proposed
+  confidence: high
+  reason: >-
+    The verb in 29 of the 33 projects that have the word, Android and Chrome among them.
+  rejected:
+    - {term: подеси, level: avoid, why: 'Means "to adjust, to tune".'}
+  precedents:
+    - {source: aosp-settings, id: configure, mk: Конфигурирај, supports: true, era: before, date: '2016-11'}
+    - {source: chromium-desktop, id: IDS_CONTENT_CONTEXT_OPENLINKWITH_CONFIGURE, mk: Конфигурирај…, supports: true, era: before, date: '2020-02'}
+    - {source: mio-poimnik-2009, id: configure, mk: конфигурирај!, supports: true, era: before, date: '2009-09'}
+    - {source: kde, id: kdegraphics/kcmkamera@4.4.5, mk: Подеси..., supports: false, era: before, date: '2005-01'}
+  examples:
+    - {en: Configure, mk: Конфигурирај, where: button}
+  see: [configuration]
+  decided: null
+
+- id: environment-variable
+  en: environment variable
+  pos: noun
+  definition: >-
+    A named value that the operating system passes to a program.
+  mk: променлива на околината
+  forms: {gender: f, plural: променливи на околината, definite: променливата на околината}
+  status: proposed
+  confidence: medium
+  reason: >-
+    Rule: translated. Before December 2022 4 projects have it, Chrome among them, and the English
+    name of the variable itself is never changed.
+  rejected:
+    - {term: околинска променлива, level: avoid, why: 'Shorter, but sounds like ecology.'}
+    - {term: локална променлива, level: error, why: A local variable is something else.}
+  precedents:
+    - {source: firefox, id: aboutSupport.ftl:environment-variables-title, mk: Променливи на околината, supports: true, note: 'English: Environment Variables', era: after}
+    - {source: kde, id: kdelibs/kdelibs4@4.4.5, mk: 'Грешка: променливата на околина HOME не е поставена.', supports: true, note: 'English: Error: HOME environment variable not set.', era: before, date: '2010-01'}
+    - {source: znuny, id: znuny:i18n/Znuny/Znuny.mk.po, mk: Локални Променливи, supports: false, note: 'English: Environment Variables', era: before, date: '2018-09'}
+  examples:
+    - {en: Set by an environment variable, mk: Поставено преку променлива на околината, where: message}
+  see: [variable, configuration]
+  decided: null
+
+- id: template
+  en: template
+  pos: noun
+  definition: >-
+    A pattern from which new items are made.
+  mk: шаблон
+  forms: {gender: m, plural: шаблони, definite: шаблонот}
+  status: proposed
+  confidence: high
+  reason: >-
+    Google, Microsoft and the government list agree, and 16 older projects have it. With шаблон
+    fixed for "template", "pattern" has to be something else; see pattern.
+  rejected:
+    - {term: образец, level: avoid, why: Older Linux and LibreOffice usage; now mostly a paper form to fill in.}
+    - {term: предлошка, level: avoid, why: MediaWiki only.}
+    - {term: мостра, level: error, why: A commercial sample.}
+  precedents:
+    - {source: microsoft-terminology, id: '3186_120495_1371432', mk: шаблон, supports: true, era: before}
+    - {source: mio-poimnik-2009, id: template, mk: шаблон, supports: true, era: before, date: '2009-09'}
+    - {source: wordpress-glossary, id: template (noun), mk: шаблон, supports: true, era: after}
+    - {source: foss-glossary-2010, id: template, mk: образец, supports: false, era: before, date: '2010-08'}
+  examples:
+    - {en: Edit template, mk: Уреди го шаблонот, where: button}
+  see: [pattern, variable]
+  decided: null
+
+- id: pattern
+  en: pattern
+  pos: noun
+  definition: >-
+    A text with wildcards that is compared with names or other text.
+  mk: шема
+  forms: {gender: f, plural: шеми, definite: шемата}
+  status: proposed
+  confidence: medium
+  reason: >-
+    Google and the government list use шема, 182 older strings from 14 projects. It keeps "pattern"
+    apart from "template" (шаблон). Most users know the word from the unlock pattern on a phone, so
+    add what is matched when it is not clear: шема за имиња на датотеки.
+  rejected:
+    - {term: шаблон, level: avoid, why: 'Taken by "template".'}
+    - {term: мостра, level: error, why: GIMP; a sample or a fabric pattern.}
+  precedents:
+    - {source: aosp-settings, id: unlock_set_unlock_pattern_title, mk: Шема, supports: true, era: before, date: '2016-11'}
+    - {source: mio-poimnik-2009, id: pattern, mk: шема, supports: true, era: before, date: '2009-09'}
+    - {source: wordpress-glossary, id: pattern (noun), mk: шема, supports: true, era: after}
+    - {source: microsoft-terminology, id: '25321_1172933_2928676', mk: шаблон, supports: false, era: before}
+    - {source: foss-glossary-2010, id: pattern, mk: 'шема, шаблон', supports: true, era: before, date: '2010-08'}
+  examples:
+    - {en: The pattern does not match any file., mk: Шемата не одговара на ниту една датотека., where: message}
+  see: [exclusion-pattern, template]
+  decided: null
+
+- id: exclusion-pattern
+  en: exclusion pattern
+  pos: noun
+  definition: >-
+    A pattern for names that a scan or a backup should skip.
+  mk: шема за изземање
+  forms: {gender: f, plural: шеми за изземање, definite: шемата за изземање}
+  status: proposed
+  confidence: low
+  reason: >-
+    Built from pattern = шема and exclude = изземи. The verb исклучи is avoided because it also
+    means "turn off". No precedent from before December 2022 was found, so this is a judgement.
+  rejected:
+    - {term: шема за исклучување, level: avoid, why: Reads as a pattern for turning something off.}
+    - {term: шаблон за изземање, level: avoid, why: Follows from pattern = шаблон.}
+  precedents:
+    - {source: timeshift, id: timeshift:po/mk.po, mk: Исклучи шаблон, supports: false, note: 'English: Exclude Pattern', era: after}
+    - {source: wordpress-glossary, id: pattern (noun), mk: шема, supports: true, note: 'English: pattern; for the second part', era: after}
+  examples:
+    - {en: Add exclusion pattern, mk: Додај шема за изземање, where: button}
+  see: [pattern]
+  decided: null
+
+- id: variable
+  en: variable
+  pos: noun
+  definition: >-
+    A named value that can change or that is replaced when a text is used.
+  mk: променлива
+  forms: {gender: f, plural: променливи, definite: променливата}
+  status: proposed
+  confidence: high
+  reason: >-
+    The term from school mathematics, used by 20 of the 20 projects that have the word.
+  rejected:
+    - {term: варијабла, level: avoid, why: Usual in speech among programmers.}
+  precedents:
+    - {source: synaptic, id: synaptic:po/mk.po, mk: 'Променлива:', supports: true, era: before, date: '2011-02'}
+    - {source: moodle, id: admin:configvariables, mk: Променливи, supports: true, note: 'English: Variables', era: before, date: '2012-10'}
+    - {source: chromium-desktop, id: IDS_POLICY_UNKNOWN_ARC_MANAGED_CONFIGURATION_VARIABLE, mk: 'Непозната променлива „{VARIABLE}“ во управуваната конфигурација на „{APPLICATION_ID}“.', supports: true, note: 'English: Unknown variable "{VARIABLE}" in the managed configuration of "{APPLICATION_ID}".', era: before, date: '2022-11'}
+  examples:
+    - {en: Available variables, mk: Достапни променливи, where: title}
+  see: [environment-variable, placeholder]
+  decided: null
+
+- id: placeholder
+  en: placeholder
+  pos: noun
+  definition: A mark or a text that holds the place of a value filled in later.
+  mk: резервирано место
+  forms: {gender: n, plural: резервирани места, definite: резервираното место}
+  status: proposed
+  confidence: medium
+  reason: >-
+    Microsoft, the government list and LibreOffice agree. It can look like a booked seat, so for a
+    token such as {name} in a template променлива is often clearer.
+  precedents:
+    - {source: mio-poimnik-2009, id: placeholder, mk: резервирано место, supports: true, era: before, date: '2009-09'}
+    - {source: microsoft-terminology, id: '7263_121042_1868014', mk: резервирано место со текст, supports: true, note: 'English: text placeholder', era: before}
+    - {source: libreoffice, id: helpcontent2/source/text/simpress/01#03151100.xhp par_idN1054A help.text, mk: Резервирани места, supports: true, note: 'English: Placeholders', era: before, date: '2022-11'}
+    - {source: kde, id: kdelibs/kdelibs4@4.4.5, mk: Вметни променлива, supports: false, note: 'English: Insert Placeholder', era: before, date: '2010-01'}
+  examples:
+    - {en: Do not translate the placeholders., mk: Не преведувајте ги резервираните места., where: message}
+  see: [variable, template]
+  decided: null
+
+- id: plugin
+  en: plugin
+  pos: noun
+  definition: >-
+    A component that plugs into a program and adds a function to it.
+  mk: додаток
+  forms: {gender: m, plural: додатоци, definite: додатокот}
+  context: >-
+    The same word as for "add-on". In a text for administrators write the English in brackets once:
+    додаток (plugin). If one page has both plug-ins and add-ons, keep the English names beside them.
+  status: disputed
+  confidence: medium
+  reason: >-
+    The word that teachers, journalists and people on the web write when they do not leave plugin in
+    English, and the word of WordPress, where most Macedonians meet plug-ins. приклучок is a good image
+    and is spread over as many projects, but outside software hardly anybody writes it, and school books
+    use it for a connector on a computer. The price of додаток is that plug-ins and add-ons share one
+    word; most people do not tell them apart in English either.
+  evidence:
+    counted: '2026-12-28'
+    by_kind:
+      - kind: linguist
+        finding: >-
+          Мицкоски (2021, p. 101; the same voice as the 2009 list) has дополнителна компонента.
+        sources: [academic]
+      - kind: official
+        finding: >-
+          The 2009 list: дополнителна компонента.
+        sources: [mio-poimnik-2009]
+      - kind: school
+        finding: >-
+          приклучок is taught as a hardware connector; the software sense does not occur.
+        sources: [school-books]
+      - kind: books
+        finding: >-
+          додаток 2; приклучок and плагин in the texts of 1 voice.
+        sources: [handbooks]
+      - kind: academic
+        finding: >-
+          додаток 4 works, плагин 2 or 3, приклучок 1, a thesis title of 2015.
+        sources: [finki-teaching, academic]
+      - kind: software
+        finding: >-
+          додаток 728 strings in 13 projects (three quarters from WordPress), приклучок 451 strings in 16
+          projects (KDE, GNOME, Mozilla, Chrome), дополнителна компонента 16 strings in 5 projects, плагин 11
+          strings in 5 projects.
+      - kind: media
+        finding: >-
+          додаток on 3 sites, екстензија on 2, плагин on 1, приклучок on none; most are browser add-ons.
+        sources: [it-media]
+      - kind: web
+        finding: >-
+          додаток 383 documents on 101 sites, екстензија 305 on 78, плагин 93 on 33, приклучок 19 on 13.
+        sources: [webcorpus]
+      - kind: forums
+        finding: >-
+          плагин 39 writers, екстензија 14, додаток 8, приклучок none.
+        sources: [macedonian-forums]
+      - kind: translation
+        finding: >-
+          A few lines only: плагин 8, додаток 6, приклучок 2.
+        sources: [macocu]
+  rejected:
+    - {term: приклучок, level: avoid, why: 'KDE, Chrome and part of GNOME and Mozilla. Outside software it is a connector.'}
+    - {term: дополнителна компонента, level: avoid, why: Microsoft and the government list. Two long words that say only "additional component".}
+    - {term: плагин, level: avoid, why: The spoken word; Moodle and Jellyfin use it.}
+  precedents:
+    - {source: wordpress-glossary, id: plugin (noun), mk: додаток, supports: true, era: before, date: 2020-11}
+    - {source: gnome, id: 'evolution:po/mk.po', mk: Додаток, supports: true, era: before, date: '2011-12-12'}
+    - {source: academic, id: 'ukim:17582:p86:plug-in', en: plug-in, mk: додаток, supports: true, era: before, date: '2021', note: 'Станков 2021, doctoral thesis, PDF p. 86'}
+    - {source: academic, id: 'ugd:13870:p18:plug-in', en: plug-in, mk: додаток, supports: true, era: before, date: '2015', note: 'Милевски 2015, master thesis, PDF p. 18'}
+    - {source: chromium-desktop, id: IDS_CONTENT_CONTEXT_PLUGIN_RUN, mk: Стартувај го приклучокот, supports: false, era: before, date: 2020-02, note: 'English: Run this plugin'}
+    - {source: kde, id: kdebase/kcmkonqhtml@4.4.5, mk: Приклучок, supports: false, era: before, date: '2010-01-29'}
+    - {source: mio-poimnik-2009, id: plug-in, mk: дополнителна компонента, supports: false, era: before, date: 2009-09, note: 'English: plug-in'}
+    - {source: academic, id: 'ukim:17563:p162:plug-in', en: plug-in, mk: плагин, supports: false, era: before, date: '2019', note: 'Јанчески 2019, doctoral thesis, PDF p. 162'}
+    - {source: jellyfin, id: 'server:TaskUpdatePlugins', en: Update Plugins, mk: Ажурирај Плагини, supports: false, era: before, date: '2022-11-30'}
+  examples:
+    - {en: Install plugin, mk: Инсталирај додаток, where: button}
+  see: [add-on, extension, module]
+  decided: null
+
+- id: add-on
+  en: add-on
+  pos: noun
+  definition: An optional addition to a program.
+  mk: додаток
+  forms: {gender: m, plural: додатоци, definite: додатокот}
+  status: proposed
+  confidence: high
+  reason: >-
+    Microsoft, the government list and Mozilla agree. It is also the word for "plugin", which has the
+    same meaning for most people, and it serves as the general word when plug-ins and extensions are not
+    told apart.
+  precedents:
+    - {source: microsoft-terminology, id: '34759_2013324_2591924', mk: додаток, supports: true, era: before}
+    - {source: mio-poimnik-2009, id: add-on, mk: додаток, supports: true, era: before, date: '2009-09'}
+    - {source: mozilla-terminology, id: c621, mk: додаток, supports: true, era: before, date: '2022-09'}
+  examples:
+    - {en: Manage add-ons, mk: Управувај со додатоците, where: button}
+  see: [plugin, extension]
+  decided: null
+
+- id: extension
+  en: extension
+  pos: noun
+  definition: >-
+    A small program that extends another one, usually a browser. Not the ending of a file name.
+  mk: екстензија
+  forms: {gender: f, plural: екстензии, definite: екстензијата}
+  status: disputed
+  confidence: medium
+  reason: >-
+    Professional sources split three ways, and two academic works have екстензија for software.
+    Before December 2022 Chrome mostly says екстензија (233 strings in all sources); Firefox and
+    Microsoft say проширување. We take the word that most people see in their browser and that
+    administrators use. The ending of a file name is a separate sense, наставка in Microsoft and the
+    government list.
+  evidence:
+    counted: '2026-12-28'
+    by_kind:
+      - kind: official
+        finding: >-
+          The 2009 list has наставка, for file names. The national team for computer incidents (MKD-CIRT)
+          writes екстензија for browser extensions.
+        sources: [mio-poimnik-2009, handbooks]
+      - kind: software
+        finding: >-
+          екстензија 233 strings in 11 projects, проширување 57 strings in 9 projects; наставка 214
+          strings in 14 projects, endings of file names included.
+      - kind: media
+        finding: >-
+          For browser add-ons: додаток on 3 sites, екстензија on 2.
+        sources: [it-media]
+      - kind: web
+        finding: >-
+          For browser add-ons: екстензија 305 documents on 78 sites, проширување 22 on 15. In all senses:
+          проширување 412 on 186, екстензија 342 on 107.
+        sources: [webcorpus]
+      - kind: forums
+        finding: >-
+          екстензија 14 writers, for browser add-ons.
+        sources: [macedonian-forums]
+  rejected:
+    - {term: проширување, level: avoid, why: 'Good Macedonian and the closest rival; it also means "expansion".'}
+    - {term: наставка, level: avoid, why: Keep it for file names.}
+  precedents:
+    - {source: chromium-desktop, id: 'IDS_BATCH_UPLOAD_SECTION_TITLE_EXTENSIONS#=0', mk: Екстензии, supports: true, note: 'English: Extensions', era: after}
+    - {source: wordpress-glossary, id: extension (noun), mk: екстензија, supports: true, era: after}
+    - {source: chromium-desktop, id: IDS_PARENT_PERMISSION_PROMPT_EXTENSION_TYPE_EXTENSION, mk: екстензија, supports: true, era: before, date: '2021-05-23'}
+    - {source: mozilla-terminology, id: c610, mk: проширување, supports: false, era: after}
+    - {source: microsoft-terminology, id: '20523_2878260_2878588', mk: проширување, supports: false, era: before}
+    - {source: chromium-android, id: IDS_SITE_SEARCH_EXTENSIONS_HEADER, mk: Наставки, supports: false, note: 'English: Extensions', era: before, date: '2020-02'}
+    - {source: academic, id: ukim:17555:p132:extension-(software), en: extension (software), mk: екстензија, supports: true, note: 'Ајановски 2013, doctoral thesis, PDF p. 132', era: before, date: '2013'}
+  examples:
+    - {en: Browser extension, mk: Екстензија за прелистувач, where: label}
+  see: [add-on, plugin]
+  decided: null
+
+- id: module
+  en: module
+  pos: noun
+  definition: A separate part of a program with its own task.
+  mk: модул
+  forms: {gender: m, plural: модули, definite: модулот}
+  status: proposed
+  confidence: high
+  reason: >-
+    Rule: international word, no rival.
+  precedents:
+    - {source: microsoft-terminology, id: '52225_2953811_2954208', mk: модул, supports: true, era: before}
+    - {source: moodle, id: 'backup:module', mk: Модул, supports: true, era: unknown}
+  examples:
+    - {en: The module could not be loaded., mk: Модулот не може да се вчита., where: message}
+  see: [plugin]
+  decided: null
+
+- id: integration
+  en: integration
+  pos: noun
+  definition: A ready connection between two programs or services.
+  mk: интеграција
+  forms: {gender: f, plural: интеграции, definite: интеграцијата}
+  status: proposed
+  confidence: high
+  reason: >-
+    Rule: international word, no rival.
+  precedents:
+    - {source: microsoft-terminology, id: '48687_2753977_2757673', mk: интеграција, supports: true, era: before}
+    - {source: home-assistant, id: 'frontend:ui.components.logbook.cause_filter.integration', mk: Интеграции, supports: true, note: 'English: Integrations', era: after}
+  examples:
+    - {en: Add integration, mk: Додај интеграција, where: button}
+  see: [api, webhook]
+  decided: null
+
+- id: model
+  en: model
+  pos: noun
+  definition: >-
+    In machine learning, a trained file that a program uses to recognise or produce something.
+  mk: модел
+  forms: {gender: m, plural: модели, definite: моделот}
+  status: proposed
+  confidence: high
+  reason: >-
+    Rule: international word. It is the same as for a device model, so say модел за машинско учење
+    at the first mention.
+  precedents:
+    - {source: firefox, id: aiFeatures.ftl:smart-window-model-section-v2.label, mk: Модел, supports: true, era: after}
+    - {source: mozilla-terminology, id: c857, mk: ВИ модел, supports: true, note: 'English: AI model', era: after}
+    - {source: nextcloud, id: recognize:The machine learning models have been downloaded successfully., mk: Моделите за машинско учење се успешно преземени., supports: true, note: 'English: The machine learning models have been downloaded successfully.', era: after}
+    - {source: aosp-camera2, id: model, mk: Модел, supports: true, era: before, date: '2016-08-24'}
+  examples:
+    - {en: Download model, mk: Преземи модел, where: button}
+  see: [machine-learning]
+  decided: null
+
+- id: machine-learning
+  en: machine learning
+  pos: noun
+  definition: >-
+    Methods by which a program learns from examples instead of fixed rules.
+  mk: машинско учење
+  forms: {gender: n, definite: машинското учење}
+  status: proposed
+  confidence: medium
+  reason: >-
+    Rule: translated. Microsoft is the only older software source, but five academic works from 2017
+    to 2021 write модел за машинско учење. Write it out: the acronym ML, or Microsoft's МУ, is not
+    generally known.
+  rejected:
+    - {term: МУ, level: avoid, why: An acronym few readers will recognise.}
+  precedents:
+    - {source: microsoft-terminology, id: '39432_2289743_2510279', mk: машинско учење, supports: true, era: before}
+    - {source: firefox, id: aboutLogging.ftl:about-logging-preset-ml-label, mk: Машинско учење, supports: true, era: after}
+    - {source: microsoft-terminology, id: '39432_2289743_2769939', mk: МУ, supports: false, era: before}
+    - {source: academic, id: ukim:17577:np:machine-learning-model, en: machine learning model, mk: модел за машинско учење, supports: true, note: 'Ламески 2017, doctoral thesis', era: before, date: '2017'}
+    - {source: academic, id: ukim:17588:p57:machine-learning-model, en: machine learning model, mk: модел за машинско учење, supports: true, note: 'Јовановска 2017, doctoral thesis, PDF p. 57', era: before, date: '2017'}
+  examples:
+    - {en: Machine learning settings, mk: Поставки за машинско учење, where: title}
+  see: [model]
+  decided: null
+
+- id: build
+  en: build
+  pos: noun
+  definition: >-
+    One compiled copy of a program, marked by a number or a code.
+  mk: билд
+  forms: {gender: m, plural: билдови, definite: билдот}
+  status: proposed
+  confidence: low
+  reason: >-
+    Rule: transliterated, only because верзија and издание are already taken by "version" and
+    "release", and an "About" page may list all three. Precedents are few, so this is a judgement.
+    Android translates "Build number" as Број на верзија, which is right when no separate version is
+    shown.
+  rejected:
+    - {term: верзија, level: avoid, why: 'Good for users, but it hides the difference from "version".'}
+    - {term: градба, level: error, why: A construction site or a building.}
+  precedents:
+    - {source: gnome, id: evolution-data-server:po/mk.po, mk: Со овој билд не е достапен SSL, supports: true, note: 'English: SSL is not available in this build', era: before, date: '2008-02'}
+    - {source: aosp-settings, id: build_number, mk: Број на верзија, supports: false, note: 'English: Build number', era: before, date: '2022-08'}
+    - {source: microsoft-terminology, id: '13724_24639_2800264', mk: верзија, supports: false, era: before}
+    - {source: firefox, id: aboutSupport.ftl:app-basics-build-id, mk: ID на градба, supports: false, note: 'English: Build ID', era: after}
+  examples:
+    - {en: Build number, mk: Број на билд, where: label}
+  see: [version, release]
+  decided: null
+
+- id: release
+  en: release
+  pos: noun
+  definition: >-
+    A version made available to users.
+  mk: издание
+  forms: {gender: n, plural: изданија, definite: изданието}
+  status: proposed
+  confidence: high
+  reason: >-
+    Microsoft and 15 older projects in all use it, as for books and records. It leaves верзија for
+    the number.
+  precedents:
+    - {source: microsoft-terminology, id: '10153_101934_1543879', mk: издание, supports: true, era: before}
+    - {source: mozilla-terminology, id: c556, mk: издание, supports: true, era: after}
+    - {source: mio-poimnik-2009, id: release notes, mk: белешки за изданието, supports: true, note: 'English: release notes', era: before, date: '2009-09'}
+    - {source: chromium-chromeos, id: IDS_OS_SETTINGS_TAG_ABOUT_RELEASE_NOTES_ALT1, mk: Белешки за верзијата, supports: false, note: 'English: Release notes', era: before, date: '2021-05'}
+  examples:
+    - {en: Release notes, mk: Белешки за изданието, where: link}
+    - {en: A new release is available., mk: Достапно е ново издание., where: message}
+  see: [version, build]
+  decided: null
+
+- id: update.verb
+  en: update
+  pos: verb
+  definition: >-
+    To replace something with a newer state or version.
+  mk: ажурирај
+  forms: {imperative: ажурирај, user_form: ажурирајте, imperfective: ажурира, noun: ажурирање, state: ажуриран}
+  status: proposed
+  confidence: high
+  reason: >-
+    The word on Android phones and in 33 of the 39 projects that have it. It serves for programs and
+    for data.
+  rejected:
+    - {term: освежи, level: avoid, why: 'Means "refresh".'}
+    - {term: поднови, level: avoid, why: 'MediaWiki family; also "renew".'}
+    - {term: надгради, level: avoid, why: 'Means "upgrade", a step to a higher version. The press and many websites use it for every update, so readers understand it.'}
+  precedents:
+    - {source: aosp-settings, id: nfc_payment_btn_text_update, mk: Ажурирај, supports: true, era: before, date: '2022-08'}
+    - {source: aosp-framework-core, id: core/res:autofill_update_yes, mk: Ажурирај, supports: true, era: before, date: '2022-09'}
+    - {source: mio-poimnik-2009, id: update, mk: 'ажурирање, ажурирај!', supports: true, era: before, date: '2009-09'}
+  examples:
+    - {en: Update now, mk: Ажурирај сега, where: button}
+  see: [update.noun, upgrade]
+  decided: null
+
+- id: update.noun
+  en: update
+  pos: noun
+  definition: A newer version or a change that is installed, or the act of installing it.
+  mk: ажурирање
+  forms: {gender: n, plural: ажурирања, definite: ажурирањето}
+  status: proposed
+  confidence: high
+  reason: >-
+    The verbal noun of ажурирај, also in the plural. It keeps the difference between an update and an
+    upgrade (надградба), which software and the 2009 government list make and the press does not.
+  evidence:
+    counted: '2026-12-28'
+    by_kind:
+      - kind: official
+        finding: >-
+          The 2009 list: ажурирање for update, надградба for upgrade.
+        sources: [mio-poimnik-2009]
+      - kind: software
+        finding: >-
+          ажурир- 1,613 strings in 33 projects, надград- 385 strings in 18 projects, most of the second from
+          WordPress.
+      - kind: media
+        finding: >-
+          надградба and ажурирање on 4 sites each, in 100 articles against 22.
+        sources: [it-media]
+      - kind: web
+        finding: >-
+          Two automatic counts, meanings not separated: надградба 2,926 documents on 438 sites and
+          ажурирање 1,650 on 424 in one, 2,544 on 364 and 2,607 on 736 in the other.
+        sources: [webcorpus]
+      - kind: forums
+        finding: >-
+          апдејт 107 writers, надградба 17, ажурирање 5.
+        sources: [macedonian-forums]
+  rejected:
+    - {term: надградба, level: avoid, why: 'Means "upgrade", a step to a higher version. The press and many websites use it for every update, so readers understand it.'}
+  precedents:
+    - {source: microsoft-terminology, id: '14473_3621_1543889', mk: ажурирање, supports: true, era: before}
+    - {source: wordpress-glossary, id: update (noun), mk: ажурирање, supports: true, era: after}
+    - {source: aosp-settings, id: safety_center_system_and_updates_summary, mk: Ажурирања, supports: true, note: 'English: Updates', era: after}
+  examples:
+    - {en: An update is available., mk: Достапно е ажурирање., where: message}
+  see: [update.verb]
+  decided: null
+
+- id: migration
+  en: migration
+  pos: noun
+  definition: >-
+    Moving data or settings to a new place, format or version.
+  mk: миграција
+  forms: {gender: f, plural: миграции, definite: миграцијата, verb: мигрирај}
+  status: proposed
+  confidence: high
+  reason: >-
+    Rule: international word, used by Microsoft and Android.
+  precedents:
+    - {source: microsoft-terminology, id: '34758_2013323_2775299', mk: миграција, supports: true, era: before}
+    - {source: aosp-settings, id: storage_menu_migrate, mk: Мигрирај податоци, supports: true, note: 'English: Migrate data', era: before, date: '2016-11'}
+  examples:
+    - {en: Migration in progress, mk: Миграцијата е во тек, where: message}
+  see: [upgrade]
+  decided: null
+
+- id: maintenance
+  en: maintenance
+  pos: noun
+  definition: >-
+    Work that keeps a system in good order.
+  mk: одржување
+  forms: {gender: n, definite: одржувањето}
+  status: proposed
+  confidence: high
+  reason: >-
+    Used by 13 of the 15 projects that have the word.
+  precedents:
+    - {source: moodle, id: admin:configsectionmaintenance, mk: Одржување, supports: true, era: before, date: '2012-10'}
+    - {source: chromium-chromeos, id: IDS_REMOTE_ACTIVITY_NOTIFICATION_TITLE, mk: Одржувањето заврши, supports: true, note: 'English: Maintenance is done', era: after}
+    - {source: microsoft-terminology, id: '31295_1598405_1643259', mk: Автоматско одржување, supports: true, note: 'English: Automatic Maintenance', era: before}
+  examples:
+    - {en: Scheduled maintenance, mk: Закажано одржување, where: title}
+  see: [maintenance-mode]
+  decided: null
+
+- id: maintenance-mode
+  en: maintenance mode
+  pos: noun
+  definition: >-
+    A state in which the system is closed to users while work is done on it.
+  mk: режим на одржување
+  forms: {gender: m, plural: режими на одржување, definite: режимот на одржување}
+  status: proposed
+  confidence: medium
+  reason: >-
+    режим is the standard word for a mode of work, as in Android's авионски режим. Older text has 12
+    strings with режим and 7 with мод. Moodle has exactly this form.
+  rejected:
+    - {term: мод за одржување, level: avoid, why: Nextcloud; мод is a loan that is not needed.}
+  precedents:
+    - {source: moodle, id: admin:sitemaintenancemode, mk: Режим на одржување, supports: true, era: before, date: '2012-10'}
+    - {source: nextcloud-desktop, id: OCC::AccountState, mk: Мод за одржување, supports: false, era: before, date: '2022-11'}
+  examples:
+    - {en: The server is in maintenance mode., mk: Серверот е во режим на одржување., where: message}
+  see: [maintenance]
+  decided: null
+
+- id: health-check
+  en: health check
+  pos: noun
+  definition: An automatic test that shows whether a service works as it should.
+  mk: проверка на состојбата
+  forms: {gender: f, plural: проверки на состојбата, definite: проверката на состојбата}
+  status: proposed
+  confidence: medium
+  reason: >-
+    Microsoft uses it for a computer, and WordPress and ChromeOS also turn "health" into состојба.
+    здравје is for living beings.
+  rejected:
+    - {term: здравствена проверка, level: error, why: A medical examination.}
+  precedents:
+    - {source: microsoft-terminology, id: '51491_2905721_2906098', mk: Проверка на состојбата на компјутерот, supports: true, note: 'English: PC Health Check', era: before}
+    - {source: wordpress, id: Site Health, mk: Состојба на сајтот, supports: true, note: 'English: Site Health', era: before, date: '2022-10'}
+    - {source: chromium-chromeos, id: IDS_OS_SETTINGS_TAG_ABOUT_DIAGNOSTICS_ALT2, mk: Состојба на батеријата, supports: true, note: 'English: Battery Health', era: before, date: '2021-05'}
+    - {source: paperless-ngx, id: '2041675390931385838', mk: Здравје, supports: false, note: 'English: Health', era: after}
+  examples:
+    - {en: Health check failed, mk: Проверката на состојбата не успеа, where: message}
+  see: [monitoring]
+  decided: null
+
+- id: monitoring
+  en: monitoring
+  pos: noun
+  definition: >-
+    Watching the state of a system over time.
+  mk: мониторинг
+  forms: {gender: m, definite: мониторингот}
+  context: >-
+    Only the noun. As a verb use следи, which is also right for watching a folder: Следи ја состојбата на
+    серверот.
+  status: disputed
+  confidence: medium
+  reason: >-
+    The word of those who teach computing. At FINKI 8 voices write мониторинг or мониторирање for watching
+    a system and 1 writes следење, and the news translated for SETimes has мониторинг three times as
+    often. It has one meaning here, while следење is also tracking and following. For следење: it is the
+    plain Macedonian noun of следи, Android, Nextcloud and GNOME show it, and it is in more software,
+    though both are rare there (7 strings in 5 projects against 2 strings in 1 project). In all senses
+    together it is also the more common word in theses (46 works against 16) and on the web. A text for
+    everybody can well say следење. надзор, used by Chrome and Microsoft, has the sound of surveillance.
+  evidence:
+    counted: '2026-12-28'
+    by_kind:
+      - kind: official
+        finding: >-
+          The 2009 list: софтвер за надзор for monitoring software.
+        sources: [mio-poimnik-2009]
+      - kind: academic
+        finding: >-
+          Teachers and theses of FINKI, for systems: мониторинг or мониторирање 8 voices, 2 of them in
+          adapted or translated courses; надгледување 3, следење 1. Summaries of FINKI theses: мониторинг
+          45 works. Theses of several universities, in all senses: следење 46 works, мониторинг 16.
+        sources: [academic, finki-teaching]
+      - kind: software
+        finding: >-
+          следење 7 strings in 5 projects, надзор 6 strings in 3 projects, надгледување 8 strings in 2
+          projects, мониторинг 2 strings in 1 project, forms of мониторира 2 strings in 2 projects.
+      - kind: web
+        finding: >-
+          In all senses: следење 1,642 documents on 541 sites, надзор 351 on 187, мониторинг 230 on 152.
+        sources: [webcorpus]
+      - kind: translation
+        finding: >-
+          мониторинг : следење in lines is 195 : 66 in SETimes, 7 : 13 in Global Voices and 812 : 832 on
+          websites.
+        sources: [setimes, globalvoices, macocu]
+  rejected:
+    - {term: следење, level: avoid, why: 'Correct, plain and the strongest rival; Android has it. Also means tracking and following.'}
+    - {term: мониторирање, level: avoid, why: 'Some lecturers and GNOME have it. The same word with a longer ending; one noun is enough.'}
+    - {term: надзор, level: avoid, why: Supervision or surveillance.}
+    - {term: надгледување, level: avoid, why: Older GNOME; close in meaning.}
+  precedents:
+    - {source: academic, id: 'finki-list:2016-11-21:237:monitoring', mk: мониторинг, supports: true, era: before, date: '2016-11-21', note: 'Title of a thesis at FINKI, about information systems.'}
+    - {source: academic, id: 'ukim:17565:p54:monitoring', mk: мониторинг, supports: true, era: before, date: '2012', note: 'Ачкоски 2012, doctoral thesis, PDF p. 54'}
+    - {source: kde, id: 'kdebase/kcmusb@4.4.5', en: Live Monitoring of USB Bus, mk: Мониторинг во живо за USB-магистралата, supports: true, era: before, date: '2008-07-08'}
+    - {source: aosp-settingslib, id: packages/SettingsLib:debug_monitoring_category, mk: Следење, supports: false, era: before, date: '2016-11'}
+    - {source: nextcloud, id: 'serverinfo:Monitoring', en: Monitoring, mk: Следење, supports: false, era: before, date: '2022-11-24'}
+    - {source: appstream, id: 'appstream:po/mk.po#Category of Utility', mk: Следење на системот, supports: false, note: 'English: System Monitoring', era: after}
+    - {source: chromium-desktop, id: IDS_KNOWN_INTERCEPTION_TITLE, mk: Откриен е надзор, supports: false, note: 'English: Monitoring Detected', era: before, date: '2020-02'}
+    - {source: linux-misc, id: menu:po-sections/mk.po, mk: Надгледување, supports: false, era: before, date: '2008-06'}
+  examples:
+    - {en: System monitoring, mk: Мониторинг на системот, where: title}
+  see: [metrics, health-check]
+  decided: null
+
+- id: metrics
+  en: metrics
+  pos: noun
+  definition: >-
+    Measured values that describe how a system performs.
+  mk: метрика
+  forms: {gender: f, definite: метриката, note: 'singular in Macedonian, plural in English'}
+  status: proposed
+  confidence: medium
+  reason: >-
+    ChromeOS uses the singular метрика as a collective noun. Where single values are meant,
+    показатели reads well.
+  rejected:
+    - {term: метрички, level: error, why: 'An adjective: the metric system.'}
+  precedents:
+    - {source: chromium-chromeos, id: IDS_NETWORK_UI_TAB_NETWORK_METRICS, mk: Метрика на мрежата, supports: true, note: 'English: Network Metrics', era: before, date: '2022-11'}
+    - {source: home-assistant, id: frontend:ui.panel.config.storage.disk_metrics, mk: Метрика на дискот, supports: true, note: 'English: Disk metrics', era: after}
+    - {source: libreoffice, id: 'helpcontent2/source/text/shared/00#00000001.xhp hd_id3148620 help.text', mk: Метрички, supports: false, era: before, date: '2022-11'}
+  examples:
+    - {en: Collect metrics, mk: Собирај метрика, where: label}
+  see: [monitoring]
+  decided: null
+
+- id: notification-service
+  en: notification service
+  pos: noun
+  definition: >-
+    A program or an outside provider that delivers notifications.
+  mk: услуга за известување
+  forms: {gender: f, plural: услуги за известување, definite: услугата за известување}
+  status: proposed
+  confidence: medium
+  reason: >-
+    Built from service = услуга and notification = известување. Older evidence for the whole term is
+    a single Android string.
+  precedents:
+    - {source: microsoft-terminology, id: '24349_1122704_2827998', mk: услуга, supports: true, note: 'English: service; for the first part', era: before}
+    - {source: microsoft-terminology, id: '12283_503140_1652128', mk: известување, supports: true, note: 'English: notification; for the second part', era: before}
+  examples:
+    - {en: The notification service is unavailable., mk: Услугата за известување е недостапна., where: message}
+  see: [service]
+  decided: null
+
+- id: memory
+  en: memory
+  pos: noun
+  definition: >-
+    The working memory of a computer, also "RAM".
+  mk: меморија
+  forms: {gender: f, definite: меморијата, with_acronym: RAM-меморија}
+  status: proposed
+  confidence: high
+  reason: >-
+    Used by 18 of the 20 projects that have the word. For "RAM" write RAM or RAM-меморија, with the
+    acronym in Latin script. Do not use it for storage, although Android sometimes does.
+  precedents:
+    - {source: aosp-settings, id: memory_settings_title, mk: Меморија, supports: true, era: before, date: '2016-11'}
+    - {source: chromium-desktop, id: IDS_SETTINGS_PERFORMANCE_MEMORY_PAGE_TITLE, mk: Меморија, supports: true, era: before, date: '2021-05'}
+    - {source: kde, id: kdebase/kcm_pci@4.4.5, mk: RAM-меморија, supports: true, note: 'English: RAM memory', era: before, date: '2010-01'}
+    - {source: microsoft-terminology, id: '6120_97667_1371537', mk: РАМ, supports: false, note: 'English: RAM; Cyrillic acronym', era: before}
+  examples:
+    - {en: Memory usage, mk: Искористеност на меморијата, where: label}
+  see: [processor]
+  decided: null
+
+- id: processor
+  en: processor
+  pos: noun
+  definition: The chip that runs programs. Also "CPU".
+  mk: процесор
+  forms: {gender: m, plural: процесори, definite: процесорот}
+  status: proposed
+  confidence: high
+  reason: >-
+    Rule: international word. Translate "CPU" with it as well: a word takes endings and an acronym
+    does not.
+  rejected:
+    - {term: ЦПУ, level: avoid, why: Cyrillic acronym in some Google strings.}
+  precedents:
+    - {source: microsoft-terminology, id: '14139_310137_442811', mk: процесор, supports: true, era: before}
+    - {source: mio-poimnik-2009, id: processor, mk: процесор, supports: true, era: before, date: '2009-09'}
+    - {source: microsoft-terminology, id: '14139_29473_442811', mk: процесор, supports: true, note: 'English: CPU', era: before}
+    - {source: chromium-chromeos, id: IDS_OS_SETTINGS_TAG_ABOUT_DIAGNOSTICS_ALT3, mk: Употреба на ЦПУ, supports: false, note: 'English: CPU Usage', era: before, date: '2021-05'}
+  examples:
+    - {en: CPU usage, mk: Искористеност на процесорот, where: label}
+  see: [memory, hardware]
+  decided: null
+
+- id: hardware
+  en: hardware
+  pos: noun
+  definition: The physical parts of a computer.
+  mk: хардвер
+  forms: {gender: m, definite: хардверот, adjective: хардверски}
+  status: proposed
+  confidence: high
+  reason: >-
+    Rule: transliterated, like софтвер. The government list offers машински дел beside it, which
+    nobody uses today (judgement).
+  rejected:
+    - {term: машински дел, level: avoid, why: An old substitute; sounds like a machine part.}
+  precedents:
+    - {source: mio-poimnik-2009, id: hardware, mk: 'машински дел, хардвер', supports: true, era: before, date: '2009-09'}
+    - {source: foss-glossary-2010, id: hardware, mk: хардвер, supports: true, era: before, date: '2010-08'}
+    - {source: aosp-settings, id: hardware_revision, mk: Верзија на хардвер, supports: true, note: 'English: Hardware version', era: before, date: '2022-08'}
+  examples:
+    - {en: Unsupported hardware, mk: Неподдржан хардвер, where: message}
+  see: [hardware-acceleration, processor]
+  decided: null
+
+- id: support
+  en: support
+  pos: noun
+  definition: >-
+    Help for users. The verb "support" means that a program can work with something.
+  mk: поддршка
+  forms: {gender: f, definite: поддршката, verb: поддржува, participle: поддржан}
+  status: proposed
+  confidence: high
+  reason: >-
+    The usual word. Both words are written with double д; подршка and подржува are frequent
+    mistakes.
+  rejected:
+    - {term: подршка, level: error, why: Misspelling.}
+  precedents:
+    - {source: microsoft-terminology, id: '10982_117719_441968', mk: поддршка, supports: true, era: before}
+    - {source: chromium-android, id: IDS_PREFS_GROUP_SUPPORT, mk: Поддршка, supports: true, era: before, date: '2020-02'}
+    - {source: mio-poimnik-2009, id: support, mk: поддршка, supports: true, era: before, date: '2009-09'}
+    - {source: appstream, id: appstream:po/mk.po, mk: 'Поддржано:', supports: true, note: 'English: Supported:', era: after}
+  examples:
+    - {en: Contact support, mk: Обрати се до поддршката, where: button}
+    - {en: This format is not supported., mk: Форматов не е поддржан., where: message}
+  see: [documentation]
+  decided: null
+
+- id: documentation
+  en: documentation
+  pos: noun
+  definition: The written instructions and reference for a product.
+  mk: документација
+  forms: {gender: f, definite: документацијата}
+  status: proposed
+  confidence: high
+  reason: >-
+    Rule: international word, no rival.
+  precedents:
+    - {source: microsoft-terminology, id: '20463_1666780_1676937', mk: документација, supports: true, era: before}
+    - {source: kde, id: 'kdebase/dolphin@4.4.5#@info:credit', mk: Документација, supports: true, era: before, date: '2010-01'}
+  examples:
+    - {en: Read the documentation, mk: Прочитајте ја документацијата, where: link}
+  see: [support]
+  decided: null
+
+- id: open-source
+  en: open source
+  pos: noun
+  definition: >-
+    Software whose source code anyone may read, change and share.
+  mk: отворен код
+  forms: {gender: m, definite: отворениот код, attributive: со отворен код}
+  status: proposed
+  confidence: high
+  reason: >-
+    Used by Google and 6 older projects in all. Before a noun in English, after it in Macedonian:
+    софтвер со отворен код.
+  rejected:
+    - {term: отворен извор, level: error, why: A literal translation that means an open spring.}
+  precedents:
+    - {source: mozilla-terminology, id: c559, mk: отворен код, supports: true, era: after}
+    - {source: aosp-camera2, id: open_source_licenses, mk: Лиценци со отворен код, supports: true, note: 'English: Open source licenses', era: before, date: '2016-08'}
+  examples:
+    - {en: Open source software, mk: Софтвер со отворен код, where: label}
+  see: [source-code, license]
+  decided: null
+
+- id: source-code
+  en: source code
+  pos: noun
+  definition: >-
+    The text of a program as its authors write it.
+  mk: изворен код
+  forms: {gender: m, definite: изворниот код}
+  status: proposed
+  confidence: high
+  reason: >-
+    The usual rendering in older text, 10 of the 10 projects that have the term.
+  precedents:
+    - {source: wordpress, id: Source code, mk: Изворен код, supports: true, era: before, date: '2022-10'}
+    - {source: fdroid, id: menu_source, mk: Изворен код, supports: true, era: before, date: '2022-11'}
+  examples:
+    - {en: View source code, mk: Прикажи го изворниот код, where: link}
+  see: [open-source, repository]
+  decided: null
+
+- id: repository
+  en: repository
+  pos: noun
+  definition: >-
+    A place where code or packages are kept with their history.
+  mk: репозиториум
+  forms: {gender: m, plural: репозиториуми, definite: репозиториумот}
+  status: disputed
+  confidence: medium
+  reason: >-
+    Rule: transliterated. This one goes against the software count: before December 2022 складиште
+    is in 63 strings from 9 projects and репозиториум only in Gramps, while Microsoft has склад. But
+    репозиториум is the word of academic writing, in five works from 2013 to 2019. складиште is also
+    widely used for "storage", and an app that links to its repository usually has a storage page
+    too. Administrators who use Git recognise репозиториум.
+  rejected:
+    - {term: складиште, level: avoid, why: 'The better choice for Linux packages, where it is established, if the app does not use it for "storage".'}
+    - {term: склад, level: avoid, why: A warehouse.}
+    - {term: остава, level: error, why: A pantry.}
+  precedents:
+    - {source: home-assistant, id: frontend:ui.panel.marketplace.common.repository, mk: Репозиториум, supports: true, era: after}
+    - {source: gramps, id: New Repository, mk: Нов репозиториум, supports: true, note: 'English: New Repository', era: before, date: '2022-10'}
+    - {source: linux-misc, id: zypper:po/mk.po, mk: 'Складиште:', supports: false, era: before, date: '2022-11'}
+    - {source: microsoft-terminology, id: '24354_1124137_2513033', mk: склад, supports: false, era: before}
+    - {source: mio-poimnik-2009, id: repository, mk: 'остава, архива', supports: false, era: before, date: '2009-09'}
+    - {source: academic, id: ukim:17555:p136:repository, mk: репозиториум, supports: true, note: 'Ајановски 2013, doctoral thesis, PDF p. 136', era: before, date: '2013'}
+    - {source: academic, id: uklo:9088:p33:repository, mk: репозиториум, supports: true, note: 'Настески 2018, doctoral thesis, PDF p. 33', era: before, date: '2018'}
+  examples:
+    - {en: Open the repository on GitHub, mk: Отвори го репозиториумот на GitHub, where: link}
+  see: [source-code]
+  decided: null
+
+- id: onboarding
+  en: onboarding
+  pos: noun
+  definition: >-
+    The first steps that prepare an app and introduce it to a new user.
+  mk: почетно поставување
+  forms: {gender: n, definite: почетното поставување}
+  status: proposed
+  confidence: low
+  reason: >-
+    A judgement: no older source has it. It says plainly what the user does. Microsoft has
+    вклучување, which also means "turning on". If the screens only explain the app and set nothing,
+    use вовед.
+  rejected:
+    - {term: вклучување, level: avoid, why: 'Reads as "turning on".'}
+    - {term: воведување, level: avoid, why: 'Close, but it suggests introducing a product or an employee.'}
+  precedents:
+    - {source: wordpress-glossary, id: onboarding (noun), mk: почетно поставување, supports: true, era: after}
+    - {source: microsoft-terminology, id: '42993_2436156_2596417', mk: вклучување, supports: false, era: before}
+  examples:
+    - {en: Finish setup, mk: Заврши го поставувањето, where: button}
+  see: [configuration]
+  decided: null
+
+- id: command-line
+  en: command line
+  pos: noun
+  definition: >-
+    A way to control a computer by typing commands.
+  mk: командна линија
+  forms: {gender: f, plural: командни линии, definite: командната линија}
+  status: proposed
+  confidence: high
+  reason: >-
+    Microsoft, the government list and the older Linux glossary agree, and 135 older strings have
+    it, although a single command is наредба in the same sources.
+  rejected:
+    - {term: ред за наредби, level: avoid, why: Chrome only.}
+  precedents:
+    - {source: microsoft-terminology, id: '10245_35554_441425', mk: командна линија, supports: true, era: before}
+    - {source: mio-poimnik-2009, id: command line, mk: командна линија, supports: true, era: before, date: '2009-09'}
+    - {source: foss-glossary-2010, id: command line, mk: командна линија, supports: true, era: before, date: '2010-08'}
+    - {source: chromium-desktop, id: IDS_UPDATER_COMMAND_LINE, mk: 'Ред за наредби:', supports: false, era: after}
+  examples:
+    - {en: Run this from the command line., mk: Извршете го ова од командната линија., where: message}
+  see: [script]
+  decided: null
+
+- id: command
+  en: command
+  pos: noun
+  definition: >-
+    An instruction typed into a terminal or sent to a program to make it do something.
+  mk: команда
+  forms: {gender: f, plural: команди, definite: командата}
+  status: disputed
+  confidence: medium
+  reason: >-
+    Before December 2022 команда is in 1,013 strings from 20 projects, наредба in 300 from 14.
+    команда was chosen because it is more frequent and matches командна линија. For наредба: Google,
+    Microsoft and the 2009 government list have it as the label, and it is the native word.
+  evidence:
+    counted: '2026-12-28'
+    by_kind:
+      - kind: official
+        finding: >-
+          The 2009 list: наредба, but командна линија and командно копче.
+        sources: [mio-poimnik-2009]
+      - kind: school
+        finding: >-
+          наредба 9 voices, команда 9; in uses наредба leads ten to one. It is the taught word in
+          programming and also for the commands of a menu.
+        sources: [school-books]
+      - kind: academic
+        finding: >-
+          Teachers and theses: наредба 12 voices, команда 8. наредба is a statement in a program; at the
+          command line команда leads.
+        sources: [finki-teaching]
+      - kind: software
+        finding: >-
+          команд- 1,013 strings in 20 projects, наредб- 300 strings in 14 projects.
+      - kind: web
+        finding: >-
+          In all senses: команда 733 documents on 212 sites, наредба 265 on 138.
+        sources: [webcorpus]
+  rejected:
+    - {term: наредба, level: avoid, why: 'Correct, and the choice of the professional sources. The strongest rival; it is also an order given to a person.'}
+  precedents:
+    - {source: foss-glossary-2010, id: term, mk: 'наредба, (команда)', supports: true, era: before, date: '2010-08-15'}
+    - {source: chromium-chromeos, id: IDS_SETTINGS_KEYBOARD_KEY_COMMAND, mk: Наредба, supports: false, era: before, date: '2020-02-03'}
+  examples:
+    - {en: 'Run this command on the server:', mk: 'Извршете ја оваа команда на серверот:', where: instruction}
+  see: [command-line, script, run]
+  decided: null
+
+- id: script
+  en: script
+  pos: noun
+  definition: A small program, usually run from the command line or by another program.
+  mk: скрипта
+  forms: {gender: f, plural: скрипти, definite: скриптата}
+  status: proposed
+  confidence: high
+  reason: >-
+    Microsoft and the government list use the feminine скрипта. A script as a system of writing is
+    писмо.
+  precedents:
+    - {source: microsoft-terminology, id: '1706_3257_441186', mk: скрипта, supports: true, era: before}
+    - {source: mio-poimnik-2009, id: script, mk: скрипта, supports: true, era: before, date: '2009-09'}
+  examples:
+    - {en: Run script, mk: Изврши ја скриптата, where: button}
+  see: [command-line]
+  decided: null

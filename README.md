@@ -1,0 +1,93 @@
+# English to Macedonian software glossary
+
+[Македонски](README.mk.md)
+
+A glossary and a short guide for translating software from English into Macedonian. Each entry covers one meaning of an English word. It gives the Macedonian word, the reason, the words that were not chosen, and older sources on both sides.
+
+It is for people who translate apps and websites, for developers who add Macedonian to their program, and for anyone who gives translation work to a language model.
+
+This is not an official standard. No institution has approved it.
+
+## How it was made
+
+- AI agents did the research, wrote the entries and drafted the guide. This text is their draft too.
+- Martin, the maintainer, is a native speaker, not a linguist. He decided some of the contested words and some basic ones.
+- **A person has read only a part of the glossary.** Most entries have been checked only by other agents and by scripts.
+- The field `status` shows the difference. `reviewed` means that Martin decided the word. It does not mean that he checked every source in the entry. `proposed` means that no person has confirmed it. `disputed` means that good sources disagree, whoever chose the word used for now.
+
+If you find a mistake, please report it.
+
+## What is here
+
+| File or folder | Content |
+|---|---|
+| [GUIDE.md](GUIDE.md) | Short handbook: common mistakes, forms, plurals, punctuation, disputed terms |
+| [STYLE.md](STYLE.md) | The full rules with reasons and sources. Meant mainly for language models |
+| [dist/GLOSSARY.md](dist/GLOSSARY.md) | The glossary for reading |
+| `terms/` | The entries as YAML. Changes are made here |
+| `sources.yaml` | Every source, with its date, licence and grade |
+| `counts.tsv` | The search patterns and the counts given in the entries and the handbook |
+| [IMMICH.md](IMMICH.md) | How the Macedonian translation of Immich was made |
+
+## How to use the files in `dist/`
+
+The files are generated from `terms/`. Do not edit them.
+
+| File | Use it for |
+|---|---|
+| `GLOSSARY.md` | Reading and searching |
+| `mk.tbx` | Weblate and other tools that read TBX. Wrong terms are separate entries marked as forbidden |
+| `weblate.csv` | A Weblate glossary that cannot take TBX. It has no marks for forbidden terms |
+| `glotpress.csv` | GlotPress, the tool of WordPress |
+| `prompt.tsv` | Language models. Send only the rows whose words occur in your text |
+
+Try the import on a test project first. An import into a live Weblate or GlotPress has not been tested.
+
+If your project already has a glossary, keep it. Consistency inside one app matters more than any single choice made here.
+
+## How a word is chosen
+
+1. **Meaning first.** Many disputes are two meanings of one English word. Each meaning has its own entry.
+2. **Then whether the word is correct.** That is checked in dictionaries, the orthography and grammars.
+3. **Among correct words**, the choice goes to the one with a single meaning on the screen, with a usable verb and noun, and short enough for a button. Familiarity can decide too.
+4. **Arguments for and against.** A disputed entry also gives the arguments against our choice. If most people use the other word, it says so.
+
+Only text from before December 2022 counts as evidence. Later text may come from a language model, and then it does not show what people chose. Later sources are listed, but marked.
+
+Sources that are not software have a grade:
+
+| Grade | Meaning |
+|---|---|
+| A | Original Macedonian writing by people who know the subject |
+| B | Human translations, dictionaries and official texts |
+| C | Everyday use: familiar, not necessarily correct |
+| D | Later than November 2022, or without a date |
+
+Grades A to C are for text from before the cut-off. Different kinds of source are never added together, and several texts by one author count as one source. [STYLE.md](STYLE.md#evidence) explains the method.
+
+When no older source exists, the entry says that the choice is a judgement.
+
+## How to disagree
+
+- **A word is wrong or a source is misread:** open an issue. Name the entry and say what is wrong.
+- **You prefer another word:** open an issue or a pull request for one term. Add a dictionary entry or a source from before December 2022, and an example sentence.
+
+One good argument is enough to change a `proposed` entry. Taste alone does not change a `reviewed` one. You do not have to be a linguist to take part.
+
+After a change in `terms/`, run:
+
+```sh
+uv run scripts/validate.py
+uv run scripts/build.py
+```
+
+## Licences
+
+| Part | Licence |
+|---|---|
+| The glossary, the guide and all other texts and data | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/): use them for anything, without naming us |
+| `scripts/` | [MIT](https://opensource.org/license/mit) |
+
+CC0 covers our own words: the choices, definitions and reasons. It does not cover the short quotations from programs, glossaries and books under *Precedents*. They stay under the terms of their owners, which `sources.yaml` names. A citation does not mean that the source agrees with us.
+
+The texts that were searched are not in this repository, because many of them may not be passed on. Counts from them therefore cannot be repeated from here alone.
