@@ -86,7 +86,7 @@ def main():
     if args.check:
         changed = 0
         with (ROOT / "counts.tsv").open(encoding="utf-8", newline="") as file:
-            table = list(csv.DictReader(file, delimiter="\t", quoting=csv.QUOTE_NONE))
+            table = list(csv.DictReader(file, delimiter="\t"))
         for r in table:
             found = count(rows, r["scope"], r["from"], r["english"], r["macedonian"])
             if (len(found), sum(found.values())) != (int(r["projects"]), int(r["strings"])):

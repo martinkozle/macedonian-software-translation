@@ -15,6 +15,8 @@ import re
 import sys
 from pathlib import Path
 
+from messages import po_entries, use_utf8, visible
+
 TABLE = Path(__file__).resolve().parent.parent / "references" / "terms.tsv"
 
 
@@ -36,7 +38,7 @@ def pattern(lemma):
 
 def load():
     with open(TABLE, encoding="utf-8", newline="") as f:
-        rows = list(csv.DictReader(f, delimiter="\t", quoting=csv.QUOTE_NONE))
+        rows = list(csv.DictReader(f, delimiter="\t"))
     for r in rows:
         r["re"] = pattern(r["en"].rstrip("?!. ")) if r["en"] != "on" else re.compile(r"(?:^|: )on\s*$", re.I | re.M)  # not the preposition
     return rows
@@ -67,13 +69,11 @@ def read(file):
     if file.endswith((".json", ".arb")):
         return list(strings(json.loads(text)))
     if file.endswith((".po", ".pot")):
-        from check import po_entries  # noqa: PLC0415
         return [e[k] for e in po_entries(text) for k in ("msgid", "msgid_plural") if e.get(k)]
     return [text]
 
 
 def main():
-    from check import use_utf8, visible  # noqa: PLC0415
     use_utf8()
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("text", nargs="*")

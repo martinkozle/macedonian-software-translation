@@ -111,7 +111,7 @@ def terms_tsv(entries):
         # A Cyrillic word with a Latin letter looks the same as the right one; check.py finds it.
         never = "; ".join(r["term"] for r in rejected(e, "error") + rejected(e, "avoid") if not re.search(r"[А-ш][a-zè]|[a-zè][А-ш]", r["term"]))
         rows.append([e["en"], e["pos"], e["mk"], never, sense, flat(e.get("context") or "")])
-    return table(["en", "pos", "mk", "never", "sense", "note"], rows, delimiter="\t", quoting=csv.QUOTE_NONE, quotechar=None, escapechar="\\")
+    return table(["en", "pos", "mk", "never", "sense", "note"], rows, delimiter="\t")
 
 
 def cell(text):

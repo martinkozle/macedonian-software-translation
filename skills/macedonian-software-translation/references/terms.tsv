@@ -12,8 +12,8 @@ address	noun	адреса
 administrator	noun	администратор	админ		
 advanced	adjective	напредно			Alone as a title it is neuter - Напредно. With a noun it agrees - Напредни поставки.
 album	noun	албум			
-alert	noun	предупредување	тревога; внимание		If the "alert" is only a neutral message (news, a reminder), it is an известување. If the app has both alerts and warnings on one screen, ask the developer what the difference is before choosing.
-all	pronoun	сите	све		For "everything" as one whole use сѐ, written with U+0450. „Избери сѐ“ and „Избери ги сите“ are both correct; pick one per product.
+alert	noun	предупредување	тревога; внимание		"If the ""alert"" is only a neutral message (news, a reminder), it is an известување. If the app has both alerts and warnings on one screen, ask the developer what the difference is before choosing."
+all	pronoun	сите	све		"For ""everything"" as one whole use сѐ, written with U+0450. „Избери сѐ“ and „Избери ги сите“ are both correct; pick one per product."
 allow	verb	дозволи	овозможи		
 aperture	noun	бленда	отвор; апертура		The full form is отвор на блендата. In a list of photo details the value f/1.8 makes the short бленда clear.
 API	noun	API	АПИ; приложник		
@@ -73,7 +73,7 @@ command	noun	команда	наредба
 command line	noun	командна линија	ред за наредби		
 comment	noun	коментар		A remark that somebody writes under a post, a photo or a document.	
 comment	verb	коментирај		To write a remark under a post, a photo or a document.	
-completed	adjective	завршено	комплетирано		"Complete" as "with no part missing" is целосно.
+completed	adjective	завршено	комплетирано		"""Complete"" as ""with no part missing"" is целосно."
 compress	verb	компримирај	компресирај; збиј		
 concurrency	noun	истовременост	конкурентност; паралелност		
 configuration	noun	конфигурација			
@@ -94,15 +94,15 @@ create	verb	создај	создади; креирај
 credentials	noun	акредитиви	податоци за најава		
 cron	proper noun	cron	крон		
 crop	verb	исечи	скрати; отсечи		Button and menu item in an image editor. As a noun name the object, because сечење alone is also cutting text: Сечење на сликата.
-custom	adjective	приспособено	прилагодено; кориснички		When the user makes the thing from scratch, сопствен ("one's own") is more exact - „Сопствена слика“.
+custom	adjective	приспособено	прилагодено; кориснички		"When the user makes the thing from scratch, сопствен (""one's own"") is more exact - „Сопствена слика“."
 cut	verb	исечи	отсечи		
-dark theme	noun	темна тема			"Dark" alone in a list under the title Theme is feminine - Темна - because it agrees with тема. "Dark mode" is темен режим.
+dark theme	noun	темна тема			"""Dark"" alone in a list under the title Theme is feminine - Темна - because it agrees with тема. ""Dark mode"" is темен режим."
 database	noun	база на податоци	датабаза; база со податоци		
 date	noun	датум	дата		
 date taken	noun	датум на снимање	датум на создавање; датум на фотографирање		
 day	noun	ден			After a number use дена - 7 дена, but 1 ден and 21 ден. Without a number, денови - „Изберете денови“.
 debug	verb	отстрани грешки	чистење од бубачки; дебагирај		Among programmers дебагирај and the noun дебагирање are accepted technical words. The log levels DEBUG, INFO and WARN stay in English, because they are values and not words.
-default	adjective	стандардно	основно; предефинирано; зададено		"Reset to default" is „Врати ги стандардните вредности“ or „Ресетирај на стандардно“.
+default	adjective	стандардно	основно; предефинирано; зададено		"""Reset to default"" is „Врати ги стандардните вредности“ or „Ресетирај на стандардно“."
 delete	verb	избриши	отстрани; бриши		
 deny	verb	одбиј	негирај; забрани		
 descending	adjective	опаѓачки	опаѓачко		Masculine, for опаѓачки редослед. For users, „Прво најновите“ is often clearer for dates.
@@ -134,8 +134,8 @@ duplicate	noun	дупликат	двојник	An item that is the same as anoth
 edit	verb	уреди	едитирај; измени		
 email	noun	е-пошта	e-пошта; имејл; електронска пошта		
 email address	noun	адреса за е-пошта	е-пошта адреса; адреса на е-пошта		
-email message	noun	е-порака	е-пошта; имејл		Also for the short English form "an email".
-empty	adjective	празно			The verb "Empty" on a button is Испразни. For an empty screen a sentence with нема is more natural - „Нема датотеки“.
+email message	noun	е-порака	е-пошта; имејл		"Also for the short English form ""an email""."
+empty	adjective	празно			"The verb ""Empty"" on a button is Испразни. For an empty screen a sentence with нема is more natural - „Нема датотеки“."
 empty trash	verb	испразни ја корпата	празна корпа; испразни корпа		
 enable	verb	овозможи	вклучи; активирај		
 enabled	adjective	овозможено	вклучено		Neuter without a visible noun; otherwise agree - „Сметката е овозможена“.
@@ -188,9 +188,9 @@ full screen	noun	цел екран	целосен екран
 gallery	noun	галерија			
 general	adjective	општо	генерално		As a section title on its own, use the neuter - Општо. Before a noun it agrees - Општи поставки.
 generate	verb	генерирај	создај		
-grid	noun	мрежа	решетка; мрежен приказ		Мрежа is also "network". Say приказ како мрежа for a layout, like приказ како листа for a list, never мрежен приказ, which reads as a network view.
+grid	noun	мрежа	решетка; мрежен приказ		"Мрежа is also ""network"". Say приказ како мрежа for a layout, like приказ како листа for a list, never мрежен приказ, which reads as a network view."
 group	verb	групирај	група	To put items together so that they are shown or handled as a set.	
-group	noun	група		Several people or items that are handled together.	"Group by" as a command is групирај по.
+group	noun	група		Several people or items that are handled together.	"""Group by"" as a command is групирај по."
 guest	noun	гостин			
 hardware	noun	хардвер	машински дел		
 hardware acceleration	noun	хардверско забрзување	хардверска акцелерација		
@@ -207,7 +207,7 @@ hour	noun	час	саат		After a number use часа, not часови - 5 ч�
 icon	noun	икона	иконка		
 identity provider	noun	давател на идентитет	провајдер на идентитет		
 ignore	verb	игнорирај	занемари		
-image	noun	слика	имиџ		In server administration "image" can be a disk or container image. That is another meaning and needs its own entry.
+image	noun	слика	имиџ		"In server administration ""image"" can be a disk or container image. That is another meaning and needs its own entry."
 import	verb	увези	внеси; импортирај	To bring data from another app or file into this one.	
 import	verb	увези	внеси; импортирај	To bring data from another program or place into this one.	
 include	verb	опфати	вклучи		
@@ -218,7 +218,7 @@ integration	noun	интеграција
 interface	noun	интерфејс	посредник		
 internal	adjective	внатрешен	интерен		
 interval	noun	интервал			
-invalid	adjective	неважечки	невалиден		When you know what is wrong, say it - „Внесете број од 1 до 10“ helps more than any word for "invalid".
+invalid	adjective	неважечки	невалиден		"When you know what is wrong, say it - „Внесете број од 1 до 10“ helps more than any word for ""invalid""."
 invitation	noun	покана			
 invite	verb	покани			
 IP address	noun	IP-адреса	ИП-адреса; IP адреса		
@@ -234,7 +234,7 @@ learn more	verb	дознајте повеќе	научи повеќе; дозн�
 lens	noun	објектив	леќа		
 library	noun	библиотека	збирка		
 license	noun	лиценца	дозвола		
-light theme	noun	светла тема	лесна тема		"Light" alone under the title Theme is Светла. "Light mode" is светол режим.
+light theme	noun	светла тема	лесна тема		"""Light"" alone under the title Theme is Светла. ""Light mode"" is светол режим."
 limit	noun	ограничување	лимит; граница		
 link	verb	поврзи	линкувај	To connect two items or accounts to each other.	
 link	noun	линк	врска; хиперврска	An address or a piece of text that opens a page or an item.	
@@ -273,28 +273,28 @@ more	adverb	повеќе
 move	verb	премести	придвижи; помести		
 move to trash	verb	премести во корпата	избриши; фрли; премести во отпад		
 mute	verb	исклучи звук	занеми; стиши		
-name	noun	име	назив		In a form for people, "First name" is име, "Last name" презиме and "Full name" име и презиме.
+name	noun	име	назив		"In a form for people, ""First name"" is име, ""Last name"" презиме and ""Full name"" име и презиме."
 network	noun	мрежа			
-new	adjective	ново			A button "New" should name the object when it can - „Нов албум“, „Нова папка“. A badge with no noun is Ново.
+new	adjective	ново			"A button ""New"" should name the object when it can - „Нов албум“, „Нова папка“. A badge with no noun is Ново."
 newsletter	noun	билтен			
 next	adjective	Следно	Напред		Beside a visible noun it agrees: Следна страница, Следен чекор. For a player: Следна нумера.
-none	pronoun	нема	ништо		In a list of choices of one kind you can also agree with the noun - „Тема: ниедна“. For "nothing selected" write „Нема избор“.
+none	pronoun	нема	ништо		"In a list of choices of one kind you can also agree with the noun - „Тема: ниедна“. For ""nothing selected"" write „Нема избор“."
 notification	noun	известување	нотификација		
 notification service	noun	услуга за известување			
 OAuth	proper noun	OAuth	ОАут		
 object recognition	noun	препознавање објекти	препознавање предмети		
 OCR	noun	OCR	ОЦР; ОПЗ		
 off	adjective	исклучено	изгасено		
-offline	adjective	офлајн	исклучен; без мрежа		When "offline" means that a file is missing from its disk, write недостапен instead.
+offline	adjective	офлајн	исклучен; без мрежа		"When ""offline"" means that a file is missing from its disk, write недостапен instead."
 OK	phrase	во ред	ок		
-on	adjective	вклучено	на		"On" before a date or a place is a preposition (на, во) - check the context. Many projects have a wrong На where the English was a switch state.
+on	adjective	вклучено	на		"""On"" before a date or a place is a preposition (на, во) - check the context. Many projects have a wrong На where the English was a switch state."
 onboarding	noun	почетно поставување	вклучување; воведување		
 one-time code	noun	еднократен код			For one-time password (OTP) write еднократна лозинка, with OTP in brackets where people know the short form from their bank.
 open	verb	отвори	отвори се		
 open source	noun	отворен код	отворен извор		
 optional	adjective	незадолжително	изборно; опционално		After a field name, in brackets and lower case - „Опис (незадолжително)“. In very narrow space use опционално.
 options	noun	опции	избори		
-order	noun	редослед	нарачка; ред		In a shop "order" is нарачка. "Sort order" is редослед на подредување, or simply Редослед.
+order	noun	редослед	нарачка; ред		"In a shop ""order"" is нарачка. ""Sort order"" is редослед на подредување, or simply Редослед."
 other	adjective	друго	останато		As the last choice in a list, Друго. As the title of a group of items, Други.
 owner	noun	сопственик			
 page	noun	страница	страна		
@@ -306,7 +306,7 @@ paste	verb	залепи	вметни
 path	noun	патека	пат		
 pattern	noun	шема	мостра; шаблон		
 pause	verb	паузирај	пауза; запри		
-pending	adjective	на чекање	во очекување; во исчекување; чека на ред		When it says who must act, name the action - „Чека одобрување“ for "Pending approval".
+pending	adjective	на чекање	во очекување; во исчекување; чека на ред		"When it says who must act, name the action - „Чека одобрување“ for ""Pending approval""."
 people	noun	луѓе	лица; личности		
 permission	noun	дозвола	пермисија; привилегија		
 person	noun	личност	лице; човек; особа		
@@ -318,7 +318,7 @@ place	noun	место	локација
 placeholder	noun	резервирано место			
 play	verb	пушти	свири; играј; репродуцирај		
 playback	noun	репродукција	плејбек; повторно пуштање		
-plugin	noun	додаток	приклучок; дополнителна компонента; плагин		The same word as for "add-on". In a text for administrators write the English in brackets once: додаток (plugin). If one page has both plug-ins and add-ons, keep the English names beside them.
+plugin	noun	додаток	приклучок; дополнителна компонента; плагин		"The same word as for ""add-on"". In a text for administrators write the English in brackets once: додаток (plugin). If one page has both plug-ins and add-ons, keep the English names beside them."
 port	noun	порта	приклучок; порт		
 post	noun	објава	напис; пост		
 prefer	verb	претпочита	преферира		
@@ -358,17 +358,17 @@ registration	noun	регистрација	зачленување
 reject	verb	одбиј	отфрли		
 release	noun	издание			
 remember me	phrase	Запомни ме	Запамети ме		
-remote	adjective	оддалечен	далечински; далечен		"Remote access", "remote control" and "remote sign-in" are далечински. When "remote" simply means the server, на серверот is clearer. Nextcloud translates "Remote folder" as Папка на серверот.
+remote	adjective	оддалечен	далечински; далечен		"""Remote access"", ""remote control"" and ""remote sign-in"" are далечински. When ""remote"" simply means the server, на серверот is clearer. Nextcloud translates ""Remote folder"" as Папка на серверот."
 remove	verb	отстрани	избриши; одстрани; тргни		
 rename	verb	преименувај	реименувај		
 replace	verb	замени	преклопи		
 reply	noun	одговор		An answer to a message or a comment.	
 reply	verb	одговори	одговор	To answer a message or a comment.	
 repository	noun	репозиториум	остава; складиште; склад		
-required	adjective	задолжително	потребно		For something the system lacks ("Password required") use потребен - „Потребна е лозинка“.
+required	adjective	задолжително	потребно		"For something the system lacks (""Password required"") use потребен - „Потребна е лозинка“."
 reset	verb	ресетирај	избриши; врати		
 resolution	noun	резолуција	разложеност		
-resolve	verb	реши	разреши		Not for "resolve a host name", which is разреши in network texts.
+resolve	verb	реши	разреши		"Not for ""resolve a host name"", which is разреши in network texts."
 restart	verb	рестартирај	рестартувај; престартирај		
 restore	verb	врати	ресторирај; обнови; поврати		
 restore from backup	verb	врати од резервна копија	обнови од резервна копија; врати резервна копија		
@@ -402,7 +402,7 @@ service	noun	услуга	сервис
 session	noun	сесија	седница		
 set	verb	постави	сетирај; намести		
 set up	verb	постави	инсталирај; подготви		
-settings	noun	поставки	подесувања; параметри; поставувања; нагодувања		"Setup" and "setting up" are поставување, an action, not поставки.
+settings	noun	поставки	подесувања; параметри; поставувања; нагодувања		"""Setup"" and ""setting up"" are поставување, an action, not поставки."
 share	verb	сподели	шерни; дели		
 shared link	noun	линк за споделување	споделен линк; врска за споделување		
 show	verb	прикажи	покажи		
@@ -427,11 +427,11 @@ stack	noun	куп	стек; магацин; купче; група	Several simil
 stack	verb	стави во куп	подреди; нареди; натрупај	To put several photos into one stack.	
 stack trace	noun	трага на повиците	трага на стекот; следење на стекот		Read by administrators and developers. Write the English once in brackets: трага на повиците (stack trace).
 start	verb	започни	старт; почни; стартувај		
-state	noun	состојба	статус		In an address form "State" is a part of a country. Use сојузна држава there.
+state	noun	состојба	статус		"In an address form ""State"" is a part of a country. Use сојузна држава there."
 status	noun	статус	состојба		
 stop	verb	запри	сопри; стопирај; стоп		
 storage	noun	складирање	чување	The keeping of data, as an activity or a kind of service.	
-storage	noun	складиште	склад; меморија; магацин	A device, service or server location where data is kept.	If the app also has repositories, note that складиште is widely used for "repository" too.
+storage	noun	складиште	склад; меморија; магацин	A device, service or server location where data is kept.	"If the app also has repositories, note that складиште is widely used for ""repository"" too."
 storage space	noun	простор за складирање	капацитет; празно место		
 submit	verb	поднеси	испрати		
 subtitles	noun	титлови	поднаслов; превод		Closed captions for the hard of hearing are титлови too. Автоматски титлови is Google's term for live captions.
@@ -445,7 +445,7 @@ sync	verb	синхронизирај	синк	To make two sets of data the same.
 tab	noun	јазиче	ливче; таб	One of several web pages or terminals that are open in the same window.	For the pages of a dialog or of settings see tab.page.
 tab	noun	картичка	табулатор; ливче; таб	One of several pages inside a dialog, a settings window or a page of an app, reached through a labelled handle.	Pages of a web browser have their own entry, because there most programs say јазиче. The Tab key keeps its English name, because that is what the keyboard shows. In an app that also has cards (payment, SIM), check that both kinds of картичка stay clear.
 tag	noun	ознака	етикета; таг	A word the user attaches to items in order to find them.	
-tag	verb	означи	тагирај	To attach a tag to an item, or to say who is in a photo.	Означи is sometimes used for "select". Use избери for that, so that the two stay apart.
+tag	verb	означи	тагирај	To attach a tag to an item, or to say who is in a photo.	"Означи is sometimes used for ""select"". Use избери for that, so that the two stay apart."
 tap	verb	допри	тапни; кликни; притисни		
 task	noun	задача			
 template	noun	шаблон	мостра; образец; предлошка		
@@ -454,10 +454,10 @@ theme	noun	тема
 thread	noun	нишка	тред; нитка		
 threshold	noun	праг	граница		
 thumbnail	noun	сликичка	икона; минијатура		
-time	noun	време	пат		"3 times" is 3 пати. The length of a video is времетраење. When the user must enter a clock time, час is also clear - „Час на почеток“.
+time	noun	време	пат		"""3 times"" is 3 пати. The length of a video is времетраење. When the user must enter a clock time, час is also clear - „Час на почеток“."
 timeline	noun	временска линија	временска рамка; времеплов; хронологија		
 timeout	noun	истек на време	застој; тајмаут		
-title	noun	наслов	титула		"Title" in a form about a person (Dr, Mr) is титула.
+title	noun	наслов	титула		"""Title"" in a form about a person (Dr, Mr) is титула."
 today	adverb	денес	денеска		
 toggle	noun	прекинувач	преклопно копче	A control with two positions, on and off, that takes effect at once.	
 toggle	verb	вклучи/исклучи	смени	To change something from on to off, or from off to on.	When the English object is something shown or hidden, use прикажи/сокриј.
@@ -473,7 +473,7 @@ trusted device	noun	доверлив уред	сигурен уред
 turn off	verb	исклучи	оневозможи; изгаси		
 turn on	verb	вклучи	уклучи; овозможи; пушти		
 two-factor authentication	noun	двофакторска автентикација	двофакторна автентикација; двофакторска автентификација		
-type	noun	тип	вид		The verb "type" (on a keyboard) is внесете or напишете, never тип.
+type	noun	тип	вид		"The verb ""type"" (on a keyboard) is внесете or напишете, never тип."
 unarchive	verb	извади од архива	одархивирај; деархивирај; врати од архива		
 unavailable	adjective	недостапно			
 undo	verb	врати	откажи; поништи; отповикај		
@@ -499,7 +499,7 @@ verification code	noun	код за потврда	верификациски к�
 verify	verb	потврди	верифицирај		
 version	noun	верзија	издание		
 video	noun	видео	филм		
-view	verb	прикажи	поглед; види		When a person is the subject, as in "Anyone with the link can view", use види or гледа.
+view	verb	прикажи	поглед; види		"When a person is the subject, as in ""Anyone with the link can view"", use види or гледа."
 visibility	noun	видливост			
 warning	noun	предупредување			As the lead-in to a sentence, „Внимание:“ is also natural.
 web page	noun	веб-страница	веб-страна		

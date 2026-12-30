@@ -1,4 +1,5 @@
 """Run: python3 -m unittest discover tests"""
+import csv
 import os
 import subprocess
 import sys
@@ -9,6 +10,7 @@ from pathlib import Path
 SCRIPTS = Path(__file__).resolve().parent.parent / "skills" / "macedonian-software-translation" / "scripts"
 sys.path.insert(0, str(SCRIPTS))
 import check  # noqa: E402
+import messages  # noqa: E402
 import terms  # noqa: E402
 
 ROWS = terms.load()
@@ -97,12 +99,18 @@ class Check(unittest.TestCase):
 
 
 class Terms(unittest.TestCase):
+    def test_tables(self):
+        root = SCRIPTS.parent.parent.parent
+        for file in (terms.TABLE, root / "counts.tsv"):
+            with open(file, encoding="utf-8", newline="") as f:
+                self.assertEqual(len({len(row) for row in csv.reader(f, delimiter="\t", strict=True)}), 1, file)
+
     def test_find(self):
         self.assertIn("албум", [r["mk"] for r in terms.find(ROWS, "Deleted 3 albums")])
         self.assertEqual(terms.find(ROWS, "zzz"), [])
 
     def test_visible(self):
-        self.assertEqual(terms.find(ROWS, check.visible("{count, plural, one {#} other {# {query}}} %s <link>x</link>")), [])
+        self.assertEqual(terms.find(ROWS, messages.visible("{count, plural, one {#} other {# {query}}} %s <link>x</link>")), [])
 
     def test_windows_pipe(self):
         r = subprocess.run([sys.executable, str(SCRIPTS / "terms.py"), "Add album"], capture_output=True, env={**os.environ, "PYTHONIOENCODING": "cp1252"})

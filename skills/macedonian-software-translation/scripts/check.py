@@ -21,14 +21,9 @@ import sys
 import unicodedata
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-import terms as glossary  # noqa: E402
+import terms as glossary
+from messages import BRACES, ICU, PRINTF, TAG, finished, parse_icu, placeholders, po_entries, tags, text_of, use_utf8, visible, walk
 
-TAG = re.compile(r"</?(?:[A-Za-z][\w-]*|\d+)(?:\s[^<>]*)?/?>")
-HTML = set("a b i u s em strong br p span div code pre kbd small sub sup ul ol li h1 h2 h3 h4 h5 h6 img hr table tr td th font tt big mark".split())
-PRINTF = re.compile(r"%(?:(\d+)\$|(\(\w+\)))?[-+0#]*\d*(?:\.\d+)?(?:hh|h|ll|l|z)?([@sd]|[iufFxXcgG](?![A-Za-z]))|%(\{\w+\})")
-BRACES = re.compile(r"\$?\{\{\s*[^{}]+?\s*\}\}|\$\{[^{}]+\}|\{[\w.\-]*\}")
-ICU = re.compile(r"\{\s*[\w.\-]+\s*,\s*(?:plural|select|selectordinal|number|date|time)\b")
 CODE = re.compile(r"https?://\S+|&#?\w+;|\S+@\S+\.\S+|`[^`]*`|\S*[/\\_*=]\S*|\b[\w-]+\.[a-z]{2,4}\b")
 ALPHABET = set("абвгдѓежзѕијклљмнњопрстќуфхцчџшѐѝ")
 PLURAL = {"one", "other"}
@@ -57,88 +52,6 @@ WRONG = [(re.compile(p, re.I), level, message) for p, level, message in [
 
 
 # ---------------------------------------------------------------- ICU messages
-
-def parse_icu(s):
-    """A list of text and (name, type, options) tuples; options is None for a plain argument."""
-    def message(i, depth, hash_ok):
-        out, text = [], ""
-        while i < len(s):
-            c = s[i]
-            if c == "'" and s[i + 1:i + 2] == "'":
-                text, i = text + "'", i + 2
-            elif c == "'" and s[i + 1:i + 2] in ("{", "}"):
-                end = s.find("'", i + 1)
-                end = len(s) if end < 0 else end
-                text, i = text + s[i + 1:end], end + 1
-            elif c == "}" and depth:
-                break
-            elif c == "}":
-                raise ValueError("a } without a {")
-            elif c == "#" and hash_ok:
-                out, text, i = out + [text, ("#", "number", None)], "", i + 1
-            elif c == "{":
-                node, i = argument(i + 1, depth, hash_ok)
-                out, text = out + [text, node], ""
-            else:
-                text, i = text + c, i + 1
-        else:
-            if depth:
-                raise ValueError("a { is not closed")
-        return [x for x in out + [text] if x], i
-
-    def argument(i, depth, hash_ok):
-        m = re.compile(r"\s*([\w.\-]*)\s*(?:,\s*(\w+)\s*)?").match(s, i)
-        name, kind, i = m.group(1), m.group(2), m.end()
-        if kind not in ("plural", "select", "selectordinal"):
-            end = s.find("}", i)
-            if end < 0:
-                raise ValueError("a { is not closed")
-            return (name, kind or "text", None), end + 1
-        i, options = i + (s[i:i + 1] == ","), {}
-        while True:
-            i = re.compile(r"\s*(?:offset:\d+\s*)?").match(s, i).end()
-            if s[i:i + 1] == "}":
-                return (name, kind, options), i + 1
-            m = re.compile(r"(=\d+|[\w\-]+)\s*\{").match(s, i)
-            if not m:
-                raise ValueError(f"cannot read the branches of {{{name}, {kind}}}")
-            options[m.group(1)], i = message(m.end(), depth + 1, hash_ok or kind != "select")
-            i += 1
-    return message(0, 0, False)[0]
-
-
-def walk(ast):
-    for node in ast:
-        if isinstance(node, tuple):
-            yield node
-            for branch in (node[2] or {}).values():
-                yield from walk(branch)
-
-
-def text_of(ast):
-    out = []
-    for node in ast:
-        if isinstance(node, str):
-            out.append(node)
-        elif node[2] is None:
-            out.append("{}" if node[0] != "#" else "#")
-        else:
-            out += [" " + text_of(b) + " " for b in node[2].values()]
-    return "".join(out)
-
-
-def finished(ast):
-    """The sentence as shown for a large number."""
-    out = ""
-    for node in ast:
-        if isinstance(node, str):
-            out += node
-        elif node[2] is None:
-            out += "0"
-        else:
-            out += finished(node[2].get("other", []))
-    return out
-
 
 def shows_number(branch, name):
     return any(n[2] is None and n[0] in ("#", name) for n in walk(branch))
@@ -174,43 +87,6 @@ def check_icu(src, tgt, add):
 
 
 # ---------------------------------------------------------------- one text
-
-def use_utf8():
-    for stream in (sys.stdout, sys.stderr):  # Windows uses another encoding for pipes
-        stream.reconfigure(encoding="utf-8")
-
-
-def visible(text):
-    """The text without placeholders, tags and ICU syntax."""
-    if ICU.search(text):
-        try:
-            text = text_of(parse_icu(text))
-        except ValueError:
-            pass
-    return PRINTF.sub(" ", BRACES.sub(" ", TAG.sub(" ", text)))
-
-
-def placeholders(text):
-    """Placeholders by what they stand for: %s and %1$s are the same if %s is the first one."""
-    out = {("{", re.sub(r"\s", "", x)): x for x in BRACES.findall(text)}
-    position = 0
-    for m in PRINTF.finditer(text.replace("%%", "")):
-        number, name, kind, braces = m.groups()
-        if not (number or name or braces):
-            position += 1
-        out["%", name or braces or number or str(position), {"i": "d", "u": "d"}.get(kind, kind or "")] = m.group()
-    return out
-
-
-def tags(text):
-    """Opening and closing tags. Text such as <unknown> is not a tag."""
-    out = set()
-    for t in TAG.findall(text):
-        name = re.match(r"</?([\w-]+)", t).group(1)
-        if name.lower() in HTML or f"</{name}" in text or t.endswith("/>") or "=" in t:
-            out.add(("</" if t.startswith("</") else "<") + name)
-    return out
-
 
 def last(text):
     text = TAG.sub("", text).rstrip(" \n\"”“'’)")
@@ -350,26 +226,6 @@ def read_json(en_file, mk_file):
         elif m.group(2) != "zero":
             pairs.append((key, counted(en.get(key, other), other), text))
     return pairs, notes, sum(1 for k in en if not mk.get(k))
-
-
-def po_entries(text):
-    """The entries of a gettext file as {"msgid": ..., "msgstr[0]": ..., "fuzzy": True}."""
-    entry, field = {}, None
-    for line in text.splitlines():
-        line = line.strip()
-        m = re.match(r'(msgctxt|msgid_plural|msgid|msgstr(?:\[\d+\])?)\s*(".*")$', line)
-        if (line.startswith("#") or m and m.group(1) in ("msgctxt", "msgid")) and any(k.startswith("msgstr") for k in entry):
-            yield entry
-            entry = {}
-        if line.startswith("#,") and "fuzzy" in line:
-            entry["fuzzy"] = True
-        if m:
-            field, line = m.groups()
-            entry[field] = ""
-        if line.startswith('"') and field in entry:
-            entry[field] += re.sub(r"\\(.)", lambda x: {"n": "\n", "t": "\t", "r": "\r"}.get(x.group(1), x.group(1)), line[1:-1])
-    if any(k.startswith("msgstr") for k in entry):
-        yield entry
 
 
 def read_po(text):

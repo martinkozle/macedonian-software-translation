@@ -612,6 +612,6 @@ GUIDE	text	all	.	(?-i:[A-Z]{2,5})-(от|то|та)\b	19	162
 GUIDE	text	all	.	(PIN|URL|IP|QR|SIM|USB|XML|PDF|HTML|CD) (код|адреса|датотека|картичка|уред|документ)	26	252
 GUIDE	text	all	.	(PIN|URL|IP|QR|SIM|USB|XML|PDF|HTML|CD)-(код|адреса|датотека|картичка|уред|документ)	14	496
 GUIDE	text	all	.	сè\b	19	201
-GUIDE	text	all	.	"[^"]+"	34	4062
+GUIDE	text	all	.	"""[^""]+"""	34	4062
 GUIDE	text	all	.	„[^“]+“	31	5745
 GUIDE	text	all	.	[а-ш]*(?-i:[а-шѓѕјљњќџ][aeopcxyj][а-шѓѕјљњќџ]|[а-шѓѕјљњќџ]{3}[aeopcxyj](?![\w{]))	25	213
