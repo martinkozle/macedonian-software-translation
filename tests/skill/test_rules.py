@@ -1,6 +1,8 @@
+from __future__ import annotations
+
 import pytest
 
-from mktext.findings import Finding, Level
+from mktext.findings import Finding, Level, error
 from mktext.glossary import Term
 from mktext.rules import check
 
@@ -60,7 +62,7 @@ DAYS = "{n, plural, one {# day} other {# days}}"
         ),
     ],
 )
-def test_good_translation(english: str, macedonian: str, terms: list[Term]) -> None:
+def test_good_translation(english: str, macedonian: str, terms: tuple[Term, ...]) -> None:
     assert check(english, macedonian, terms) == []
 
 
@@ -108,7 +110,7 @@ def test_good_translation(english: str, macedonian: str, terms: list[Term]) -> N
         ),
     ],
 )
-def test_error(english: str, macedonian: str, message: str, terms: list[Term]) -> None:
+def test_error(english: str, macedonian: str, message: str, terms: tuple[Term, ...]) -> None:
     assert_reported(check(english, macedonian, terms), Level.ERROR, message)
 
 
@@ -129,7 +131,7 @@ def test_error(english: str, macedonian: str, message: str, terms: list[Term]) -
         pytest.param(DAYS, "{n, plural, other {# дена}}", 'has no "one" branch', id="no-one-branch"),
     ],
 )
-def test_warning(english: str, macedonian: str, message: str, terms: list[Term]) -> None:
+def test_warning(english: str, macedonian: str, message: str, terms: tuple[Term, ...]) -> None:
     assert_reported(check(english, macedonian, terms), Level.WARNING, message)
 
 
@@ -138,7 +140,7 @@ def test_translation_of_broken_english_has_no_errors() -> None:
     assert Level.ERROR not in [finding.level for finding in findings]
 
 
-def test_term(terms: list[Term]) -> None:
+def test_term(terms: tuple[Term, ...]) -> None:
     assert_reported(check("Delete album", "Бриши албум", terms), Level.TERM, 'for "delete" (verb)')
 
 
@@ -151,8 +153,53 @@ def test_rejected_word_that_is_right_for_another_term() -> None:
 
 def test_the_same_finding_is_reported_once() -> None:
     findings = check("Read a, b and c", "Читај o и o и o")
-    assert findings == [Finding(Level.ERROR, 'the word "o" is a Latin letter')]
+    assert findings == [error('the word "o" is a Latin letter', "Зборот „o“ е латинична буква", "o")]
+
+
+@pytest.mark.parametrize(
+    ("english", "macedonian", "fragment"),
+    [
+        pytest.param("Is it still here?", "Дали сеуште е тука?", "сеуште", id="spelling"),
+        pytest.param("Delete", "Избриши {name}", "{name}", id="extra-placeholder"),
+        pytest.param("Delete {name}", "Избриши", "", id="missing-placeholder"),
+        pytest.param("Go to page", 'Оди на <a href="x">страница</a>', '<a href="x">', id="extra-tag"),
+        pytest.param("<b>Go</b> to page", "Оди на страница", "", id="missing-tag"),
+        pytest.param("Unknown", "Е непознатo", "непознатo", id="mixed-alphabets"),
+        pytest.param("Select all", "Избери се\u0300", "се\u0300", id="loose-accent"),
+        pytest.param("In a file", "Во o датотека", "o", id="latin-vowel"),
+        pytest.param("Open the folder", "Отвори folder", "folder", id="english-word"),
+        pytest.param('The "x" file', 'Датотеката "икс"', '"икс"', id="quotes"),
+        pytest.param("Version 4.2 is out", "Верзијата 4.2 е тука.", "тука.", id="full-stop"),
+        pytest.param("Go to <b>page</b>", "Оди: <b>тука:</b>", "тука:", id="colon-before-a-tag"),
+        pytest.param("Loading", "Се вчитува…", "вчитува…", id="ellipsis"),
+        pytest.param("Loading…", "Се вчитува", "", id="missing-ellipsis"),
+        pytest.param("Saved", "Зачувано!", "Зачувано!", id="exclamation-mark"),
+        pytest.param("Open", "„отвори сега“", "отвори", id="capital"),
+        pytest.param("Name ", "Име", "", id="outer-space"),
+        pytest.param("Save changes", "Save changes", "Save changes", id="untranslated"),
+        pytest.param('"<b>x</b>"', '"<b>икс</b>"', "", id="tag-inside-the-fragment"),
+        pytest.param("Delete album", "Сега Бриши албум", "Бриши", id="term"),
+        pytest.param(DAYS, "{n, plural, one {# ден} few {#} other {#}}", "few", id="plural-form"),
+    ],
+)
+def test_fragment(english: str, macedonian: str, fragment: str, terms: tuple[Term, ...]) -> None:
+    assert [finding.fragment for finding in check(english, macedonian, terms)] == [fragment]
+
+
+def test_macedonian_message(terms: tuple[Term, ...]) -> None:
+    messages = [finding.message.macedonian for finding in check("Delete {name}?", "Бриши?", terms)]
+    assert messages == [
+        "Недостасува {name}",
+        "„бриши“ за „delete“ (глагол): во поимникот е „избриши“",
+    ]
+
+
+def test_every_part_of_speech_has_a_name(terms: tuple[Term, ...]) -> None:
+    for term in terms:
+        check(term.english, term.never.replace(";", " "), [term])
 
 
 def assert_reported(findings: list[Finding], level: Level, message: str) -> None:
-    assert any(finding.level is level and message in finding.message for finding in findings), findings
+    assert any(finding.level is level and message in finding.message.english for finding in findings), (
+        findings
+    )

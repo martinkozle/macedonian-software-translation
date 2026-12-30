@@ -13,7 +13,7 @@ You probably know Macedonian less well than it seems: models mix in Serbian and 
 1. **Look at what the project already has.** Existing Macedonian texts, a glossary or a style guide win over this skill. If the project always uses another correct word, use that word and say so at the end.
 2. **Get the terms** that occur in your texts, in batches of up to about 100 strings:
    ```sh
-   python3 scripts/terms.py --file en.json
+   python3 scripts/terms.py --file en.json      # also .arb, .po, .xlf, .xliff, Android .xml, or plain text
    python3 scripts/terms.py "Sign in to continue" "Trash is empty"
    ```
    `never` lists words not to use for that meaning; the same word can be right for another one. If an English word has several rows, choose by part of speech and `sense`. Read `note`: it has the exceptions. A word without a row is not in the glossary.
@@ -21,9 +21,10 @@ You probably know Macedonian less well than it seems: models mix in Serbian and 
 4. **Translate** with the rules below. For anything they do not answer, read the matching section of [references/STYLE.md](references/STYLE.md).
 5. **Check**, correct, and check again until no error is left:
    ```sh
-   python3 scripts/check.py en.json mk.json     # also: mk.po, or pairs.tsv with English<tab>Macedonian
+   python3 scripts/check.py en.json mk.json     # two files, English first: JSON, ARB, Android strings.xml
+   python3 scripts/check.py mk.po               # one file: .po, .xlf, .xliff, or .tsv with English<tab>Macedonian
    ```
-   For other formats, write the pairs to a `.tsv` file. Read every warning; some are false alarms. Then reread your Macedonian without the English and rewrite what sounds translated.
+   For other formats, write the pairs to a `.tsv` file. In XLIFF, `<x id="1"/>` is reported as `<x-1>`. Read every warning; some are false alarms. Then reread your Macedonian without the English and rewrite what sounds translated.
 6. **Report** the strings whose meaning you guessed, the terms you invented because the glossary has none, and the places where you left the glossary. Do not say that a native speaker checked the text, unless one did. Suggest that one does.
 
 ## Rules that matter most

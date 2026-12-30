@@ -6,6 +6,6 @@ from mktext import glossary
 
 
 @pytest.fixture(scope="session")
-def terms() -> list[glossary.Term]:
+def terms() -> tuple[glossary.Term, ...]:
     """The glossary that comes with the skill."""
     return glossary.load()

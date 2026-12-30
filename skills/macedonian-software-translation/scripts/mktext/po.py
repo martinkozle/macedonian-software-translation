@@ -1,4 +1,4 @@
-"""Parse gettext files (.po, .pot)."""
+"""Read gettext files (.po, .pot)."""
 
 from __future__ import annotations
 
@@ -6,9 +6,15 @@ import re
 from collections.abc import Iterable, Iterator
 from dataclasses import dataclass
 
+from mktext.findings import warning
+from mktext.plurals import english_for_one
+from mktext.translation import LocatedFinding, TextPair, Translation, count_empty
+
 _FIELD = re.compile(r'(?P<name>msgctxt|msgid_plural|msgid|msgstr(?:\[\d+\])?)\s*(?P<value>".*")$')
 _ESCAPE = re.compile(r"\\(.)")
 _CONTROL_CHARACTERS = {"n": "\n", "t": "\t", "r": "\r"}
+_PLURAL_RULE = re.compile(r"Plural-Forms:([^\n]*)")
+_RIGHT_PLURAL_RULE = "nplurals=2; plural=(n%10==1 && n%100!=11) ? 0 : 1;"
 
 
 @dataclass(frozen=True)
@@ -70,3 +76,46 @@ def _parse_entry(lines: Iterable[str]) -> PoEntry:
 
 def _unquote(quoted: str) -> str:
     return _ESCAPE.sub(lambda match: _CONTROL_CHARACTERS.get(match[1], match[1]), quoted[1:-1])
+
+
+def translation_from_po(text: str) -> Translation:
+    pairs: list[TextPair] = []
+    findings: list[LocatedFinding] = []
+    fuzzy = 0
+    for entry in parse_po(text):
+        if not entry.msgid:
+            findings += _check_header(entry.msgstr)
+        elif entry.is_fuzzy:  # gettext does not show these
+            fuzzy += 1
+        else:
+            pairs += _pairs(entry)
+    return Translation(pairs, findings, untranslated=fuzzy + count_empty(pairs))
+
+
+def english_from_po(text: str) -> list[str]:
+    return [
+        english for entry in parse_po(text) for english in (entry.msgid, entry.msgid_plural or "") if english
+    ]
+
+
+def _check_header(header: str) -> Iterator[LocatedFinding]:
+    rule = _PLURAL_RULE.search(header)
+    if rule and not ("nplurals=2" in _without_spaces(rule[1]) and "%100" in _without_spaces(rule[1])):
+        advice = warning(
+            f"Plural-Forms should be: {_RIGHT_PLURAL_RULE}",
+            f"Plural-Forms треба да биде: {_RIGHT_PLURAL_RULE}",
+        )
+        yield LocatedFinding("header", advice)
+
+
+def _without_spaces(text: str) -> str:
+    return re.sub(r"\s", "", text)
+
+
+def _pairs(entry: PoEntry) -> list[TextPair]:
+    if entry.msgid_plural is None:
+        return [TextPair(entry.msgid, entry.msgid, entry.msgstr)]
+    return [
+        TextPair(f"{entry.msgid} [0]", english_for_one(entry.msgid, entry.msgid_plural), entry.msgstr_one),
+        TextPair(f"{entry.msgid} [1]", entry.msgid_plural, entry.msgstr_other),
+    ]

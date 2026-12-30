@@ -1,6 +1,7 @@
 import pytest
 
 from mktext.comparison import compare
+from mktext.findings import Message
 
 FILES = "{n, plural, one {# file.} other {# files…}}"
 
@@ -34,6 +35,9 @@ def test_end(text: str, end: str) -> None:
 
 def test_broken_messages() -> None:
     good, broken = "{n, plural, other {#}}", "{n, plural, other {#}"
-    assert compare(good, broken, []).icu_problem == "cannot read the branches of {n, plural}"
-    assert compare(broken, good, []).icu_problem == ""
+    problem = compare(good, broken, []).icu_problem
+    assert problem == Message(
+        "cannot read the branches of {n, plural}", "не може да се прочитаат гранките на {n, plural}"
+    )
+    assert compare(broken, good, []).icu_problem is None
     assert compare(broken, good, []).icu_pair is None

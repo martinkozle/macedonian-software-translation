@@ -44,7 +44,7 @@ FILES = "{count, plural, one {# file} other {# files in {album}}} left"
         ),
     ],
 )
-def test_parse(text: str, expected: icu.Message) -> None:
+def test_parse(text: str, expected: icu.IcuMessage) -> None:
     assert icu.parse(text) == expected
 
 

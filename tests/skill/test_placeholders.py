@@ -13,6 +13,9 @@ from mktext.placeholders import Placeholder, placeholders, replace_placeholders,
         pytest.param("%(name)s", ["%(name)s"], id="python"),
         pytest.param("%{name} {b} %{}", ["{b}", "{}", "%{name}"], id="ruby"),
         pytest.param("{{ count }} ${x} {0} {}", ["{{ count }}", "${x}", "{0}", "{}"], id="braces"),
+        pytest.param("%count% of %max.size%", ["%count%", "%max.size%"], id="symfony"),
+        pytest.param("%sdocumentation%s", ["%s", "%s"], id="printf-around-a-word"),
+        pytest.param("%#@days@ left", ["%#@days@"], id="stringsdict"),
         pytest.param("100% complete", [], id="percent-sign"),
         pytest.param("50%% done", [], id="escaped-percent-sign"),
         pytest.param("50% discount", [], id="percent-sign-before-d"),
@@ -56,13 +59,18 @@ def test_placeholders_are_sorted_by_place() -> None:
         pytest.param('<b>Go</b> <a href="x">there</a>', {"<b", "</b", "<a", "</a"}, id="html"),
         pytest.param("<0>you</0>", {"<0", "</0"}, id="numbered"),
         pytest.param("<link>x</link>", {"<link", "</link"}, id="own-tag"),
+        pytest.param("<xliff:g>x</xliff:g>", {"<xliff:g", "</xliff:g"}, id="tag-with-a-prefix"),
         pytest.param("<Icon/>", {"<Icon"}, id="self-closing"),
         pytest.param("Enter <username>", set[str](), id="text-in-angle-brackets"),
         pytest.param("<Not Available>", set[str](), id="words-in-angle-brackets"),
     ],
 )
 def test_tags(text: str, expected: set[str]) -> None:
-    assert tags(text) == expected
+    assert set(tags(text)) == expected
+
+
+def test_tags_as_written() -> None:
+    assert tags('<a href="x">there</a>') == {"<a": '<a href="x">', "</a": "</a>"}
 
 
 def test_replace_placeholders() -> None:

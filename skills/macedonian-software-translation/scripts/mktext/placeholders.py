@@ -1,4 +1,4 @@
-"""Find placeholders (%s, {name}, {{name}}, ${name}) and tags (<b>, <0>) in a text."""
+"""Find placeholders (%s, %name%, {name}, {{name}}, ${name}) and tags (<b>, <0>) in a text."""
 
 from __future__ import annotations
 
@@ -12,9 +12,11 @@ _BRACES = re.compile(
     r"\$?\{\{\s*[^{}]+?\s*\}\}|\$\{[^{}]+\}"
     r"|(?:(?<!%)|(?!\{\w+\}))\{[\w.\-]*\}"  # %{name} belongs to _PRINTF
 )
-TAG = re.compile(r"</?(?P<name>[A-Za-z][\w-]*|\d+)(?:\s[^<>]*)?/?>")
+TAG = re.compile(r"</?(?P<name>[A-Za-z][\w:-]*|\d+)(?:\s[^<>]*)?/?>")
 _PRINTF = re.compile(
-    r"%(?:(?P<number>\d+)\$|(?P<name>\(\w+\)))?"
+    r"%(?P<symfony>[A-Za-z_][\w.]+)%(?!\w)"  # %count%, but not %sdocumentation%s
+    r"|%(?:\d+\$)?(?P<apple>#@\w+@)"  # stands for the plural forms in a .stringsdict
+    r"|%(?:(?P<number>\d+)\$|(?P<name>\(\w+\)))?"
     r"[-+0#]*\d*(?:\.\d+)?(?:hh|h|ll|l|z)?(?P<type>[@sd]|[iufFxXcgG](?![A-Za-z]))"
     r"|%(?P<braces>\{\w+\})"
 )
@@ -45,7 +47,7 @@ def placeholders(text: str) -> dict[Placeholder, str]:
         found[Placeholder("{", re.sub(r"\s", "", match.group()))] = match.group()
     unnumbered = 0
     for match in _PRINTF.finditer(text.replace("%%", "")):
-        name = match["name"] or match["braces"] or match["number"]
+        name = match["symfony"] or match["apple"] or match["name"] or match["braces"] or match["number"]
         if not name:
             unnumbered += 1
             name = str(unnumbered)
@@ -54,13 +56,16 @@ def placeholders(text: str) -> dict[Placeholder, str]:
     return found
 
 
-def tags(text: str) -> set[str]:
-    """Opening and closing tags, such as "<b" and "</b". Text such as <unknown> is not a tag."""
-    found: set[str] = set()
+def tags(text: str) -> dict[str, str]:
+    """Opening and closing tags, such as "<b" and "</b", and how each is written.
+
+    Text such as <unknown> is not a tag.
+    """
+    found: dict[str, str] = {}
     for match in TAG.finditer(text):
         tag, name = match.group(), match["name"]
         if name.lower() in _HTML_TAGS or f"</{name}" in text or tag.endswith("/>") or "=" in tag:
-            found.add(("</" if tag.startswith("</") else "<") + name)
+            found.setdefault(("</" if tag.startswith("</") else "<") + name, tag)
     return found
 
 

@@ -33,5 +33,7 @@ from mktext.wording import check_wording
     ],
 )
 def test_check_wording(text: str, found: str, level: Level | None) -> None:
-    levels = [finding.level for finding in check_wording(text) if finding.message.startswith(f"„{found}“: ")]
+    levels = [
+        finding.level for finding in check_wording(text) if finding.message.english.startswith(f"„{found}“: ")
+    ]
     assert levels == ([level] if level else [])

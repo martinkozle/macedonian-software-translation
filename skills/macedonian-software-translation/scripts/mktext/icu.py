@@ -8,6 +8,8 @@ from dataclasses import dataclass
 from enum import Enum
 from typing import Union
 
+from mktext.findings import BilingualError, Message
+
 _COMPLEX_ARGUMENT = re.compile(
     r"\{\s*[\w.\-]+\s*,\s*(?:plural|select|selectordinal|number|date|time)\b",
 )
@@ -22,6 +24,7 @@ class SelectionKind(Enum):
     ORDINAL = "selectordinal"
 
 
+_BAD_ARGUMENT = Message("cannot read an argument", "не може да се прочита аргумент")
 _SELECTION_KINDS = {kind.value: kind for kind in SelectionKind}
 
 
@@ -48,11 +51,11 @@ class Selection:
 
     name: str
     kind: SelectionKind
-    branches: dict[str, Message]
+    branches: dict[str, IcuMessage]
 
 
 Node = Union[Text, Number, Argument, Selection]
-Message = tuple[Node, ...]
+IcuMessage = tuple[Node, ...]
 
 
 class _Parser:
@@ -62,13 +65,13 @@ class _Parser:
         self._source = source
         self._position = 0
 
-    def parse(self) -> Message:
+    def parse(self) -> IcuMessage:
         message = self._message(in_plural=False)
         if self._position < len(self._source):
-            raise ValueError("a } without a {")
+            raise BilingualError("a } without a {", "има } без {")
         return message
 
-    def _message(self, *, in_plural: bool) -> Message:
+    def _message(self, *, in_plural: bool) -> IcuMessage:
         """The nodes up to the } that closes this message, or up to the end."""
         nodes: list[Node] = []
         text = ""
@@ -104,20 +107,23 @@ class _Parser:
             self._position += 1
             return Number()
         self._position += 1
-        start = self._take(_ARGUMENT_START, "cannot read an argument")
+        start = self._take(_ARGUMENT_START, _BAD_ARGUMENT)
         name = start["name"]
         kind = _SELECTION_KINDS.get(start["type"])
         if kind:
             return self._selection(name, kind, in_plural=in_plural)
         end = self._source.find("}", self._position)
         if end < 0:
-            raise ValueError("a { is not closed")
+            raise BilingualError("a { is not closed", "има { без }")
         self._position = end + 1
         return Argument(name)
 
     def _selection(self, name: str, kind: SelectionKind, *, in_plural: bool) -> Selection:
-        problem = f"cannot read the branches of {{{name}, {kind.value}}}"
-        branches: dict[str, Message] = {}
+        problem = Message(
+            f"cannot read the branches of {{{name}, {kind.value}}}",
+            f"не може да се прочитаат гранките на {{{name}, {kind.value}}}",
+        )
+        branches: dict[str, IcuMessage] = {}
         if self._at(","):
             self._position += 1
         self._take(_BRANCH_SEPARATOR, problem)
@@ -125,7 +131,7 @@ class _Parser:
             branch = self._take(_BRANCH_START, problem)
             branches[branch["name"]] = self._message(in_plural=in_plural or kind is not SelectionKind.SELECT)
             if not self._at("}"):
-                raise ValueError("a { is not closed")
+                raise BilingualError("a { is not closed", "има { без }")
             self._position += 1
             self._take(_BRANCH_SEPARATOR, problem)
         self._position += 1
@@ -134,10 +140,10 @@ class _Parser:
     def _at(self, text: str) -> bool:
         return self._source.startswith(text, self._position)
 
-    def _take(self, pattern: re.Pattern[str], problem: str) -> re.Match[str]:
+    def _take(self, pattern: re.Pattern[str], problem: Message) -> re.Match[str]:
         match = pattern.match(self._source, self._position)
         if not match:
-            raise ValueError(problem)
+            raise BilingualError(problem.english, problem.macedonian)
         self._position = match.end()
         return match
 
@@ -147,12 +153,12 @@ def is_icu(text: str) -> bool:
     return bool(_COMPLEX_ARGUMENT.search(text))
 
 
-def parse(text: str) -> Message:
-    """The nodes of the message. Raises ValueError if the syntax is broken."""
+def parse(text: str) -> IcuMessage:
+    """The nodes of the message. Raises BilingualError if the syntax is broken."""
     return _Parser(text).parse()
 
 
-def walk(message: Message) -> Iterator[Node]:
+def walk(message: IcuMessage) -> Iterator[Node]:
     """All nodes, also those in the branches."""
     for node in message:
         yield node
@@ -161,7 +167,7 @@ def walk(message: Message) -> Iterator[Node]:
                 yield from walk(branch)
 
 
-def all_text(message: Message) -> str:
+def all_text(message: IcuMessage) -> str:
     """The text of all branches one after another, with {} for each argument."""
     parts: list[str] = []
     for node in message:
@@ -176,7 +182,7 @@ def all_text(message: Message) -> str:
     return "".join(parts)
 
 
-def example(message: Message) -> str:
+def example(message: IcuMessage) -> str:
     """The sentence as shown for a large number, with 0 for each argument."""
     parts: list[str] = []
     for node in message:

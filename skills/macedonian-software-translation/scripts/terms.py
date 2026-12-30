@@ -2,7 +2,8 @@
 """Find the glossary terms that occur in an English text.
 
     python3 scripts/terms.py "Delete this album?" "Sign in"
-    python3 scripts/terms.py --file en.json        # .json, .arb, .po, .pot or any text file
+    python3 scripts/terms.py --file en.json        # .json, .arb, .po, .pot, .xlf, .xliff,
+                                                   # Android .xml or any text file
     python3 scripts/terms.py --all                 # the whole table
 
 Prints rows of references/terms.tsv: en, part of speech, mk, words not to use, meaning, note.

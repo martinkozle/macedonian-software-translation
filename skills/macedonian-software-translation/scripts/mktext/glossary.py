@@ -6,7 +6,7 @@ import csv
 import re
 from collections.abc import Iterable, Sequence
 from dataclasses import dataclass
-from functools import cached_property
+from functools import cache, cached_property
 from pathlib import Path
 from typing import NamedTuple
 
@@ -73,10 +73,11 @@ def _inflections(word: str) -> set[str]:
     return forms
 
 
-def load() -> list[Term]:
+@cache
+def load() -> tuple[Term, ...]:
     with TABLE.open(encoding="utf-8", newline="") as file:
         rows = csv.DictReader(file, delimiter="\t")
-        return [
+        return tuple(
             Term(
                 english=row["en"],
                 part_of_speech=row["pos"],
@@ -86,7 +87,7 @@ def load() -> list[Term]:
                 note=row["note"] or "",
             )
             for row in rows
-        ]
+        )
 
 
 def find(terms: Iterable[Term], text: str) -> list[Term]:

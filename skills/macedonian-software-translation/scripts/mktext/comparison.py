@@ -9,6 +9,7 @@ from dataclasses import dataclass
 from functools import cached_property
 
 from mktext import icu
+from mktext.findings import BilingualError, Message
 from mktext.glossary import Term, find
 from mktext.placeholders import TAG, replace_placeholders, visible
 
@@ -18,8 +19,8 @@ _CLOSING_MARKS = " \n\"”“'’)"
 
 @dataclass(frozen=True)
 class IcuPair:
-    english: icu.Message
-    macedonian: icu.Message
+    english: icu.IcuMessage
+    macedonian: icu.IcuMessage
 
 
 @dataclass(frozen=True)
@@ -31,7 +32,7 @@ class Comparison:
     uses_icu: bool
     icu_pair: IcuPair | None = None
     """The parsed messages; None if one of them cannot be parsed."""
-    icu_problem: str = ""
+    icu_problem: Message | None = None
     """Why the Macedonian message cannot be parsed. Broken English is not a mistake of the translation."""
 
     @cached_property
@@ -60,12 +61,12 @@ def compare(english: str, macedonian: str, glossary: Iterable[Term]) -> Comparis
         return Comparison(english, macedonian, terms, uses_icu=False)
     try:
         english_message = icu.parse(english)
-    except ValueError:
+    except BilingualError:
         return Comparison(english, macedonian, terms, uses_icu=True)
     try:
         macedonian_message = icu.parse(macedonian)
-    except ValueError as error:
-        return Comparison(english, macedonian, terms, uses_icu=True, icu_problem=str(error))
+    except BilingualError as problem:
+        return Comparison(english, macedonian, terms, uses_icu=True, icu_problem=problem.message)
     return Comparison(
         english, macedonian, terms, uses_icu=True, icu_pair=IcuPair(english_message, macedonian_message)
     )

@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 import csv
 from pathlib import Path
 
@@ -33,7 +35,7 @@ def test_table_has_the_expected_columns() -> None:
         assert next(csv.reader(file, delimiter="\t")) == list(glossary.COLUMNS)
 
 
-def test_load_reads_each_column(terms: list[Term]) -> None:
+def test_load_reads_each_column(terms: tuple[Term, ...]) -> None:
     accept = next(term for term in terms if term.english == "accept")
     assert (accept.part_of_speech, accept.macedonian, accept.rejected_words) == (
         "verb",
@@ -84,10 +86,10 @@ def test_find_prefers_the_longer_term() -> None:
     assert glossary.find([access, remote_access], "Remote access needs access") == [access, remote_access]
 
 
-def test_find_in_the_real_glossary(terms: list[Term]) -> None:
+def test_find_in_the_real_glossary(terms: tuple[Term, ...]) -> None:
     assert "албум" in [term.macedonian for term in glossary.find(terms, "Deleted 3 albums")]
 
 
-def test_syntax_of_a_message_has_no_terms(terms: list[Term]) -> None:
+def test_syntax_of_a_message_has_no_terms(terms: tuple[Term, ...]) -> None:
     text = visible("{count, plural, one {#} other {# {query}}} %s <link>x</link>")
     assert glossary.find(terms, text) == []

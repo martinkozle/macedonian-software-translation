@@ -2,10 +2,14 @@
 """Check a Macedonian software translation for mistakes that a script can find.
 
     python3 scripts/check.py en.json mk.json       # flat or nested JSON, i18next, ARB
+    python3 scripts/check.py values/strings.xml values-mk/strings.xml   # Android
     python3 scripts/check.py mk.po                 # gettext
+    python3 scripts/check.py mk.xlf                # XLIFF 1.2 or 2.x, also .xliff
     python3 scripts/check.py pairs.tsv             # English <tab> Macedonian, one pair per line
     python3 scripts/check.py --pair "Add" "Додај"
     --errors   print only the errors
+
+In XLIFF, a code such as <x id="1"/> is shown as <x-1>.
 
 error    breaks the message, or is a spelling mistake
 warning  often wrong; read the text and decide. A warning can be a false alarm.
@@ -25,11 +29,11 @@ from collections.abc import Sequence
 from dataclasses import dataclass
 from pathlib import Path
 
-from mktext import glossary
 from mktext.console import use_utf8
-from mktext.files import TextPair, Translation, read_translation
-from mktext.findings import Level, LocatedFinding
-from mktext.rules import check
+from mktext.files import WHAT_TO_GIVE
+from mktext.findings import Level
+from mktext.review import Review, review_files, review_pairs
+from mktext.translation import LocatedFinding, TextPair
 
 
 @dataclass(frozen=True)
@@ -48,28 +52,24 @@ def parse_options() -> Options:
     parser.add_argument("--errors", action="store_true", help="print only the errors")
     arguments = parser.parse_args()
     if not (arguments.files or arguments.pair):
-        parser.error("give two JSON files, one .po file, one .tsv file or --pair")
+        parser.error(f"{WHAT_TO_GIVE.english}; or --pair")
     pairs = [TextPair(english, english, macedonian) for english, macedonian in arguments.pair]
     return Options(arguments.files, pairs, arguments.errors)
 
 
-def read_files(paths: Sequence[Path]) -> Translation:
-    if not paths:
-        return Translation([], [], untranslated=0)
+def review(options: Options) -> Review:
+    of_pairs = review_pairs(options.pairs)
+    if not options.files:
+        return of_pairs
     try:
-        return read_translation(paths)
+        of_files = review_files(options.files)
     except (OSError, ValueError) as error:
         sys.exit(f"cannot read the files: {error}")
-
-
-def check_pairs(pairs: Sequence[TextPair]) -> list[LocatedFinding]:
-    terms = glossary.load()
-    return [
-        LocatedFinding(pair.key, finding)
-        for pair in pairs
-        if pair.macedonian
-        for finding in check(pair.english, pair.macedonian, terms)
-    ]
+    return Review(
+        of_files.checked + of_pairs.checked,
+        of_files.untranslated + of_pairs.untranslated,
+        of_files.findings + of_pairs.findings,
+    )
 
 
 def short_name(key: str) -> str:
@@ -81,7 +81,7 @@ def print_findings(findings: Sequence[LocatedFinding], *, only_errors: bool) -> 
     for located in findings:
         level = located.finding.level
         if level is Level.ERROR or (level is Level.WARNING and not only_errors):
-            print(f"{level.value}: {short_name(located.key)}: {located.finding.message}")
+            print(f"{level.value}: {short_name(located.key)}: {located.finding.message.english}")
 
 
 def group_terms(findings: Sequence[LocatedFinding]) -> dict[str, list[str]]:
@@ -89,7 +89,7 @@ def group_terms(findings: Sequence[LocatedFinding]) -> dict[str, list[str]]:
     names: defaultdict[str, list[str]] = defaultdict(list)
     for located in findings:
         if located.finding.level is Level.TERM:
-            names[located.finding.message].append(short_name(located.key))
+            names[located.finding.message.english].append(short_name(located.key))
     return dict(sorted(names.items(), key=lambda item: -len(item[1])))
 
 
@@ -103,21 +103,19 @@ def print_terms(terms: dict[str, list[str]]) -> None:
 def main() -> int:
     use_utf8()
     options = parse_options()
-    translation = read_files(options.files)
-    pairs = translation.pairs + options.pairs
-    findings = translation.findings + check_pairs(pairs)
-    terms = group_terms(findings)
-    print_findings(findings, only_errors=options.only_errors)
+    result = review(options)
+    terms = group_terms(result.findings)
+    print_findings(result.findings, only_errors=options.only_errors)
     if not options.only_errors:
         print_terms(terms)
 
-    count = Counter(located.finding.level for located in findings)
+    count = Counter(located.finding.level for located in result.findings)
     summary = (
-        f"{sum(bool(pair.macedonian) for pair in pairs)} texts checked, {count[Level.ERROR]} errors, "
+        f"{result.checked} texts checked, {count[Level.ERROR]} errors, "
         f"{count[Level.WARNING]} warnings, {len(terms)} words to look at"
     )
-    if translation.untranslated:
-        summary += f", {translation.untranslated} without a translation"
+    if result.untranslated:
+        summary += f", {result.untranslated} without a translation"
     print(summary, file=sys.stderr)
     return 1 if count[Level.ERROR] else 0
 

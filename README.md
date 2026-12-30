@@ -44,7 +44,7 @@ Codex, Cursor and other agents, or Claude Code without the plugin:
 npx skills add martinkozle/macedonian-software-translation
 ```
 
-Then ask the agent to translate your app into Macedonian or to review a translation. The skill makes it look up the terms, follow the rules and run a script that finds common mistakes, such as Latin letters in Cyrillic words, wrong plural forms and missing placeholders. The script works without an agent too, for JSON and PO files:
+Then ask the agent to translate your app into Macedonian or to review a translation. The skill makes it look up the terms, follow the rules and run a script that finds common mistakes, such as Latin letters in Cyrillic words, wrong plural forms and missing placeholders. The script works without an agent too, for JSON, ARB, PO (gettext), XLIFF and Android `strings.xml` files:
 
 ```sh
 python3 skills/macedonian-software-translation/scripts/check.py en.json mk.json

@@ -78,4 +78,5 @@ def test_good_message(english: str, macedonian: str) -> None:
     ],
 )
 def test_wrong_message(english: str, macedonian: str, level: Level, message: str) -> None:
-    assert check_texts(english, macedonian) == [Finding(level, message)]
+    findings = check_texts(english, macedonian)
+    assert [(finding.level, finding.message.english) for finding in findings] == [(level, message)]

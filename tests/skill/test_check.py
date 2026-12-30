@@ -137,6 +137,31 @@ def test_errors_in_json(command: Command, english: str, macedonian: str, errors:
     assert command.run("en.json", "mk.json").findings.count("error:") == errors
 
 
+def test_xliff_file(command: Command) -> None:
+    command.write(
+        "mk.xlf",
+        '<xliff version="1.2"><file original="x"><body><trans-unit id="hi"><source>Hi <x id="1"/></source>'
+        "<target>Здраво</target></trans-unit><trans-unit id='add'><source>Add</source></trans-unit>"
+        "</body></file></xliff>",
+    )
+    assert command.run("mk.xlf") == Output(
+        exit_code=1,
+        findings="error: hi: the tags differ: <x-1>\n",
+        summary="1 texts checked, 1 errors, 0 warnings, 0 words to look at, 1 without a translation\n",
+    )
+
+
+def test_android_files(command: Command) -> None:
+    text = '<resources><plurals name="days"><item quantity="{}">{}</item></plurals></resources>'
+    command.write("en.xml", text.format("other", "%d days"))
+    command.write("mk.xml", text.format("few", "%d дена"))
+    output = command.run("en.xml", "mk.xml")
+    assert output.findings.splitlines() == [
+        "error: days [few]: Macedonian has only the forms one and other",
+        'error: days: there is no form "other"',
+    ]
+
+
 def test_pair_without_errors(command: Command) -> None:
     summary = "1 texts checked, 0 errors, 0 warnings, 0 words to look at\n"
     assert command.run("--pair", "Add", "Додај") == Output(exit_code=0, findings="", summary=summary)
@@ -169,7 +194,7 @@ def test_unreadable_files(command: Command, files: list[str]) -> None:
 def test_no_arguments(command: Command, capsys: pytest.CaptureFixture[str]) -> None:
     with pytest.raises(SystemExit, match="2"):
         command.run()
-    assert "give two JSON files" in capsys.readouterr().err
+    assert "give one .po" in capsys.readouterr().err
 
 
 def test_windows_pipe() -> None:
