@@ -35,4 +35,3 @@ extra-paths = ["scripts", "skills/macedonian-software-translation/scripts"]
 
 [tool.ty.rules]
 all = "error"
-truthiness-test-of-none-union = "ignore" # an empty text and no text mean the same here

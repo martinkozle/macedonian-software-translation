@@ -57,7 +57,10 @@ def read_english(path: Path) -> list[str]:
         return [value for _, value in _json_texts(json.loads(text))]
     if suffix in (".po", ".pot"):
         return [
-            english for entry in parse_po(text) for english in (entry.msgid, entry.msgid_plural) if english
+            english
+            for entry in parse_po(text)
+            for english in (entry.msgid, entry.msgid_plural or "")
+            if english
         ]
     return [text]
 
@@ -109,7 +112,7 @@ def compare_json(english: Mapping[str, str], macedonian: Mapping[str, str]) -> T
             pairs.append(TextPair(key, english[key], text))
         else:
             findings.append(_error(key, "this key is not in the English file"))
-    return Translation(pairs, findings, untranslated=sum(not macedonian.get(key) for key in english))
+    return Translation(pairs, findings, untranslated=sum(not macedonian.get(key, "") for key in english))
 
 
 def _error(key: str, message: str) -> LocatedFinding:

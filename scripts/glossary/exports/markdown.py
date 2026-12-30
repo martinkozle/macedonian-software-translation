@@ -150,7 +150,7 @@ def _citation(precedent: Precedent, sources: dict[str, Source]) -> str:
 def _academic_work(precedent: Precedent) -> str:
     name = one_line(precedent.note) or "academic work"
     url = academic_work_url(precedent.id)
-    return f"[{name}]({url})" if url else name
+    return name if url is None else f"[{name}]({url})"
 
 
 def _source_link(source_id: str, sources: dict[str, Source]) -> str:
