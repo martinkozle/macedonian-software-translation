@@ -1415,8 +1415,6 @@
     A fault that stopped an action, and the message about it.
   mk: грешка
   forms: {gender: f, plural: грешки, definite: грешката}
-  context: >-
-    For the sentence patterns (Не успеа…, Настана грешка) see STYLE.md.
   status: proposed
   confidence: high
   reason: >-

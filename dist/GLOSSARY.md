@@ -944,7 +944,7 @@ The switch that makes the typed password readable.
 
 - Forms: opposite: Скриј ја лозинката, user form: прикажете ја лозинката
 - Why: The article and the short pronoun belong here, because the password meant is the one in the field. Chrome writes it this way; Android, Firefox, GNOME and WordPress have the shorter Прикажи лозинка, which reads as "show some password". The two forms together are the label in 11 strings in 5 projects, and there is no other word in use.
-- **Not used**: Прикажи лозинка. Common and understood; the definite form is more natural for a known thing (STYLE.md, 7.1).
+- **Not used**: Прикажи лозинка. Common and understood; the definite form is more natural for a known thing.
 - Example (button): Show password → Прикажи ја лозинката
 - Precedents: ✓ [Chromium, desktop and shared components](#source-chromium-desktop) Прикажи ја лозинката (by 2020); ✗ [Firefox](#source-firefox) Прикажи лозинка (by 2022); ✗ [WordPress 6.0](#source-wordpress) Прикажи лозинка (by 2022)
 - See also: [password](#term-password), [hide](#term-hide)
@@ -2238,7 +2238,7 @@ To silence sound; for a conversation, to silence its notifications.
 The button that leads to the following step, page or item.
 
 - Forms: masc: следен, fem: следна, neut: следно, plural: следни
-- Why: As a button without a noun the neuter is right (STYLE.md, 6.2), and it is the label in 42 strings in 24 projects; Google, Microsoft, Signal and WordPress agree. Напред is "forward" and belongs to a browser's arrows.
+- Why: As a button without a noun the neuter is right, and it is the label in 42 strings in 24 projects; Google, Microsoft, Signal and WordPress agree. Напред is "forward" and belongs to a browser's arrows.
 - Context: Beside a visible noun it agrees: Следна страница, Следен чекор. For a player: Следна нумера.
 - Evidence by kind of source, read on 2026-12-28:
   - Software: As a label: Следно 42 strings in 24 projects, Следна 12 strings in 9 projects, Напред 6 strings in 4 projects.
@@ -4701,7 +4701,6 @@ A fault that stopped an action, and the message about it.
 
 - Forms: gender: f, plural: грешки, definite: грешката
 - Why: 30 of the 30 projects that have the label use it.
-- Context: For the sentence patterns (Не успеа…, Настана грешка) see STYLE.md.
 - Example (message): Error loading the page → Грешка при вчитувањето на страницата
 - Example (message): An error occurred. → Настана грешка.
 - Precedents: ✓ [Microsoft Terminology Collection](#source-microsoft-terminology) грешка (before 2022-12); ✓ [Android Settings](#source-aosp-settings) Грешка (by 2022); ✓ [Firefox](#source-firefox) Грешка (by 2022)

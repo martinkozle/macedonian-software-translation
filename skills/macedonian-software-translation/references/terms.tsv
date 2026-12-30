@@ -145,7 +145,7 @@ encryption	noun	шифрирање	кодирање; енкрипција; кр�
 end-to-end encryption	noun	целосно шифрирање	шифрирање од крај до крај		
 endpoint	noun	крајна точка	ендпоинт		
 environment variable	noun	променлива на околината	локална променлива; околинска променлива		
-error	noun	грешка			For the sentence patterns (Не успеа…, Настана грешка) see STYLE.md.
+error	noun	грешка			
 event	noun	настан			
 exception	noun	исклучок			A program throws an exception: фрла исклучок; it catches one: фаќа исклучок.
 exclude	verb	изземи	исклучи; изостави		

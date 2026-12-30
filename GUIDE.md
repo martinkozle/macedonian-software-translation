@@ -4,7 +4,7 @@
 
 A handbook for translating apps and websites from English into Macedonian. It starts with common mistakes in published translations. Then come the forms for buttons, titles and messages, plurals, punctuation and ten disputed terms.
 
-More detailed rules are in [STYLE.md](skills/macedonian-software-translation/references/STYLE.md), and all the terms are in [dist/GLOSSARY.md](dist/GLOSSARY.md). If the project you work on has its own rules, follow those.
+All the terms are in [dist/GLOSSARY.md](dist/GLOSSARY.md). If the project you work on has its own rules, follow those.
 
 ❌ is wrong, ✅ is right. Sources are in square brackets, with a list at the end. **[judgement]** means that we found no source and the rule is our choice.
 

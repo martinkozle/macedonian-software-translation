@@ -24,7 +24,7 @@
 | Датотека или папка | Содржина |
 |---|---|
 | [GUIDE.mk.md](GUIDE.mk.md) | Краток прирачник: чести грешки, форми, множина, интерпункција, спорни термини |
-| [skills/](skills/macedonian-software-translation/SKILL.md) | Вештина (skill) за AI-агенти: упатства, [сите правила](skills/macedonian-software-translation/references/STYLE.md) со причини и извори, табела со термини и две скрипти (на англиски) |
+| [skills/](skills/macedonian-software-translation/SKILL.md) | Вештина (skill) за AI-агенти: упатства со правилата што моделите ги прекршуваат, табела со термини и две скрипти (на англиски) |
 | [METHOD.md](METHOD.md) | Што се брои како доказ и како се менува термин (на англиски) |
 | [dist/GLOSSARY.md](dist/GLOSSARY.md) | Поимникот за читање (објаснувањата се на англиски) |
 | `terms/` | Записите во YAML. Измените се прават тука |

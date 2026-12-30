@@ -1,28 +1,4 @@
 entry	scope	from	english	macedonian	projects	strings
-STYLE	text	professional	^(delete|remove|discard|clear|erase|empty)\b[^.]*\?$		3	51
-STYLE	text	professional	^(delete|remove|discard|clear|erase|empty)\b[^.]*\?$	Да се	2	45
-STYLE	text	all	\bare you sure	Дали сте сигурни	29	311
-STYLE	text	all	\bare you sure	(Дали )?сигурно сакате	10	69
-STYLE	text	google	\bare you sure	Дали сте сигурни	2	16
-STYLE	text	google	\bare you sure	(Дали )?сигурно сакате	2	18
-STYLE	text	professional	^(cannot|can't|could not|couldn't|unable to)\b		3	296
-STYLE	text	professional	^(cannot|can't|could not|couldn't|unable to)\b	не може да се	3	232
-STYLE	text	all	^(cannot|can't|could not|couldn't|unable to)\b	не можам	25	2036
-STYLE	text	all	\berror (has )?occurr	настана	13	124
-STYLE	text	all	\berror (has )?occurr	се појави	18	121
-STYLE	text	professional	\berror (has )?occurr	настана	2	24
-STYLE	text	professional	\berror (has )?occurr	се појави	1	4
-STYLE	text	professional	^always (show|use|allow|ask|open|display|hide|keep|save|play|start|run|enable|download|translate)\b		4	67
-STYLE	text	professional	^always (show|use|allow|ask|open|display|hide|keep|save|play|start|run|enable|download|translate)\b	секогаш (прикажувај|користи|употребувај|дозволувај|прашувај|отворај|кри|чувај|зачувувај|пуштај|започнувај|извршувај|овозможувај|преземај|преведувај)	3	53
-STYLE	text	professional	^always (show|use|allow|ask|open|display|hide|keep|save|play|start|run|enable|download|translate)\b	секогаш (прикажи|употреби|дозволи|прашај|отвори|скриј|сокриј|зачувај|пушти|започни|изврши|овозможи|преземи|преведи)	3	6
-STYLE	label	all	(enabled|disabled)		25	80
-STYLE	label	all	(enabled|disabled)	.*но	21	54
-STYLE	label	all	unknown		28	73
-STYLE	label	all	unknown	непознато	22	43
-STYLE	text	professional	\bplease\b		3	393
-STYLE	text	professional	\bplease\b	(ве )?молиме?	2	7
-STYLE	text	all	.	неможе	14	326
-STYLE	text	professional	.	неможе	1	2
 tab.page	text	all	\btabs?\b(?! key)	ливч	4	332
 tab.page	text	all	\btabs?\b(?! key)	таб(?!л|ул)	12	52
 slideshow	text	all	\bslide\W?shows?\b	презентаци	4	24

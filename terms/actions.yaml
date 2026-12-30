@@ -90,7 +90,7 @@
   status: proposed
   confidence: high
   reason: >-
-    As a button without a noun the neuter is right (STYLE.md, 6.2), and it is the label in 42 strings in
+    As a button without a noun the neuter is right, and it is the label in 42 strings in
     24 projects; Google, Microsoft, Signal and WordPress agree. Напред is "forward" and belongs to a
     browser's arrows.
   evidence:

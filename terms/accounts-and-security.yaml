@@ -694,7 +694,7 @@
     which reads as "show some password". The two forms together are the label in 11 strings in 5
     projects, and there is no other word in use.
   rejected:
-    - {term: Прикажи лозинка, level: avoid, why: 'Common and understood; the definite form is more natural for a known thing (STYLE.md, 7.1).'}
+    - {term: Прикажи лозинка, level: avoid, why: 'Common and understood; the definite form is more natural for a known thing.'}
   precedents:
     - {source: chromium-desktop, id: IDS_PASSWORD_MANAGER_UI_SHOW_PASSWORD, en: Show password, mk: Прикажи ја лозинката, supports: true, era: before, date: '2020-02-03'}
     - {source: firefox, id: 'aboutLogins.ftl:login-item-password-reveal-checkbox.aria-label', en: Show password, mk: Прикажи лозинка, supports: false, era: before, date: '2022-11-23'}

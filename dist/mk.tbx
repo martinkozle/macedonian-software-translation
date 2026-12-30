@@ -3159,7 +3159,7 @@
         <langSet xml:lang="mk">
           <tig>
             <term>грешка</term>
-            <note from="translator">gender: f, plural: грешки, definite: грешката. 30 of the 30 projects that have the label use it. For the sentence patterns (Не успеа…, Настана грешка) see STYLE.md. Status: proposed.</note>
+            <note from="translator">gender: f, plural: грешки, definite: грешката. 30 of the 30 projects that have the label use it. Status: proposed.</note>
           </tig>
         </langSet>
       </termEntry>
@@ -5637,7 +5637,7 @@
         <langSet xml:lang="mk">
           <tig>
             <term>Следно</term>
-            <note from="translator">masc: следен, fem: следна, neut: следно, plural: следни. As a button without a noun the neuter is right (STYLE.md, 6.2), and it is the label in 42 strings in 24 projects; Google, Microsoft, Signal and WordPress agree. Напред is "forward" and belongs to a browser's arrows. Beside a visible noun it agrees: Следна страница, Следен чекор. For a player: Следна нумера. Not Напред: Means "forward"; needed beside Назад in a browser. Status: proposed.</note>
+            <note from="translator">masc: следен, fem: следна, neut: следно, plural: следни. As a button without a noun the neuter is right, and it is the label in 42 strings in 24 projects; Google, Microsoft, Signal and WordPress agree. Напред is "forward" and belongs to a browser's arrows. Beside a visible noun it agrees: Следна страница, Следен чекор. For a player: Следна нумера. Not Напред: Means "forward"; needed beside Назад in a browser. Status: proposed.</note>
           </tig>
         </langSet>
       </termEntry>
@@ -8310,7 +8310,7 @@
         <langSet xml:lang="mk">
           <tig>
             <term>Прикажи ја лозинката</term>
-            <note from="translator">opposite: Скриј ја лозинката, user form: прикажете ја лозинката. The article and the short pronoun belong here, because the password meant is the one in the field. Chrome writes it this way; Android, Firefox, GNOME and WordPress have the shorter Прикажи лозинка, which reads as "show some password". The two forms together are the label in 11 strings in 5 projects, and there is no other word in use. Not Прикажи лозинка: Common and understood; the definite form is more natural for a known thing (STYLE.md, 7.1). Status: proposed.</note>
+            <note from="translator">opposite: Скриј ја лозинката, user form: прикажете ја лозинката. The article and the short pronoun belong here, because the password meant is the one in the field. Chrome writes it this way; Android, Firefox, GNOME and WordPress have the shorter Прикажи лозинка, which reads as "show some password". The two forms together are the label in 11 strings in 5 projects, and there is no other word in use. Not Прикажи лозинка: Common and understood; the definite form is more natural for a known thing. Status: proposed.</note>
           </tig>
         </langSet>
       </termEntry>

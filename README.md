@@ -24,7 +24,7 @@ If you find a mistake, please report it.
 | File or folder | Content |
 |---|---|
 | [GUIDE.md](GUIDE.md) | Short handbook: common mistakes, forms, plurals, punctuation, disputed terms |
-| [skills/](skills/macedonian-software-translation/SKILL.md) | A skill for AI agents: instructions, the [full rules](skills/macedonian-software-translation/references/STYLE.md) with reasons and sources, a term table and two scripts |
+| [skills/](skills/macedonian-software-translation/SKILL.md) | A skill for AI agents: instructions with the rules that models break, a term table and two scripts |
 | [METHOD.md](METHOD.md) | What counts as evidence and how a term is changed |
 | [dist/GLOSSARY.md](dist/GLOSSARY.md) | The glossary for reading |
 | `terms/` | The entries as YAML. Changes are made here |
