@@ -1602,7 +1602,7 @@
         </langSet>
       </termEntry>
       <termEntry id="concurrency">
-        <descrip type="definition">How many jobs run at the same time.</descrip>
+        <descrip type="definition">How many jobs run at the same time, as a setting or a label in an app.</descrip>
         <langSet xml:lang="en">
           <tig>
             <term>concurrency</term>
@@ -1612,7 +1612,22 @@
         <langSet xml:lang="mk">
           <tig>
             <term>истовременост</term>
-            <note from="translator">gender: f, definite: истовременоста, phrase: број на истовремени задачи, adjective: истовремен. Moodle, KDE and MediaWiki all describe "concurrent" as истовремен in their labels; the noun is formed from it and is a judgement; Ајановски 2013 has the noun as well. MediaWiki once has едновременост for the noun. On a setting, prefer to say what the number counts: Број на истовремени задачи. Not конкурентност: The word of two academic works and of course descriptions. For everybody else it is business competition. Not паралелност: Close, though parallel is not quite the same as concurrent. Status: proposed.</note>
+            <note from="translator">gender: f, definite: истовременоста, phrase: број на истовремени задачи, adjective: истовремен. Moodle, KDE and MediaWiki all describe "concurrent" as истовремен in their labels; the noun is formed from it and is a judgement; Ајановски 2013 has the noun as well. MediaWiki once has едновременост for the noun. On a setting, prefer to say what the number counts: Број на истовремени задачи. For the screens of an app. In texts for developers about programs the word is конкурентност. Not паралелност: Close, though parallel is not quite the same as concurrent. Status: reviewed.</note>
+          </tig>
+        </langSet>
+      </termEntry>
+      <termEntry id="concurrency.programming">
+        <descrip type="definition">The property of a program that several of its tasks are in progress at the same time.</descrip>
+        <langSet xml:lang="en">
+          <tig>
+            <term>concurrency</term>
+            <termNote type="partOfSpeech">noun</termNote>
+          </tig>
+        </langSet>
+        <langSet xml:lang="mk">
+          <tig>
+            <term>конкурентност</term>
+            <note from="translator">gender: f, definite: конкурентноста. Courses of FINKI and two doctoral theses call the concept конкурентност, so developers know the word from their studies. Academic use is split: another thesis has истовременост. Only in texts for developers, such as documentation of a library. On the screens of an app write истовремен: Број на истовремени задачи. Status: reviewed.</note>
           </tig>
         </langSet>
       </termEntry>

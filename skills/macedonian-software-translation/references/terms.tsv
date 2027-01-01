@@ -75,7 +75,8 @@ comment	noun	коментар		A remark that somebody writes under a post, a pho
 comment	verb	коментирај		To write a remark under a post, a photo or a document.	
 completed	adjective	завршено	комплетирано		"""Complete"" as ""with no part missing"" is целосно."
 compress	verb	компримирај	компресирај; збиј		
-concurrency	noun	истовременост	конкурентност; паралелност		
+concurrency	noun	истовременост	паралелност	How many jobs run at the same time, as a setting or a label in an app.	For the screens of an app. In texts for developers about programs the word is конкурентност.
+concurrency	noun	конкурентност		The property of a program that several of its tasks are in progress at the same time.	Only in texts for developers, such as documentation of a library. On the screens of an app write истовремен: Број на истовремени задачи.
 configuration	noun	конфигурација			
 configure	verb	конфигурирај	подеси		
 confirm	verb	потврди	конфирмирај		

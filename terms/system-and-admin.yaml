@@ -1151,18 +1151,19 @@
   en: concurrency
   pos: noun
   definition: >-
-    How many jobs run at the same time.
+    How many jobs run at the same time, as a setting or a label in an app.
   mk: истовременост
   forms: {gender: f, definite: истовременоста, phrase: број на истовремени задачи, adjective: истовремен}
-  status: proposed
-  confidence: low
+  context: >-
+    For the screens of an app. In texts for developers about programs the word is конкурентност.
+  status: reviewed
+  confidence: medium
   reason: >-
     Moodle, KDE and MediaWiki all describe "concurrent" as истовремен in their labels; the noun is
     formed from it and is a judgement; Ајановски 2013 has the noun as well. MediaWiki once has
     едновременост for the noun. On a setting, prefer to say what the number counts: Број на
     истовремени задачи.
   rejected:
-    - {term: конкурентност, level: avoid, why: The word of two academic works and of course descriptions. For everybody else it is business competition.}
     - {term: паралелност, level: avoid, why: 'Close, though parallel is not quite the same as concurrent.'}
   precedents:
     - {source: kde, id: kdepim/akregator@4.4.5, mk: Број на истовремени преземања, supports: true, note: 'English: Number of concurrent fetches', era: before, date: '2009-01'}
@@ -1170,8 +1171,34 @@
     - {source: znuny, id: znuny:i18n/Znuny/Znuny.mk.po, mk: Конкурентни Корисници, supports: false, note: 'English: Concurrent Users', era: before, date: '2018-09'}
   examples:
     - {en: Job concurrency, mk: Број на истовремени задачи, where: label}
-  see: [job, thread]
-  decided: null
+  see: [concurrency.programming, job, thread]
+  decided: {by: Martin, "on": 2027-01-01}
+
+- id: concurrency.programming
+  en: concurrency
+  pos: noun
+  definition: >-
+    The property of a program that several of its tasks are in progress at the same time.
+  mk: конкурентност
+  forms: {gender: f, definite: конкурентноста}
+  context: >-
+    Only in texts for developers, such as documentation of a library. On the screens of an app write
+    истовремен: Број на истовремени задачи.
+  status: reviewed
+  confidence: medium
+  reason: >-
+    Courses of FINKI and two doctoral theses call the concept конкурентност, so developers know the word
+    from their studies. Academic use is split: another thesis has истовременост.
+  precedents:
+    - {source: academic, id: F18L2W140, mk: нитки и конкурентност, supports: true, note: 'Course description of FINKI, 2018', era: before, date: '2018'}
+    - {source: academic, id: F18L3W064, mk: контрола на конкурентност, supports: true, note: 'Course description of FINKI, 2018', era: before, date: '2018'}
+    - {source: academic, id: ukim:17582:p58:concurrency, mk: конкурентност, supports: true, note: 'Станков 2021, doctoral thesis, PDF p. 58', era: before, date: '2021'}
+    - {source: academic, id: ukim:17575:p102:concurrency, mk: конкурентност, supports: true, note: 'Стојанов 2018, doctoral thesis, PDF p. 102', era: before, date: '2018'}
+    - {source: academic, id: ukim:17555:p106:concurrency, mk: истовременост, supports: false, note: 'Ајановски 2013, doctoral thesis, PDF p. 106', era: before, date: '2013'}
+  examples:
+    - {en: Concurrency in Java, mk: Конкурентност во Java, where: title of a guide}
+  see: [concurrency, thread]
+  decided: {by: Martin, "on": 2027-01-01}
 
 - id: process
   en: process

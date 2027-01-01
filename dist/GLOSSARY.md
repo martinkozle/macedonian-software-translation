@@ -17,7 +17,7 @@ Terms that people argue about have a list of *evidence by kind of source*. The k
 - [Files and transfer](#files-and-transfer) (57)
 - [Interface](#interface) (100)
 - [Photos and media](#photos-and-media) (68)
-- [System and admin](#system-and-admin) (93)
+- [System and admin](#system-and-admin) (94)
 - [Sources](#sources)
 
 ## Accounts and security
@@ -7000,7 +7000,8 @@ A recording with moving pictures.
 | [cloud](#term-cloud) | noun | **облак** | клауд | proposed |
 | [command](#term-command) | noun | **команда** | наредба | disputed |
 | [command line](#term-command-line) | noun | **командна линија** | ред за наредби | proposed |
-| [concurrency](#term-concurrency) | noun | **истовременост** | конкурентност, паралелност | proposed |
+| [concurrency](#term-concurrency) | noun | **истовременост** | паралелност | reviewed |
+| [concurrency](#term-concurrency-programming) | noun | **конкурентност** |  | reviewed |
 | [configuration](#term-configuration) | noun | **конфигурација** |  | proposed |
 | [configure](#term-configure) | verb | **конфигурирај** | подеси | proposed |
 | [connection](#term-connection) | noun | **врска** | конекција | proposed |
@@ -7330,16 +7331,30 @@ A way to control a computer by typing commands.
 
 ### concurrency (noun): истовременост
 
-How many jobs run at the same time.
+How many jobs run at the same time, as a setting or a label in an app.
 
 - Forms: gender: f, definite: истовременоста, phrase: број на истовремени задачи, adjective: истовремен
 - Why: Moodle, KDE and MediaWiki all describe "concurrent" as истовремен in their labels; the noun is formed from it and is a judgement; Ајановски 2013 has the noun as well. MediaWiki once has едновременост for the noun. On a setting, prefer to say what the number counts: Број на истовремени задачи.
-- **Not used**: конкурентност. The word of two academic works and of course descriptions. For everybody else it is business competition.
+- Context: For the screens of an app. In texts for developers about programs the word is конкурентност.
 - **Not used**: паралелност. Close, though parallel is not quite the same as concurrent.
 - Example (label): Job concurrency → Број на истовремени задачи
 - Precedents: ✓ [KDE](#source-kde) Број на истовремени преземања (by 2009); ✓ [Moodle](#source-moodle) Ограничи истовремени најавувања (undated); ✗ [Znuny](#source-znuny) Конкурентни Корисници (by 2018)
-- See also: [job](#term-job), [thread](#term-thread)
-- Status: proposed; confidence: low
+- See also: [concurrency.programming](#term-concurrency-programming), [job](#term-job), [thread](#term-thread)
+- Status: reviewed, decided by Martin on 2027-01-01; confidence: medium
+
+<a id="term-concurrency-programming"></a>
+
+### concurrency (noun): конкурентност
+
+The property of a program that several of its tasks are in progress at the same time.
+
+- Forms: gender: f, definite: конкурентноста
+- Why: Courses of FINKI and two doctoral theses call the concept конкурентност, so developers know the word from their studies. Academic use is split: another thesis has истовременост.
+- Context: Only in texts for developers, such as documentation of a library. On the screens of an app write истовремен: Број на истовремени задачи.
+- Example (title of a guide): Concurrency in Java → Конкурентност во Java
+- Precedents: ✓ [Course description of FINKI, 2018](https://finki.ukim.mk/subject/F18L2W140/) нитки и конкурентност; ✓ [Course description of FINKI, 2018](https://finki.ukim.mk/subject/F18L3W064/) контрола на конкурентност; ✓ [Станков 2021, doctoral thesis, PDF p. 58](https://repository.ukim.mk/handle/20.500.12188/17582) конкурентност; ✓ [Стојанов 2018, doctoral thesis, PDF p. 102](https://repository.ukim.mk/handle/20.500.12188/17575) конкурентност; ✗ [Ајановски 2013, doctoral thesis, PDF p. 106](https://repository.ukim.mk/handle/20.500.12188/17555) истовременост
+- See also: [concurrency](#term-concurrency), [thread](#term-thread)
+- Status: reviewed, decided by Martin on 2027-01-01; confidence: medium
 
 <a id="term-configuration"></a>
 
