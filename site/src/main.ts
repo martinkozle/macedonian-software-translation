@@ -195,9 +195,7 @@ enableDrop((files) => void choose(files));
 for (const button of document.querySelectorAll<HTMLButtonElement>("[data-copy]")) {
   const label = button.querySelector<HTMLElement>(".label") ?? button;
   const text = label.textContent;
-  // The command of the button, or the text beside it.
-  const getText = (): string =>
-    button.dataset.copy || (button.parentElement?.querySelector("pre")?.textContent ?? "");
+  const getText = (): string => button.parentElement?.querySelector("pre, code")?.textContent ?? "";
   enableCopyButton({ button, label, getText, getLabel: () => text }, copy);
 }
 new PictureView(language);

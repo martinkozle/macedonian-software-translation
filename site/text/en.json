@@ -126,11 +126,11 @@
   "agent": {
     "heading": "Skill for AI agents",
     "intro": "The same glossary, the same rules and the same checker. It needs Python 3.9 or later.",
-    "choice": "Way to install",
-    "prompt": "For any agent",
-    "open": "Open",
-    "copyCommand": "Copy command",
-    "help": "The app opens with the installation ready, and you confirm it. If nothing opens, copy the prompt below."
+    "apps": "Open in an app",
+    "commands": "Commands",
+    "others": "Other agents",
+    "prompt": "Prompt for the agent",
+    "help": "The app opens with the installation ready, and you confirm it. If nothing opens, use a command."
   },
   "glossary": {
     "heading": "Glossary",

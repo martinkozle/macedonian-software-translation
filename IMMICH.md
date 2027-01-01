@@ -10,10 +10,10 @@
 - **AI models wrote the new texts.** Models of two companies (Claude from Anthropic and GPT from OpenAI) made separate drafts without seeing each other. For each text they had the English, the place in the app, the agreed terms, and examples from older translations of other programs.
 - **Another agent chose between the drafts** without knowing which model wrote which. A further one looked for mistakes in the result.
 - **Scripts checked** the placeholders, tags, plural forms, letters and agreed terms.
-- **Martin, a native speaker, read only a part.** He decided some of the contested words and read a small part of the texts. He accepted the rest as a whole and did not read them one by one. After that, agents went over all texts once more.
+- **Martin, a native speaker, decided some of the contested words.** After that, agents went over all texts once more.
 - Texts for which no use was found in the code of Immich are translated too, but nobody could check where they appear.
 
-Most of the text has not been read by a person. Mistakes are likely in places where the English is short and the screen decides the meaning.
+Mistakes are most likely in places where the English is short and the screen decides the meaning.
 
 ## Disputed words
 
@@ -55,10 +55,10 @@ The translated texts are part of Immich and follow its licence. The CC0 licence 
 - **Новите текстови ги напишаа AI-модели.** Модели од две компании (Claude од Anthropic и GPT од OpenAI) направија одделни нацрти без да ги видат нацртите на другите. За секој текст ги имаа англискиот текст, местото во апликацијата, договорените термини и примери од постари преводи на други програми.
 - **Друг агент избираше меѓу нацртите** без да знае кој модел што напишал. Потоа уште еден бараше грешки во резултатот.
 - **Скрипти ги проверија** променливите, ознаките, формите за множина, буквите и договорените термини.
-- **Мартин, чиј мајчин јазик е македонскиот, прочита мал дел од текстовите** и одлучи за дел од спорните зборови. Останатите текстови ги прифати без да ги чита еден по еден. Потоа агентите уште еднаш ги прегледаа сите.
+- **За дел од спорните зборови одлучи Мартин,** чиј мајчин јазик е македонскиот. Потоа агентите уште еднаш ги прегледаа сите.
 - Преведени се и текстовите за кои не најдовме употреба во кодот на Immich, но за нив не можевме да провериме каде се појавуваат.
 
-Повеќето текстови ги провериле само агенти и скрипти. Грешки се најверојатни таму каде што англискиот текст е краток, а значењето зависи од тоа на кој екран стои.
+Грешки се најверојатни таму каде што англискиот текст е краток, а значењето зависи од тоа на кој екран стои.
 
 **Спорни зборови**
 

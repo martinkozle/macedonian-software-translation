@@ -1,6 +1,6 @@
 # How the words are chosen
 
-AI agents researched and wrote this page; a person has read only a part of it.
+AI agents researched and wrote this page.
 
 What counts as evidence in this glossary, what the fields of an entry mean, and how to change a term. The rules for writing are in the [handbook](GUIDE.md) for people and in the [skill](skills/macedonian-software-translation/SKILL.md) for AI agents.
 

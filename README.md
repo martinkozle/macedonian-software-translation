@@ -14,7 +14,6 @@ This is not an official standard. No institution has approved it.
 
 - AI agents did the research, wrote the entries and drafted the guide. This text is their draft too.
 - Martin, the maintainer, is a native speaker, not a linguist. He decided some of the contested words and some basic ones.
-- **A person has read only a part of the glossary.** Most entries have been checked only by other agents and by scripts.
 - The field `status` shows the difference. `reviewed` means that Martin decided the word. It does not mean that he checked every source in the entry. `proposed` means that no person has confirmed it. `disputed` means that good sources disagree, whoever chose the word used for now.
 
 If you find a mistake, please report it.

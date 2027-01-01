@@ -9,7 +9,7 @@ import { renderTerm } from "../src/term.ts";
 import { formatNumber, type Language, plural, TEXTS } from "../src/text.ts";
 import type { Glossary } from "./glossary.ts";
 import type { MistakeTable } from "./handbook.ts";
-import { INSTALL_WAYS } from "./install.ts";
+import { APP_LINKS, type InstallCommand, installCommands } from "./install.ts";
 
 export function renderAgent(language: Language): Html {
   const { agent, copy } = TEXTS[language];
@@ -20,8 +20,14 @@ export function renderAgent(language: Language): Html {
         <p class="fact">${agent.intro}</p>
       </div>
       <div>
-        <ul class="ways" aria-label="${agent.choice}">${INSTALL_WAYS.map((way) => renderWay(language, way))}</ul>
+        <h3>${agent.apps}</h3>
+        <ul class="apps">${APP_LINKS.map(
+          ({ app, link }) => html`
+          <li><a class="outline" href="${link}">${icon("external")}${app}</a></li>`,
+        )}</ul>
         <p class="fact">${agent.help}</p>
+        <h3>${agent.commands}</h3>
+        <ul class="commands">${installCommands(language).map((command, index) => renderCommand(language, command, index))}</ul>
         <h3>${agent.prompt}</h3>
         <div class="prompt">
           <pre lang="en">${SKILL_PROMPT}</pre>
@@ -31,15 +37,14 @@ export function renderAgent(language: Language): Html {
     </div></section>`;
 }
 
-/** The sign and the second line tell a button that opens an app from one that copies. */
-function renderWay(language: Language, way: (typeof INSTALL_WAYS)[number]): Html {
-  const { agent } = TEXTS[language];
-  if ("link" in way) {
-    return html`
-          <li><a class="outline" href="${way.link}">${icon("external")}<span>${way.app} <small>${agent.open}</small></span></a></li>`;
-  }
+function renderCommand(language: Language, { agent, command }: InstallCommand, index: number): Html {
+  const { copy } = TEXTS[language];
   return html`
-          <li class="needs-script"><button type="button" class="outline" data-copy="${way.command}" aria-live="polite">${icon("copy")}<span>${way.app} <small class="label">${agent.copyCommand}</small></span></button></li>`;
+          <li>
+            <b id="agent-${index}">${agent}</b>
+            <code lang="en">${command}</code>
+            <button type="button" class="outline needs-script" data-copy aria-describedby="agent-${index}" aria-live="polite">${icon("copy")}<span class="label">${copy.button}</span></button>
+          </li>`;
 }
 
 export function renderGlossary(language: Language, { terms, samples }: Glossary): Html {

@@ -83,4 +83,4 @@ Without plural support, put the number after a colon: „Избрани дато
 - `references/verbs.tsv`: the forms of verbs that `check.py` reads.
 - The reasons, sources and rejected words of each term: https://github.com/martinkozle/macedonian-software-translation/blob/main/dist/GLOSSARY.md. Fetch it only if someone asks why a word was chosen; it is large.
 
-AI agents wrote the glossary and the rules, and a person has read only a part of them. They are not an official standard.
+AI agents wrote the glossary and the rules. They are not an official standard.

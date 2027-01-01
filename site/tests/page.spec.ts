@@ -256,7 +256,7 @@ test("the corrected picture has the corrected texts and no marks", async ({ page
 test("the links that install open an app with the command", async ({ page }) => {
   await page.goto("");
   const readLink = async (app: string): Promise<URL> => {
-    const link = page.locator(".ways").getByRole("link", { name: `${app} ${mk.agent.open}`, exact: true });
+    const link = page.locator(".apps").getByRole("link", { name: app, exact: true });
     return new URL((await link.getAttribute("href")) ?? "");
   };
   const repository = "martinkozle/macedonian-software-translation";
@@ -279,18 +279,20 @@ test("the links that install open an app with the command", async ({ page }) => 
   ]);
 });
 
-test("the other ways to install copy a command, and the prompt is copied whole", async ({ page }) => {
+test("the commands that install can be read and copied, and the prompt is copied whole", async ({ page }) => {
   const checker = new CheckerPage(page);
   await checker.open();
   const commands = {
+    "Claude Code":
+      "/plugin install macedonian-software-translation --marketplace martinkozle/macedonian-software-translation",
     Antigravity: "agy plugin install https://github.com/martinkozle/macedonian-software-translation",
-    "npx skills": "npx skills add martinkozle/macedonian-software-translation",
+    [en.agent.others]: "npx skills add martinkozle/macedonian-software-translation",
   };
-  for (const [app, command] of Object.entries(commands)) {
-    const button = page.locator(".ways").getByRole("button", { name: app });
-    await expect(button).toHaveText(`${app} ${en.agent.copyCommand}`);
-    expect(await checker.copyWith(button, `${app} ${en.copy.done}`)).toBe(command);
-    await expect(button).toHaveText(`${app} ${en.agent.copyCommand}`);
+  for (const [agent, command] of Object.entries(commands)) {
+    const row = page.locator(".commands li").filter({ hasText: agent });
+    await expect(row.locator("code")).toHaveText(command);
+    expect(await checker.copyWith(row.getByRole("button"))).toBe(command);
+    await expect(row.getByRole("button")).toHaveText(en.copy.button);
   }
   const prompt = page.locator(".prompt");
   const copied = await checker.copyWith(prompt.getByRole("button"));
