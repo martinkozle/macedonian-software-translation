@@ -7,9 +7,7 @@
     "needsScript": "The checker needs JavaScript."
   },
   "nav": {
-    "label": "Links",
-    "glossary": "Glossary",
-    "handbook": "Handbook"
+    "label": "Links"
   },
   "panel": {
     "drop": "Drop your translation here",
@@ -57,8 +55,10 @@
     "position": "{number} of {total}",
     "counts": "Selected photos",
     "hiddenMistake": "With 20 it does not show. With 21 it says “1”.",
-    "name": "Example",
-    "open": "The whole result"
+    "open": "See the report for this example",
+    "window": "Example: a photo app",
+    "phone": "Example",
+    "report": "Report for the example"
   },
   "result": {
     "home": "Home",
@@ -127,7 +127,10 @@
     "heading": "Skill for AI agents",
     "intro": "The same glossary, the same rules and the same checker. It needs Python 3.9 or later.",
     "choice": "Way to install",
-    "prompt": "For any agent"
+    "prompt": "For any agent",
+    "open": "Open",
+    "copyCommand": "Copy command",
+    "help": "The app opens with the installation ready, and you confirm it. If nothing opens, copy the prompt below."
   },
   "glossary": {
     "heading": "Glossary",
@@ -155,11 +158,10 @@
     "mistakes": "Common mistakes",
     "source_one": "In how many of {count} project they occur, before December 2022",
     "source_other": "In how many of {count} projects they occur, before December 2022",
-    "link": "The whole handbook on GitHub",
-    "share": "{count} of {total} projects"
+    "link": "The whole handbook on GitHub"
   },
   "footer": {
-    "honesty": "AI agents wrote the glossary, the rules and this page. A person has read only a part of them.",
+    "honesty": "AI agents wrote the glossary, the rules and this page.",
     "report": "Report a mistake"
   }
 }

@@ -48,6 +48,14 @@ Codex, Cursor and other agents, or Claude Code without the plugin:
 npx skills add martinkozle/macedonian-software-translation
 ```
 
+Antigravity, as a plugin:
+
+```sh
+agy plugin install https://github.com/martinkozle/macedonian-software-translation
+```
+
+[The website](https://prevod.popovski.me/en/#agent) has buttons that open VS Code, Claude Code, Codex or Cursor with the installation filled in.
+
 Then ask the agent to translate your app into Macedonian or to review a translation. The skill makes it look up the terms, follow the rules and run a script that finds common mistakes, such as Latin letters in Cyrillic words, wrong forms of verbs, missing short pronouns, wrong plural forms and missing placeholders. The script works without an agent too, for JSON, ARB, PO (gettext), XLIFF and Android `strings.xml` files, and for longer texts in two Markdown or `.txt` files with the same paragraphs:
 
 ```sh

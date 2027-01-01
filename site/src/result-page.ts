@@ -51,7 +51,7 @@ function renderHead(language: Language, { name, review, isExample }: Result): Ht
     <header class="result-head"><div class="wrap">
       <button type="button" class="outline back" data-action="home">${icon("left")}<span>${result.home}</span></button>
       <div class="result-name">
-        <h1 id="result-heading" tabindex="-1">${isExample ? example.name : renderName(name)}</h1>
+        <h1 id="result-heading" tabindex="-1">${isExample ? example.report : renderName(name)}</h1>
         <p id="summary">${summarize(language, review)}</p>
       </div>
       <button type="button" class="outline other" data-action="choose-file">${icon("file")}<span>${result.another}</span></button>

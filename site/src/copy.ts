@@ -9,21 +9,26 @@ interface CopyTexts {
 
 interface CopyButton {
   readonly button: HTMLButtonElement;
+  /** The part with the text, if the button has more than that. */
+  readonly label?: HTMLElement;
   readonly getText: () => string;
   /** Asked again after the confirmation, because the label can change meanwhile. */
   readonly getLabel: () => string;
 }
 
 /** Copies when the button is clicked and says so in the button, which is a live region in the page. */
-export function enableCopyButton({ button, getText, getLabel }: CopyButton, texts: CopyTexts): void {
+export function enableCopyButton(
+  { button, label = button, getText, getLabel }: CopyButton,
+  texts: CopyTexts,
+): void {
   let timer = 0;
   button.addEventListener("click", async () => {
     const isCopied = await copy(getText());
     button.style.minWidth = `${button.offsetWidth}px`; // the shorter answer must not move the page
-    button.textContent = isCopied ? texts.done : texts.failed;
+    label.textContent = isCopied ? texts.done : texts.failed;
     clearTimeout(timer);
     timer = window.setTimeout(() => {
-      button.textContent = getLabel();
+      label.textContent = getLabel();
       button.style.minWidth = "";
     }, CONFIRMATION_TIME);
   });

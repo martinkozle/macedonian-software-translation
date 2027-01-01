@@ -434,7 +434,7 @@ test("the way back from the example ends at its link", async ({ page }) => {
   const position = await page.evaluate(() => scrollY);
   expect(position).toBeGreaterThan(0);
   await link.click();
-  await expect(checker.heading).toHaveText(en.example.name);
+  await expect(checker.heading).toHaveText(en.example.report);
   await page.getByRole("button", { name: en.result.home }).click();
   await expect(link).toBeFocused();
   expect(await page.evaluate(() => scrollY)).toBe(position);

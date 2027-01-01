@@ -3,6 +3,7 @@
 import { gzipSync } from "node:zlib";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, type Page, test } from "@playwright/test";
+import { readMistakes } from "../build/handbook.ts";
 import correctedExample from "../example/mk.corrected.json" with { type: "json" };
 import { formatNumber } from "../src/text.ts";
 import en from "../text/en.json" with { type: "json" };
@@ -34,7 +35,7 @@ for (const { language, path, text, otherPath } of PAGES) {
     for (const heading of [text.agent.heading, text.glossary.heading, text.handbook.mistakes]) {
       await expect(page.getByRole("heading", { name: heading })).toBeVisible();
     }
-    for (const prompt of await page.locator(".way pre").all()) await expect(prompt).toBeVisible();
+    await expect(page.locator(".prompt pre")).toBeVisible();
     await expect(page.getByRole("button", { name: text.copy.button })).toHaveCount(0);
     await context.close();
   });
@@ -60,13 +61,15 @@ for (const { language, path, text, otherPath } of PAGES) {
   }
 
   test(`${language}: nothing is wider than a narrow window`, async ({ page }) => {
-    await page.setViewportSize({ width: 360, height: 740 });
-    await page.goto(path);
     const readWidth = () => page.evaluate(() => document.documentElement.scrollWidth);
-    expect(await readWidth()).toBe(360);
-    await page.locator('a[href="#example"]').click();
-    await expect(page.locator("#result .row").first()).toBeVisible();
-    expect(await readWidth()).toBe(360);
+    for (const width of [320, 360]) {
+      await page.setViewportSize({ width, height: 740 });
+      await page.goto(path);
+      expect(await readWidth()).toBe(width);
+      await page.locator('a[href="#example"]').click();
+      await expect(page.locator("#result .row").first()).toBeVisible();
+      expect(await readWidth()).toBe(width);
+    }
   });
 }
 
@@ -159,24 +162,20 @@ for (const { width, height } of WINDOWS) {
   });
 }
 
-test("the large mistakes fit in their columns", async ({ page }) => {
+test("the common mistakes fit in their columns, the most frequent first", async ({ page }) => {
   await page.goto("");
   await page.evaluate(() => document.fonts.ready);
-  for (const width of [360, 390, 700, 768, 820, 900, 1000, 1280, 1920]) {
+  const mistakes = page.locator(".mistakes li");
+  for (const width of [320, 390, 700, 820, 1000, 1280, 1920]) {
     await page.setViewportSize({ width, height: 800 });
-    const tooWide = await page
-      .locator(".handbook .large li")
-      .evaluateAll((items) => items.filter((item) => item.scrollWidth > item.clientWidth).length);
+    const tooWide = await mistakes.evaluateAll(
+      (items) => items.filter((item) => item.scrollWidth > item.clientWidth).length,
+    );
     expect(tooWide, `${width} px`).toBe(0);
   }
-});
-
-test("the menu leads to the sections of the page", async ({ page }) => {
-  await page.goto("");
-  for (const name of [mk.nav.glossary, mk.nav.handbook]) {
-    await page.getByRole("navigation").getByRole("link", { name }).click();
-    await expect(page.getByRole("heading", { level: 2, name })).toBeInViewport();
-  }
+  const counts = (await mistakes.locator("> b").allTextContents()).map(Number);
+  expect(counts).toHaveLength(readMistakes().mistakes.length);
+  expect(counts).toEqual(counts.toSorted((first, second) => second - first));
 });
 
 /** The marked words that lie under the callout or under the phone. */
@@ -239,6 +238,12 @@ test("a click on a mistake explains it, and 20 hides the wrong plural form", asy
   await expect(page.locator("#picture")).toContainText("Избрани се 20 фотографии");
 });
 
+test("the picture says that it is an example", async ({ page }) => {
+  await page.goto("en/");
+  await expect(page.locator("#window")).toContainText(en.example.window);
+  await expect(page.locator("#phone")).toContainText(en.example.phone);
+});
+
 test("the corrected picture has the corrected texts and no marks", async ({ page }) => {
   await page.goto("en/");
   await page.locator('button[data-view="corrected"]').click();
@@ -248,18 +253,48 @@ test("the corrected picture has the corrected texts and no marks", async ({ page
   await expect(settings).toHaveCount(1);
 });
 
-test("the tabs change with the arrows, and the shown text is copied", async ({ page }) => {
+test("the links that install open an app with the command", async ({ page }) => {
+  await page.goto("");
+  const readLink = async (app: string): Promise<URL> => {
+    const link = page.locator(".ways").getByRole("link", { name: `${app} ${mk.agent.open}`, exact: true });
+    return new URL((await link.getAttribute("href")) ?? "");
+  };
+  const repository = "martinkozle/macedonian-software-translation";
+  const install = `Install the skill macedonian-software-translation. Run: npx skills add ${repository} --global --agent`;
+
+  const redirect = await readLink("VS Code");
+  expect(redirect.origin + redirect.pathname).toBe("https://vscode.dev/redirect");
+  expect(redirect.searchParams.get("url")).toBe(
+    "vscode://chat-plugin/install?source=martinkozle%2Fmacedonian-software-translation&plugin=macedonian-software-translation",
+  );
+  const readParts = ({ href, searchParams }: URL) => [href.split("?")[0], Object.fromEntries(searchParams)];
+  expect(readParts(await readLink("Claude Code"))).toEqual([
+    "claude-cli://open",
+    { q: `/plugin install macedonian-software-translation --marketplace ${repository}` },
+  ]);
+  expect(readParts(await readLink("Codex"))).toEqual(["codex://new", { prompt: `${install} codex` }]);
+  expect(readParts(await readLink("Cursor"))).toEqual([
+    "https://cursor.com/link/prompt",
+    { text: `${install} cursor` },
+  ]);
+});
+
+test("the other ways to install copy a command, and the prompt is copied whole", async ({ page }) => {
   const checker = new CheckerPage(page);
   await checker.open();
-  const tabs = page.getByRole("tab");
-  await tabs.first().focus();
-  await page.keyboard.press("ArrowRight");
-  await expect(tabs.nth(1)).toBeFocused();
-  await expect(tabs.nth(1)).toHaveAttribute("aria-selected", "true");
-  const shown = page.locator(".way:visible");
-  await expect(shown).toHaveCount(1);
-  const copied = await checker.copyWith(shown.getByRole("button"));
-  expect(copied).toBe(await shown.locator("pre").textContent());
+  const commands = {
+    Antigravity: "agy plugin install https://github.com/martinkozle/macedonian-software-translation",
+    "npx skills": "npx skills add martinkozle/macedonian-software-translation",
+  };
+  for (const [app, command] of Object.entries(commands)) {
+    const button = page.locator(".ways").getByRole("button", { name: app });
+    await expect(button).toHaveText(`${app} ${en.agent.copyCommand}`);
+    expect(await checker.copyWith(button, `${app} ${en.copy.done}`)).toBe(command);
+    await expect(button).toHaveText(`${app} ${en.agent.copyCommand}`);
+  }
+  const prompt = page.locator(".prompt");
+  const copied = await checker.copyWith(prompt.getByRole("button"));
+  expect(copied).toBe(await prompt.locator("pre").textContent());
 });
 
 test("the page asks no other host for anything and is small", async ({ page, baseURL }) => {

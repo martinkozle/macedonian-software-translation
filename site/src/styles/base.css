@@ -51,6 +51,8 @@
   --app-quiet: #62626a;
   --app-line: #e1e1e5;
   --app-edge: #1c1c1f;
+  --app-title: #3a3a40;
+  --on-app-title: #fff;
   --shadow: 0 1px 2px #0003, 0 14px 34px -10px #4a3a0080;
 
   --sans: "Commissioner Variable", system-ui, sans-serif;
@@ -98,6 +100,8 @@
     --app-quiet: #b0b0b8;
     --app-line: #404046;
     --app-edge: #55555e;
+    --app-title: #d4d4da;
+    --on-app-title: #1c1c1f;
     --shadow: 0 0 0 1px #ffffff14, 0 16px 40px -8px #000c;
   }
 }
@@ -330,7 +334,8 @@ pre {
 
 /* ---- links to other pages ---- */
 
-a > .icon {
+/* After the text, and smaller than a sign on a button. */
+.more > .icon {
   width: 0.72em;
   height: 0.72em;
   margin-left: 0.3em;

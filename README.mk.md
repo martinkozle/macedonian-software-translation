@@ -48,6 +48,14 @@
 npx skills add martinkozle/macedonian-software-translation
 ```
 
+За Antigravity, како додаток:
+
+```sh
+agy plugin install https://github.com/martinkozle/macedonian-software-translation
+```
+
+На [веб-страницата](https://prevod.popovski.me/#agent) има копчиња што ги отвораат VS Code, Claude Code, Codex или Cursor со подготвена инсталација.
+
 Потоа побарајте од агентот да ја преведе апликацијата на македонски или да провери готов превод. Со вештината агентот ги бара термините во поимникот, ги следи правилата и извршува скрипта што наоѓа чести грешки: латински букви во кириличен збор, погрешни глаголски форми, изоставени кратки заменки, погрешни форми за множина, изоставени променливи и слично. Скриптата може да се користи и без агент, за датотеки JSON, ARB, PO (gettext), XLIFF и `strings.xml` од Android. За подолги текстови прима и две датотеки Markdown или `.txt` со исти пасуси:
 
 ```sh

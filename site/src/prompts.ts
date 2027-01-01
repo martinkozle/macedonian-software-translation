@@ -1,14 +1,11 @@
 /** What the visitor copies for an agent. It is in English in both languages of the page. */
 
-import { REPOSITORY } from "./links.ts";
+import { NAME, REPOSITORY, REPOSITORY_PATH } from "./links.ts";
 import type { LocatedFinding } from "./review.ts";
 
-export const INSTALL_CLAUDE =
-  "/plugin install macedonian-software-translation --marketplace martinkozle/macedonian-software-translation";
+export const INSTALL_NPX = `npx skills add ${REPOSITORY_PATH}`;
 
-export const INSTALL_NPX = "npx skills add martinkozle/macedonian-software-translation";
-
-export const SKILL_PROMPT = `Install the skill macedonian-software-translation from ${REPOSITORY}
+export const SKILL_PROMPT = `Install the skill ${NAME} from ${REPOSITORY}
 ${INSTALL_NPX}
 
 Then use it in this project. Translate the texts from English into Macedonian, or review the translation if there is one already. Follow the steps in SKILL.md and run check.py until no error is left. At the end, list the texts whose meaning you had to guess.`;
@@ -46,7 +43,7 @@ ${HOW_TO_CHANGE}
 At the end, run the skill's check.py again and list the texts whose meaning you had to guess.`;
 }
 
-const HOW_TO_CHANGE = `Change only the Macedonian texts, not the keys, placeholders or tags. The rules, the glossary and the script are in the skill "macedonian-software-translation" (${REPOSITORY}). If you do not have it: ${INSTALL_NPX}`;
+const HOW_TO_CHANGE = `Change only the Macedonian texts, not the keys, placeholders or tags. The rules, the glossary and the script are in the skill "${NAME}" (${REPOSITORY}). If you do not have it: ${INSTALL_NPX}`;
 
 /** The key is whole, so that a search in the file finds it. */
 function describeText({ key, pair }: LocatedFinding): string {

@@ -89,10 +89,10 @@ export class CheckerPage {
   }
 
   /** Clicks a button that copies, and gives what it copied. */
-  async copyWith(button: Locator): Promise<string> {
+  async copyWith(button: Locator, confirmation = en.copy.done): Promise<string> {
     await this.allowClipboard();
     await button.click();
-    await expect(button).toHaveText(en.copy.done);
+    await expect(button).toHaveText(confirmation);
     return this.page.evaluate(() => navigator.clipboard.readText());
   }
 }

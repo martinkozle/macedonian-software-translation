@@ -1,6 +1,9 @@
 import type { Language } from "./text.ts";
 
-export const REPOSITORY = "https://github.com/martinkozle/macedonian-software-translation";
+/** Of the skill, the plugin and the repository. */
+export const NAME = "macedonian-software-translation";
+export const REPOSITORY_PATH = `martinkozle/${NAME}`;
+export const REPOSITORY = `https://github.com/${REPOSITORY_PATH}`;
 export const GLOSSARY = `${REPOSITORY}/blob/main/dist/GLOSSARY.md`;
 export const NEW_ISSUE = `${REPOSITORY}/issues/new`;
 

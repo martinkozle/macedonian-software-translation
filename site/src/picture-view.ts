@@ -103,7 +103,7 @@ export class PictureView {
   #findPlace(spot: HTMLElement): CalloutPlace {
     const text = spot.closest("p") ?? spot;
     const texts = [...this.#picture.querySelectorAll(".window p, .phone p")].filter(isVisible);
-    const controls = this.#picture.querySelectorAll(".storage, .keys, .ring");
+    const controls = this.#picture.querySelectorAll(".keys, .ring");
     return placeCallout(sizeOf(this.#callout), {
       word: this.#boxOf(spot),
       text: this.#boxOf(contentOf(text)),

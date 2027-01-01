@@ -7,6 +7,7 @@ const PATHS = {
   arrow: '<path d="M2 9h13M10 4l5 5-5 5"/>',
   check: '<path d="m3 9.5 4 4 8-9"/>',
   close: '<path d="m4 4 10 10M14 4 4 14"/>',
+  copy: '<rect x="6.5" y="6.5" width="9" height="9" rx="1.5"/><path d="M11.5 2.5H4A1.5 1.5 0 0 0 2.5 4v7.5"/>',
   download: '<path d="M9 2v9M5 7.5 9 11.5l4-4M3 15.5h12"/>',
   external: '<path d="M8 4H4v10h10v-4M11 3h4v4M15 3 8.5 9.5"/>',
   file: '<path d="M4 2h6l4 4v10H4zM10 2v4h4M9 9v4M7 11h4"/>',

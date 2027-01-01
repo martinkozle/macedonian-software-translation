@@ -2,7 +2,6 @@
 
 import { ACCEPTED_TYPES } from "../src/files.ts";
 import { type Html, html } from "../src/html.ts";
-import { icon } from "../src/icons.ts";
 import { NEW_ISSUE, REPOSITORY } from "../src/links.ts";
 import { renderPanel } from "../src/panel.ts";
 import { type Language, TEXTS } from "../src/text.ts";
@@ -11,6 +10,7 @@ import type { Glossary } from "./glossary.ts";
 import type { MistakeTable } from "./handbook.ts";
 import { renderPicture } from "./picture.ts";
 import { renderAgent, renderGlossary, renderHandbook } from "./sections.ts";
+import { GITHUB_MARK, renderFlag } from "./signs.ts";
 
 /** What the build reads from the repository for the page. */
 export interface PageContent {
@@ -98,10 +98,8 @@ function renderHeader(language: Language): Html {
     <header>
       <h1>${page.title}</h1>
       <nav aria-label="${nav.label}">
-        <a href="#glossary">${nav.glossary}</a>
-        <a href="#handbook">${nav.handbook}</a>
-        <a href="${REPOSITORY}">GitHub${icon("external")}</a>
-        <a class="language" href="${otherPage(language)}" lang="${other}" hreflang="${other}">${page.otherLanguage}</a>
+        <a class="outline" href="${REPOSITORY}">${GITHUB_MARK}GitHub</a>
+        <a class="outline" href="${otherPage(language)}" lang="${other}" hreflang="${other}">${renderFlag(other)}${page.otherLanguage}</a>
       </nav>
       <p>${page.description}</p>
     </header>`;

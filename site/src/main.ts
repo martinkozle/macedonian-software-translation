@@ -15,7 +15,6 @@ import { PictureView } from "./picture-view.ts";
 import { type Result, summarize } from "./result-page.ts";
 import { ResultView } from "./result-view.ts";
 import { type Message, parseReview } from "./review.ts";
-import { enableTabs } from "./tabs.ts";
 import { fill, formatNumber, inLanguage, type Language, sentenceCase, TEXTS } from "./text.ts";
 
 const language: Language = document.documentElement.lang === "en" ? "en" : "mk";
@@ -193,10 +192,13 @@ enableDrop((files) => void choose(files));
 
 // ---------------------------------------------------------------- start
 
-for (const list of document.querySelectorAll('[role="tablist"]')) enableTabs(list);
 for (const button of document.querySelectorAll<HTMLButtonElement>("[data-copy]")) {
-  const getText = (): string => button.parentElement?.querySelector("pre")?.textContent ?? "";
-  enableCopyButton({ button, getText, getLabel: () => copy.button }, copy);
+  const label = button.querySelector<HTMLElement>(".label") ?? button;
+  const text = label.textContent;
+  // The command of the button, or the text beside it.
+  const getText = (): string =>
+    button.dataset.copy || (button.parentElement?.querySelector("pre")?.textContent ?? "");
+  enableCopyButton({ button, label, getText, getLabel: () => text }, copy);
 }
 new PictureView(language);
 enableGlossarySearch(language);

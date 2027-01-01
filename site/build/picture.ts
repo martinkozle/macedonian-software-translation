@@ -24,7 +24,7 @@ const STEPS = [
   { key: "nav.albums", fragment: "Aлбуми" }, // the first letter is Latin
   { key: "album.create", fragment: "Создади" },
   { key: "plugins.install", fragment: "плагин" },
-  { key: "nav.settings", fragment: "Подешавања" },
+  { key: "nav.settings", fragment: "Подесувања" },
 ] as const;
 
 /** With 21 photos the mistake in the plural form shows, with 20 it does not. */
@@ -71,7 +71,7 @@ export function renderPicture(language: Language, example: Example): Html {
       <div id="picture" class="picture" data-view="wrong" data-count="${COUNTS[0]}">
         ${renderSceneDefinitions()}
         ${renderWindow(language, example)}
-        ${renderPhone(example)}
+        ${renderPhone(language, example)}
         ${renderControls(language)}
       </div>
       </div>
@@ -83,6 +83,10 @@ export function renderPicture(language: Language, example: Example): Html {
 function renderWindow(language: Language, example: Example): Html {
   return html`
         <div id="window" class="window" lang="mk">
+          <div class="title-bar">
+            <div class="lights" aria-hidden="true"><i></i><i></i><i></i></div>
+            <p lang="${language}">${TEXTS[language].example.window}</p>
+          </div>
           <div class="toast">
             <i class="ring" aria-hidden="true"></i>
             <p>${renderText(example, "download.running")}</p>
@@ -93,13 +97,11 @@ function renderWindow(language: Language, example: Example): Html {
           </div>
           <div class="photos" aria-hidden="true">${PHOTOS.map(renderGridPhoto)}</div>
           <div class="sidebar">
-            <div class="lights" aria-hidden="true"><i></i><i></i><i></i></div>
             <p class="item current">${icon("album")}<span>${renderText(example, "nav.albums")}</span></p>
             ${ALBUMS.map(({ name, scene }) => html`<p class="album">${renderPhoto(scene, true)}${name}</p>`)}
             <p class="item app-button">${icon("plus")}<span>${renderText(example, "album.create")}</span></p>
             <p class="item">${icon("plug")}<span>${renderText(example, "plugins.install")}</span></p>
-            <p class="item settings">${icon("gear")}<span>${renderText(example, "nav.settings")}</span></p>
-            <div class="storage" aria-hidden="true">12,4 GB од 15 GB<i></i></div>
+            <p class="item">${icon("gear")}<span>${renderText(example, "nav.settings")}</span></p>
           </div>
           ${renderCallout(language, example)}
         </div>`;
@@ -110,11 +112,12 @@ function renderGridPhoto(photo: (typeof PHOTOS)[number], index: number): Html {
   return html`<div class="tile">${renderPhoto(photo.scene, index >= PHOTOS.length / 2)}<i></i>${photo.isSelected ? html`<i class="tick${selection}"></i>` : NOTHING}</div>`;
 }
 
-function renderPhone(example: Example): Html {
+function renderPhone(language: Language, example: Example): Html {
   const keys = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "", "0", ""];
   return html`
         <div id="phone" class="phone" lang="mk">
           <div class="cover" aria-hidden="true">${renderPhoto("shore")}</div>
+          <p class="sample" lang="${language}">${TEXTS[language].example.phone}</p>
           <p class="question">${renderText(example, "auth.pin")}</p>
           <div class="pins" aria-hidden="true"><i class="full"></i><i class="full"></i><i></i><i></i></div>
           <div class="keys" aria-hidden="true">${keys.map((key) => (key ? html`<b>${key}</b>` : html`<span></span>`))}</div>
@@ -255,7 +258,7 @@ function renderControls(language: Language): Html {
           </div>
           <span id="position" class="wrong">${position}</span>
           <p class="corrected">${text.correctedMeaning}</p>
-          <a class="text-button" href="#example">${text.open}</a>
+          <a class="outline" href="#example">${text.open}</a>
         </div>`;
 }
 

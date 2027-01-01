@@ -1,0 +1,10 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "macedonian-software-translation",
+  "description": "Translate software from English into Macedonian: glossary, style rules and a script that finds common mistakes",
+  "author": { "name": "Martin Popovski", "url": "https://github.com/martinkozle" },
+  "homepage": "https://prevod.popovski.me/",
+  "repository": "https://github.com/martinkozle/macedonian-software-translation",
+  "license": "CC0-1.0 AND MIT",
+  "keywords": ["macedonian", "translation", "localization", "glossary"]
+}
