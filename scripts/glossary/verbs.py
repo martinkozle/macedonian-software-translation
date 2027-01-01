@@ -35,5 +35,5 @@ def verb_of(entry: Entry) -> Verb | None:
 
 
 def _verb_in(phrase: str) -> str:
-    """„прекине“ in „ја прекине врската“, or "" if the phrase is empty."""
-    return next((word for word in phrase.split() if word not in _SHORT_PRONOUNS), "")
+    """„прекине“ in „ја прекине врската“, or "" if the phrase is empty. The checker looks for lowercase."""
+    return next((word for word in phrase.lower().split() if word not in _SHORT_PRONOUNS), "")

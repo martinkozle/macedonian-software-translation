@@ -23,6 +23,11 @@ CLICK = Verb("кликни", "кликнете", perfective="кликне", impe
             id="phrase with a pronoun",
         ),
         pytest.param(
+            "{mk: Додај, forms: {user_form: Додајте, perfective: додаде, imperfective: додава}}",
+            Verb("додај", "додајте", "додаде", "додава"),
+            id="capitals of a button",
+        ),
+        pytest.param(
             "{mk: претпочита, forms: {imperative: претпочитај, user_form: претпочитајте,"
             " imperfective: претпочита}}",
             Verb("претпочитај", "претпочитајте", "претпочита", "претпочита"),
