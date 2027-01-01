@@ -11,7 +11,7 @@ import { CheckerPage, fixture } from "./checker-page.ts";
 
 const PAGES = [
   { language: "mk", path: "", text: mk, otherPath: /\/en\/$/ },
-  { language: "en", path: "en/", text: en, otherPath: /\/macedonian-software-translation\/$/ },
+  { language: "en", path: "en/", text: en, otherPath: "/" },
 ] as const;
 
 /** Everything except Python, which loads after the page. */

@@ -1,6 +1,6 @@
 import { defineConfig } from "@playwright/test";
 
-const url = "http://localhost:4173/macedonian-software-translation/";
+const url = "http://localhost:4173/";
 
 export default defineConfig({
   testDir: "tests",

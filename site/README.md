@@ -7,7 +7,7 @@ You need Node 24 and Python 3.
 ```sh
 npm ci
 npm run build                      # writes dist/
-npm run serve                      # http://localhost:4173/macedonian-software-translation/
+npm run serve                      # http://localhost:4173/
 npm run format                     # Biome: format and lint
 npm run types                      # TypeScript
 npm run texts                      # checks our own Macedonian texts

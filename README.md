@@ -6,7 +6,7 @@ A glossary and a short guide for translating software from English into Macedoni
 
 It is for people who translate apps and websites, for developers who add Macedonian to their program, and for anyone who gives translation work to a language model.
 
-**[Check a translation file in the browser](https://martinkozle.github.io/macedonian-software-translation/en/)**: the page marks the mistakes that a script can find. The file stays on your computer.
+**[Check a translation file in the browser](https://prevod.popovski.me/en/)**: the page marks the mistakes that a script can find. The file stays on your computer.
 
 This is not an official standard. No institution has approved it.
 

@@ -1,4 +1,4 @@
-/** Serves dist/ as GitHub Pages does: below the name of the repository, and compressed. */
+/** Serves dist/ as GitHub Pages does: compressed. */
 
 import { readFile, stat } from "node:fs/promises";
 import { createServer } from "node:http";
@@ -7,7 +7,6 @@ import { gzipSync } from "node:zlib";
 
 const DIST = join(import.meta.dirname, "../dist");
 const PORT = 4173;
-const BASE = "/macedonian-software-translation/";
 const TYPES: Readonly<Record<string, string>> = {
   ".css": "text/css",
   ".html": "text/html; charset=utf-8",
@@ -32,9 +31,9 @@ async function load(path: string): Promise<Buffer> {
 
 const server = createServer(async (request, response) => {
   const { pathname } = new URL(request.url ?? "/", "http://localhost");
-  const path = normalize(join(DIST, pathname.slice(BASE.length), pathname.endsWith("/") ? "index.html" : ""));
+  const path = normalize(join(DIST, pathname, pathname.endsWith("/") ? "index.html" : ""));
   try {
-    if (!pathname.startsWith(BASE) || !path.startsWith(DIST)) throw new Error("outside the site");
+    if (!path.startsWith(DIST)) throw new Error("outside the site");
     const content = await load(path);
     const type = TYPES[extname(path)] ?? "application/octet-stream";
     response.writeHead(200, { "content-type": type, "content-encoding": "gzip" }).end(content);
@@ -43,4 +42,4 @@ const server = createServer(async (request, response) => {
   }
 });
 
-server.listen(PORT, () => console.log(`http://localhost:${PORT}${BASE}`));
+server.listen(PORT, () => console.log(`http://localhost:${PORT}/`));
